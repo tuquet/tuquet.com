@@ -31,9 +31,7 @@ const VI_CATEGORY: Record<string, string> = {
 
 const VI_DESC: Record<string, string> = {
   'operon-system/operon': 'Nền tảng runtime tự động hóa local-first và console trình duyệt antidetect kết hợp core (Rust), console (Vue 3 / Tauri v2) và control plane Supabase',
-  'operon-system/core': 'Engine Rust chạy trực tiếp trên thiết bị (opn CLI, daemon :8765, runtime SQLite, trình quản lý driver Chromium antidetect và MCP stdio server)',
   'operon-system/console': 'Không gian làm việc micro-app và ứng dụng desktop Tauri v2 xây dựng với Vue 3, Shadcn UI, TanStack Query và @operon/kernel',
-  'operon-system/id': 'Nền tảng Định danh, Xác thực và Quản lý Quyền (Entitlements) tập trung',
   'operon-system/storage': 'Hệ thống lưu trữ đám mây đa workspace: Cloudflare Pages + D1 + R2 + WebDAV đồng bộ hồ sơ trình duyệt antidetect & media',
   'tuquet/skills-pack': 'Thư viện tuyển chọn các AI agent skill và runbook tự động hóa tối giản cho sản phẩm thực tế',
   'tuquet/yak-map': 'Bản đồ kiến trúc trực quan tương tác giúp phân rã các phụ thuộc monorepo và luồng dữ liệu',
