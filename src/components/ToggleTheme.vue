@@ -1,9 +1,20 @@
-<script setup lang='ts'>
+<script setup lang="ts">
+import { Moon, Sun } from '@lucide/vue'
+import { Button } from '~/components/ui/button'
 import { toggleDark } from '~/logics'
 </script>
 
 <template>
-  <a class="select-none" title="Toggle Color Scheme" @click="toggleDark">
-    <div i-ri-sun-line dark:i-ri-moon-line />
-  </a>
+  <Button
+    variant="ghost"
+    size="icon-sm"
+    type="button"
+    class="select-none opacity-70 hover:opacity-100"
+    title="Toggle Color Scheme"
+    aria-label="Toggle Color Scheme"
+    @click="toggleDark"
+  >
+    <Sun class="dark:hidden" />
+    <Moon class="hidden dark:block" />
+  </Button>
 </template>

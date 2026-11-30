@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { ArrowUp } from '@lucide/vue'
+import { Button } from '~/components/ui/button'
+import { cn } from '~/lib/utils'
 import { siteLang, toggleSiteLang } from '~/logics'
 
 function toTop() {
@@ -14,24 +17,29 @@ const { y: scroll } = useWindowScroll()
 <template>
   <header class="header z-40 print:hidden">
     <RouterLink
-      class="w-12 h-12 absolute xl:fixed m-5 select-none outline-none"
+      class="size-12 absolute xl:fixed m-5 select-none outline-none"
       to="/"
       focusable="false"
     >
       <Logo />
     </RouterLink>
-    <button
+    <Button
+      variant="outline"
+      size="icon"
+      type="button"
       :title="siteLang === 'vi' ? 'Lên đầu trang' : 'Scroll to top'"
-      fixed right-3 bottom-3 w-10 h-10 hover:op100 rounded-full
-      hover-bg-hex-8883 transition duration-300 z-100 print:hidden
-      :class="scroll > 300 ? 'op30' : 'op0! pointer-events-none'"
+      :aria-label="siteLang === 'vi' ? 'Lên đầu trang' : 'Scroll to top'"
+      :class="cn(
+        'fixed right-3 bottom-3 rounded-full z-100 print:hidden transition-opacity duration-300',
+        scroll > 300 ? 'opacity-70 hover:opacity-100' : 'opacity-0 pointer-events-none',
+      )"
       @click="toTop()"
     >
-      <div i-ri-arrow-up-line />
-    </button>
+      <ArrowUp />
+    </Button>
     <nav class="nav">
       <div class="spacer" />
-      <div class="right" print:op0>
+      <div class="right print:opacity-0">
         <RouterLink to="/posts" :title="siteLang === 'vi' ? 'Bài viết' : 'Blog'">
           <span class="lt-md:hidden">{{ siteLang === 'vi' ? 'Bài viết' : 'Blog' }}</span>
           <div i-ri-article-line md:hidden />
@@ -57,15 +65,17 @@ const { y: scroll } = useWindowScroll()
         <a href="/feed.xml" target="_blank" title="RSS" class="lt-md:hidden">
           <div i-la-rss-square style="font-size:1.25rem; margin: 0 -0.125rem;" />
         </a>
-        <button
+        <Button
+          variant="outline"
+          size="xs"
           type="button"
-          class="lang-switch font-mono text-xs uppercase px-1.5 py-0.5 rounded border border-base opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
+          class="font-mono uppercase opacity-75 hover:opacity-100"
           :title="siteLang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'"
           :aria-label="siteLang === 'vi' ? 'Switch language to English' : 'Chuyển ngôn ngữ sang Tiếng Việt'"
           @click="toggleSiteLang"
         >
           {{ siteLang === 'vi' ? 'VI' : 'EN' }}
-        </button>
+        </Button>
         <ToggleTheme />
       </div>
     </nav>

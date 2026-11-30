@@ -8,6 +8,15 @@ interface TextRun {
   bold?: boolean
   italic?: boolean
   muted?: boolean
+  href?: string
+}
+
+interface PdfLinkAnnot {
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+  href: string
 }
 
 const PAGE_W = 595.28 // A4 width in pt
@@ -53,6 +62,9 @@ function normalizeForPdf(input: string): string {
     .replace(/\u2192/g, '->')
     .replace(/\u2190/g, '<-')
     .replace(/\u00A0/g, ' ')
+    .replace(/[\u0110\u0111]/g, m => (m === '\u0110' ? 'D' : 'd'))
+    .normalize('NFD')
+    .replace(/[\u0300-\u036F]/g, '')
     .replace(/\s+/g, ' ')
 }
 
@@ -132,7 +144,7 @@ function wrapRuns(runs: TextRun[], maxWidth: number, fontSize: number): TextRun[
     }
 
     const last = currentLine[currentLine.length - 1]
-    if (last && !!last.bold === !!token.bold && !!last.italic === !!token.italic && !!last.muted === !!token.muted)
+    if (last && !!last.bold === !!token.bold && !!last.italic === !!token.italic && !!last.muted === !!token.muted && last.href === token.href)
       last.text += token.text
     else
       currentLine.push({ ...token })
@@ -150,23 +162,67 @@ function wrapRuns(runs: TextRun[], maxWidth: number, fontSize: number): TextRun[
   return lines.length ? lines : [[{ text: '' }]]
 }
 
-function extractRuns(node: Node, state: { bold?: boolean, italic?: boolean, muted?: boolean } = {}): TextRun[] {
+function isElementExcluded(el: HTMLElement, forceLang?: 'en'): boolean {
+  if (el.classList.contains('header-anchor') || el.classList.contains('print:hidden'))
+    return true
+  if (forceLang === 'en') {
+    if (el.classList.contains('lang-vi') || el.classList.contains('home-lang-vi'))
+      return true
+    if (el.classList.contains('lang-en') || el.classList.contains('home-lang-en'))
+      return false
+  }
+  return window.getComputedStyle(el).display === 'none'
+}
+
+function extractVisibleText(node: Node, forceLang?: 'en'): string {
+  if (node.nodeType === Node.TEXT_NODE)
+    return node.textContent || ''
+  if (node.nodeType !== Node.ELEMENT_NODE)
+    return ''
+  const el = node as HTMLElement
+  if (isElementExcluded(el, forceLang))
+    return ''
+  let out = ''
+  for (const child of Array.from(el.childNodes))
+    out += extractVisibleText(child, forceLang)
+  return out
+}
+
+function resolvePdfHref(raw: string | null): string | undefined {
+  const trimmed = (raw || '').trim()
+  if (!trimmed || trimmed.startsWith('#'))
+    return undefined
+  if (trimmed.startsWith('/'))
+    return `https://tuquet.com${trimmed}`
+  if (/^(https?:\/\/|mailto:|tel:)/i.test(trimmed))
+    return trimmed
+  return undefined
+}
+
+function escapePdfUri(uri: string): string {
+  return uri.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
+}
+
+function extractRuns(node: Node, state: { bold?: boolean, italic?: boolean, muted?: boolean, href?: string, forceLang?: 'en' } = {}): TextRun[] {
   if (node.nodeType === Node.TEXT_NODE) {
     const txt = node.textContent || ''
-    return txt ? [{ text: txt, ...state }] : []
+    return txt ? [{ text: txt, bold: state.bold, italic: state.italic, muted: state.muted, href: state.href }] : []
   }
   if (node.nodeType !== Node.ELEMENT_NODE)
     return []
 
   const el = node as HTMLElement
-  if (el.classList.contains('header-anchor') || el.classList.contains('print:hidden'))
+  if (isElementExcluded(el, state.forceLang))
     return []
 
   const tag = el.tagName.toLowerCase()
+  const nextHref = tag === 'a' ? (resolvePdfHref(el.getAttribute('href')) ?? state.href) : state.href
   const nextState = {
     bold: state.bold || tag === 'strong' || tag === 'b',
     italic: state.italic || tag === 'em' || tag === 'i',
-    muted: state.muted,
+    muted: tag === 'strong' || tag === 'b' ? false : state.muted,
+    href: nextHref,
+    forceLang: state.forceLang,
   }
 
   const runs: TextRun[] = []
@@ -187,17 +243,26 @@ function pickPdfFont(run: TextRun): string {
 
 class PdfDocBuilder {
   private pages: string[][] = [[]]
+  private pageAnnots: PdfLinkAnnot[][] = [[]]
   public y = PAGE_H - MARGIN_TOP
 
   private currentStream(): string[] {
     return this.pages[this.pages.length - 1]
   }
 
+  private currentAnnots(): PdfLinkAnnot[] {
+    return this.pageAnnots[this.pageAnnots.length - 1]
+  }
+
+  newPage() {
+    this.pages.push([])
+    this.pageAnnots.push([])
+    this.y = PAGE_H - MARGIN_TOP
+  }
+
   ensureSpace(neededHeight: number) {
-    if (this.y - neededHeight < MARGIN_BOTTOM) {
-      this.pages.push([])
-      this.y = PAGE_H - MARGIN_TOP
-    }
+    if (this.y - neededHeight < MARGIN_BOTTOM)
+      this.newPage()
   }
 
   moveDown(pts: number) {
@@ -213,6 +278,7 @@ class PdfDocBuilder {
     let prevFont = ''
     let prevColor = ''
     let hasText = false
+    let cursorX = x
 
     for (const run of runs) {
       const clean = normalizeForPdf(run.text)
@@ -230,6 +296,18 @@ class PdfDocBuilder {
         prevFont = font
       }
       ops.push(`${encodeWinAnsiHex(clean)} Tj`)
+
+      const runW = estimateTextWidth(clean, fontSize, !!run.bold)
+      if (run.href && clean.trim()) {
+        this.currentAnnots().push({
+          x1: cursorX,
+          y1: y - 2,
+          x2: cursorX + runW,
+          y2: y + fontSize + 1,
+          href: run.href,
+        })
+      }
+      cursorX += runW
     }
 
     if (hasText) {
@@ -274,10 +352,10 @@ class PdfDocBuilder {
     this.moveDown(1.0)
   }
 
-  drawTable(tableEl: HTMLTableElement) {
-    const headerCells = Array.from(tableEl.querySelectorAll('thead th')).map(th => (th.textContent || '').trim())
+  drawTable(tableEl: HTMLTableElement, forceLang?: 'en') {
+    const headerCells = Array.from(tableEl.querySelectorAll('thead th')).map(th => normalizeForPdf(extractVisibleText(th, forceLang)).trim())
     const bodyRows = Array.from(tableEl.querySelectorAll('tbody tr')).map(tr =>
-      Array.from(tr.querySelectorAll('td')).map(td => extractRuns(td)),
+      Array.from(tr.querySelectorAll('td')).map(td => extractRuns(td, { forceLang })),
     )
     if (!headerCells.length)
       return
@@ -319,8 +397,7 @@ class PdfDocBuilder {
       const rowHeight = maxLines * lineHeight + padY
 
       if (this.y - rowHeight < MARGIN_BOTTOM) {
-        this.pages.push([])
-        this.y = PAGE_H - MARGIN_TOP
+        this.newPage()
         drawHeader()
       }
 
@@ -366,11 +443,17 @@ class PdfDocBuilder {
     const f4Id = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>')
 
     const pageIds: number[] = []
-    for (const streamLines of this.pages) {
+    for (let p = 0; p < this.pages.length; p++) {
+      const streamLines = this.pages[p]
+      const annots = this.pageAnnots[p] || []
+      const annotIds = annots.map(a =>
+        addObj(`<< /Type /Annot /Subtype /Link /Rect [${a.x1.toFixed(2)} ${a.y1.toFixed(2)} ${a.x2.toFixed(2)} ${a.y2.toFixed(2)}] /Border [0 0 0] /A << /S /URI /URI (${escapePdfUri(a.href)}) >> >>`),
+      )
       const streamContent = `${streamLines.join('\n')}\n`
       const contentId = addObj(`<< /Length ${streamContent.length} >>\nstream\n${streamContent}endstream`)
+      const annotsEntry = annotIds.length ? ` /Annots [${annotIds.map(id => `${id} 0 R`).join(' ')}]` : ''
       const pageId = addObj(
-        `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${PAGE_W.toFixed(2)} ${PAGE_H.toFixed(2)}] /Resources << /Font << /F1 ${f1Id} 0 R /F2 ${f2Id} 0 R /F3 ${f3Id} 0 R /F4 ${f4Id} 0 R >> >> /Contents ${contentId} 0 R >>`,
+        `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${PAGE_W.toFixed(2)} ${PAGE_H.toFixed(2)}] /Resources << /Font << /F1 ${f1Id} 0 R /F2 ${f2Id} 0 R /F3 ${f3Id} 0 R /F4 ${f4Id} 0 R >> >> /Contents ${contentId} 0 R${annotsEntry} >>`,
       )
       pageIds.push(pageId)
     }
@@ -400,7 +483,7 @@ class PdfDocBuilder {
   }
 }
 
-export function generateAndDownloadCvPdf(filename = 'Nguyen_Dinh_Tu_CV.pdf') {
+export function generateAndDownloadCvPdf(filename = 'Nguyen_Dinh_Tu_CV.pdf', options: { forceLang?: 'en' } = {}) {
   if (typeof window === 'undefined' || typeof document === 'undefined')
     return
 
@@ -408,6 +491,7 @@ export function generateAndDownloadCvPdf(filename = 'Nguyen_Dinh_Tu_CV.pdf') {
   if (!prose)
     return
 
+  const forceLang = options.forceLang
   const doc = new PdfDocBuilder()
 
   const headerTop = prose.querySelector('.cv-header-top')
@@ -429,30 +513,26 @@ export function generateAndDownloadCvPdf(filename = 'Nguyen_Dinh_Tu_CV.pdf') {
   doc.drawRule('0.78 0.78 0.82', 0.8)
   doc.moveDown(6)
 
-  const contactItems = Array.from(prose.querySelectorAll('.cv-contact-grid > div')).map(el =>
-    normalizeForPdf(el.textContent || '').trim(),
-  ).filter(Boolean)
+  const contactDivs = Array.from(prose.querySelectorAll('.cv-contact-grid > div')).filter(
+    el => !isElementExcluded(el as HTMLElement, forceLang),
+  )
 
-  if (contactItems.length) {
-    const contactRuns: TextRun[] = contactItems.flatMap((item, idx) => {
-      const colonIdx = item.indexOf(':')
-      const prefix = idx > 0 ? [{ text: '  |  ', muted: true }] : []
-      if (colonIdx > 0) {
-        return [
-          ...prefix,
-          { text: `${item.slice(0, colonIdx + 1)} `, bold: true },
-          { text: item.slice(colonIdx + 1).trim(), muted: true },
-        ]
-      }
-      return [...prefix, { text: item, muted: true }]
+  if (contactDivs.length) {
+    const contactRuns: TextRun[] = []
+    contactDivs.forEach((el, idx) => {
+      const itemRuns = extractRuns(el, { muted: true, forceLang })
+      if (!itemRuns.length)
+        return
+      if (idx > 0)
+        contactRuns.push({ text: '  |  ', muted: true })
+      contactRuns.push(...itemRuns)
     })
-    doc.drawWrappedParagraph(contactRuns, { fontSize: 8.1, lineHeight: 11.2, spaceAfter: 6 })
+    if (contactRuns.length)
+      doc.drawWrappedParagraph(contactRuns, { fontSize: 8.1, lineHeight: 11.2, spaceAfter: 6 })
   }
 
   const processElement = (el: HTMLElement) => {
-    if (el.classList.contains('cv-header') || el.classList.contains('print:hidden'))
-      return
-    if (window.getComputedStyle(el).display === 'none')
+    if (el.classList.contains('cv-header') || isElementExcluded(el, forceLang))
       return
 
     const tag = el.tagName.toLowerCase()
@@ -462,12 +542,12 @@ export function generateAndDownloadCvPdf(filename = 'Nguyen_Dinh_Tu_CV.pdf') {
       return
     }
     if (tag === 'p') {
-      const runs = extractRuns(el)
+      const runs = extractRuns(el, { forceLang })
       if (runs.length)
         doc.drawWrappedParagraph(runs, { fontSize: 8.8, lineHeight: 12.2, spaceAfter: 5, color: '0.16 0.16 0.18' })
     }
     else if (tag === 'h2') {
-      const title = normalizeForPdf(el.textContent || '').replace(/#\s*$/, '').trim()
+      const title = normalizeForPdf(extractVisibleText(el, forceLang)).replace(/#\s*$/, '').trim()
       doc.ensureSpace(42)
       doc.moveDown(5)
       doc.drawWrappedParagraph([{ text: title, bold: true }], { fontSize: 10.2, lineHeight: 13, spaceAfter: 1, color: '0.04 0.04 0.05' })
@@ -475,13 +555,15 @@ export function generateAndDownloadCvPdf(filename = 'Nguyen_Dinh_Tu_CV.pdf') {
       doc.moveDown(6)
     }
     else if (tag === 'h3') {
-      const title = normalizeForPdf(el.textContent || '').replace(/#\s*$/, '').trim()
-      doc.ensureSpace(32)
-      doc.moveDown(3)
-      doc.drawWrappedParagraph([{ text: title, bold: true }], { fontSize: 9.3, lineHeight: 12.5, spaceAfter: 2.5, color: '0.06 0.06 0.08' })
+      const runs = extractRuns(el, { bold: true, forceLang })
+      if (runs.length) {
+        doc.ensureSpace(32)
+        doc.moveDown(3)
+        doc.drawWrappedParagraph(runs, { fontSize: 9.3, lineHeight: 12.5, spaceAfter: 2.5, color: '0.06 0.06 0.08' })
+      }
     }
     else if (tag === 'table') {
-      doc.drawTable(el as HTMLTableElement)
+      doc.drawTable(el as HTMLTableElement, forceLang)
     }
     else if (tag === 'ul') {
       for (const li of Array.from(el.children)) {
@@ -491,13 +573,13 @@ export function generateAndDownloadCvPdf(filename = 'Nguyen_Dinh_Tu_CV.pdf') {
         for (const n of Array.from(liEl.childNodes)) {
           if (n.nodeType === Node.ELEMENT_NODE && (n as HTMLElement).tagName.toLowerCase() === 'ul')
             continue
-          directRuns.push(...extractRuns(n))
+          directRuns.push(...extractRuns(n, { forceLang }))
         }
         if (directRuns.length)
           doc.drawBullet(directRuns, 0)
         if (nestedUl) {
           for (const subLi of Array.from(nestedUl.children)) {
-            const subRuns = extractRuns(subLi)
+            const subRuns = extractRuns(subLi, { forceLang })
             if (subRuns.length)
               doc.drawBullet(subRuns, 12)
           }

@@ -1,6 +1,13 @@
 <script setup lang="ts">
+import { Maximize2, Minimize2, SendHorizontal, X } from '@lucide/vue'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { Avatar, AvatarFallback, AvatarImage } from '~/components/ui/avatar'
+import { Badge } from '~/components/ui/badge'
+import { Button } from '~/components/ui/button'
+import { Card, CardFooter, CardHeader } from '~/components/ui/card'
+import { Input } from '~/components/ui/input'
 import { AWARDS_AND_EDUCATION, CLIENTS, COMPANIES, DOMAIN_REGISTRY } from '~/data/registry'
+import { cn } from '~/lib/utils'
 import { siteLang } from '~/logics'
 
 const companyLinesEn = COMPANIES.map(c => `- **${c.name} (${c.timeline}):** ${c.role} — ${c.scope}`).join('\n')
@@ -25,7 +32,13 @@ const isOpen = ref(false)
 const isExpanded = ref(false)
 const inputQuery = ref('')
 const chatBodyRef = ref<HTMLDivElement>()
-const inputRef = ref<HTMLInputElement>()
+const inputRef = ref<InstanceType<typeof Input>>()
+
+function focusInput() {
+  const el = inputRef.value?.$el
+  if (el instanceof HTMLInputElement)
+    el.focus()
+}
 
 function getTimeGreeting(lang = siteLang.value) {
   const hour = new Date().getHours()
@@ -97,8 +110,8 @@ const knowledge = [
   },
   {
     keys: ['operon', 'daemon', 'chromium', 'browser', 'rust', 'sqlite', 'skills', 'mcp', 'agent', 'console', 'tauri', 'runtime'],
-    answer: '**Operon — Local-First Automation Runtime & Console (`tuquet/operon`):**\n- **Device-Local Execution Plane (`tuquet/core`):** Rust (`Axum`, `Tokio`, `SQLite`) daemon (`opn`, `:8765`) with single-instance arbitration, asymmetric UI/worker lifecycle isolation, versioned antidetect Chromium driver management (`browser driver`), and an `opn mcp` stdio server for AI agents.\n- **Workstation Console (`tuquet/console`):** Micro-app `host shell` in **Vue, TypeScript, Shadcn UI, TanStack Query, and Tauri**, exposing shared reactive context via `@operon/kernel`.\n- **Cloud Control Plane & Specs:** Supabase PostgreSQL (`workspace` RLS, Vault KEK/DEK secrets, `SKIP LOCKED` job leases) governed by `CONSTRAINTS.md`, `GLOSSARY.json`, ADRs, and automated local CI gates.',
-    answerVi: '**Operon — Nền tảng Tự động hóa Local-First & Console (`tuquet/operon`):**\n- **Tầng thực thi cục bộ (`tuquet/core`):** Daemon Rust (`Axum`, `Tokio`, `SQLite`, binary `opn`, `:8765`) với cơ chế single-instance arbitration, cô lập vòng đời UI/worker, quản lý driver Chromium antidetect theo phiên bản và máy chủ `opn mcp` stdio cho AI agent.\n- **Workstation Console (`tuquet/console`):** `Host shell` kiến trúc micro-app bằng **Vue, TypeScript, Shadcn UI, TanStack Query và Tauri**, cung cấp ngữ cảnh phản ứng dùng chung qua `@operon/kernel`.\n- **Cloud Control Plane & Đặc tả:** Supabase PostgreSQL (`workspace` RLS, Vault KEK/DEK, `SKIP LOCKED` job leases) vận hành chuẩn theo `CONSTRAINTS.md`, `GLOSSARY.json`, ADRs và kiểm thử CI tự động.',
+    answer: '**Operon — Local-First Automation Runtime & Console (`operon-system/operon`):**\n- **Device-Local Execution Plane (`crates/`):** Rust (`Axum`, `Tokio`, `SQLite`) daemon (`opn`, `:8765`) with single-instance arbitration, asymmetric UI/worker lifecycle isolation, versioned antidetect Chromium driver management (`browser driver`), and an `opn mcp` stdio server for AI agents.\n- **Workstation Console (`operon-system/console`):** Micro-app `host shell` in **Vue, TypeScript, Shadcn UI, TanStack Query, and Tauri**, exposing shared reactive context via `@operon/kernel`.\n- **Cloud Control Plane & Specs (`supabase/`):** Supabase PostgreSQL (`workspace` RLS, Vault KEK/DEK secrets, `SKIP LOCKED` job leases) governed by `CONSTRAINTS.md`, `GLOSSARY.json`, ADRs, and automated local CI gates.',
+    answerVi: '**Operon — Nền tảng Tự động hóa Local-First & Console (`operon-system/operon`):**\n- **Tầng thực thi cục bộ (`crates/`):** Daemon Rust (`Axum`, `Tokio`, `SQLite`, binary `opn`, `:8765`) với cơ chế single-instance arbitration, cô lập vòng đời UI/worker, quản lý driver Chromium antidetect theo phiên bản và máy chủ `opn mcp` stdio cho AI agent.\n- **Workstation Console (`operon-system/console`):** `Host shell` kiến trúc micro-app bằng **Vue, TypeScript, Shadcn UI, TanStack Query và Tauri**, cung cấp ngữ cảnh phản ứng dùng chung qua `@operon/kernel`.\n- **Cloud Control Plane & Đặc tả (`supabase/`):** Supabase PostgreSQL (`workspace` RLS, Vault KEK/DEK, `SKIP LOCKED` job leases) vận hành chuẩn theo `CONSTRAINTS.md`, `GLOSSARY.json`, ADRs và kiểm thử CI tự động.',
   },
   {
     keys: ['diagram', 'architecture', 'diagrams', 'pipeline', 'visual', 'demo', 'showcase', 'live', 'projects', 'yakmap', 'graph', 'console', 'dự án', 'kiến trúc'],
@@ -237,7 +250,7 @@ function toggleOpen() {
   if (isOpen.value) {
     nextTick(() => {
       scrollToBottom()
-      inputRef.value?.focus()
+      focusInput()
     })
   }
 }
@@ -250,7 +263,7 @@ function handleOpenCopilot(e: Event) {
   }
   nextTick(() => {
     scrollToBottom()
-    inputRef.value?.focus()
+    focusInput()
   })
 }
 
@@ -270,45 +283,48 @@ onUnmounted(() => {
 <template>
   <div class="portfolio-ai-container fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 print:hidden">
     <!-- Trigger Floating Action Button -->
-    <button
+    <Button
       type="button"
-      class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-xs font-medium bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 border border-zinc-800 dark:border-zinc-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer"
+      size="sm"
+      class="rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
       :aria-label="siteLang === 'vi' ? 'Hỏi Tú Quét AI' : 'Ask Tu Quet'"
       @click="toggleOpen"
     >
-      <img
-        src="https://avatars.githubusercontent.com/u/20990824?v=4"
-        alt="Tu Quet"
-        class="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full object-cover"
-      >
+      <Avatar class="size-4.5">
+        <AvatarImage src="https://avatars.githubusercontent.com/u/20990824?v=4" alt="Tu Quet" />
+        <AvatarFallback>TQ</AvatarFallback>
+      </Avatar>
       <span>{{ siteLang === 'vi' ? 'Hỏi Tú Quét' : 'Ask Tu Quet' }}</span>
-      <span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-semibold bg-zinc-800 text-zinc-300 dark:bg-zinc-200 dark:text-zinc-800">AI</span>
-    </button>
+      <Badge variant="secondary" class="px-1.5 py-0 text-[10px]">AI</Badge>
+    </Button>
 
     <!-- Chat Drawer Dialog -->
-    <div
+    <Card
       v-if="isOpen"
-      class="fixed bottom-[60px] md:bottom-20 left-3 right-3 md:left-auto md:right-6 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-200 ease-out"
-      :class="isExpanded
-        ? 'w-auto md:w-[580px] h-[calc(100dvh-75px)] md:h-[680px]'
-        : 'w-auto md:w-[390px] h-[calc(100dvh-75px)] md:h-[530px] max-h-[580px]'"
+      :class="cn(
+        'fixed bottom-[60px] md:bottom-20 left-3 right-3 md:left-auto md:right-6 py-0 gap-0 rounded-2xl shadow-2xl overflow-hidden transition-all duration-200 ease-out',
+        isExpanded
+          ? 'w-auto md:w-[580px] h-[calc(100dvh-75px)] md:h-[680px]'
+          : 'w-auto md:w-[390px] h-[calc(100dvh-75px)] md:h-[530px] max-h-[580px]',
+      )"
       role="dialog"
       :aria-label="siteLang === 'vi' ? 'Trợ lý AI Tú Quét' : 'Tu Quet AI Assistant'"
     >
       <!-- Dialog Header -->
-      <div class="shrink-0 flex items-center justify-between px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60">
+      <CardHeader class="shrink-0 flex flex-row items-center justify-between px-4 py-3 border-b bg-muted/40 gap-2">
         <div class="flex items-center gap-2.5">
-          <img
-            src="https://avatars.githubusercontent.com/u/20990824?v=4"
-            alt="Tu Quet"
-            class="w-8 h-8 rounded-full object-cover border border-zinc-200 dark:border-zinc-800"
-          >
+          <Avatar class="size-8 border">
+            <AvatarImage src="https://avatars.githubusercontent.com/u/20990824?v=4" alt="Tu Quet" />
+            <AvatarFallback>TQ</AvatarFallback>
+          </Avatar>
           <div>
-            <div class="text-[13px] font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight flex items-center gap-1.5">
+            <div class="text-[13px] font-semibold text-foreground tracking-tight flex items-center gap-1.5">
               <span>{{ siteLang === 'vi' ? 'Tú Quét AI' : 'Tu Quet AI' }}</span>
-              <span class="text-[10px] px-1 rounded font-normal bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">{{ siteLang === 'vi' ? 'Trực tuyến' : 'Online' }}</span>
+              <Badge variant="secondary" class="text-[10px] px-1.5 py-0 font-normal">
+                {{ siteLang === 'vi' ? 'Trực tuyến' : 'Online' }}
+              </Badge>
             </div>
-            <div class="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <div class="text-[11px] text-muted-foreground">
               {{ siteLang === 'vi' ? 'Hệ thống phân tán & Mức độ phù hợp' : 'Distributed systems & role fit' }}
             </div>
           </div>
@@ -316,39 +332,46 @@ onUnmounted(() => {
 
         <div class="flex items-center gap-1">
           <!-- Expand / Collapse button -->
-          <button
+          <Button
             type="button"
-            class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            variant="ghost"
+            size="icon-sm"
             :title="isExpanded ? (siteLang === 'vi' ? 'Thu gọn' : 'Collapse') : (siteLang === 'vi' ? 'Mở rộng' : 'Expand')"
+            :aria-label="isExpanded ? (siteLang === 'vi' ? 'Thu gọn' : 'Collapse') : (siteLang === 'vi' ? 'Mở rộng' : 'Expand')"
             @click="isExpanded = !isExpanded"
           >
-            <div :class="isExpanded ? 'i-carbon-minimize' : 'i-carbon-maximize'" class="text-sm" />
-          </button>
+            <Minimize2 v-if="isExpanded" />
+            <Maximize2 v-else />
+          </Button>
 
           <!-- Close button -->
-          <button
+          <Button
             type="button"
-            class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            variant="ghost"
+            size="icon-sm"
             :title="siteLang === 'vi' ? 'Đóng' : 'Close'"
+            :aria-label="siteLang === 'vi' ? 'Đóng' : 'Close'"
             @click="isOpen = false"
           >
-            <div class="i-carbon-close text-sm" />
-          </button>
+            <X />
+          </Button>
         </div>
-      </div>
+      </CardHeader>
 
       <!-- Messages Body -->
       <div
         ref="chatBodyRef"
-        class="flex-1 min-h-0 overflow-y-auto p-4 flex flex-col gap-3 text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300"
+        class="flex-1 min-h-0 overflow-y-auto p-4 flex flex-col gap-3 text-[13px] leading-relaxed text-foreground"
       >
         <div
           v-for="(msg, idx) in messages"
           :key="idx"
-          class="max-w-[92%] p-3 rounded-xl text-[13px] leading-relaxed break-words"
-          :class="msg.role === 'user'
-            ? 'self-end bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900'
-            : 'self-start bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border border-zinc-200/80 dark:border-zinc-800/80'"
+          :class="cn(
+            'max-w-[92%] p-3 rounded-xl text-[13px] leading-relaxed break-words',
+            msg.role === 'user'
+              ? 'self-end bg-primary text-primary-foreground'
+              : 'self-start bg-muted text-foreground border',
+          )"
         >
           <!-- eslint-disable-next-line vue/no-v-html -->
           <div v-html="formatMarkdown(msg.text)" />
@@ -356,38 +379,41 @@ onUnmounted(() => {
       </div>
 
       <!-- Quick Action Chips -->
-      <div class="shrink-0 flex items-center gap-1.5 px-3 py-2 border-t border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/30 overflow-x-auto no-scrollbar">
-        <button
+      <div class="shrink-0 flex items-center gap-1.5 px-3 py-2 border-t bg-muted/30 overflow-x-auto no-scrollbar">
+        <Button
           v-for="chip in chips"
           :key="chip.q"
           type="button"
-          class="shrink-0 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 border border-zinc-200 dark:border-zinc-700 rounded-full transition-colors cursor-pointer shadow-2xs whitespace-nowrap"
+          variant="outline"
+          size="xs"
+          class="shrink-0 rounded-full"
           @click="handleSend(chip.q)"
         >
           {{ chip.label }}
-        </button>
+        </Button>
       </div>
 
       <!-- Input Footer -->
-      <div class="shrink-0 flex items-center gap-2 p-3 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
-        <input
+      <CardFooter class="shrink-0 flex items-center gap-2 p-3 border-t bg-card">
+        <Input
           ref="inputRef"
           v-model="inputQuery"
           type="text"
-          class="flex-1 h-[38px] px-3 py-2 text-[13px] bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800 rounded-lg focus:outline-none focus:ring-1 focus:ring-zinc-950 dark:focus:ring-zinc-300 transition-colors"
+          class="flex-1 text-[13px]"
           :placeholder="siteLang === 'vi' ? 'Đặt câu hỏi về Tú Quét...' : 'Ask a question about Tu Quet...'"
           @keydown.enter="handleSend()"
-        >
-        <button
+        />
+        <Button
           type="button"
-          class="shrink-0 h-[38px] px-3.5 text-[13px] font-medium text-white bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 rounded-lg transition-all active:scale-95 cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+          size="sm"
+          class="shrink-0"
           @click="handleSend()"
         >
           <span>{{ siteLang === 'vi' ? 'Gửi' : 'Send' }}</span>
-          <div class="i-carbon-send-alt text-xs" />
-        </button>
-      </div>
-    </div>
+          <SendHorizontal data-icon="inline-end" />
+        </Button>
+      </CardFooter>
+    </Card>
   </div>
 </template>
 

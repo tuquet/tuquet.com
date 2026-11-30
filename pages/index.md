@@ -13,10 +13,11 @@ Hey, I'm **Tu Quet (Nguyen Dinh Tu)** — a **Software Engineer & Architect** bu
 
 Working at {CMC Global}  
 Recent work {VinFast} {Lotte World} {iCOMM} {OpenCommerce} {TDT Asia}  
-Contributing {Operon} {Google Chromium} {Vue} {Nuxt} {Vite} {React} {Shadcn}  
+Open source {Operon}  
+Built with {Google Chromium} {Vue} {Nuxt} {Vite} {React} {Shadcn}  
 Daily stack {Obsidian} {VS Code} {OpenRouter} {Hermes Agent} {GitHub} {Supabase} {Cloudflare}
 
-I specialize in end-to-end software architecture across web, mobile, and desktop — bridging TypeScript (React, Next.js, Vue, Nuxt), Java (Spring Boot), Rust, and Tauri. By day, I lead engineering teams delivering real-time EV telemetry portals and high-concurrency consumer platforms; by night, I architect [Operon](https://console.tuquet.com/) on top of [Google Chromium](https://www.chromium.org/chromium-projects/) and AI agent workflows. Explore my [open-source projects](/projects) or try live tools in [demos](/demos).
+I specialize in end-to-end software architecture across web, mobile, and desktop — bridging TypeScript (React, Next.js, Vue, Nuxt), Java (Spring Boot), Rust, and Tauri. By day, I lead engineering teams delivering real-time EV telemetry portals and high-concurrency consumer platforms; by night, I architect [Operon](https://operon.tuquet.com/) on top of [Google Chromium](https://www.chromium.org/chromium-projects/) and AI agent workflows. Explore my [open-source projects](/projects) or try live tools in [demos](/demos).
 
 I share production engineering lessons and system design deep-dives in [posts](/posts), and maintain my full track record in my [curriculum vitae](/cv). You can also view the enterprise brands and client products I have partnered with in [clients](/clients).
 
@@ -40,10 +41,11 @@ Chào bạn, mình là **Tú Quét (Nguyễn Đình Tú)** — **Software Engine
 
 Đang làm tại {CMC Global}  
 Dự án tiêu biểu {VinFast} {Lotte World} {iCOMM} {OpenCommerce} {TDT Asia}  
-Đóng góp {Operon} {Google Chromium} {Vue} {Nuxt} {Vite} {React} {Shadcn}  
+Mã nguồn mở {Operon}  
+Xây dựng với {Google Chromium} {Vue} {Nuxt} {Vite} {React} {Shadcn}  
 Công cụ hằng ngày {Obsidian} {VS Code} {OpenRouter} {Hermes Agent} {GitHub} {Supabase} {Cloudflare}
 
-Thế mạnh của mình là làm chủ kiến trúc phần mềm đầu-cuối (end-to-end), kết nối **TypeScript (React, Next.js, Vue, Nuxt)**, **Java (Spring Boot)**, **Rust** và **Tauri**. Ban ngày, mình dẫn dắt đội ngũ kỹ thuật xây dựng cổng giám sát telemetry xe điện (EV) và các nền tảng tải cao; ban đêm, mình kiến trúc [Operon](https://console.tuquet.com/) trên nền [Google Chromium](https://www.chromium.org/chromium-projects/) cùng các quy trình tự động hoá bằng AI Agent. Xem thêm [dự án mã nguồn mở](/projects) hoặc trải nghiệm các ứng dụng thực tế tại [demos](/demos).
+Thế mạnh của mình là làm chủ kiến trúc phần mềm đầu-cuối (end-to-end), kết nối **TypeScript (React, Next.js, Vue, Nuxt)**, **Java (Spring Boot)**, **Rust** và **Tauri**. Ban ngày, mình dẫn dắt đội ngũ kỹ thuật xây dựng cổng giám sát telemetry xe điện (EV) và các nền tảng tải cao; ban đêm, mình kiến trúc [Operon](https://operon.tuquet.com/) trên nền [Google Chromium](https://www.chromium.org/chromium-projects/) cùng các quy trình tự động hoá bằng AI Agent. Xem thêm [dự án mã nguồn mở](/projects) hoặc trải nghiệm các ứng dụng thực tế tại [demos](/demos).
 
 Mình chia sẻ kinh nghiệm thực chiến về thiết kế hệ thống và tối ưu hiệu năng tại [bài viết chuyên môn](/posts), đồng thời cập nhật đầy đủ cột mốc sự nghiệp trong [hồ sơ năng lực (CV)](/cv). Bạn cũng có thể xem các tập đoàn và sản phẩm doanh nghiệp mình từng đồng hành tại [khách hàng & đối tác](/clients).
 

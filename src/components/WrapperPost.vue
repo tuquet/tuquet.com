@@ -189,7 +189,7 @@ const ArtComponent = computed(() => {
       v-if="frontmatter.date || frontmatter.updated"
       class="opacity-50 !-mt-6 slide-enter-50"
     >
-      <span v-if="frontmatter.updated">{{ siteLang === 'vi' ? 'Cập nhật:' : 'Last updated:' }} {{ typeof frontmatter.updated === 'string' ? frontmatter.updated : formatDate(frontmatter.date, false) }}</span>
+      <span v-if="frontmatter.updated">{{ siteLang === 'vi' ? 'Cập nhật:' : 'Last updated:' }} {{ siteLang === 'vi' && frontmatter.updatedVi ? frontmatter.updatedVi : (typeof frontmatter.updated === 'string' ? frontmatter.updated : formatDate(frontmatter.date, false)) }}</span>
       <span v-else>{{ formatDate(frontmatter.date, false) }}</span>
       <span v-if="frontmatter.duration"> · {{ frontmatter.duration }}</span>
     </p>
@@ -217,7 +217,7 @@ const ArtComponent = computed(() => {
   </div>
   <article
     ref="content"
-    :lang="frontmatter.lang"
+    :lang="siteLang === 'vi' && (frontmatter.displayVi || frontmatter.titleVi) ? 'vi' : frontmatter.lang"
     :class="[frontmatter.tocAlwaysOn ? 'toc-always-on' : '', frontmatter.class]"
   >
     <slot />

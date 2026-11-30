@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { LayoutGrid, LayoutList } from '@lucide/vue'
+import { Button } from '~/components/ui/button'
 import raw from '../../../photos/data'
 import { galleryView } from '../../logics'
 
@@ -18,14 +20,19 @@ function toggleView() {
 </script>
 
 <template>
-  <div flex="~ gap-1 col items-center justify-center" absolute sm:fixed left-6 top-20>
-    <button
+  <div class="flex flex-col gap-1 items-center justify-center absolute sm:fixed left-6 top-20">
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      class="rounded-full opacity-40 hover:opacity-100"
       title="Switch view"
-      rounded-full p2 op20 hover="op100 bg-#8881"
+      aria-label="Switch view"
       @click="toggleView"
     >
-      <div :class="galleryView === 'cover' ? 'i-ri-grid-line' : 'i-ri-layout-masonry-line'" />
-    </button>
+      <LayoutGrid v-if="galleryView === 'cover'" />
+      <LayoutList v-else />
+    </Button>
   </div>
   <PhotoGrid :photos="photos" :view="galleryView" />
 </template>

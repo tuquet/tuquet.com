@@ -11,7 +11,7 @@ export type * from './types.ts'
 
 /**
  * Extract normalized hostname from a URL or bare domain string.
- * Preserves meaningful subdomains (e.g. `console.tuquet.com`) while stripping `www.`.
+ * Preserves meaningful subdomains (e.g. `operon.tuquet.com`) while stripping `www.`.
  */
 export function extractDomain(urlOrDomain: string): string {
   const trimmed = (urlOrDomain || '').trim()

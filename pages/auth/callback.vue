@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import { AlertCircle, Loader2 } from '@lucide/vue'
 import { onMounted, ref } from 'vue'
+import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert'
+import { Button } from '~/components/ui/button'
+import { Card, CardContent } from '~/components/ui/card'
 import { parseAuthHash, saveSession } from '~/logics/auth'
 
 const statusText = ref('Đang hoàn tất quá trình xác thực tài khoản...')
@@ -72,31 +76,31 @@ onMounted(async () => {
 
 <template>
   <div class="min-h-[50vh] flex items-center justify-center p-6 slide-enter-content">
-    <div class="max-w-md w-full p-8 rounded-xl border border-base bg-base shadow-sm text-center space-y-4">
-      <div v-if="isLoading" class="space-y-4">
-        <div class="w-12 h-12 mx-auto rounded-full border-2 border-emerald-500 border-t-transparent animate-spin" />
-        <h3 class="text-lg font-medium">
-          {{ statusText }}
-        </h3>
-        <p class="text-xs op50">
-          Vui lòng đợi trong giây lát...
-        </p>
-      </div>
-
-      <div v-else class="space-y-4">
-        <div class="text-red-500 text-3xl font-bold">!</div>
-        <h3 class="text-lg font-medium text-red-500">
-          Đăng nhập không thành công
-        </h3>
-        <p class="text-xs op70">
-          {{ errorMessage }}
-        </p>
-        <div class="pt-2">
-          <RouterLink to="/login" class="btn-emerald inline-block no-underline">
-            Quay lại trang đăng nhập
-          </RouterLink>
+    <Card class="max-w-md w-full py-8">
+      <CardContent class="px-8 text-center">
+        <div v-if="isLoading" class="flex flex-col items-center gap-4">
+          <Loader2 class="size-10 animate-spin text-muted-foreground" />
+          <h3 class="text-lg font-medium m-0">
+            {{ statusText }}
+          </h3>
+          <p class="text-xs text-muted-foreground m-0">
+            Vui lòng đợi trong giây lát...
+          </p>
         </div>
-      </div>
-    </div>
+
+        <div v-else class="flex flex-col items-center gap-4">
+          <Alert variant="destructive" class="text-left">
+            <AlertCircle />
+            <AlertTitle>Đăng nhập không thành công</AlertTitle>
+            <AlertDescription>{{ errorMessage }}</AlertDescription>
+          </Alert>
+          <Button as-child class="no-underline">
+            <RouterLink to="/login">
+              Quay lại trang đăng nhập
+            </RouterLink>
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
   </div>
 </template>

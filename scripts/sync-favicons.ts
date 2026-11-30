@@ -295,7 +295,7 @@ async function fetchDomainFavicon(domain: string, pageUrl?: string): Promise<{
     }
   }
 
-  // 3. Apex domain fallback (e.g. `console.tuquet.com` -> `tuquet.com`, `hermes-agent.nousresearch.com` -> `nousresearch.com`)
+  // 3. Apex domain fallback (e.g. `operon.tuquet.com` -> `tuquet.com`, `hermes-agent.nousresearch.com` -> `nousresearch.com`)
   const apex = getApexDomain(domain)
   if (apex !== domain) {
     try {

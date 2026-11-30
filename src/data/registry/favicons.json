@@ -62,15 +62,6 @@
     "bytes": 113128,
     "updatedAt": "2026-11-27T10:43:36.469Z"
   },
-  "console.tuquet.com": {
-    "domain": "console.tuquet.com",
-    "path": "/favicons/console.tuquet.com.svg",
-    "source": "html-icon",
-    "sourceUrl": "https://console.tuquet.com/favicon.svg?v=2",
-    "contentType": "image/svg+xml",
-    "bytes": 1242,
-    "updatedAt": "2026-11-27T10:43:33.899Z"
-  },
   "docker.com": {
     "domain": "docker.com",
     "path": "/favicons/docker.com.png",
@@ -151,6 +142,15 @@
     "contentType": "image/png",
     "bytes": 16833,
     "updatedAt": "2026-11-27T10:43:36.779Z"
+  },
+  "operon.tuquet.com": {
+    "domain": "operon.tuquet.com",
+    "path": "/favicons/operon.tuquet.com.svg",
+    "source": "html-icon",
+    "sourceUrl": "https://operon.tuquet.com/favicon.svg?v=2",
+    "contentType": "image/svg+xml",
+    "bytes": 1242,
+    "updatedAt": "2026-11-27T10:43:33.899Z"
   },
   "postgresql.org": {
     "domain": "postgresql.org",

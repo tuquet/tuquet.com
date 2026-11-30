@@ -12,14 +12,14 @@ export const DOMAIN_REGISTRY: DomainEntry[] = [
   {
     id: 'operon',
     name: 'Operon',
-    url: 'https://console.tuquet.com/',
+    url: 'https://operon.tuquet.com/',
     aliases: ['Operon Console'],
     groups: ['magic-link', 'ecosystem'],
   },
   {
     id: 'operon-core',
     name: 'Operon Core',
-    url: 'https://github.com/tuquet/core',
+    url: 'https://github.com/operon-system/operon/tree/main/crates',
     groups: ['magic-link', 'ecosystem'],
     logoOverride: '/icons/cli.svg',
   },

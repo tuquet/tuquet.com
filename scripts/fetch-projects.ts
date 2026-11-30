@@ -9,6 +9,7 @@ if (process.argv.includes('--insecure') || process.env.ALLOW_INSECURE_TLS === '1
 }
 
 export interface GitHubRepoRaw {
+  owner: string
   name: string
   description: string | null
   url: string
@@ -59,10 +60,14 @@ const TITLE_MAP: Record<string, string> = {
   'releases': 'Releases',
   'store': 'Medusa Store',
   'docs': 'Docs',
+  'tools': 'Workstation CLI Tools',
+  'bot': 'Telegram Ops Bot',
+  'runner': 'Rust Task Runner',
 }
 
 // Repos to completely exclude from the public portfolio
 const EXCLUDED_REPOS = new Set([
+  '.github',
   'tuquet.com',
   'tuquet',
   'dotfiles',
@@ -126,11 +131,12 @@ const DESCRIPTION_OVERRIDES: Record<string, string> = {
   operon: 'Local-first automation runtime and antidetect browser console uniting core (Rust), console (Vue 3 / Tauri v2), and Supabase control plane',
   core: 'Device-local Rust engine (opn CLI, daemon :8765, SQLite runtime, antidetect Chromium driver manager, and MCP stdio server)',
   console: 'Micro-app workstation shell and Tauri v2 desktop app built with Vue 3, Shadcn UI, TanStack Query, and @operon/kernel',
+  runner: 'Lightweight distributed task execution engine written in Rust',
 }
 
 const HOMEPAGE_OVERRIDES: Record<string, string> = {
-  operon: 'https://console.tuquet.com/',
-  console: 'https://console.tuquet.com/',
+  operon: 'https://operon.tuquet.com/',
+  console: 'https://operon.tuquet.com/',
 }
 
 const LANGUAGE_OVERRIDES: Record<string, string> = {
@@ -157,48 +163,54 @@ const WEIGHT_ORDER: Record<string, number> = {
   'docs': 60,
 }
 
-async function fetchGithubRepos(): Promise<GitHubRepoRaw[]> {
-  const token = process.env.GITHUB_TOKEN
-  const headers: Record<string, string> = {
-    Accept: 'application/vnd.github+json',
-    'User-Agent': 'tuquet-portfolio-generator',
-  }
-  if (token) {
-    headers.Authorization = `Bearer ${token}`
-  }
+const GITHUB_SOURCES = [
+  { owner: 'operon-system', apiUrl: 'https://api.github.com/orgs/operon-system/repos?per_page=100&type=public' },
+  { owner: 'tuquet', apiUrl: 'https://api.github.com/users/tuquet/repos?per_page=100&type=owner' },
+] as const
 
-  // 1. Try public GitHub REST API (returns only public repositories)
+async function fetchSourceRepos(
+  source: (typeof GITHUB_SOURCES)[number],
+  headers: Record<string, string>,
+): Promise<GitHubRepoRaw[]> {
+  // 1. Try public GitHub REST API (explicitly filter out private repos if GITHUB_TOKEN is set)
   try {
-    const res = await fetch('https://api.github.com/users/tuquet/repos?per_page=100&type=all', { headers })
+    const res = await fetch(source.apiUrl, { headers })
     if (res.ok) {
       const data = await res.json() as any[]
-      return data.map(r => ({
-        name: r.name,
-        description: r.description,
-        url: r.html_url,
-        homepageUrl: r.homepage,
-        topics: r.topics || [],
-        stargazerCount: r.stargazers_count ?? 0,
-        forkCount: r.forks_count ?? 0,
-        primaryLanguage: r.language ? { name: r.language } : null,
-        isArchived: r.archived ?? false,
-        isFork: r.fork ?? false,
-      }))
+      return data
+        .filter(r => !r.private)
+        .map(r => ({
+          owner: source.owner,
+          name: r.name,
+          description: r.description,
+          url: r.html_url,
+          homepageUrl: r.homepage,
+          topics: r.topics || [],
+          stargazerCount: r.stargazers_count ?? 0,
+          forkCount: r.forks_count ?? 0,
+          primaryLanguage: r.language ? { name: r.language } : null,
+          isArchived: r.archived ?? false,
+          isFork: r.fork ?? false,
+        }))
     }
   }
   catch {
-    // fallback
+    // fallback to gh CLI
   }
 
-  // 2. Fallback to `gh` CLI
+  // 2. Fallback to `gh` CLI (public repositories only)
   try {
-    const output = execSync('gh repo list tuquet --limit 100 --json name,description,url,homepageUrl,repositoryTopics,stargazerCount,forkCount,primaryLanguage,isArchived,isFork', {
-      encoding: 'utf-8',
-      stdio: ['pipe', 'pipe', 'ignore'],
-    })
+    const output = execSync(
+      `gh repo list ${source.owner} --visibility public --limit 100 --json name,description,url,homepageUrl,repositoryTopics,stargazerCount,forkCount,primaryLanguage,isArchived,isFork`,
+      {
+        encoding: 'utf-8',
+        stdio: ['pipe', 'pipe', 'ignore'],
+      },
+    )
     const data = JSON.parse(output)
     if (Array.isArray(data) && data.length > 0) {
       return data.map(r => ({
+        owner: source.owner,
         name: r.name,
         description: r.description,
         url: r.url,
@@ -219,6 +231,28 @@ async function fetchGithubRepos(): Promise<GitHubRepoRaw[]> {
   return []
 }
 
+async function fetchGithubRepos(): Promise<GitHubRepoRaw[]> {
+  const token = process.env.GITHUB_TOKEN
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'tuquet-portfolio-generator',
+  }
+  if (token) {
+    headers.Authorization = `Bearer ${token}`
+  }
+
+  const results = await Promise.all(GITHUB_SOURCES.map(source => fetchSourceRepos(source, headers)))
+  const seen = new Set<string>()
+  const merged: GitHubRepoRaw[] = []
+  for (const repo of results.flat()) {
+    const slug = `${repo.owner}/${repo.name}`.toLowerCase()
+    if (seen.has(slug)) continue
+    seen.add(slug)
+    merged.push(repo)
+  }
+  return merged
+}
+
 async function main() {
   console.log('Fetching repositories from GitHub API (SSOT)...')
   const repos = await fetchGithubRepos()
@@ -227,7 +261,7 @@ async function main() {
   const projectList: SchemaProject[] = []
 
   for (const repo of repos) {
-    if (repo.isFork) continue
+    if (repo.isFork || repo.isArchived) continue
     if (EXCLUDED_REPOS.has(repo.name.toLowerCase())) continue
 
     const topics = repo.topics || []
@@ -252,7 +286,7 @@ async function main() {
 
     projectList.push({
       name,
-      repo: `tuquet/${repo.name}`,
+      repo: `${repo.owner}/${repo.name}`,
       url: repo.url,
       link,
       homepage,

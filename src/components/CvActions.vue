@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Check, Download, FileText, Link2, Loader2, Printer } from '@lucide/vue'
+import { Button } from '~/components/ui/button'
 import { siteLang } from '~/logics'
 
 const copied = ref(false)
@@ -11,7 +13,10 @@ async function downloadPdf() {
   exporting.value = true
   try {
     const { generateAndDownloadCvPdf } = await import('~/utils/exportCvPdf')
-    generateAndDownloadCvPdf('Nguyen_Dinh_Tu_CV.pdf')
+    if (siteLang.value === 'vi')
+      generateAndDownloadCvPdf('Nguyen_Dinh_Tu_CV_EN.pdf', { forceLang: 'en' })
+    else
+      generateAndDownloadCvPdf('Nguyen_Dinh_Tu_CV.pdf')
   }
   finally {
     setTimeout(() => {
@@ -57,30 +62,57 @@ async function copyCvUrl() {
 
 <template>
   <div class="flex flex-wrap items-center gap-2 my-4 print:hidden">
-    <button
+    <Button
+      v-if="siteLang === 'vi'"
+      size="sm"
       type="button"
-      :disabled="exporting"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 border border-zinc-800 dark:border-zinc-200 transition-colors cursor-pointer disabled:opacity-60"
-      @click="downloadPdf"
-    >
-      <div class="i-carbon-document-pdf text-sm" />
-      <span>{{ exporting ? (siteLang === 'vi' ? 'Đang tạo PDF...' : 'Generating PDF...') : (siteLang === 'vi' ? 'Lưu / Xuất PDF' : 'Save / Export PDF') }}</span>
-    </button>
-    <button
-      type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-300 bg-zinc-100/80 dark:bg-zinc-900/80 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
       @click="printCv"
     >
-      <div class="i-carbon-printer text-sm" />
-      <span>{{ siteLang === 'vi' ? 'In CV' : 'Print' }}</span>
-    </button>
-    <button
+      <FileText data-icon="inline-start" />
+      <span>Lưu PDF (Tiếng Việt)</span>
+    </Button>
+    <Button
+      v-else
+      size="sm"
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-300 bg-zinc-100/80 dark:bg-zinc-900/80 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
+      :disabled="exporting"
+      @click="downloadPdf"
+    >
+      <Loader2 v-if="exporting" class="animate-spin" data-icon="inline-start" />
+      <FileText v-else data-icon="inline-start" />
+      <span>{{ exporting ? 'Generating PDF...' : 'Save / Export PDF' }}</span>
+    </Button>
+    <Button
+      v-if="siteLang === 'vi'"
+      variant="outline"
+      size="sm"
+      type="button"
+      :disabled="exporting"
+      @click="downloadPdf"
+    >
+      <Loader2 v-if="exporting" class="animate-spin" data-icon="inline-start" />
+      <Download v-else data-icon="inline-start" />
+      <span>{{ exporting ? 'Đang tạo PDF...' : 'Tải nhanh PDF (EN)' }}</span>
+    </Button>
+    <Button
+      v-else
+      variant="outline"
+      size="sm"
+      type="button"
+      @click="printCv"
+    >
+      <Printer data-icon="inline-start" />
+      <span>Print</span>
+    </Button>
+    <Button
+      variant="outline"
+      size="sm"
+      type="button"
       @click="copyCvUrl"
     >
-      <div :class="copied ? 'i-carbon-checkmark text-emerald-600 dark:text-emerald-400' : 'i-carbon-link'" class="text-sm" />
+      <Check v-if="copied" class="text-primary" data-icon="inline-start" />
+      <Link2 v-else data-icon="inline-start" />
       <span>{{ copied ? (siteLang === 'vi' ? 'Đã sao chép' : 'Copied Link') : (siteLang === 'vi' ? 'Sao chép link CV' : 'Copy CV Link') }}</span>
-    </button>
+    </Button>
   </div>
 </template>

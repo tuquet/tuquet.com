@@ -1,24 +1,28 @@
 <script setup lang="ts">
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs'
 import { siteLang } from '~/logics'
 import SponsorsCircles from './SponsorsCircles.vue'
 import SponsorsTiers from './SponsorsTiers.vue'
 
-const showCircle = ref(true)
+const activeTab = ref<'circle' | 'category'>('circle')
 </script>
 
 <template>
-  <div flex="~ gap-2 items-center justify-center" z-100 mt-5>
-    <button op50 hover:op100 :class="showCircle ? 'op75 font-semibold' : 'op50'" @click="showCircle = true">
-      {{ siteLang === 'vi' ? 'Bản đồ bong bóng' : 'Bubble Map' }}
-    </button>
-    <span op25>|</span>
-    <button op50 hover:op100 :class="showCircle ? 'op50' : 'op75 font-semibold'" @click="showCircle = false">
-      {{ siteLang === 'vi' ? 'Theo danh mục' : 'By Category' }}
-    </button>
-  </div>
+  <Tabs v-model="activeTab" class="items-center mt-5">
+    <TabsList>
+      <TabsTrigger value="circle">
+        {{ siteLang === 'vi' ? 'Bản đồ bong bóng' : 'Bubble Map' }}
+      </TabsTrigger>
+      <TabsTrigger value="category">
+        {{ siteLang === 'vi' ? 'Theo danh mục' : 'By Category' }}
+      </TabsTrigger>
+    </TabsList>
 
-  <div class="mt-6">
-    <SponsorsCircles v-if="showCircle" />
-    <SponsorsTiers v-else />
-  </div>
+    <TabsContent value="circle" class="w-full mt-4">
+      <SponsorsCircles />
+    </TabsContent>
+    <TabsContent value="category" class="w-full mt-4">
+      <SponsorsTiers />
+    </TabsContent>
+  </Tabs>
 </template>

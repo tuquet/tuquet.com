@@ -4,9 +4,8 @@
 
 ## Flagship Open-Source Architecture: Operon
 
-- [Operon Umbrella (`tuquet/operon`)](https://github.com/tuquet/operon): Local-first automation runtime and antidetect browser console built around two decoupled planes — a device-local Rust daemon (`opn`, `:8765`, Axum, Tokio, SQLite, versioned antidetect Chromium drivers, MCP server) and a Supabase PostgreSQL control plane (multi-workspace RLS, Vault KEK/DEK encryption, `SKIP LOCKED` job leases).
-- [Operon Core (`tuquet/core`)](https://github.com/tuquet/core): Rust workspace (`cli`, `daemon`, `browser`) enforcing single-instance engine arbitration, asymmetric UI/worker lifecycle isolation, and deterministic browser profile sandboxing.
-- [Operon Console (`tuquet/console`)](https://console.tuquet.com/): Vue, TypeScript, Shadcn UI, TanStack Query, and Tauri workstation `host shell` exposing shared reactive context to decoupled micro-apps via `@operon/kernel` ([source](https://github.com/tuquet/console)).
+- [Operon (`operon-system/operon`)](https://github.com/operon-system/operon): Local-first automation runtime and antidetect browser console built around two decoupled planes — a device-local Rust engine (`crates/`, `opn`, `:8765`, Axum, Tokio, SQLite, versioned antidetect Chromium drivers, MCP server) and a Supabase PostgreSQL control plane (`supabase/`, multi-workspace RLS, Vault KEK/DEK encryption, `SKIP LOCKED` job leases).
+- [Operon Console (`operon-system/console`)](https://operon.tuquet.com/): Vue, TypeScript, Shadcn UI, TanStack Query, and Tauri workstation `host shell` exposing shared reactive context to decoupled micro-apps via `@operon/kernel` ([source](https://github.com/operon-system/console)).
 
 ## Core Technical Deep Dives
 
@@ -29,7 +28,7 @@
 - Projects Portfolio: https://tuquet.com/projects
 - Clients & Partners: https://tuquet.com/clients
 - Live Web Apps & Demos: https://tuquet.com/demos
-- Operon Web Console: https://console.tuquet.com
+- Operon Web Console: https://operon.tuquet.com
 - GitHub: https://github.com/tuquet
 - LinkedIn: https://www.linkedin.com/in/tuquet
 - Twitter / X: https://x.com/quetjr

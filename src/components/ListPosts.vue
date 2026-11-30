@@ -97,6 +97,13 @@ function getGroupName(p: Post) {
             </div>
 
             <div flex="~ gap-2 items-center">
+              <span
+                v-if="siteLang === 'vi' && (!route.lang || route.lang === 'en')"
+                class="text-[10px] font-mono px-1.5 py-0.2 rounded border border-base op55"
+                title="Bài viết bằng Tiếng Anh"
+              >
+                EN
+              </span>
               <span text-sm op50 ws-nowrap>
                 {{ formatDate(route.date, true) }}
               </span>

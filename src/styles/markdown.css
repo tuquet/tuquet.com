@@ -120,14 +120,14 @@ html:not(.dark) .shiki span {
   color: var(--fg);
 }
 
-.prose a:not(.border) {
+.prose a:not(.border):not([data-slot='button']):not([data-slot='badge']) {
   font-weight: inherit;
   text-decoration: none;
   border-bottom: 1px solid rgba(125, 125, 125, 0.3);
   transition: border 0.3s ease-in-out;
 }
 
-.prose a:not(.border):hover {
+.prose a:not(.border):not([data-slot='button']):not([data-slot='badge']):hover {
   border-bottom: 1px solid var(--fg);
 }
 

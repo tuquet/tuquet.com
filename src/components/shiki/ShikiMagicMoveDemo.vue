@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ShikiMagicMove } from '@shikijs/magic-move/vue'
+import { Tabs, TabsList, TabsTrigger } from '~/components/ui/tabs'
 import { useShikiStore } from '~/store/shiki'
 import { code1, code2 } from './ShikiMagicMoveDemoCode'
 
-const index = ref(1)
-const code = computed(() => index.value === 1 ? code1 : code2)
+const index = ref<'1' | '2'>('1')
+const code = computed(() => index.value === '1' ? code1 : code2)
 
 let timer: ReturnType<typeof setInterval> | null = null
 
@@ -19,39 +20,23 @@ const shiki = useShikiStore()
 
 onMounted(() => {
   timer = setInterval(() => {
-    index.value = index.value === 1 ? 2 : 1
+    index.value = index.value === '1' ? '2' : '1'
   }, 3000)
 })
 </script>
 
 <template>
   <div>
-    <div flex="~" py2 mb--2 mt--2>
-      <div
-        flex-1 border-b mb--1px
-        :class="index !== 1 ? 'border-base' : 'border-transparent'"
-      >
-        <button
-          w-full border-x border-t border-base rounded-t px2 py1 transition duration-300
-          :class="index === 1 ? 'bg-base' : 'bg-gray:5 op25 hover:op75'"
-          @click="index = 1; clearTimer()"
-        >
+    <Tabs v-model="index" class="w-full" @update:model-value="clearTimer">
+      <TabsList class="w-full grid grid-cols-2 rounded-b-none">
+        <TabsTrigger value="1">
           Options API
-        </button>
-      </div>
-      <div
-        flex-1 border-b mb--1px
-        :class="index !== 2 ? 'border-base' : 'border-transparent'"
-      >
-        <button
-          w-full border-x border-t border-base rounded-t px2 py1 transition duration-300
-          :class="index === 2 ? 'bg-base' : 'bg-gray:5 op25 hover:op75'"
-          @click="index = 2; clearTimer()"
-        >
+        </TabsTrigger>
+        <TabsTrigger value="2">
           Composition API
-        </button>
-      </div>
-    </div>
+        </TabsTrigger>
+      </TabsList>
+    </Tabs>
     <ShikiMagicMove
       v-if="shiki.highlighter"
       :highlighter="shiki.highlighter"
