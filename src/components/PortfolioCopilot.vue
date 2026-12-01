@@ -237,9 +237,9 @@ function formatMarkdown(text: string) {
     .replace(/>/g, '&gt;')
 
   return escaped
-    .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded text-[12px] font-mono bg-zinc-200/70 dark:bg-zinc-800">$1</code>')
+    .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded text-[12px] font-mono bg-muted text-foreground">$1</code>')
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[(.*?)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" class="underline underline-offset-2 font-medium hover:text-black dark:hover:text-white">$1</a>')
+    .replace(/\[(.*?)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" class="underline underline-offset-2 font-medium hover:text-foreground">$1</a>')
     .replace(/\n- /g, '<br/>• ')
     .replace(/\n\n/g, '<br/><br/>')
     .replace(/\n/g, '<br/>')

@@ -123,6 +123,7 @@ export default defineConfig({
           containerHeaderHtml: '<div class="table-of-contents-anchor"><div class="i-ri-menu-2-fill" /></div>',
         })
 
+        // Build registry-backed MagicLink tokens at startup (restart dev server if registry changes)
         const magicLinksMap = buildMagicLinksMap()
         const baseLinkHandler = handlerLink({ linksMap: magicLinksMap })
         const domainAwareHandler = {

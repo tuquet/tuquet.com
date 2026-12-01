@@ -134,7 +134,7 @@ export const DOMAIN_REGISTRY: DomainEntry[] = [
     id: 'typescript',
     name: 'TypeScript',
     url: 'https://www.typescriptlang.org/',
-    groups: ['footer-stack'],
+    groups: ['magic-link', 'footer-stack'],
   },
   {
     id: 'react',
@@ -146,7 +146,7 @@ export const DOMAIN_REGISTRY: DomainEntry[] = [
     id: 'nextjs',
     name: 'Next.js',
     url: 'https://nextjs.org/',
-    groups: ['footer-stack'],
+    groups: ['magic-link', 'footer-stack'],
   },
   {
     id: 'vue',
@@ -182,25 +182,25 @@ export const DOMAIN_REGISTRY: DomainEntry[] = [
     id: 'java',
     name: 'Java',
     url: 'https://openjdk.org/',
-    groups: ['footer-stack'],
+    groups: ['magic-link', 'footer-stack'],
   },
   {
     id: 'spring-boot',
     name: 'Spring Boot',
     url: 'https://spring.io/',
-    groups: ['footer-stack'],
+    groups: ['magic-link', 'footer-stack'],
   },
   {
     id: 'rust',
     name: 'Rust',
     url: 'https://www.rust-lang.org/',
-    groups: ['footer-stack'],
+    groups: ['magic-link', 'footer-stack'],
   },
   {
     id: 'tauri',
     name: 'Tauri',
     url: 'https://tauri.app/',
-    groups: ['footer-stack'],
+    groups: ['magic-link', 'footer-stack'],
   },
   {
     id: 'postgresql',

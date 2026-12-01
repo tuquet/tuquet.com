@@ -1,5 +1,5 @@
 <template>
-  <svg viewBox="-12 -6.88 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full select-none logo-tq">
+  <svg viewBox="-12 -6.88 90 90" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full select-none logo-tq">
     <title>Tu Quet (tq)</title>
     <path
       class="path1"

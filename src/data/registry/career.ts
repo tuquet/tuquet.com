@@ -248,6 +248,7 @@ export const CLIENTS: ClientEntry[] = [
     url: 'https://socialbeat.vn',
     domain: 'socialbeat.vn',
     logo: '/logos/socialbeat.png',
+    magicLinkLogo: '/logos/socialbeat-icon.svg',
     viaCompanyId: 'icomm',
     timeline: '05/2020 – 08/2024',
     desc: 'Enterprise social listening and media intelligence Data Warehouse platform built on Kafka, ClickHouse, Apache Solr, and React.',

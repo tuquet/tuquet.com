@@ -11,13 +11,13 @@ const cardSections = computed(() => [
   {
     watermark: siteLang.value === 'vi' ? 'DOANH NGHIỆP' : 'COMPANIES',
     title: siteLang.value === 'vi' ? 'Doanh nghiệp & Đội ngũ Kỹ thuật' : 'Companies & Engineering Teams',
-    domainClass: 'text-amber-600 dark:text-amber-400',
+    domainClass: 'text-muted-foreground',
     items: companyItems.value,
   },
   {
     watermark: siteLang.value === 'vi' ? 'KHÁCH HÀNG' : 'CLIENTS',
     title: siteLang.value === 'vi' ? 'Sản phẩm Khách hàng & Triển khai Doanh nghiệp' : 'Client Products & Enterprise Delivery',
-    domainClass: 'text-emerald-600 dark:text-emerald-400',
+    domainClass: 'text-muted-foreground',
     items: clientItems.value,
   },
 ])

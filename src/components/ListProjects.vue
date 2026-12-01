@@ -174,7 +174,7 @@ function slug(name: string) {
                     :href="item.url || item.link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-base font-semibold tracking-tight text-foreground no-underline! after:absolute after:inset-0 focus:outline-none"
+                    class="text-base font-semibold tracking-tight text-foreground no-underline!"
                     :title="item.name"
                   >
                     {{ item.name }}
@@ -211,7 +211,7 @@ function slug(name: string) {
                   :href="item.homepage"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="relative z-10 shrink-0 inline-flex items-center gap-0.5 rounded-md px-2 py-0.5 text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 no-underline! transition-colors"
+                  class="relative z-10 shrink-0 inline-flex items-center gap-0.5 rounded-md px-2 py-0.5 text-[11px] font-mono font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 no-underline! transition-colors"
                   :title="siteLang === 'vi' ? `Mở trực tuyến ${item.name}` : `Open ${item.name} live`"
                 >
                   <span>live</span>

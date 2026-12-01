@@ -321,6 +321,12 @@ h6:focus .header-anchor {
   border-radius: 3px;
 }
 
+.dark .markdown-magic-link-image[style*='github.com.svg'],
+.dark .markdown-magic-link-image[style*='rust-lang.org.svg'],
+.dark .markdown-magic-link-image[style*='nextjs.org.ico'] {
+  filter: invert(1) brightness(1.1);
+}
+
 .markdown-magic-link.markdown-magic-link-github-at {
   transform: translateY(6px);
   --uno: pl0 py0 pr2 ml0.5 text-sm gap-1.2 rounded-full;
