@@ -7,11 +7,11 @@ type: blog
 description: "Architectural guide to building a production-grade Antidetect Browser with native C++ Chromium patches: CLI flags, deterministic noise, profile isolation, and bypassing advanced bot detection."
 ---
 
-In web scraping, end-to-end automation testing, and multi-identity infrastructure, bypassing modern bot detection platforms (such as Cloudflare Turnstile, DataDome, Kasada, or Akamai Bot Manager) is an ongoing engineering challenge.
+In web scraping, headless browser testing, and multi-identity infrastructure, bypassing modern bot detection platforms (such as Cloudflare Turnstile, DataDome, Kasada, or Akamai Bot Manager) is an ongoing engineering challenge.
 
 Most conventional stealth techniques inject JavaScript shims into Puppeteer or Playwright (`puppeteer-extra-plugin-stealth`). However, advanced anti-bot engines readily detect these interventions by inspecting prototype integrity (`Function.prototype.toString`, getter/setter proxies, or CreepJS Lies indicators).
 
-This article details the architecture and practical implementation of an **Antidetect Browser** engineered by patching **Chromium at the native C++ level (Blink & V8)** combined with clean PowerShell automation.
+This article details the architecture and practical implementation of an **Antidetect Browser** engineered by patching **Chromium at the native C++ level (Blink & V8)** combined with clean PowerShell scripting.
 
 ---
 
@@ -66,7 +66,7 @@ flowchart TD
 
 ### Identity Isolation Pillars
 * **Profile Isolation**: Each workspace retains an isolated user data directory (`--user-data-dir`) separating cookies, cache, IndexedDB, and LocalStorage.
-* **Stealth Automation**:
+* **Stealth Engine**:
   * Native elimination of the `navigator.webdriver` flag.
   * Native support for inspecting closed Shadow DOM trees.
   * Suppression of Chrome DevTools Protocol (CDP) artifacts.
@@ -120,7 +120,7 @@ To organize multiple independent profiles cleanly, structure paths under a singl
 
 ---
 
-## 5. Automation Scripts via PowerShell
+## 5. Launch Scripts via PowerShell
 
 Below are operational PowerShell scripts for launching profiles:
 
@@ -239,7 +239,7 @@ Empirical verification results from side-by-side execution:
 | :--- | :--- | :--- | :--- |
 | **IP Egress (`iphey.com`)** | `198.51.100.24` *(Direct)* | `203.0.113.88` *(Dedicated Proxy)* | ✅ **Strict IP isolation, no STUN leakage** |
 | **Iphey Trust Status** | Trustworthy: **Pass** | Trustworthy: **Pass** | ✅ **Passes behavioral heuristic tests** |
-| **`navigator.webdriver`** | `false` *(Green)* | `false` *(Green)* | ✅ **Automation flag eliminated at source** |
+| **`navigator.webdriver`** | `false` *(Green)* | `false` *(Green)* | ✅ **WebDriver flag eliminated at source** |
 | **Canvas Signature Hash** | Hash A *(Unique)* | Hash B *(Unique)* | ✅ **Deterministic noise distribution** |
 | **WebGL Renderer** | Simulated GPU Spec A | Simulated GPU Spec B | ✅ **Consistent OS hardware pairing** |
 | **CreepJS Lies Count** | **`0 Lies`** | **`0 Lies`** | ✅ **Zero prototype poisoning indicators** |

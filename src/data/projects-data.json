@@ -1,6 +1,6 @@
 {
   "total": 7,
-  "updatedAt": "2026-12-01T01:37:26.647Z",
+  "updatedAt": "2026-12-01T02:36:45.643Z",
   "categories": {
     "Operon Ecosystem": [
       {
@@ -9,8 +9,8 @@
         "url": "https://github.com/operon-system/operon",
         "link": "https://github.com/operon-system/operon",
         "homepage": "https://operon.tuquet.com/",
-        "description": "Local-first automation runtime and antidetect browser console uniting core (Rust), console (Vue 3 / Tauri v2), and Supabase control plane",
-        "desc": "Local-first automation runtime and antidetect browser console uniting core (Rust), console (Vue 3 / Tauri v2), and Supabase control plane",
+        "description": "Local-first antidetect browser engine, CDP runtime, and workstation console uniting core (Rust), console (Vue 3 / Tauri v2), and Supabase control plane",
+        "desc": "Local-first antidetect browser engine, CDP runtime, and workstation console uniting core (Rust), console (Vue 3 / Tauri v2), and Supabase control plane",
         "icon": "/favicons/operon.tuquet.com.svg",
         "stars": 0,
         "forks": 0,
@@ -84,8 +84,8 @@
           "antigravity",
           "claude",
           "cursor",
-          "mcp",
-          "skills"
+          "skills",
+          "mcp"
         ],
         "category": "Tools & Web Apps",
         "isArchived": false,

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "SpecterSystemConfig",
-  "description": "Configuration schema for Workstation Identity & Cloud Pairing (~/.tuquet/system/system.json)",
+  "title": "OperonSystemConfig",
+  "description": "Configuration schema for Desktop Identity & Cloud Pairing (~/.operon/system/system.json)",
   "type": "object",
   "properties": {
     "$schema": {
@@ -10,11 +10,11 @@
     },
     "machine_name": {
       "type": "string",
-      "description": "Canonical workstation identifier displayed in Cloud"
+      "description": "Canonical desktop identifier displayed in Cloud"
     },
     "cloud_url": {
       "type": "string",
-      "default": "https://cloud.tuquet.dev",
+      "default": "https://id.tuquet.com",
       "description": "Target Cloud API URL endpoint"
     },
     "auto_check_update": {

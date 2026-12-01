@@ -4,7 +4,7 @@
 
 ## Flagship Open-Source Architecture: Operon
 
-- [Operon (`operon-system/operon`)](https://github.com/operon-system/operon): Local-first automation runtime and antidetect browser console built around two decoupled planes — a device-local Rust engine (`crates/`, `opn`, `:8765`, Axum, Tokio, SQLite, versioned antidetect Chromium drivers, MCP server) and a Supabase PostgreSQL control plane (`supabase/`, multi-workspace RLS, Vault KEK/DEK encryption, `SKIP LOCKED` job leases).
+- [Operon (`operon-system/operon`)](https://github.com/operon-system/operon): Local-first antidetect browser engine, CDP runtime, and workstation console built around two decoupled planes — a device-local Rust engine (`crates/`, `opn`, `:8765`, Axum, Tokio, SQLite, versioned antidetect Chromium drivers, MCP server) and a Supabase PostgreSQL control plane (`supabase/`, multi-workspace RLS, Vault KEK/DEK encryption).
 - [Operon Console (`operon-system/console`)](https://operon.tuquet.com/): Vue, TypeScript, Shadcn UI, TanStack Query, and Tauri workstation `host shell` exposing shared reactive context to decoupled micro-apps via `@operon/kernel` ([source](https://github.com/operon-system/console)).
 
 ## Core Technical Deep Dives

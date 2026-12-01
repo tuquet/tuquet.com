@@ -1,827 +1,29 @@
 {
-  "$schema": "https://tuquet.com/schema/cli.manifest.schema.json",
-  "name": "tuquet",
+  "$schema": "https://operon.tuquet.com/schema/cli.manifest.schema.json",
+  "name": "operon",
   "version": "1.0.0",
-  "description": "- Autonomous Browser Automation & Distributed Mesh Runtime",
-  "homepage": "https://tuquet.com",
-  "repository": "https://github.com/tuquet/cli",
+  "description": "Local-first antidetect browser core and sandbox runtime",
+  "homepage": "https://operon.tuquet.com",
+  "repository": "https://github.com/operon-system/operon",
   "brand": {
-    "productName": "Tuquet",
-    "cliAlias": "tuquet",
-    "canonicalRoot": "tuquet",
+    "productName": "Operon",
+    "cliAlias": "operon",
+    "canonicalRoot": "operon",
     "category": "Hạ tầng Tự động hóa & Trình duyệt Ẩn danh All-in-One",
     "tagline": "Vũ khí All-in-One miễn phí chuẩn kỹ thuật cao dành cho dân MMO, Dropshipping và Web Scraper.",
-    "organization": "Tuquet",
-    "mcpServerName": "tuquet",
-    "telegram": "tuquet"
+    "organization": "Operon",
+    "mcpServerName": "operon",
+    "telegram": "operon"
   },
   "pillars": [
     "system",
-    "automation",
     "browser",
-    "gateway",
-    "faker",
     "runner",
-    "cloud",
-    "inbox"
+    "cloud"
   ],
   "commands": [
     {
-      "id": "tuquet.bootstrap",
-      "route": [
-        "bootstrap"
-      ],
-      "pillar": "system",
-      "title": "One-Command Workstation Onboarding",
-      "description": "Initialize 5 SSOT storage pillars, SQLite database, native MCP stdio server, and download Chromium Golden LTS.",
-      "options": [
-        {
-          "name": "force",
-          "short": "f",
-          "type": "boolean",
-          "default": false,
-          "description": "Force re-download and re-provisioning of runtimes even if already present."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.config",
-      "route": [
-        "config"
-      ],
-      "pillar": "system",
-      "title": "Unified Configuration Manager",
-      "description": "Inspect or edit configuration across microservice pillars (~/.tuquet/).",
-      "arguments": [
-        {
-          "name": "service",
-          "type": "choice",
-          "required": false,
-          "description": "Target service (gateway, automation, runner, browser, cloud, system, faker)",
-          "choices": [
-            "gateway",
-            "automation",
-            "runner",
-            "browser",
-            "cloud",
-            "system",
-            "faker",
-            "inbox"
-          ]
-        }
-      ],
-      "options": [
-        {
-          "name": "edit",
-          "short": "e",
-          "type": "boolean",
-          "default": false,
-          "description": "Open target configuration file in system default editor."
-        },
-        {
-          "name": "show",
-          "short": "s",
-          "type": "boolean",
-          "default": false,
-          "description": "Display structured configuration details and summary card."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.doctor",
-      "route": [
-        "doctor"
-      ],
-      "pillar": "system",
-      "title": "System & Dependency Health Check",
-      "description": "Check system dependencies, required tools, network tunnels, and environment health.",
-      "options": [
-        {
-          "name": "fix",
-          "type": "boolean",
-          "default": false,
-          "description": "Attempt automatic remediation of missing dependencies where supported."
-        },
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.mcp",
-      "route": [
-        "mcp"
-      ],
-      "pillar": "system",
-      "title": "Run MCP Stdio Server",
-      "description": "Run Model Context Protocol (MCP) JSON-RPC 2.0 stdio server for AI agents."
-    },
-    {
-      "id": "tuquet.schema",
-      "route": [
-        "schema"
-      ],
-      "pillar": "system",
-      "title": "Schema Manifest & Introspection",
-      "description": "Inspect and export CLI command manifests and microservice JSON schemas.",
-      "options": [
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": false,
-          "description": "Output schema in raw JSON format for machine parsing."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.schema.commands",
-      "route": [
-        "schema",
-        "commands"
-      ],
-      "pillar": "system",
-      "title": "Export Command Manifest",
-      "description": "List or export the full command manifest catalog matching the VS Code contributes standard.",
-      "options": [
-        {
-          "name": "pillar",
-          "short": "p",
-          "type": "string",
-          "description": "Filter commands by microservice pillar domain."
-        },
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.schema.config",
-      "route": [
-        "schema",
-        "config"
-      ],
-      "pillar": "system",
-      "title": "Export Configuration JSON Schema",
-      "description": "Export the JSON Schema definition for a microservice configuration file.",
-      "arguments": [
-        {
-          "name": "service",
-          "type": "choice",
-          "required": true,
-          "description": "Service configuration schema to output",
-          "choices": [
-            "gateway",
-            "browser",
-            "automation",
-            "runner",
-            "faker",
-            "system"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuquet.schema.mcp",
-      "route": [
-        "schema",
-        "mcp"
-      ],
-      "pillar": "system",
-      "title": "Export MCP Agent Tools Catalog",
-      "description": "Export the AI Agent Model Context Protocol (MCP) tool schemas generated from this manifest."
-    },
-    {
-      "id": "tuquet.shell",
-      "route": [
-        "shell"
-      ],
-      "pillar": "system",
-      "title": "Interactive REPL Shell",
-      "description": "Launch interactive scoped terminal shell session with auto-completion and hotkeys.",
-      "arguments": [
-        {
-          "name": "service",
-          "type": "string",
-          "required": false,
-          "description": "Optional service domain to scope REPL into (automation, browser, gateway, faker)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.status",
-      "route": [
-        "status"
-      ],
-      "pillar": "system",
-      "title": "System Status Overview",
-      "description": "Show unified status overview across Cloud, Runner, Bridge, and Antidetect Browser.",
-      "options": [
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual dashboard cards (shortcut for -f card)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output status in raw JSON format (default)."
-        }
-      ],
-      "mcp": {
-        "tool_name": "status",
-        "exported": true
-      }
-    },
-    {
-      "id": "tuquet.upgrade",
-      "route": [
-        "upgrade"
-      ],
-      "pillar": "system",
-      "title": "Upgrade CLI",
-      "description": "Check and atomically upgrade CLI binary in-place to latest release."
-    },
-    {
-      "id": "tuquet.whoami",
-      "route": [
-        "whoami"
-      ],
-      "pillar": "system",
-      "title": "Show Cloud Identity & Enrollment",
-      "description": "Show current Cloud identity, enrolled device GUID, operator account, and tenant ID.",
-      "options": [
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.login",
-      "route": [
-        "login"
-      ],
-      "pillar": "system",
-      "title": "Operator Authentication Login",
-      "description": "Authenticate operator account, resolve multi-tenant workspace, and pair workstation.",
-      "options": [
-        {
-          "name": "url",
-          "short": "u",
-          "type": "string",
-          "description": "Cloud endpoint URL."
-        },
-        {
-          "name": "email",
-          "short": "e",
-          "type": "string",
-          "description": "Operator account email for Supabase GoTrue authentication."
-        },
-        {
-          "name": "password",
-          "short": "p",
-          "type": "string",
-          "description": "Operator account password."
-        },
-        {
-          "name": "otp",
-          "type": "boolean",
-          "default": false,
-          "description": "Request and authenticate via One-Time Passcode (OTP)."
-        },
-        {
-          "name": "code",
-          "short": "c",
-          "type": "string",
-          "description": "Pre-supplied 6-digit One-Time Passcode (OTP)."
-        },
-        {
-          "name": "token",
-          "short": "t",
-          "type": "string",
-          "description": "JWT access token or organization enrollment token."
-        },
-        {
-          "name": "tenant",
-          "type": "string",
-          "description": "Pre-select target workspace by slug or ID."
-        },
-        {
-          "name": "name",
-          "short": "n",
-          "type": "string",
-          "description": "Custom workstation name (defaults to machine hostname)."
-        },
-        {
-          "name": "api-key",
-          "type": "string",
-          "description": "Custom Supabase API publishable or anon key."
-        },
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.logout",
-      "route": [
-        "logout"
-      ],
-      "pillar": "system",
-      "title": "Operator Logout",
-      "description": "Log out operator account, clear session credentials, and disconnect workstation."
-    },
-    {
-      "id": "tuquet.tenant.list",
-      "route": [
-        "tenant",
-        "list"
-      ],
-      "pillar": "system",
-      "title": "List Accessible Workspaces",
-      "description": "List all accessible multi-tenant workspaces for the authenticated operator.",
-      "options": [
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output list in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.tenant.switch",
-      "route": [
-        "tenant",
-        "switch"
-      ],
-      "pillar": "system",
-      "title": "Switch Active Workspace",
-      "description": "Switch active workspace context for this workstation and re-pair device.",
-      "arguments": [
-        {
-          "name": "target",
-          "type": "string",
-          "required": true,
-          "description": "Target workspace slug or UUID."
-        }
-      ],
-      "options": [
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.tenant.current",
-      "route": [
-        "tenant",
-        "current"
-      ],
-      "pillar": "system",
-      "title": "Display Current Workspace",
-      "description": "Display current active workspace details and membership role.",
-      "options": [
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.automation.inspect",
-      "route": [
-        "automation",
-        "inspect"
-      ],
-      "pillar": "automation",
-      "title": "Inspect Workflow DAG",
-      "description": "Inspect and validate a workflow JSON file, its block sequence, and parameters.",
-      "arguments": [
-        {
-          "name": "workflow",
-          "type": "string",
-          "required": true,
-          "description": "Path to workflow file or saved workflow ID."
-        }
-      ],
-      "mcp": {
-        "tool_name": "workflow_inspect",
-        "exported": true
-      }
-    },
-    {
-      "id": "tuquet.automation.probe",
-      "route": [
-        "automation",
-        "probe"
-      ],
-      "pillar": "automation",
-      "title": "Probe Automation Engine",
-      "description": "Probe Automa manifest capabilities and protocol version."
-    },
-    {
-      "id": "tuquet.automation.run",
-      "route": [
-        "automation",
-        "run"
-      ],
-      "pillar": "automation",
-      "title": "Execute Automation Workflow",
-      "description": "Execute a DAG workflow directly via Chromium automation worker.",
-      "arguments": [
-        {
-          "name": "workflow_pos",
-          "type": "string",
-          "required": false,
-          "description": "Positional path or saved workflow ID."
-        }
-      ],
-      "options": [
-        {
-          "name": "workflow",
-          "short": "w",
-          "type": "string",
-          "description": "Path to workflow JSON file or stored workflow ID."
-        },
-        {
-          "name": "headless",
-          "type": "boolean",
-          "default": false,
-          "description": "Run browser in headless mode."
-        },
-        {
-          "name": "var",
-          "short": "p",
-          "type": "string",
-          "description": "Workflow variable overrides in KEY=VALUE format."
-        },
-        {
-          "name": "timeout",
-          "short": "t",
-          "type": "integer",
-          "description": "Optional execution timeout in seconds."
-        }
-      ],
-      "mcp": {
-        "tool_name": "workflow_run",
-        "exported": true
-      }
-    },
-    {
-      "id": "tuquet.automation.studio",
-      "route": [
-        "automation",
-        "studio"
-      ],
-      "pillar": "automation",
-      "title": "Launch Automa Web Studio",
-      "description": "Launch Automa Web Studio in default system browser."
-    },
-    {
-      "id": "tuquet.automation.workflow.delete",
-      "route": [
-        "automation",
-        "workflow",
-        "delete"
-      ],
-      "pillar": "automation",
-      "title": "Delete Stored Workflow",
-      "description": "Delete a workflow from database and vault.",
-      "arguments": [
-        {
-          "name": "id",
-          "type": "string",
-          "required": true,
-          "description": "Workflow ID to delete."
-        }
-      ],
-      "options": [
-        {
-          "name": "vault",
-          "type": "boolean",
-          "default": true,
-          "description": "Also delete from vault directory if present."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.automation.workflow.export",
-      "route": [
-        "automation",
-        "workflow",
-        "export"
-      ],
-      "pillar": "automation",
-      "title": "Export Workflow File",
-      "description": "Export a workflow from database or vault to a JSON file.",
-      "arguments": [
-        {
-          "name": "id",
-          "type": "string",
-          "required": true,
-          "description": "Workflow ID or Name to export."
-        }
-      ],
-      "options": [
-        {
-          "name": "output",
-          "short": "o",
-          "type": "path",
-          "description": "Destination file path (default: <id>.workflow.json)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.automation.workflow.import",
-      "route": [
-        "automation",
-        "workflow",
-        "import"
-      ],
-      "pillar": "automation",
-      "title": "Import Workflow File",
-      "description": "Import a workflow file (.json) into SQLite database and vault.",
-      "arguments": [
-        {
-          "name": "file",
-          "type": "path",
-          "required": true,
-          "description": "Path to workflow JSON file (.workflow.json or .json)."
-        }
-      ],
-      "options": [
-        {
-          "name": "id",
-          "type": "string",
-          "description": "Custom identifier for the workflow."
-        },
-        {
-          "name": "name",
-          "short": "n",
-          "type": "string",
-          "description": "Custom display name for the workflow."
-        },
-        {
-          "name": "description",
-          "short": "d",
-          "type": "string",
-          "description": "Custom description for the workflow."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.automation.workflow.info",
-      "route": [
-        "automation",
-        "workflow",
-        "info"
-      ],
-      "pillar": "automation",
-      "title": "Inspect Stored Workflow Details",
-      "description": "Inspect details, triggers, parameters, and block sequence of a stored workflow.",
-      "arguments": [
-        {
-          "name": "id",
-          "type": "string",
-          "required": true,
-          "description": "Workflow ID or Name."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.automation.workflow.list",
-      "route": [
-        "automation",
-        "workflow",
-        "list"
-      ],
-      "pillar": "automation",
-      "title": "List Stored Workflows",
-      "description": "List all workflows saved in SQLite database and local file vault.",
-      "options": [
-        {
-          "name": "search",
-          "short": "s",
-          "type": "string",
-          "description": "Filter workflows by keyword."
-        },
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ],
-      "mcp": {
-        "tool_name": "workflow_list",
-        "exported": true
-      }
-    },
-    {
-      "id": "tuquet.browser.clean",
+      "id": "operon.browser.clean",
       "route": [
         "browser",
         "clean"
@@ -831,7 +33,7 @@
       "description": "Delete installed browser runtime to reclaim disk space."
     },
     {
-      "id": "tuquet.browser.ext.add",
+      "id": "operon.browser.ext.add",
       "route": [
         "browser",
         "ext",
@@ -858,7 +60,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.ext.catalog",
+      "id": "operon.browser.ext.catalog",
       "route": [
         "browser",
         "ext",
@@ -877,7 +79,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.ext.disable",
+      "id": "operon.browser.ext.disable",
       "route": [
         "browser",
         "ext",
@@ -896,7 +98,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.ext.enable",
+      "id": "operon.browser.ext.enable",
       "route": [
         "browser",
         "ext",
@@ -904,7 +106,7 @@
       ],
       "pillar": "browser",
       "title": "Enable Extension",
-      "description": "Enable an extension for automated browser sessions.",
+      "description": "Enable an extension for isolated browser sessions.",
       "arguments": [
         {
           "name": "id",
@@ -915,7 +117,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.ext.info",
+      "id": "operon.browser.ext.info",
       "route": [
         "browser",
         "ext",
@@ -928,14 +130,13 @@
         {
           "name": "id",
           "type": "string",
-          "required": false,
-          "default": "automation",
-          "description": "Extension ID to inspect (defaults to 'automation')."
+          "required": true,
+          "description": "Extension ID to inspect."
         }
       ]
     },
     {
-      "id": "tuquet.browser.ext.install",
+      "id": "operon.browser.ext.install",
       "route": [
         "browser",
         "ext",
@@ -949,7 +150,7 @@
           "name": "id",
           "type": "string",
           "required": true,
-          "description": "Extension ID from catalog (e.g. 'automation', 'ublock', 'cookie-injector')."
+          "description": "Extension ID from catalog (e.g. 'ublock', 'cookie-injector')."
         }
       ],
       "options": [
@@ -963,7 +164,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.ext.launch",
+      "id": "operon.browser.ext.launch",
       "route": [
         "browser",
         "ext",
@@ -989,7 +190,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.ext.list",
+      "id": "operon.browser.ext.list",
       "route": [
         "browser",
         "ext",
@@ -1000,7 +201,7 @@
       "description": "List all registered browser extensions."
     },
     {
-      "id": "tuquet.browser.ext.path",
+      "id": "operon.browser.ext.path",
       "route": [
         "browser",
         "ext",
@@ -1008,19 +209,18 @@
       ],
       "pillar": "browser",
       "title": "Extension Filesystem Path",
-      "description": "Print the absolute filesystem path of an extension (defaults to 'automation').",
+      "description": "Print the absolute filesystem path of an installed extension.",
       "arguments": [
         {
           "name": "id",
           "type": "string",
-          "required": false,
-          "default": "automation",
-          "description": "Extension ID (defaults to 'automation')."
+          "required": true,
+          "description": "Extension ID."
         }
       ]
     },
     {
-      "id": "tuquet.browser.ext.remove",
+      "id": "operon.browser.ext.remove",
       "route": [
         "browser",
         "ext",
@@ -1039,7 +239,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.install",
+      "id": "operon.browser.install",
       "route": [
         "browser",
         "install"
@@ -1066,7 +266,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.launch",
+      "id": "operon.browser.launch",
       "route": [
         "browser",
         "launch"
@@ -1093,7 +293,7 @@
           "name": "cdp",
           "type": "boolean",
           "default": false,
-          "description": "Enable Chrome DevTools Protocol (CDP) for automation."
+          "description": "Enable Chrome DevTools Protocol (CDP) on an explicit or auto-allocated port."
         },
         {
           "name": "port",
@@ -1132,7 +332,7 @@
           "short": "m",
           "type": "string",
           "default": "extension",
-          "description": "Automation mode: 'extension' (Zero-port ultra-stealth default) or 'driver' (CDP DevTools gateway)."
+          "description": "Launch mode: 'extension' (Zero-port ultra-stealth default) or 'driver' (CDP DevTools gateway)."
         },
         {
           "name": "no_cdp",
@@ -1155,14 +355,14 @@
       ]
     },
     {
-      "id": "tuquet.browser.list",
+      "id": "operon.browser.list",
       "route": [
         "browser",
         "list"
       ],
       "pillar": "browser",
       "title": "List Installed Browser Engines",
-      "description": "List all locally installed Chromium runtimes on this workstation.",
+      "description": "List all locally installed Chromium runtimes on this desktop.",
       "options": [
         {
           "name": "format",
@@ -1194,7 +394,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.path",
+      "id": "operon.browser.path",
       "route": [
         "browser",
         "path"
@@ -1204,7 +404,7 @@
       "description": "Print the absolute executable path of the browser (for scripting / integrations)."
     },
     {
-      "id": "tuquet.browser.profile.cloud.acquire",
+      "id": "operon.browser.profile.cloud.acquire",
       "route": [
         "browser",
         "profile",
@@ -1232,7 +432,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.profile.cloud.list",
+      "id": "operon.browser.profile.cloud.list",
       "route": [
         "browser",
         "profile",
@@ -1241,7 +441,7 @@
       ],
       "pillar": "browser",
       "title": "List Cloud Browser Profiles",
-      "description": "List all central cloud browser profiles in current tenant.",
+      "description": "List all central cloud browser profiles in current workspace.",
       "options": [
         {
           "name": "json",
@@ -1252,7 +452,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.profile.cloud.release",
+      "id": "operon.browser.profile.cloud.release",
       "route": [
         "browser",
         "profile",
@@ -1280,7 +480,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.profile.create",
+      "id": "operon.browser.profile.create",
       "route": [
         "browser",
         "profile",
@@ -1333,7 +533,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.profile.delete",
+      "id": "operon.browser.profile.delete",
       "route": [
         "browser",
         "profile",
@@ -1361,7 +561,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.profile.inspect",
+      "id": "operon.browser.profile.inspect",
       "route": [
         "browser",
         "profile",
@@ -1409,7 +609,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.profile.list",
+      "id": "operon.browser.profile.list",
       "route": [
         "browser",
         "profile",
@@ -1417,7 +617,7 @@
       ],
       "pillar": "browser",
       "title": "List Browser Profiles",
-      "description": "List all local browser profiles in ~/.tuquet/browser/profiles/.",
+      "description": "List all local browser profiles in ~/.operon/browser/profiles/.",
       "options": [
         {
           "name": "format",
@@ -1449,7 +649,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.profile.pack",
+      "id": "operon.browser.profile.pack",
       "route": [
         "browser",
         "profile",
@@ -1483,7 +683,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.profile.test_proxy",
+      "id": "operon.browser.profile.test_proxy",
       "route": [
         "browser",
         "profile",
@@ -1517,7 +717,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.profile.unpack",
+      "id": "operon.browser.profile.unpack",
       "route": [
         "browser",
         "profile",
@@ -1543,7 +743,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.ps",
+      "id": "operon.browser.ps",
       "route": [
         "browser",
         "ps"
@@ -1582,7 +782,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.search",
+      "id": "operon.browser.search",
       "route": [
         "browser",
         "search"
@@ -1601,7 +801,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.status",
+      "id": "operon.browser.status",
       "route": [
         "browser",
         "status"
@@ -1644,7 +844,7 @@
       }
     },
     {
-      "id": "tuquet.browser.stop",
+      "id": "operon.browser.stop",
       "route": [
         "browser",
         "stop"
@@ -1678,7 +878,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.use",
+      "id": "operon.browser.use",
       "route": [
         "browser",
         "use"
@@ -1696,7 +896,7 @@
       ]
     },
     {
-      "id": "tuquet.browser.verify",
+      "id": "operon.browser.verify",
       "route": [
         "browser",
         "verify"
@@ -1729,351 +929,9 @@
       ]
     },
     {
-      "id": "tuquet.gateway.check",
+      "id": "operon.runner.logs",
       "route": [
-        "gateway",
-        "check"
-      ],
-      "pillar": "gateway",
-      "title": "Validate Bridge Configuration",
-      "description": "Validate ~/.tuquet/gateway/gateway.json configuration schema, ports, and workloads."
-    },
-    {
-      "id": "tuquet.gateway.disable",
-      "route": [
-        "gateway",
-        "disable"
-      ],
-      "pillar": "gateway",
-      "title": "Disable Bridge Server",
-      "description": "Disable a server in gateway configuration (~/.tuquet/gateway/gateway.json).",
-      "arguments": [
-        {
-          "name": "server",
-          "type": "string",
-          "required": true,
-          "description": "Server identifier to disable (e.g. my-vps, may-b)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.gateway.enable",
-      "route": [
-        "gateway",
-        "enable"
-      ],
-      "pillar": "gateway",
-      "title": "Enable Bridge Server",
-      "description": "Enable a server in gateway configuration (~/.tuquet/gateway/gateway.json).",
-      "arguments": [
-        {
-          "name": "server",
-          "type": "string",
-          "required": true,
-          "description": "Server identifier to enable (e.g. my-vps, may-b)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.gateway.start",
-      "route": [
-        "gateway",
-        "start"
-      ],
-      "pillar": "gateway",
-      "title": "Start Bridge Mesh Tunnels",
-      "description": "Start background SOCKS5 proxy (1080) and HTTP adapter (8118) for configured VPS servers.",
-      "arguments": [
-        {
-          "name": "server",
-          "type": "string",
-          "required": false,
-          "description": "Target server identifier or pattern (e.g. my-vps)."
-        }
-      ],
-      "options": [
-        {
-          "name": "http",
-          "type": "boolean",
-          "default": false,
-          "description": "Also start pure Rust HTTP-to-SOCKS5 gateway (port 8118)."
-        },
-        {
-          "name": "ssh",
-          "type": "boolean",
-          "default": false,
-          "description": "Also start direct SSH tunnel on port 2222."
-        },
-        {
-          "name": "foreground",
-          "short": "f",
-          "type": "boolean",
-          "default": false,
-          "description": "Run supervisor in foreground with auto-healing until Ctrl+C."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.gateway.status",
-      "route": [
-        "gateway",
-        "status"
-      ],
-      "pillar": "gateway",
-      "title": "Bridge Mesh Status",
-      "description": "Show health check dashboard of all configured VPSs, ports, and proxy workloads.",
-      "options": [
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.gateway.stop",
-      "route": [
-        "gateway",
-        "stop"
-      ],
-      "pillar": "gateway",
-      "title": "Stop Bridge Tunnels",
-      "description": "Stop running gateway tunnels and proxy background daemons.",
-      "arguments": [
-        {
-          "name": "server",
-          "type": "string",
-          "required": false,
-          "description": "Server identifier to stop, or omit to stop all."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.proxy.probe",
-      "route": [
-        "proxy",
-        "probe"
-      ],
-      "pillar": "gateway",
-      "title": "Probe Proxy Egress & Latency",
-      "description": "Probe connectivity, latency, and public egress IP of a proxy.",
-      "arguments": [
-        {
-          "name": "url",
-          "type": "string",
-          "required": true,
-          "description": "Target proxy URL (e.g. socks5://127.0.0.1:1080 or http://127.0.0.1:8118)."
-        }
-      ],
-      "options": [
-        {
-          "name": "timeout",
-          "short": "t",
-          "type": "integer",
-          "default": 5,
-          "description": "Probe timeout in seconds (default: 5)."
-        },
-        {
-          "name": "json",
-          "type": "boolean",
-          "default": false,
-          "description": "Output diagnostic result in raw JSON format."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.faker.card",
-      "route": [
-        "faker",
-        "card"
-      ],
-      "pillar": "faker",
-      "title": "Display Detailed Persona Card",
-      "description": "Inspect a single detailed persona card with full credentials and citizen data.",
-      "options": [
-        {
-          "name": "gender",
-          "short": "g",
-          "type": "string",
-          "description": "Filter by gender."
-        },
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.faker.generate",
-      "route": [
-        "faker",
-        "generate"
-      ],
-      "pillar": "faker",
-      "title": "Generate Synthetic Identities",
-      "description": "Generate compliant personas with validated 12-digit CCCD, phone, and addresses.",
-      "options": [
-        {
-          "name": "count",
-          "short": "n",
-          "type": "integer",
-          "default": 1,
-          "description": "Number of profiles to generate."
-        },
-        {
-          "name": "gender",
-          "short": "g",
-          "type": "choice",
-          "description": "Filter by gender: male, female, or all.",
-          "choices": [
-            "male",
-            "female",
-            "all"
-          ]
-        },
-        {
-          "name": "nat",
-          "type": "string",
-          "default": "US",
-          "description": "Filter by nationality (US, VN, JP)."
-        },
-        {
-          "name": "format",
-          "short": "f",
-          "type": "choice",
-          "default": "json",
-          "description": "Output format: json, table, card, or csv.",
-          "choices": [
-            "json",
-            "table",
-            "card",
-            "csv"
-          ]
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual identity card (shortcut for -f card)."
-        },
-        {
-          "name": "table",
-          "short": "t",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rounded ANSI tabular overview (shortcut for -f table)."
-        },
-        {
-          "name": "csv",
-          "type": "boolean",
-          "default": false,
-          "description": "Export to RFC-compliant CSV (shortcut for -f csv)."
-        },
-        {
-          "name": "output",
-          "short": "o",
-          "type": "path",
-          "description": "Optional file path to export output to."
-        }
-      ],
-      "mcp": {
-        "tool_name": "faker_generate",
-        "exported": true
-      }
-    },
-    {
-      "id": "tuquet.faker.nationalities",
-      "route": [
-        "faker",
-        "nationalities"
-      ],
-      "pillar": "faker",
-      "title": "List Supported Nationalities & Schemas",
-      "description": "List supported nationalities, ID schemas, and provider metadata.",
-      "options": [
-        {
-          "name": "table",
-          "short": "t",
-          "type": "boolean",
-          "default": false,
-          "description": "Display catalog in formatted ANSI table."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.faker.id",
-      "route": [
-        "faker",
-        "id"
-      ],
-      "pillar": "faker",
-      "title": "Generate Isolated National ID",
-      "description": "Generate isolated national ID with mathematically valid checksum (SSN, CCCD, My Number).",
-      "options": [
-        {
-          "name": "nat",
-          "type": "string",
-          "description": "Filter by nationality: US, VN, JP."
-        },
-        {
-          "name": "raw",
-          "short": "r",
-          "type": "boolean",
-          "default": false,
-          "description": "Output raw ID string only without JSON wrapper."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.runner.logs",
-      "route": [
-        "runner",
+        "daemon",
         "logs"
       ],
       "pillar": "runner",
@@ -2097,9 +955,9 @@
       ]
     },
     {
-      "id": "tuquet.runner.probe",
+      "id": "operon.runner.probe",
       "route": [
-        "runner",
+        "daemon",
         "probe"
       ],
       "pillar": "runner",
@@ -2111,9 +969,9 @@
       }
     },
     {
-      "id": "tuquet.runner.restart",
+      "id": "operon.runner.restart",
       "route": [
-        "runner",
+        "daemon",
         "restart"
       ],
       "pillar": "runner",
@@ -2130,14 +988,14 @@
       ]
     },
     {
-      "id": "tuquet.runner.start",
+      "id": "operon.runner.start",
       "route": [
-        "runner",
+        "daemon",
         "start"
       ],
       "pillar": "runner",
       "title": "Start Runner Daemon",
-      "description": "Start local runner daemon and cloud worker HTTP server on port 8765.",
+      "description": "Start local runner daemon and cloud daemon HTTP server on port 8765.",
       "options": [
         {
           "name": "port",
@@ -2156,9 +1014,9 @@
       ]
     },
     {
-      "id": "tuquet.runner.status",
+      "id": "operon.runner.status",
       "route": [
-        "runner",
+        "daemon",
         "status"
       ],
       "pillar": "runner",
@@ -2195,9 +1053,9 @@
       ]
     },
     {
-      "id": "tuquet.runner.stop",
+      "id": "operon.runner.stop",
       "route": [
-        "runner",
+        "daemon",
         "stop"
       ],
       "pillar": "runner",
@@ -2214,62 +1072,20 @@
       ]
     },
     {
-      "id": "tuquet.runner.worker",
+      "id": "operon.cloud.login",
       "route": [
-        "runner",
-        "worker"
-      ],
-      "pillar": "runner",
-      "title": "Cloud Fleet Mesh Worker",
-      "description": "Run as an autonomous cloud fleet worker polling and executing jobs.",
-      "options": [
-        {
-          "name": "cloud_profile",
-          "type": "string",
-          "description": "Target cloud profile ID or name to execute."
-        },
-        {
-          "name": "workflow",
-          "short": "w",
-          "type": "string",
-          "description": "Path to workflow JSON file to execute on cloud profile."
-        },
-        {
-          "name": "headless",
-          "type": "boolean",
-          "default": false,
-          "description": "Headless browser execution."
-        },
-        {
-          "name": "interval",
-          "short": "i",
-          "type": "integer",
-          "default": 15,
-          "description": "Poll interval in seconds (default: 15)."
-        },
-        {
-          "name": "once",
-          "type": "boolean",
-          "default": false,
-          "description": "Run once and exit."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.cloud.login",
-      "route": [
-        "cloud",
+        "auth",
         "login"
       ],
       "pillar": "cloud",
       "title": "Cloud Authentication Login",
-      "description": "Authenticate operator identity, resolve multi-tenant workspace, and pair workstation with Cloud.",
+      "description": "Authenticate operator identity, resolve multi-workspace workspace, and pair desktop with Cloud.",
       "options": [
         {
           "name": "url",
           "short": "u",
           "type": "string",
-          "description": "Cloud endpoint URL (e.g. https://cloud.tuquet.dev)."
+          "description": "Cloud endpoint URL (e.g. https://id.tuquet.com)."
         },
         {
           "name": "email",
@@ -2299,10 +1115,10 @@
           "name": "token",
           "short": "t",
           "type": "string",
-          "description": "Organization / Tenant enrollment token or JWT."
+          "description": "Organization / Workspace enrollment token or JWT."
         },
         {
-          "name": "tenant",
+          "name": "workspace",
           "type": "string",
           "description": "Pre-select target workspace by slug or ID."
         },
@@ -2310,7 +1126,7 @@
           "name": "name",
           "short": "n",
           "type": "string",
-          "description": "Custom workstation name (defaults to machine hostname)."
+          "description": "Custom desktop name (defaults to machine hostname)."
         },
         {
           "name": "api-key",
@@ -2347,24 +1163,24 @@
       ]
     },
     {
-      "id": "tuquet.cloud.logout",
+      "id": "operon.cloud.logout",
       "route": [
-        "cloud",
+        "auth",
         "logout"
       ],
       "pillar": "cloud",
       "title": "Cloud Disconnect & Logout",
-      "description": "Log out and disconnect this workstation from Cloud."
+      "description": "Log out and disconnect this desktop from Cloud."
     },
     {
-      "id": "tuquet.cloud.whoami",
+      "id": "operon.cloud.whoami",
       "route": [
-        "cloud",
+        "auth",
         "whoami"
       ],
       "pillar": "cloud",
       "title": "Display Cloud Enrollment Identity",
-      "description": "Show current Cloud identity, enrolled device GUID, and tenant ID.",
+      "description": "Show current Cloud identity, enrolled device GUID, and workspace ID.",
       "options": [
         {
           "name": "format",
@@ -2400,15 +1216,15 @@
       }
     },
     {
-      "id": "tuquet.cloud.tenant.list",
+      "id": "operon.cloud.workspace.list",
       "route": [
-        "cloud",
-        "tenant",
+        "auth",
+        "workspace",
         "list"
       ],
       "pillar": "cloud",
       "title": "List Accessible Workspaces",
-      "description": "List all accessible multi-tenant workspaces for the authenticated operator.",
+      "description": "List all accessible multi-workspace workspaces for the authenticated operator.",
       "options": [
         {
           "name": "format",
@@ -2440,15 +1256,15 @@
       ]
     },
     {
-      "id": "tuquet.cloud.tenant.switch",
+      "id": "operon.cloud.workspace.switch",
       "route": [
-        "cloud",
-        "tenant",
+        "auth",
+        "workspace",
         "switch"
       ],
       "pillar": "cloud",
       "title": "Switch Active Workspace",
-      "description": "Switch active workspace context for this workstation and re-pair device.",
+      "description": "Switch active workspace context for this desktop and re-pair device.",
       "arguments": [
         {
           "name": "target",
@@ -2488,10 +1304,10 @@
       ]
     },
     {
-      "id": "tuquet.cloud.tenant.current",
+      "id": "operon.cloud.workspace.current",
       "route": [
-        "cloud",
-        "tenant",
+        "auth",
+        "workspace",
         "current"
       ],
       "pillar": "cloud",
@@ -2528,390 +1344,49 @@
       ]
     },
     {
-      "id": "tuquet.inbox.otp",
+      "id": "operon.env",
+      "title": "Manage Environment & Secrets",
+      "description": "Inspect, validate, and switch environment profiles with secret masking and leak prevention",
       "route": [
-        "inbox",
-        "otp"
+        "env"
       ],
-      "pillar": "inbox",
-      "title": "Fetch or Intercept OTP",
-      "description": "Retrieve latest OTP code for a recipient with optional wait polling and auto-consumption.",
-      "arguments": [
-        {
-          "name": "recipient",
-          "type": "string",
-          "required": true,
-          "description": "Target email recipient (e.g. acc1@domain.com)"
-        }
-      ],
+      "pillar": "system",
+      "arguments": [],
       "options": [
         {
-          "name": "wait",
-          "short": "w",
-          "type": "boolean",
-          "default": false,
-          "description": "Wait and poll until OTP arrives"
-        },
-        {
-          "name": "timeout",
-          "short": "t",
-          "type": "integer",
-          "default": 60,
-          "description": "Maximum wait time in seconds (default: 60)"
-        },
-        {
-          "name": "raw",
-          "short": "r",
-          "type": "boolean",
-          "default": false,
-          "description": "Output raw OTP code only (ideal for shell pipes & automation)"
-        },
-        {
-          "name": "no-consume",
-          "type": "boolean",
-          "default": false,
-          "description": "Do not mark OTP as consumed"
-        },
-        {
-          "name": "copy",
-          "type": "boolean",
-          "default": false,
-          "description": "Auto-copy intercepted OTP code to system clipboard"
-        },
-        {
-          "name": "format",
-          "short": "f",
+          "name": "project",
           "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
+          "description": "Target project name (e.g. admin, bot, cloud)"
         },
         {
-          "name": "table",
+          "name": "check",
           "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
           "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
+          "description": "Check environment integrity vs template"
         },
         {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ],
-      "mcp": {
-        "tool_name": "inbox_otp",
-        "exported": true
-      }
-    },
-    {
-      "id": "tuquet.inbox.link",
-      "route": [
-        "inbox",
-        "link"
-      ],
-      "pillar": "inbox",
-      "title": "Fetch Verification or Magic Link",
-      "description": "Extract latest verification, password reset, or magic link from recipient inbox.",
-      "arguments": [
-        {
-          "name": "recipient",
+          "name": "switch",
           "type": "string",
-          "required": true,
-          "description": "Target email recipient (e.g. acc1@domain.com)"
-        }
-      ],
-      "options": [
+          "short": "s",
+          "description": "Switch profile (.env.<profile> -> .env)"
+        },
         {
-          "name": "link-type",
+          "name": "list",
+          "type": "boolean",
           "short": "l",
+          "description": "List all discovered projects with .env files"
+        },
+        {
+          "name": "path",
           "type": "string",
-          "description": "Optional link type filter (verification, reset_password, magic_link)"
-        },
-        {
-          "name": "open",
-          "short": "o",
-          "type": "boolean",
-          "default": false,
-          "description": "Open link automatically in default browser"
-        },
-        {
-          "name": "raw",
-          "short": "r",
-          "type": "boolean",
-          "default": false,
-          "description": "Output raw URL only"
-        },
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.inbox.list",
-      "route": [
-        "inbox",
-        "list"
-      ],
-      "pillar": "inbox",
-      "title": "List Inbound Emails and OTPs",
-      "description": "List recent caught emails and extracted OTPs in local storage.",
-      "options": [
-        {
-          "name": "recipient",
-          "short": "r",
-          "type": "string",
-          "description": "Filter by recipient email address"
-        },
-        {
-          "name": "limit",
-          "short": "l",
-          "type": "integer",
-          "default": 20,
-          "description": "Maximum records to display (default: 20)"
-        },
-        {
-          "name": "format",
-          "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ]
-    },
-    {
-      "id": "tuquet.inbox.start",
-      "route": [
-        "inbox",
-        "start"
-      ],
-      "pillar": "inbox",
-      "title": "Start Catch-All Webhook Daemon",
-      "description": "Start the local Axum webhook listener daemon to receive Cloudflare email routing events.",
-      "options": [
-        {
-          "name": "port",
           "short": "p",
-          "type": "integer",
-          "description": "Custom listening port (default from inbox.json: 9123)"
+          "description": "Custom root path to scan"
         },
-        {
-          "name": "host",
-          "type": "string",
-          "description": "Custom listening host (default: 127.0.0.1)"
-        },
-        {
-          "name": "foreground",
-          "short": "f",
-          "type": "boolean",
-          "default": false,
-          "description": "Run in foreground instead of background daemon"
-        }
-      ]
-    },
-    {
-      "id": "tuquet.inbox.stop",
-      "route": [
-        "inbox",
-        "stop"
-      ],
-      "pillar": "inbox",
-      "title": "Stop Inbox Daemon",
-      "description": "Stop running inbox webhook listener daemon process."
-    },
-    {
-      "id": "tuquet.inbox.status",
-      "route": [
-        "inbox",
-        "status"
-      ],
-      "pillar": "inbox",
-      "title": "Inbox Subsystem Status",
-      "description": "Inspect daemon PID, port, database statistics, and cloud synchronization status.",
-      "options": [
         {
           "name": "format",
+          "type": "string",
           "short": "f",
-          "type": "string",
-          "default": "json",
-          "description": "Output format: json, table, or card (default: json)."
-        },
-        {
-          "name": "table",
-          "type": "boolean",
-          "default": false,
-          "description": "Display formatted terminal table view (shortcut for -f table)."
-        },
-        {
-          "name": "card",
-          "short": "c",
-          "type": "boolean",
-          "default": false,
-          "description": "Display rich visual card view (shortcut for -f card)."
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": true,
-          "description": "Output results in raw JSON format (default)."
-        }
-      ],
-      "mcp": {
-        "tool_name": "inbox_status",
-        "exported": true
-      }
-    },
-    {
-      "id": "tuquet.inbox.test",
-      "route": [
-        "inbox",
-        "test"
-      ],
-      "pillar": "inbox",
-      "title": "One-Click Inbox Acceptance Test",
-      "description": "Execute one-click acceptance test verifying local storage, cloud discovery, and OTP interception.",
-      "options": [
-        {
-          "name": "simulate",
-          "short": "s",
-          "type": "boolean",
-          "default": false,
-          "description": "Force simulated local loop test even when online"
-        },
-        {
-          "name": "remote",
-          "short": "r",
-          "type": "boolean",
-          "default": false,
-          "description": "Verify connectivity to remote cloud endpoint"
-        },
-        {
-          "name": "json",
-          "short": "j",
-          "type": "boolean",
-          "default": false,
-          "description": "Output results in JSON format"
-        }
-      ]
-    },
-    {
-      "id": "tuquet.inbox.setup-worker",
-      "route": [
-        "inbox",
-        "setup-worker"
-      ],
-      "pillar": "inbox",
-      "title": "Generate Cloudflare Email Worker",
-      "description": "Export ready-to-deploy Cloudflare Email Routing Worker script for 1-click catch-all.",
-      "options": [
-        {
-          "name": "output",
-          "short": "o",
-          "type": "string",
-          "description": "Write generated script to target file path"
-        },
-        {
-          "name": "secret",
-          "short": "s",
-          "type": "string",
-          "description": "Custom webhook secret token"
-        }
-      ]
-    },
-    {
-      "id": "tuquet.inbox.sync",
-      "route": [
-        "inbox",
-        "sync"
-      ],
-      "pillar": "inbox",
-      "title": "Sync Inbound Emails from Cloud",
-      "description": "Synchronize latest incoming emails and OTPs from Supabase Cloud.",
-      "options": [
-        {
-          "name": "limit",
-          "short": "l",
-          "type": "integer",
-          "default": 50,
-          "description": "Number of recent emails to pull from cloud (default: 50)"
-        }
-      ]
-    },
-    {
-      "id": "tuquet.inbox.config",
-      "route": [
-        "inbox",
-        "config"
-      ],
-      "pillar": "inbox",
-      "title": "Manage Inbox Configuration",
-      "description": "Display, inspect, or edit the canonical inbox configuration file (~/.tuquet/inbox/inbox.json).",
-      "options": [
-        {
-          "name": "edit",
-          "short": "e",
-          "type": "boolean",
-          "default": false,
-          "description": "Open ~/.tuquet/inbox/inbox.json in your default editor"
-        },
-        {
-          "name": "show",
-          "short": "s",
-          "type": "boolean",
-          "default": false,
-          "description": "Display raw configuration file path or content"
+          "description": "Format: table, json, or card"
         }
       ]
     }

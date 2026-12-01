@@ -128,7 +128,7 @@ function resolveCategory(name: string, _topics: string[]): string {
 
 // Curated descriptions and language overrides so umbrella/monorepo metadata stays accurate
 const DESCRIPTION_OVERRIDES: Record<string, string> = {
-  operon: 'Local-first automation runtime and antidetect browser console uniting core (Rust), console (Vue 3 / Tauri v2), and Supabase control plane',
+  operon: 'Local-first antidetect browser engine, CDP runtime, and workstation console uniting core (Rust), console (Vue 3 / Tauri v2), and Supabase control plane',
   core: 'Device-local Rust engine (opn CLI, daemon :8765, SQLite runtime, antidetect Chromium driver manager, and MCP stdio server)',
   console: 'Micro-app workstation shell and Tauri v2 desktop app built with Vue 3, Shadcn UI, TanStack Query, and @operon/kernel',
   runner: 'Lightweight distributed task execution engine written in Rust',
