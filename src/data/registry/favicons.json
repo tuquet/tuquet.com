@@ -127,12 +127,12 @@
   },
   "openjdk.org": {
     "domain": "openjdk.org",
-    "path": "/favicons/openjdk.org.ico",
-    "source": "html-icon",
+    "path": "/favicons/java.svg",
+    "source": "custom-svg",
     "sourceUrl": "https://openjdk.org/images/nanoduke.ico",
-    "contentType": "image/x-icon",
-    "bytes": 1406,
-    "updatedAt": "2026-11-27T10:43:42.837Z"
+    "contentType": "image/svg+xml",
+    "bytes": 1650,
+    "updatedAt": "2026-12-01T03:30:00.000Z"
   },
   "openrouter.ai": {
     "domain": "openrouter.ai",
