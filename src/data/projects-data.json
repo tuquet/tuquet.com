@@ -1,6 +1,6 @@
 {
   "total": 7,
-  "updatedAt": "2026-12-01T03:41:08.827Z",
+  "updatedAt": "2026-12-02T10:34:05.196Z",
   "categories": {
     "Operon Ecosystem": [
       {
@@ -31,7 +31,7 @@
         "icon": "i-simple-icons-tauri",
         "stars": 1,
         "forks": 0,
-        "language": "TypeScript",
+        "language": "Vue",
         "topics": [
           "tauri",
           "vue3",
@@ -84,8 +84,8 @@
           "antigravity",
           "claude",
           "cursor",
-          "skills",
-          "mcp"
+          "mcp",
+          "skills"
         ],
         "category": "Tools & Web Apps",
         "isArchived": false,
