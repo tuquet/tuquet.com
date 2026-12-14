@@ -49,6 +49,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://tuquet.com/posts/batch-launching-browsers-without-overlaps-or-leaks</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tuquet.com/posts/bounded-channels-telemetry</loc>
     <lastmod>2026-08-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -57,6 +63,12 @@
   <url>
     <loc>https://tuquet.com/posts/building-antidetect-browser-native-chromium</loc>
     <lastmod>2026-10-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tuquet.com/posts/keeping-ai-agents-honest-spec-dags-glossary-mcp</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -93,6 +105,12 @@
   <url>
     <loc>https://tuquet.com/posts/why-developers-should-have-a-blog</loc>
     <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tuquet.com/posts/why-we-dropped-cloud-sync-for-local-first</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -6,6 +6,27 @@
     <description>Tu Quet's Blog &amp; Engineering Portfolio</description>
     <language>en</language>
     <item>
+      <title>Keeping AI Coding Agents Honest: Spec DAGs, Anti-Slop Glossary Gates, and Single-Daemon MCP</title>
+      <link>https://tuquet.com/posts/keeping-ai-agents-honest-spec-dags-glossary-mcp</link>
+      <guid>https://tuquet.com/posts/keeping-ai-agents-honest-spec-dags-glossary-mcp</guid>
+      <pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate>
+      <description>Why we built a single-ownership spec tree, an automated glossary CI gate, and single-daemon MCP routing to stop AI coding agents from drifting schemas, bloating docs, and spawning rogue browsers.</description>
+    </item>
+    <item>
+      <title>Batch-Launching 8 Chromium Profiles Without OOM Crashes, Window Overlaps, or IP Leaks</title>
+      <link>https://tuquet.com/posts/batch-launching-browsers-without-overlaps-or-leaks</link>
+      <guid>https://tuquet.com/posts/batch-launching-browsers-without-overlaps-or-leaks</guid>
+      <pubDate>Sat, 12 Dec 2026 10:00:00 GMT</pubDate>
+      <description>How Operon enforces staggered RAM/CPU admission caps, single-flight driver downloads, fail-closed proxy forwarding, and DPI-safe window tiling across concurrent Chromium profiles.</description>
+    </item>
+    <item>
+      <title>Killing Cloud Creep: Why We Dropped Remote Sync &amp; OAuth for 100% Local-First</title>
+      <link>https://tuquet.com/posts/why-we-dropped-cloud-sync-for-local-first</link>
+      <guid>https://tuquet.com/posts/why-we-dropped-cloud-sync-for-local-first</guid>
+      <pubDate>Thu, 10 Dec 2026 10:00:00 GMT</pubDate>
+      <description>Why removing remote auth, paid-tier flags, and cloud sync eliminated schema shims, blocking UI screens, and credential exposure in Operon.</description>
+    </item>
+    <item>
       <title>Building an Antidetect Browser from C++ Patched Chromium</title>
       <link>https://tuquet.com/posts/building-antidetect-browser-native-chromium</link>
       <guid>https://tuquet.com/posts/building-antidetect-browser-native-chromium</guid>
