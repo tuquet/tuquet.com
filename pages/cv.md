@@ -64,7 +64,7 @@ class: 'cv-page'
   - Designed modular React dashboards (Design System, ECharts, TanStack Query) and Java Spring Boot services with live WebSocket telemetry on Azure AKS.
   - Cut Data Warehouse query latency under 150ms using QueryDSL, JOOQ, materialized views, and Redis Pub/Sub. Kept large live data tables at 60fps.
   - Set up API contracts, automated CI checks, and AI-assisted coding workflows for the team.
-- **Architecture Notes:** [100k+ EV Telemetry Architecture](/posts/telemetry-architecture-100k-evs) · [Sustaining 60 FPS Dashboards](/posts/optimizing-60fps-ev-dashboard)
+- <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/telemetry-architecture-100k-evs">100k+ EV Telemetry Architecture</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Sustaining 60 FPS Dashboards</a></span>
 
 ### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Phase 1 Delivery <span id="lotte"></span>
 
@@ -72,7 +72,7 @@ class: 'cv-page'
 - **Key Impact:**
   - Built React Native to React WebView bridges and Java Spring Boot backend integrations for the Seoul and Busan parks.
   - Built a device-ID check with MS SQL and Redis so staff enter gates in under one second without tickets. Synced ride wait times every five minutes with 3D Unity park maps.
-- **Architecture Notes:** [Theme Park Ticketing and Mobile WebView Bridge](/posts/theme-park-ticketing-flash-sale-architecture)
+- <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Theme Park Ticketing and Mobile WebView Bridge</a></span>
 
 ### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Enterprise Social Listening and Business Intelligence <span id="socialbeat"></span>
 
@@ -104,7 +104,6 @@ class: 'cv-page'
   - **Core Engine:** Built early versions in Node.js (NestJS) to handle browser control and Chrome DevTools Protocol (CDP) tasks. Moved the local core to Rust (Axum, Tokio, SQLite) in newer versions for faster startup and lower memory use.
   - **Desktop and Cloud:** Paired the local service with a Vue 3 and Tauri desktop app and a Supabase PostgreSQL backend for workspaces and secrets.
   - **Browser Isolation and AI Tools:** Added isolated Chromium profiles, a Model Context Protocol (MCP) server, and reusable agent skills.
-- **Deep Dive:** [Building an Antidetect Browser from C++ Patched Chromium](/posts/building-antidetect-browser-native-chromium)
 - **Ecosystem:** <CvEcosystemList />
 - **Stack:** Rust, Tokio, Axum, Node.js (NestJS), SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
 
@@ -144,7 +143,7 @@ class: 'cv-page'
   - Thiết kế kiến trúc fullstack kết nối giao diện React dạng module (Design System dùng chung, ECharts, TanStack Query) với các dịch vụ Java Spring Boot và luồng WebSocket telemetry trên Azure AKS.
   - Giảm thời gian truy vấn Data Warehouse xuống dưới 150ms bằng QueryDSL, JOOQ, materialized view và Redis Pub/Sub. Giữ các bảng dữ liệu lớn chạy ổn định ở 60fps.
   - Chuẩn hóa hợp đồng API, các bước kiểm tra CI tự động và quy trình code có AI hỗ trợ cho cả nhóm.
-- **Bài viết kiến trúc:** [Kiến trúc Telemetry 100k+ xe điện](/posts/telemetry-architecture-100k-evs) · [Tối ưu Dashboard 60 FPS](/posts/optimizing-60fps-ev-dashboard)
+- <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/telemetry-architecture-100k-evs">Kiến trúc Telemetry 100k+ xe điện</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Tối ưu Dashboard 60 FPS</a></span>
 
 ### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Hoàn tất GĐ 1
 
@@ -152,7 +151,7 @@ class: 'cv-page'
 - **Đóng góp chính:**
   - Phát triển cầu nối React Native sang React WebView và các dịch vụ Java Spring Boot tích hợp hệ thống công viên và đối tác tại Seoul và Busan.
   - Xây dựng bước kiểm tra device-ID với MS SQL và Redis để nhân viên vào cổng không cần vé trong chưa tới 1 giây. Đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ 3D Unity.
-- **Bài viết kiến trúc:** [Kiến trúc Flash-Sale Vé Công Viên và WebView](/posts/theme-park-ticketing-flash-sale-architecture)
+- <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Kiến trúc Flash-Sale Vé Công Viên và WebView</a></span>
 
 ### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Nền tảng Social Listening và Business Intelligence
 
@@ -184,7 +183,6 @@ class: 'cv-page'
   - **Core Engine:** Phát triển các phiên bản đầu bằng Node.js (NestJS) để quản lý trình duyệt và điều khiển qua Chrome DevTools Protocol (CDP). Về sau chuyển lõi xử lý sang Rust (Axum, Tokio, SQLite) giúp khởi chạy nhanh hơn và tốn ít bộ nhớ hơn.
   - **Desktop và Cloud:** Kết hợp dịch vụ chạy cục bộ với ứng dụng desktop Vue 3, Tauri và backend Supabase PostgreSQL để đồng bộ không gian làm việc và thông tin bảo mật.
   - **Cô lập trình duyệt và AI:** Hỗ trợ tách riêng từng hồ sơ Chromium an toàn, tích hợp máy chủ Model Context Protocol (MCP) và các Agent Skills cho AI.
-- **Phân tích chuyên sâu:** [Xây dựng Antidetect Browser từ Chromium C++](/posts/building-antidetect-browser-native-chromium)
 - **Hệ sinh thái:** <CvEcosystemList />
 - **Công nghệ:** Rust, Tokio, Axum, Node.js (NestJS), SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
 
@@ -389,6 +387,10 @@ class: 'cv-page'
   }
 
   .cv-page .prose ul > li::before {
+    display: none !important;
+  }
+
+  .cv-page .prose li:has(> .print\:hidden) {
     display: none !important;
   }
 
