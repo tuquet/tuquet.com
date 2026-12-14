@@ -6,9 +6,9 @@ displayVi: Hồ sơ năng lực (CV)
 description: Software Engineer & Architect with 10+ years of experience building enterprise software, web/mobile/desktop platforms, Java microservices, Data Warehouse systems, and AI agent workflows.
 image: https://avatars.githubusercontent.com/u/20990824?v=4
 lang: en
-date: 2026-11-27
-updated: 'November 2026'
-updatedVi: 'Tháng 11, 2026'
+date: 2026-12-14
+updated: 'December 2026'
+updatedVi: 'Tháng 12, 2026'
 art: plum
 class: 'cv-page'
 ---
@@ -38,18 +38,18 @@ class: 'cv-page'
 
 ## SUMMARY
 
-- **Software Engineer & Architect** with **10+ years** of end-to-end ownership across enterprise web, mobile, desktop, Java microservices, and OLAP Data Warehouses (**Tech Lead, PM, CPO**).
-- **Scale & Reliability:** Hands-on across **TypeScript (React, Vue, Tauri)**, **Java (Spring Boot)**, and **Rust (Tokio)** — cutting Data Warehouse query latency (`< 150ms`), sustaining **`60fps`** real-time telemetry grids, and maintaining **`99.9%`** production uptime.
-- **Systems R&D & Leadership:** Technical Leader guiding hybrid engineering squads for Korean and global enterprises; creator of [Operon](https://github.com/operon-system/operon), a two-plane local-first Rust runtime and browser console.
+- Software Engineer & Architect with over 10 years of experience building enterprise web, mobile, and desktop apps, Java microservices, and OLAP Data Warehouses. I served as Tech Lead, PM, and CPO.
+- I work with TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS), and Rust (Tokio). I cut Data Warehouse query times under 150ms, kept live telemetry grids at 60fps, and maintained 99.9% production uptime.
+- I lead mixed remote and onsite engineering teams for Korean and global companies. I also created [Operon](https://github.com/operon-system/operon), a local-first browser runtime in Rust and desktop app.
 
 ## CORE COMPETENCIES & TECHNICAL SKILLS
 
 | Domain | Stack & Architecture Focus |
 | :--- | :--- |
-| **Architecture & Systems** | Microservices, Micro-frontends, Design Systems, Two-Plane Local-First Runtimes, AI Agent Workflows (MCP, Skills) |
-| **Frontend & Client** | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
-| **Backend & Streaming** | Java (Spring Boot), Rust (Tokio, Axum), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
-| **Data, Cloud & QA** | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS / AWS), OpenTelemetry, Playwright, JUnit |
+| Architecture & Systems | Microservices, Micro-frontends, Design Systems, Local-First Desktop Architecture, AI Agent Tools (MCP, Skills) |
+| Frontend & Client | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
+| Backend & Streaming | Java (Spring Boot), Rust (Tokio, Axum), Node.js (NestJS), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
+| Data, Cloud & QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS, AWS), OpenTelemetry, Playwright, JUnit |
 
 ## WORK EXPERIENCE
 
@@ -59,53 +59,54 @@ class: 'cv-page'
 
 ### 1. [09/2024 – Present] VinFast Digital Twin Portal ([vinfastauto.com](https://vinfastauto.com)) <span id="vinfast"></span>
 
-- **Role:** Technical Leader · 6-member cross-functional squad (Hybrid Remote & Onsite · Active)
+- **Role:** Technical Leader, 6-member team (Hybrid Remote and Onsite, Active)
 - **Key Impact:**
-  - Owned fullstack architecture uniting modular **React** dashboards (shared Design System, ECharts, TanStack Query) with **Java / Spring Boot** microservices and real-time WebSocket telemetry streams on Azure AKS.
-  - Cut Data Warehouse query latency below **`< 150ms`** (QueryDSL/JOOQ, materialized views, Redis Pub/Sub) while keeping high-density live grids responsive at **`60fps`**.
-  - Standardized spec contracts, automated CI quality gates, and AI-assisted delivery workflows across the team.
+  - Designed modular React dashboards (Design System, ECharts, TanStack Query) and Java Spring Boot services with live WebSocket telemetry on Azure AKS.
+  - Cut Data Warehouse query latency under 150ms using QueryDSL, JOOQ, materialized views, and Redis Pub/Sub. Kept large live data tables at 60fps.
+  - Set up API contracts, automated CI checks, and AI-assisted coding workflows for the team.
 - **Architecture Notes:** [100k+ EV Telemetry Architecture](/posts/telemetry-architecture-100k-evs) · [Sustaining 60 FPS Dashboards](/posts/optimizing-60fps-ev-dashboard)
 
 ### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Phase 1 Delivery <span id="lotte"></span>
 
-- **Role:** Technical Leader · Concurrent Engagement (6 members · Korea · Hybrid Remote & Onsite)
+- **Role:** Technical Leader, 6 members (Korea, Hybrid Remote and Onsite)
 - **Key Impact:**
-  - Led mobile **React Native <-> React WebView** bridges and **Java / Spring Boot** park & partner backend integrations for Seoul & Busan parks.
-  - Engineered a fail-closed device-ID verification flow (MS SQL, Redis) for sub-second ticketless staff entry and synced 5-minute ride wait-time feeds with 3D Unity park maps.
+  - Built React Native to React WebView bridges and Java Spring Boot backend integrations for the Seoul and Busan parks.
+  - Built a device-ID check with MS SQL and Redis so staff enter gates in under one second without tickets. Synced ride wait times every five minutes with 3D Unity park maps.
 - **Architecture Notes:** [Theme Park Ticketing & Mobile WebView Bridge](/posts/theme-park-ticketing-flash-sale-architecture)
 
 ### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Enterprise Social Listening & BI <span id="socialbeat"></span>
 
-- **Role:** PM, Chief Product Officer (CPO) & Principal Architect · 5+ engineers
+- **Role:** PM, Chief Product Officer (CPO) & Principal Architect, 5+ engineers
 - **Key Impact:**
-  - Owned product strategy and OLAP architecture (**Kafka -> ClickHouse / Apache Solr -> React & ECharts**) powering real-time dashboards across **`100,000+`** data points.
-  - Sustained **`99.9%`** SLA uptime through Kubernetes CI/CD and automated Playwright suites for major banking & aviation enterprises.
+  - Led product planning and built the OLAP pipeline (Kafka, ClickHouse, Apache Solr). It feeds React and ECharts dashboards across more than 100,000 data points.
+  - Maintained 99.9% uptime through Kubernetes CI/CD and automated Playwright tests for major banks and airlines.
 - **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />
 
 ### 4. [12/2018 – 04/2020] ShopBase ([shopbase.com](https://www.shopbase.com)) – Cross-Border E-Commerce <span id="shopbase"></span>
 
-- **Role:** Senior Fullstack Engineer · 10 members
+- **Role:** Senior Fullstack Engineer, 10 members
 - **Key Impact:**
-  - Engineered high-speed Vue/React storefronts (`LCP < 1.8s`) and Spring Boot upsell APIs (`< 60ms`), lifting merchant conversion by **`15–20%`**.
-  - Built distributed inventory locks, RabbitMQ webhook workers, and Stripe/PayPal checkout flows resilient under flash-sale spikes.
+  - Built fast Vue and React storefronts (LCP under 1.8s) and Spring Boot upsell APIs (under 60ms). Store conversion rose by 15 to 20%.
+  - Added distributed inventory locks, RabbitMQ webhook workers, and Stripe and PayPal checkout flows that hold up during flash sales.
 
 ### 5. [2014 – 2018] Earlier Engineering Foundation (Fintech, Telemedicine & Enterprise Web) <span id="foundation"></span>
 
-- **Confidential Fintech Platform (`Project Waku`, TDT Asia · 2018):** Angular/RxJS trading UI and Java/Spring Boot/Batch ledger services with exact currency math, RBAC security, and JUnit coverage.
-- **Dr.HereOnline Telemedicine ([dochereonline.com](https://dochereonline.com), Lush Era · 2016–2018):** Shared Java/Spring REST APIs across Web, iOS, and Android clients plus WebRTC video consultation rooms.
-- **Enterprise & SEO Portals (50+ Clients, Bao Phat · 2014–2016):** Technical SEO and PHP/WordPress platforms including <CvClientList company-id="baophat" />.
+- **Confidential Fintech Platform (`Project Waku`, TDT Asia, 2018):** Built an Angular and RxJS trading UI and Java Spring Boot ledger services with exact currency math, role-based access control, and JUnit tests.
+- **Dr.HereOnline Telemedicine ([dochereonline.com](https://dochereonline.com), Lush Era, 2016–2018):** Built shared Java Spring REST APIs for Web, iOS, and Android apps, plus WebRTC video rooms for online consultations.
+- **Enterprise & SEO Portals (50+ Clients, Bao Phat, 2014–2016):** Built technical SEO and PHP/WordPress sites for over 50 clients, including <CvClientList company-id="baophat" />.
 
 ## OPEN-SOURCE ARCHITECTURE
 
 ### [2024 – Present] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Runtime & Console <span id="operon"></span>
 
-- **Role:** Creator & Principal Architect · Open-Source R&D
+- **Role:** Creator & Principal Architect, Open-Source R&D
 - **Key Impact:**
-  - Designed a decoupled two-plane architecture separating a device-local Rust engine (**`opn` `:8765`**, Axum, Tokio, SQLite) from a Supabase PostgreSQL control plane (multi-workspace RLS, Vault secrets, `SKIP LOCKED` job leases).
-  - Enforced single-instance daemon arbitration, asymmetric UI/worker process isolation, deterministic Chromium profile sandboxing, and a **Vue 3 / Tauri v2** micro-app `host shell` (`@operon/kernel`) with built-in **MCP server** & reusable **Agent Skills**.
+  - **Local and Cloud Architecture:** Built a local Rust service (Axum, Tokio, SQLite) on the user device. Connected it to Supabase PostgreSQL for team workspaces and secrets.
+  - **Migration from Node.js (NestJS) to Rust:** Rebuilt my earlier Node.js and NestJS browser control tasks (Chrome DevTools Protocol management) in Rust so profiles start faster and use less memory.
+  - **Browser Isolation and Desktop Console:** Added Chromium profile isolation and a Vue 3 and Tauri desktop app. Included a Model Context Protocol (MCP) server and agent skills.
 - **Deep Dive:** [Building an Antidetect Browser from C++ Patched Chromium](/posts/building-antidetect-browser-native-chromium)
 - **Ecosystem:** <CvEcosystemList />
-- **Stack:** Rust, Tokio, Axum, SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
+- **Stack:** Rust, Tokio, Axum, Node.js (NestJS), SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
 
 ## EDUCATION & AWARDS
 
@@ -117,18 +118,18 @@ class: 'cv-page'
 
 ## TÓM TẮT
 
-- **Software Engineer & Architect** với **hơn 10 năm** trực tiếp thiết kế và làm chủ các nền tảng Web, Mobile, Desktop, Java Microservices và Data Warehouse (**Tech Lead, PM, CPO**).
-- **Hiệu năng & Độ tin cậy:** Thực chiến chuyên sâu **TypeScript (React, Vue, Tauri)**, **Java (Spring Boot)** và **Rust (Tokio)** — tối ưu truy vấn Data Warehouse dưới **`< 150ms`**, giữ giao diện telemetry mượt **`60fps`** và vận hành ổn định **`99.9%`** uptime.
-- **Nghiên cứu Hệ thống & Lãnh đạo:** Technical Leader dẫn dắt đội ngũ đa chức năng cho các đối tác Hàn Quốc và quốc tế; tác giả của [Operon](https://github.com/operon-system/operon), nền tảng runtime Rust local-first hai tầng và desktop console kiến trúc micro-app.
+- Software Engineer & Architect với hơn 10 năm kinh nghiệm xây dựng hệ thống Web, Mobile, Desktop, Java Microservices và Data Warehouse (từng đảm nhiệm Tech Lead, PM, CPO).
+- Làm việc trực tiếp với TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS) và Rust (Tokio). Tôi tối ưu truy vấn Data Warehouse xuống dưới 150ms, giữ bảng telemetry chạy mượt ở 60fps và duy trì uptime 99.9%.
+- Dẫn dắt các nhóm kỹ sư làm việc từ xa và tại văn phòng cho doanh nghiệp Hàn Quốc và quốc tế. Tác giả của [Operon](https://github.com/operon-system/operon), phần mềm quản lý trình duyệt local-first viết bằng Rust và Tauri.
 
 ## NĂNG LỰC CỐT LÕI & CÔNG NGHỆ
 
 | Lĩnh vực | Trọng tâm Kiến trúc & Công nghệ |
 | :--- | :--- |
-| **Kiến trúc & Hệ thống** | Microservices, Micro-frontends, Design Systems, Two-Plane Local-First Runtimes, AI Agent Workflows (MCP, Skills) |
-| **Frontend & Client** | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
-| **Backend & Streaming** | Java (Spring Boot), Rust (Tokio, Axum), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
-| **Dữ liệu, Cloud & QA** | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS / AWS), OpenTelemetry, Playwright, JUnit |
+| Kiến trúc & Hệ thống | Microservices, Micro-frontends, Design Systems, Ứng dụng Desktop Local-First, Quy trình AI Agent (MCP, Skills) |
+| Frontend & Client | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
+| Backend & Streaming | Java (Spring Boot), Rust (Tokio, Axum), Node.js (NestJS), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
+| Dữ liệu, Cloud & QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS, AWS), OpenTelemetry, Playwright, JUnit |
 
 ## KINH NGHIỆM LÀM VIỆC
 
@@ -138,53 +139,54 @@ class: 'cv-page'
 
 ### 1. [09/2024 – Hiện tại] VinFast Digital Twin Portal ([vinfastauto.com](https://vinfastauto.com))
 
-- **Vai trò:** Technical Leader · Squad 6 thành viên (Hybrid Remote & Onsite · Đang triển khai)
+- **Vai trò:** Technical Leader, nhóm 6 người (Hybrid Remote và Onsite, Đang triển khai)
 - **Đóng góp chính:**
-  - Làm chủ kiến trúc fullstack kết nối giao diện **React** dạng module (Design System dùng chung, ECharts, TanStack Query) với các microservice **Java / Spring Boot** và luồng WebSocket telemetry trên Azure AKS.
-  - Giảm độ trễ truy vấn Data Warehouse xuống **`< 150ms`** (QueryDSL/JOOQ, materialized view, Redis Pub/Sub) và giữ các bảng dữ liệu telemetry mật độ cao ổn định ở **`60fps`**.
-  - Chuẩn hóa đặc tả kỹ thuật, automated CI gates và quy trình phát triển có AI hỗ trợ cho toàn đội ngũ.
+  - Thiết kế kiến trúc fullstack kết nối giao diện React dạng module (Design System dùng chung, ECharts, TanStack Query) với các dịch vụ Java Spring Boot và luồng WebSocket telemetry trên Azure AKS.
+  - Giảm thời gian truy vấn Data Warehouse xuống dưới 150ms bằng QueryDSL, JOOQ, materialized view và Redis Pub/Sub. Giữ các bảng dữ liệu lớn chạy ổn định ở 60fps.
+  - Chuẩn hóa hợp đồng API, các bước kiểm tra CI tự động và quy trình code có AI hỗ trợ cho cả nhóm.
 - **Bài viết kiến trúc:** [Kiến trúc Telemetry 100k+ xe điện](/posts/telemetry-architecture-100k-evs) · [Tối ưu Dashboard 60 FPS](/posts/optimizing-60fps-ev-dashboard)
 
 ### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Hoàn tất GĐ 1
 
-- **Vai trò:** Technical Leader · Triển khai song song (6 thành viên · Hàn Quốc · Hybrid Remote & Onsite)
+- **Vai trò:** Technical Leader, 6 thành viên (Hàn Quốc, Hybrid Remote và Onsite)
 - **Đóng góp chính:**
-  - Dẫn dắt phát triển cầu nối **React Native <-> React WebView** và các microservice **Java / Spring Boot** tích hợp hệ thống công viên và đối tác tại Seoul & Busan.
-  - Xây dựng luồng xác thực device-ID fail-closed (MS SQL, Redis) cho nhân viên vào cổng không cần vé dưới 1 giây và đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ 3D Unity.
+  - Phát triển cầu nối React Native sang React WebView và các dịch vụ Java Spring Boot tích hợp hệ thống công viên và đối tác tại Seoul và Busan.
+  - Xây dựng bước kiểm tra device-ID với MS SQL và Redis để nhân viên vào cổng không cần vé trong chưa tới 1 giây. Đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ 3D Unity.
 - **Bài viết kiến trúc:** [Kiến trúc Flash-Sale Vé Công Viên & WebView](/posts/theme-park-ticketing-flash-sale-architecture)
 
 ### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Nền tảng Social Listening & BI
 
-- **Vai trò:** PM, Giám đốc Sản phẩm (CPO) & Kiến trúc sư trưởng · Đội ngũ 5+ kỹ sư
+- **Vai trò:** PM, Giám đốc Sản phẩm (CPO) & Kiến trúc sư trưởng, nhóm 5+ kỹ sư
 - **Đóng góp chính:**
-  - Làm chủ chiến lược sản phẩm và kiến trúc OLAP (**Kafka -> ClickHouse / Apache Solr -> React & ECharts**) phục vụ dashboard BI trực quan **`100,000+`** điểm dữ liệu.
-  - Duy trì **`99.9%`** SLA uptime thông qua Kubernetes CI/CD và kiểm thử tự động Playwright cho các ngân hàng và hãng hàng không lớn.
+  - Phụ trách định hướng sản phẩm và xây dựng luồng dữ liệu OLAP (Kafka, ClickHouse, Apache Solr) phục vụ dashboard React và ECharts với hơn 100,000 điểm dữ liệu.
+  - Duy trì uptime 99.9% nhờ Kubernetes CI/CD và bộ kiểm thử Playwright tự động cho nhiều ngân hàng và hãng hàng không lớn.
 - **Khách hàng tiêu biểu:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />
 
 ### 4. [12/2018 – 04/2020] ShopBase ([shopbase.com](https://www.shopbase.com)) – Thương mại điện tử xuyên biên giới
 
-- **Vai trò:** Senior Fullstack Engineer · 10 thành viên
+- **Vai trò:** Senior Fullstack Engineer, 10 thành viên
 - **Đóng góp chính:**
-  - Phát triển storefront Vue/React tốc độ cao (`LCP < 1.8s`) và API upsell thời gian thực bằng Spring Boot (`< 60ms`), giúp tăng tỷ lệ chuyển đổi cho nhà bán thêm **`15–20%`**.
-  - Xây dựng cơ chế khóa tồn kho phân tán, RabbitMQ webhook worker và luồng thanh toán Stripe/PayPal chịu tải flash-sale.
+  - Xây dựng storefront Vue và React tải nhanh (LCP dưới 1.8s) cùng API upsell bằng Spring Boot (dưới 60ms), giúp tỷ lệ chuyển đổi của nhà bán tăng thêm 15 đến 20%.
+  - Phát triển cơ chế khóa tồn kho phân tán, worker xử lý webhook bằng RabbitMQ và luồng thanh toán Stripe, PayPal chịu tải tốt trong các đợt flash-sale.
 
 ### 5. [2014 – 2018] Nền tảng Kỹ thuật Giai đoạn Đầu (Fintech, Y tế & Web Doanh nghiệp)
 
-- **Nền tảng Giao dịch Fintech (`Project Waku`, TDT Asia · 2018):** Giao diện Angular/RxJS và dịch vụ sổ cái Java/Spring Boot/Batch tính toán tiền tệ chính xác, phân quyền RBAC và kiểm thử JUnit.
-- **Dr.HereOnline Y tế từ xa ([dochereonline.com](https://dochereonline.com), Lush Era · 2016–2018):** Hệ thống REST API Java/Spring dùng chung cho Web, iOS, Android và phòng khám video trực tuyến WebRTC.
-- **Cổng thông tin Doanh nghiệp & SEO (50+ Khách hàng, Bao Phat · 2014–2016):** Technical SEO và nền tảng PHP/WordPress cho hơn 50 doanh nghiệp, tiêu biểu <CvClientList company-id="baophat" />.
+- **Nền tảng Giao dịch Fintech (`Project Waku`, TDT Asia, 2018):** Xây dựng giao diện giao dịch bằng Angular, RxJS và dịch vụ sổ cái Java Spring Boot, xử lý tính toán tiền tệ chính xác, phân quyền theo vai trò và kiểm thử JUnit.
+- **Dr.HereOnline Y tế từ xa ([dochereonline.com](https://dochereonline.com), Lush Era, 2016–2018):** Xây dựng hệ thống REST API Java Spring dùng chung cho Web, iOS, Android và phòng khám video trực tuyến WebRTC.
+- **Cổng thông tin Doanh nghiệp & SEO (50+ Khách hàng, Bao Phat, 2014–2016):** Triển khai Technical SEO và website PHP/WordPress cho hơn 50 doanh nghiệp, tiêu biểu <CvClientList company-id="baophat" />.
 
 ## KIẾN TRÚC MÃ NGUỒN MỞ
 
 ### [2024 – Hiện tại] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Local-First & Console
 
-- **Vai trò:** Tác giả & Kiến trúc sư trưởng · R&D Mã nguồn mở
+- **Vai trò:** Tác giả & Kiến trúc sư trưởng, R&D Mã nguồn mở
 - **Đóng góp chính:**
-  - Thiết kế kiến trúc 2 tầng tách rời giữa engine Rust chạy trên thiết bị (**`opn` `:8765`**, Axum, Tokio, SQLite) và tầng điều phối Supabase PostgreSQL (`workspace` RLS, Vault secrets, `SKIP LOCKED` job leases).
-  - Triển khai single-instance daemon arbitration, cô lập vòng đời tiến trình UI/worker, sandboxing hồ sơ trình duyệt Chromium và `host shell` micro-app **Vue 3 / Tauri v2** (`@operon/kernel`) tích hợp sẵn **MCP server** & **Agent Skills**.
+  - **Kiến trúc Local và Cloud:** Xây dựng dịch vụ Rust chạy trực tiếp trên máy người dùng (Axum, Tokio, SQLite) kết nối với Supabase PostgreSQL để đồng bộ không gian làm việc nhóm và thông tin bảo mật.
+  - **Chuyển đổi từ Node.js (NestJS) sang Rust:** Viết lại các tác vụ điều khiển trình duyệt và giao thức Chrome DevTools Protocol (CDP) trước đây làm trên Node.js (NestJS) sang Rust để khởi chạy nhiều hồ sơ nhanh hơn và tốn ít bộ nhớ hơn.
+  - **Cô lập trình duyệt & Ứng dụng Desktop:** Tách riêng từng hồ sơ Chromium an toàn, xây dựng ứng dụng desktop bằng Vue 3 và Tauri, tích hợp máy chủ Model Context Protocol (MCP) và các Agent Skills cho AI.
 - **Phân tích chuyên sâu:** [Xây dựng Antidetect Browser từ Chromium C++](/posts/building-antidetect-browser-native-chromium)
 - **Hệ sinh thái:** <CvEcosystemList />
-- **Công nghệ:** Rust, Tokio, Axum, SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
+- **Công nghệ:** Rust, Tokio, Axum, Node.js (NestJS), SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
 
 ## HỌC VẤN & GIẢI THƯỞNG
 

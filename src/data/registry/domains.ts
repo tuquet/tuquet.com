@@ -197,6 +197,19 @@ export const DOMAIN_REGISTRY: DomainEntry[] = [
     groups: ['magic-link', 'footer-stack'],
   },
   {
+    id: 'nodejs',
+    name: 'Node.js',
+    url: 'https://nodejs.org/',
+    aliases: ['Nodejs'],
+    groups: ['magic-link', 'footer-stack'],
+  },
+  {
+    id: 'nestjs',
+    name: 'NestJS',
+    url: 'https://nestjs.com/',
+    groups: ['magic-link', 'footer-stack'],
+  },
+  {
     id: 'tauri',
     name: 'Tauri',
     url: 'https://tauri.app/',

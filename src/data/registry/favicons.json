@@ -98,6 +98,15 @@
     "bytes": 10516,
     "updatedAt": "2026-11-27T10:43:47.766Z"
   },
+  "nestjs.com": {
+    "domain": "nestjs.com",
+    "path": "/favicons/nestjs.com.svg",
+    "source": "html-icon",
+    "sourceUrl": "https://nestjs.com/favicon.svg",
+    "contentType": "image/svg+xml",
+    "bytes": 11634,
+    "updatedAt": "2026-12-14T09:50:18.218Z"
+  },
   "nextjs.org": {
     "domain": "nextjs.org",
     "path": "/favicons/nextjs.org.ico",
@@ -106,6 +115,15 @@
     "contentType": "image/vnd.microsoft.icon",
     "bytes": 15086,
     "updatedAt": "2026-11-27T10:43:40.559Z"
+  },
+  "nodejs.org": {
+    "domain": "nodejs.org",
+    "path": "/favicons/nodejs.org.png",
+    "source": "html-icon",
+    "sourceUrl": "https://nodejs.org/static/images/favicons/favicon.png",
+    "contentType": "image/png",
+    "bytes": 1130,
+    "updatedAt": "2026-12-14T09:50:16.692Z"
   },
   "nuxt.com": {
     "domain": "nuxt.com",
