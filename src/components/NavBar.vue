@@ -1,8 +1,56 @@
 <script setup lang="ts">
-import { ArrowUp } from '@lucide/vue'
+import { ArrowUp, BookOpen, Boxes, ChevronDown, Code2, ExternalLink, HardDrive, Network, Rocket, Terminal } from '@lucide/vue'
 import { Button } from '~/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '~/components/ui/dropdown-menu'
+import { getRegistryEntry } from '~/data/registry'
 import { cn } from '~/lib/utils'
 import { siteLang, toggleSiteLang } from '~/logics'
+
+const yakMapUrl = getRegistryEntry('yak-map')?.url || 'https://yakmap.tuquet.com/'
+const operonConsoleUrl = getRegistryEntry('operon')?.url || 'https://operon.tuquet.com/'
+const storageUrl = getRegistryEntry('storage-hub')?.url || 'https://storage.tuquet.com/'
+const releasesUrl = getRegistryEntry('releases')?.url || 'https://release.tuquet.com/'
+
+const operonLinks = computed(() => [
+  {
+    title: siteLang.value === 'vi' ? 'Đồ thị hệ sinh thái' : 'Ecosystem Graph',
+    subtitle: 'yakmap.tuquet.com',
+    href: yakMapUrl,
+    icon: Network,
+    featured: true,
+  },
+  {
+    title: 'Web Console',
+    subtitle: 'operon.tuquet.com',
+    href: operonConsoleUrl,
+    icon: Terminal,
+  },
+  {
+    title: 'Storage Hub',
+    subtitle: 'storage.tuquet.com',
+    href: storageUrl,
+    icon: HardDrive,
+  },
+  {
+    title: siteLang.value === 'vi' ? 'Bản phát hành' : 'Releases',
+    subtitle: 'release.tuquet.com',
+    href: releasesUrl,
+    icon: Rocket,
+  },
+  {
+    title: siteLang.value === 'vi' ? 'Tài liệu' : 'Docs',
+    subtitle: 'docs.tuquet.com',
+    href: 'https://docs.tuquet.com/',
+    icon: BookOpen,
+  },
+])
 
 function toTop() {
   window.scrollTo({
@@ -48,6 +96,64 @@ const { y: scroll } = useWindowScroll()
           <span class="lt-md:hidden">{{ siteLang === 'vi' ? 'Dự án' : 'Projects' }}</span>
           <div i-ri-lightbulb-line class="md:hidden" />
         </RouterLink>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            type="button"
+            class="nav-dropdown-trigger inline-flex items-center gap-1 cursor-pointer bg-transparent border-0 p-0 text-inherit opacity-60 hover:opacity-100 data-[state=open]:opacity-100 transition-opacity outline-none"
+            :title="siteLang === 'vi' ? 'Hệ sinh thái & Đồ thị Operon' : 'Operon Ecosystem & Graph'"
+            aria-label="Operon"
+          >
+            <span class="lt-md:hidden inline-flex items-center gap-0.5">
+              Operon
+              <ChevronDown class="size-3.5 opacity-75" />
+            </span>
+            <Boxes class="size-4.5 md:hidden" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" class="w-60">
+            <DropdownMenuLabel class="text-xs font-normal text-muted-foreground">
+              {{ siteLang === 'vi' ? 'Hệ sinh thái Operon' : 'Operon Ecosystem' }}
+            </DropdownMenuLabel>
+            <template v-for="(item, idx) in operonLinks" :key="item.href">
+              <DropdownMenuItem as-child>
+                <a
+                  :href="item.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-start gap-2.5 w-full cursor-pointer no-underline"
+                >
+                  <component
+                    :is="item.icon"
+                    class="size-4 mt-0.5 shrink-0"
+                    :class="item.featured ? 'text-foreground' : 'text-muted-foreground'"
+                  />
+                  <div class="flex flex-col min-w-0 flex-1">
+                    <span class="text-sm leading-tight" :class="item.featured ? 'font-medium' : ''">
+                      {{ item.title }}
+                    </span>
+                    <span class="text-xs text-muted-foreground truncate">
+                      {{ item.subtitle }}
+                    </span>
+                  </div>
+                  <ExternalLink class="size-3 mt-1 shrink-0 text-muted-foreground opacity-60" />
+                </a>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator v-if="idx === 0" />
+            </template>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem as-child>
+              <a
+                href="https://github.com/operon-system/operon"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-2.5 w-full cursor-pointer no-underline"
+              >
+                <Code2 class="size-4 shrink-0 text-muted-foreground" />
+                <span class="text-sm flex-1">GitHub</span>
+                <ExternalLink class="size-3 shrink-0 text-muted-foreground opacity-60" />
+              </a>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
         <RouterLink to="/cv" :title="siteLang === 'vi' ? 'Hồ sơ (CV)' : 'CV'">
           <span class="lt-md:hidden">CV</span>
           <div i-ri-file-text-line class="md:hidden" />
