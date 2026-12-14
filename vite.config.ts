@@ -46,6 +46,17 @@ export default defineConfig({
   plugins: [
     UnoCSS(),
 
+    {
+      name: 'copy-unocss-local-fonts',
+      apply: 'build',
+      async closeBundle() {
+        const fontsSrc = resolve(import.meta.dirname, 'public/assets/fonts')
+        const fontsDest = resolve(import.meta.dirname, 'dist/assets/fonts')
+        if (await fs.pathExists(fontsSrc))
+          await fs.copy(fontsSrc, fontsDest, { overwrite: true })
+      },
+    },
+
     VueRouter({
       extensions: ['.vue', '.md'],
       routesFolder: 'pages',
