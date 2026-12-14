@@ -101,9 +101,9 @@ class: 'cv-page'
 
 - **Role:** Creator, Principal Architect, Open-Source R&D
 - **Key Impact:**
-  - **Local and Cloud Architecture:** Built a local Rust service (Axum, Tokio, SQLite) on the user device. Connected it to Supabase PostgreSQL for team workspaces and secrets.
-  - **Migration from Node.js (NestJS) to Rust:** Rebuilt my earlier Node.js and NestJS browser control tasks (Chrome DevTools Protocol management) in Rust so profiles start faster and use less memory.
-  - **Browser Isolation and Desktop Console:** Added Chromium profile isolation and a Vue 3 and Tauri desktop app. Included a Model Context Protocol (MCP) server and agent skills.
+  - **Core Engine:** Built early versions in Node.js (NestJS) to handle browser control and Chrome DevTools Protocol (CDP) tasks. Moved the local core to Rust (Axum, Tokio, SQLite) in newer versions for faster startup and lower memory use.
+  - **Desktop and Cloud:** Paired the local service with a Vue 3 and Tauri desktop app and a Supabase PostgreSQL backend for workspaces and secrets.
+  - **Browser Isolation and AI Tools:** Added isolated Chromium profiles, a Model Context Protocol (MCP) server, and reusable agent skills.
 - **Deep Dive:** [Building an Antidetect Browser from C++ Patched Chromium](/posts/building-antidetect-browser-native-chromium)
 - **Ecosystem:** <CvEcosystemList />
 - **Stack:** Rust, Tokio, Axum, Node.js (NestJS), SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
@@ -181,9 +181,9 @@ class: 'cv-page'
 
 - **Vai trò:** Tác giả, Kiến trúc sư trưởng, Mã nguồn mở
 - **Đóng góp chính:**
-  - **Kiến trúc Local và Cloud:** Xây dựng dịch vụ Rust chạy trực tiếp trên máy người dùng (Axum, Tokio, SQLite) kết nối với Supabase PostgreSQL để đồng bộ không gian làm việc nhóm và thông tin bảo mật.
-  - **Chuyển đổi từ Node.js (NestJS) sang Rust:** Viết lại các tác vụ điều khiển trình duyệt và giao thức Chrome DevTools Protocol (CDP) trước đây làm trên Node.js (NestJS) sang Rust để khởi chạy nhiều hồ sơ nhanh hơn và tốn ít bộ nhớ hơn.
-  - **Cô lập trình duyệt và Ứng dụng Desktop:** Tách riêng từng hồ sơ Chromium an toàn, xây dựng ứng dụng desktop bằng Vue 3 và Tauri, tích hợp máy chủ Model Context Protocol (MCP) và các Agent Skills cho AI.
+  - **Core Engine:** Phát triển các phiên bản đầu bằng Node.js (NestJS) để quản lý trình duyệt và điều khiển qua Chrome DevTools Protocol (CDP). Về sau chuyển lõi xử lý sang Rust (Axum, Tokio, SQLite) giúp khởi chạy nhanh hơn và tốn ít bộ nhớ hơn.
+  - **Desktop và Cloud:** Kết hợp dịch vụ chạy cục bộ với ứng dụng desktop Vue 3, Tauri và backend Supabase PostgreSQL để đồng bộ không gian làm việc và thông tin bảo mật.
+  - **Cô lập trình duyệt và AI:** Hỗ trợ tách riêng từng hồ sơ Chromium an toàn, tích hợp máy chủ Model Context Protocol (MCP) và các Agent Skills cho AI.
 - **Phân tích chuyên sâu:** [Xây dựng Antidetect Browser từ Chromium C++](/posts/building-antidetect-browser-native-chromium)
 - **Hệ sinh thái:** <CvEcosystemList />
 - **Công nghệ:** Rust, Tokio, Axum, Node.js (NestJS), SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
