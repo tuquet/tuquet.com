@@ -100,7 +100,7 @@ Below is the standard flag reference for launching the C++ patched stealth Chrom
 
 ## 4. Directory Layout (Single Source of Truth)
 
-To organize multiple independent profiles cleanly, structure paths under a single canonical root (documented in the [Operon Browser Spec](https://github.com/operon-system/operon/blob/main/docs/specs/03-core-product/01-browsers.md)):
+To organize multiple independent profiles cleanly, structure paths under a single canonical root (documented in the [Dedicated Browser Runtime](https://docs.tuquet.com/en/tuquet/browser/)):
 
 ```text
 ~/.tuquet/browser/
