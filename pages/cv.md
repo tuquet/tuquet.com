@@ -74,7 +74,7 @@ class: 'cv-page'
   - Built a device-ID check with MS SQL and Redis so staff enter gates in under one second without tickets. Synced ride wait times every five minutes with 3D Unity park maps.
 - **Architecture Notes:** [Theme Park Ticketing and Mobile WebView Bridge](/posts/theme-park-ticketing-flash-sale-architecture)
 
-### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Enterprise Social Listening and BI <span id="socialbeat"></span>
+### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Enterprise Social Listening and Business Intelligence <span id="socialbeat"></span>
 
 - **Role:** PM, Chief Product Officer (CPO), Principal Architect, 5+ engineers
 - **Key Impact:**
@@ -154,7 +154,7 @@ class: 'cv-page'
   - Xây dựng bước kiểm tra device-ID với MS SQL và Redis để nhân viên vào cổng không cần vé trong chưa tới 1 giây. Đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ 3D Unity.
 - **Bài viết kiến trúc:** [Kiến trúc Flash-Sale Vé Công Viên và WebView](/posts/theme-park-ticketing-flash-sale-architecture)
 
-### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Nền tảng Social Listening và BI
+### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Nền tảng Social Listening và Business Intelligence
 
 - **Vai trò:** PM, Giám đốc Sản phẩm (CPO), Kiến trúc sư trưởng, nhóm 5+ kỹ sư
 - **Đóng góp chính:**
