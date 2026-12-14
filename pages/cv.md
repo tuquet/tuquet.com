@@ -3,7 +3,7 @@ title: Nguyen Dinh Tu - Curriculum Vitae
 titleVi: Nguyễn Đình Tú - Hồ sơ năng lực (CV)
 display: Curriculum Vitae
 displayVi: Hồ sơ năng lực (CV)
-description: Software Engineer & Architect with 10+ years of experience building enterprise software, web/mobile/desktop platforms, Java microservices, Data Warehouse systems, and AI agent workflows.
+description: Software Engineer and Architect with 10+ years of experience building enterprise web, mobile, and desktop apps, Java microservices, Data Warehouses, and AI agent workflows.
 image: https://avatars.githubusercontent.com/u/20990824?v=4
 lang: en
 date: 2026-12-14
@@ -19,7 +19,7 @@ class: 'cv-page'
       <strong class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Nguyen Dinh Tu</strong>
       <span class="profile-nickname text-sm text-zinc-500 dark:text-zinc-400 ml-2">(Tu Quet)</span>
     </div>
-    <span class="cv-role-badge text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-medium">Software Engineer &amp; Architect</span>
+    <span class="cv-role-badge text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-medium">Software Engineer, Architect</span>
   </div>
 
   <div class="cv-contact-grid flex flex-wrap gap-x-4 gap-y-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800">
@@ -38,18 +38,18 @@ class: 'cv-page'
 
 ## SUMMARY
 
-- Software Engineer & Architect with over 10 years of experience building enterprise web, mobile, and desktop apps, Java microservices, and OLAP Data Warehouses. I served as Tech Lead, PM, and CPO.
+- Software Engineer and Architect with over 10 years of experience building enterprise web, mobile, and desktop apps, Java microservices, and OLAP Data Warehouses. I served as Tech Lead, PM, and CPO.
 - I work with TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS), and Rust (Tokio). I cut Data Warehouse query times under 150ms, kept live telemetry grids at 60fps, and maintained 99.9% production uptime.
 - I lead mixed remote and onsite engineering teams for Korean and global companies. I also created [Operon](https://github.com/operon-system/operon), a local-first browser runtime in Rust and desktop app.
 
-## CORE COMPETENCIES & TECHNICAL SKILLS
+## TECHNICAL SKILLS
 
-| Domain | Stack & Architecture Focus |
+| Domain | Technologies |
 | :--- | :--- |
-| Architecture & Systems | Microservices, Micro-frontends, Design Systems, Local-First Desktop Architecture, AI Agent Tools (MCP, Skills) |
-| Frontend & Client | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
-| Backend & Streaming | Java (Spring Boot), Rust (Tokio, Axum), Node.js (NestJS), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
-| Data, Cloud & QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS, AWS), OpenTelemetry, Playwright, JUnit |
+| Architecture | Microservices, Micro-frontends, Design Systems, Local-First Desktop, AI Agents (MCP, Skills) |
+| Frontend | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
+| Backend | Java (Spring Boot), Rust (Tokio, Axum), Node.js (NestJS), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
+| Data, Cloud, QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS, AWS), OpenTelemetry, Playwright, JUnit |
 
 ## WORK EXPERIENCE
 
@@ -72,11 +72,11 @@ class: 'cv-page'
 - **Key Impact:**
   - Built React Native to React WebView bridges and Java Spring Boot backend integrations for the Seoul and Busan parks.
   - Built a device-ID check with MS SQL and Redis so staff enter gates in under one second without tickets. Synced ride wait times every five minutes with 3D Unity park maps.
-- **Architecture Notes:** [Theme Park Ticketing & Mobile WebView Bridge](/posts/theme-park-ticketing-flash-sale-architecture)
+- **Architecture Notes:** [Theme Park Ticketing and Mobile WebView Bridge](/posts/theme-park-ticketing-flash-sale-architecture)
 
-### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Enterprise Social Listening & BI <span id="socialbeat"></span>
+### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Enterprise Social Listening and BI <span id="socialbeat"></span>
 
-- **Role:** PM, Chief Product Officer (CPO) & Principal Architect, 5+ engineers
+- **Role:** PM, Chief Product Officer (CPO), Principal Architect, 5+ engineers
 - **Key Impact:**
   - Led product planning and built the OLAP pipeline (Kafka, ClickHouse, Apache Solr). It feeds React and ECharts dashboards across more than 100,000 data points.
   - Maintained 99.9% uptime through Kubernetes CI/CD and automated Playwright tests for major banks and airlines.
@@ -89,17 +89,17 @@ class: 'cv-page'
   - Built fast Vue and React storefronts (LCP under 1.8s) and Spring Boot upsell APIs (under 60ms). Store conversion rose by 15 to 20%.
   - Added distributed inventory locks, RabbitMQ webhook workers, and Stripe and PayPal checkout flows that hold up during flash sales.
 
-### 5. [2014 – 2018] Earlier Engineering Foundation (Fintech, Telemedicine & Enterprise Web) <span id="foundation"></span>
+### 5. [2014 – 2018] Earlier Experience (Fintech, Telemedicine, Web) <span id="foundation"></span>
 
 - **Confidential Fintech Platform (`Project Waku`, TDT Asia, 2018):** Built an Angular and RxJS trading UI and Java Spring Boot ledger services with exact currency math, role-based access control, and JUnit tests.
 - **Dr.HereOnline Telemedicine ([dochereonline.com](https://dochereonline.com), Lush Era, 2016–2018):** Built shared Java Spring REST APIs for Web, iOS, and Android apps, plus WebRTC video rooms for online consultations.
-- **Enterprise & SEO Portals (50+ Clients, Bao Phat, 2014–2016):** Built technical SEO and PHP/WordPress sites for over 50 clients, including <CvClientList company-id="baophat" />.
+- **Enterprise SEO Portals (50+ Clients, Bao Phat, 2014–2016):** Built technical SEO and PHP/WordPress sites for over 50 clients, including <CvClientList company-id="baophat" />.
 
 ## OPEN-SOURCE ARCHITECTURE
 
-### [2024 – Present] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Runtime & Console <span id="operon"></span>
+### [2024 – Present] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Runtime and Console <span id="operon"></span>
 
-- **Role:** Creator & Principal Architect, Open-Source R&D
+- **Role:** Creator, Principal Architect, Open-Source R&D
 - **Key Impact:**
   - **Local and Cloud Architecture:** Built a local Rust service (Axum, Tokio, SQLite) on the user device. Connected it to Supabase PostgreSQL for team workspaces and secrets.
   - **Migration from Node.js (NestJS) to Rust:** Rebuilt my earlier Node.js and NestJS browser control tasks (Chrome DevTools Protocol management) in Rust so profiles start faster and use less memory.
@@ -108,7 +108,7 @@ class: 'cv-page'
 - **Ecosystem:** <CvEcosystemList />
 - **Stack:** Rust, Tokio, Axum, Node.js (NestJS), SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
 
-## EDUCATION & AWARDS
+## EDUCATION AND AWARDS
 
 <CvAwardsTable lang="en" />
 
@@ -118,18 +118,18 @@ class: 'cv-page'
 
 ## TÓM TẮT
 
-- Software Engineer & Architect với hơn 10 năm kinh nghiệm xây dựng hệ thống Web, Mobile, Desktop, Java Microservices và Data Warehouse (từng đảm nhiệm Tech Lead, PM, CPO).
+- Software Engineer and Architect với hơn 10 năm kinh nghiệm xây dựng hệ thống Web, Mobile, Desktop, Java Microservices và Data Warehouse (từng đảm nhiệm Tech Lead, PM, CPO).
 - Làm việc trực tiếp với TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS) và Rust (Tokio). Tôi tối ưu truy vấn Data Warehouse xuống dưới 150ms, giữ bảng telemetry chạy mượt ở 60fps và duy trì uptime 99.9%.
 - Dẫn dắt các nhóm kỹ sư làm việc từ xa và tại văn phòng cho doanh nghiệp Hàn Quốc và quốc tế. Tác giả của [Operon](https://github.com/operon-system/operon), phần mềm quản lý trình duyệt local-first viết bằng Rust và Tauri.
 
-## NĂNG LỰC CỐT LÕI & CÔNG NGHỆ
+## KỸ NĂNG CHUYÊN MÔN
 
-| Lĩnh vực | Trọng tâm Kiến trúc & Công nghệ |
+| Lĩnh vực | Công nghệ chính |
 | :--- | :--- |
-| Kiến trúc & Hệ thống | Microservices, Micro-frontends, Design Systems, Ứng dụng Desktop Local-First, Quy trình AI Agent (MCP, Skills) |
-| Frontend & Client | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
-| Backend & Streaming | Java (Spring Boot), Rust (Tokio, Axum), Node.js (NestJS), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
-| Dữ liệu, Cloud & QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS, AWS), OpenTelemetry, Playwright, JUnit |
+| Kiến trúc | Microservices, Micro-frontends, Design Systems, Desktop Local-First, AI Agent (MCP, Skills) |
+| Frontend | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
+| Backend | Java (Spring Boot), Rust (Tokio, Axum), Node.js (NestJS), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
+| Dữ liệu, Cloud, QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS, AWS), OpenTelemetry, Playwright, JUnit |
 
 ## KINH NGHIỆM LÀM VIỆC
 
@@ -152,11 +152,11 @@ class: 'cv-page'
 - **Đóng góp chính:**
   - Phát triển cầu nối React Native sang React WebView và các dịch vụ Java Spring Boot tích hợp hệ thống công viên và đối tác tại Seoul và Busan.
   - Xây dựng bước kiểm tra device-ID với MS SQL và Redis để nhân viên vào cổng không cần vé trong chưa tới 1 giây. Đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ 3D Unity.
-- **Bài viết kiến trúc:** [Kiến trúc Flash-Sale Vé Công Viên & WebView](/posts/theme-park-ticketing-flash-sale-architecture)
+- **Bài viết kiến trúc:** [Kiến trúc Flash-Sale Vé Công Viên và WebView](/posts/theme-park-ticketing-flash-sale-architecture)
 
-### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Nền tảng Social Listening & BI
+### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Nền tảng Social Listening và BI
 
-- **Vai trò:** PM, Giám đốc Sản phẩm (CPO) & Kiến trúc sư trưởng, nhóm 5+ kỹ sư
+- **Vai trò:** PM, Giám đốc Sản phẩm (CPO), Kiến trúc sư trưởng, nhóm 5+ kỹ sư
 - **Đóng góp chính:**
   - Phụ trách định hướng sản phẩm và xây dựng luồng dữ liệu OLAP (Kafka, ClickHouse, Apache Solr) phục vụ dashboard React và ECharts với hơn 100,000 điểm dữ liệu.
   - Duy trì uptime 99.9% nhờ Kubernetes CI/CD và bộ kiểm thử Playwright tự động cho nhiều ngân hàng và hãng hàng không lớn.
@@ -169,26 +169,26 @@ class: 'cv-page'
   - Xây dựng storefront Vue và React tải nhanh (LCP dưới 1.8s) cùng API upsell bằng Spring Boot (dưới 60ms), giúp tỷ lệ chuyển đổi của nhà bán tăng thêm 15 đến 20%.
   - Phát triển cơ chế khóa tồn kho phân tán, worker xử lý webhook bằng RabbitMQ và luồng thanh toán Stripe, PayPal chịu tải tốt trong các đợt flash-sale.
 
-### 5. [2014 – 2018] Nền tảng Kỹ thuật Giai đoạn Đầu (Fintech, Y tế & Web Doanh nghiệp)
+### 5. [2014 – 2018] Dự án Giai đoạn Đầu (Fintech, Y tế, Web Doanh nghiệp)
 
 - **Nền tảng Giao dịch Fintech (`Project Waku`, TDT Asia, 2018):** Xây dựng giao diện giao dịch bằng Angular, RxJS và dịch vụ sổ cái Java Spring Boot, xử lý tính toán tiền tệ chính xác, phân quyền theo vai trò và kiểm thử JUnit.
 - **Dr.HereOnline Y tế từ xa ([dochereonline.com](https://dochereonline.com), Lush Era, 2016–2018):** Xây dựng hệ thống REST API Java Spring dùng chung cho Web, iOS, Android và phòng khám video trực tuyến WebRTC.
-- **Cổng thông tin Doanh nghiệp & SEO (50+ Khách hàng, Bao Phat, 2014–2016):** Triển khai Technical SEO và website PHP/WordPress cho hơn 50 doanh nghiệp, tiêu biểu <CvClientList company-id="baophat" />.
+- **Website Doanh nghiệp và SEO (50+ Khách hàng, Bao Phat, 2014–2016):** Triển khai Technical SEO và website PHP/WordPress cho hơn 50 doanh nghiệp, tiêu biểu <CvClientList company-id="baophat" />.
 
 ## KIẾN TRÚC MÃ NGUỒN MỞ
 
-### [2024 – Hiện tại] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Local-First & Console
+### [2024 – Hiện tại] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Local-First và Console
 
-- **Vai trò:** Tác giả & Kiến trúc sư trưởng, R&D Mã nguồn mở
+- **Vai trò:** Tác giả, Kiến trúc sư trưởng, Mã nguồn mở
 - **Đóng góp chính:**
   - **Kiến trúc Local và Cloud:** Xây dựng dịch vụ Rust chạy trực tiếp trên máy người dùng (Axum, Tokio, SQLite) kết nối với Supabase PostgreSQL để đồng bộ không gian làm việc nhóm và thông tin bảo mật.
   - **Chuyển đổi từ Node.js (NestJS) sang Rust:** Viết lại các tác vụ điều khiển trình duyệt và giao thức Chrome DevTools Protocol (CDP) trước đây làm trên Node.js (NestJS) sang Rust để khởi chạy nhiều hồ sơ nhanh hơn và tốn ít bộ nhớ hơn.
-  - **Cô lập trình duyệt & Ứng dụng Desktop:** Tách riêng từng hồ sơ Chromium an toàn, xây dựng ứng dụng desktop bằng Vue 3 và Tauri, tích hợp máy chủ Model Context Protocol (MCP) và các Agent Skills cho AI.
+  - **Cô lập trình duyệt và Ứng dụng Desktop:** Tách riêng từng hồ sơ Chromium an toàn, xây dựng ứng dụng desktop bằng Vue 3 và Tauri, tích hợp máy chủ Model Context Protocol (MCP) và các Agent Skills cho AI.
 - **Phân tích chuyên sâu:** [Xây dựng Antidetect Browser từ Chromium C++](/posts/building-antidetect-browser-native-chromium)
 - **Hệ sinh thái:** <CvEcosystemList />
 - **Công nghệ:** Rust, Tokio, Axum, Node.js (NestJS), SQLite, TypeScript, Vue 3, Tauri v2, Shadcn UI, Supabase, MCP, Docker.
 
-## HỌC VẤN & GIẢI THƯỞNG
+## HỌC VẤN VÀ GIẢI THƯỞNG
 
 <CvAwardsTable lang="vi" />
 
