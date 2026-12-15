@@ -41,7 +41,7 @@ flowchart TD
 ```
 
 - **Idempotent double-click lock (`SPEC-0304 BR-5`):** Clicking **Launch** twice quickly locks on the profile ID and returns the existing running WebSocket (`wsUrl`) instead of spawning two browsers against the same `user-data-dir`.
-- **Stagger delay and live host capacity (`SPEC-0303 BR-2`):** Launches serialize behind a configurable stagger delay, clamp renderer threads safely to logical host CPU cores, and verify free RAM headroom before starting. If host limits are exceeded, the daemon returns `429 Too Many Requests` instead of triggering an OS crash.
+- **Stagger delay and live host capacity (`SPEC-0303 BR-2`):** Launches serialize behind a configurable stagger delay, clamp renderer threads safely to logical host CPU cores, and verify free RAM headroom before starting. If host limits are exceeded, the gateway returns `429 Too Many Requests` instead of triggering an OS crash.
 - **Batch resilience (`SPEC-0304 BR-5`):** During a batch launch, individual `Queued` profiles can be canceled without stopping profiles that already started, and any `429` or profile error leaves surviving sessions running while summarizing results (`Launched M of N profiles`).
 
 ---
@@ -54,9 +54,9 @@ When a profile references a driver that is not installed yet (`SPEC-0304 BR-1` t
 
 1. The backend takes a **single-flight download lock** per driver version so launching five profiles on the same missing runtime triggers one shared background download, not five competing writes.
 2. Admission slots (`maxConcurrentSessions`) are acquired only after the download finishes extracting.
-3. If the download fails or the user clicks `Cancel`, the daemon removes partial archives cleanly without touching saved cookies or profile folders, and surfaces inline `Retry` and `Open Drivers` actions.
+3. If the download fails or the user clicks `Cancel`, the gateway removes partial archives cleanly without touching saved cookies or profile folders, and surfaces inline `Retry` and `Open Drivers` actions.
 
-> **Honest implementation note (`SPEC-0304` `partial` status):** Single-flight locking, rollback cleanup, and background daemon downloads across navigation are live. Two UX gaps remain open in our own spec: console batch launches still dispatch sequentially (so queued rows display waiting state rather than live shared `Driver XX%` bars), and refreshing the browser console clears active progress state until a dedicated live-download query attaches to the daemon.
+> **Honest implementation note (`SPEC-0304` `partial` status):** Single-flight locking, rollback cleanup, and background gateway downloads across navigation are live. Two UX gaps remain open in our own spec: console batch launches still dispatch sequentially (so queued rows display waiting state rather than live shared `Driver XX%` bars), and refreshing the browser console clears active progress state until a dedicated live-download query attaches to the gateway.
 
 ---
 
