@@ -1,6 +1,6 @@
 {
   "total": 7,
-  "updatedAt": "2026-12-15T03:58:02.349Z",
+  "updatedAt": "2026-12-15T09:53:49.754Z",
   "categories": {
     "Operon Ecosystem": [
       {
@@ -84,8 +84,8 @@
           "antigravity",
           "claude",
           "cursor",
-          "skills",
-          "mcp"
+          "mcp",
+          "skills"
         ],
         "category": "Tools & Web Apps",
         "isArchived": false,
