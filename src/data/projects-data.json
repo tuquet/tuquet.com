@@ -1,6 +1,6 @@
 {
   "total": 7,
-  "updatedAt": "2026-12-17T05:25:02.041Z",
+  "updatedAt": "2026-12-17T17:50:32.421Z",
   "categories": {
     "Operon Ecosystem": [
       {
@@ -15,7 +15,16 @@
         "stars": 0,
         "forks": 0,
         "language": "Rust / TypeScript",
-        "topics": [],
+        "topics": [
+          "browser-automation",
+          "cdp",
+          "local-first",
+          "mcp",
+          "rust",
+          "sqlite",
+          "tauri",
+          "vue3"
+        ],
         "category": "Operon Ecosystem",
         "isArchived": false,
         "weight": 100
@@ -33,9 +42,11 @@
         "forks": 0,
         "language": "TypeScript",
         "topics": [
+          "micro-frontends",
+          "operon",
+          "shadcn-ui",
           "tauri",
-          "vue3",
-          "workstation"
+          "vue3"
         ],
         "category": "Operon Ecosystem",
         "isArchived": false,
@@ -163,27 +174,34 @@
     "ai",
     "antigravity",
     "architecture-map",
+    "browser-automation",
+    "cdp",
     "claude",
     "cloudflare-pages",
     "cloudflare-r2",
     "cursor",
     "dashboard",
     "ecommerce",
+    "local-first",
     "mcp",
     "medusajs",
+    "micro-frontends",
     "monorepo",
     "nextjs",
+    "operon",
     "profiles",
     "releases",
+    "rust",
+    "shadcn-ui",
     "skills",
     "software-distribution",
+    "sqlite",
     "storage",
     "storefront",
     "tauri",
     "typescript",
     "visualization",
     "vue3",
-    "webdav",
-    "workstation"
+    "webdav"
   ]
 }
