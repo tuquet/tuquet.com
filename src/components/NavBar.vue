@@ -65,7 +65,7 @@ const { y: scroll } = useWindowScroll()
 <template>
   <header class="header z-40 print:hidden">
     <RouterLink
-      class="size-12 absolute xl:fixed m-5 select-none outline-none"
+      class="size-10 sm:size-12 absolute xl:fixed left-4 top-4 sm:left-5 sm:top-5 select-none outline-none"
       to="/"
       focusable="false"
     >
@@ -109,7 +109,7 @@ const { y: scroll } = useWindowScroll()
             </span>
             <Boxes class="size-4.5 md:hidden" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" class="w-60">
+          <DropdownMenuContent align="end" class="w-64">
             <DropdownMenuLabel class="text-xs font-normal text-muted-foreground">
               {{ siteLang === 'vi' ? 'Hệ sinh thái Operon' : 'Operon Ecosystem' }}
             </DropdownMenuLabel>
@@ -145,11 +145,16 @@ const { y: scroll } = useWindowScroll()
                 href="https://github.com/operon-system/operon"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center gap-2.5 w-full cursor-pointer no-underline"
+                class="flex items-start gap-2.5 w-full cursor-pointer no-underline"
               >
-                <Code2 class="size-4 shrink-0 text-muted-foreground" />
-                <span class="text-sm flex-1">GitHub</span>
-                <ExternalLink class="size-3 shrink-0 text-muted-foreground opacity-60" />
+                <Code2 class="size-4 mt-0.5 shrink-0 text-muted-foreground" />
+                <div class="flex flex-col min-w-0 flex-1">
+                  <span class="text-sm leading-tight">GitHub</span>
+                  <span class="text-xs text-muted-foreground truncate">
+                    github.com/operon-system/operon
+                  </span>
+                </div>
+                <ExternalLink class="size-3 mt-1 shrink-0 text-muted-foreground opacity-60" />
               </a>
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -168,14 +173,14 @@ const { y: scroll } = useWindowScroll()
         <a href="https://github.com/tuquet" target="_blank" title="GitHub" class="lt-md:hidden">
           <div i-uil-github-alt />
         </a>
-        <a href="/feed.xml" target="_blank" title="RSS" class="lt-md:hidden">
+        <a href="/feed.xml" target="_blank" title="RSS" class="lt-md:hidden inline-flex items-center">
           <div i-la-rss-square style="font-size:1.25rem; margin: 0 -0.125rem;" />
         </a>
         <Button
-          variant="outline"
-          size="xs"
+          variant="ghost"
+          size="sm"
           type="button"
-          class="font-mono uppercase opacity-75 hover:opacity-100"
+          class="h-8 px-2 font-mono text-xs uppercase opacity-70 hover:opacity-100"
           :title="siteLang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'"
           :aria-label="siteLang === 'vi' ? 'Switch language to English' : 'Chuyển ngôn ngữ sang Tiếng Việt'"
           @click="toggleSiteLang"
@@ -200,11 +205,17 @@ const { y: scroll } = useWindowScroll()
 }
 
 .nav {
-  padding: 2rem;
+  padding: 1.5rem 1.25rem 1.5rem 4.25rem;
   width: 100%;
   display: grid;
   grid-template-columns: auto max-content;
   box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .nav {
+    padding: 2rem;
+  }
 }
 
 .nav > * {
@@ -231,8 +242,14 @@ const { y: scroll } = useWindowScroll()
 
 .nav .right {
   display: grid;
-  grid-gap: 1.2rem;
+  grid-gap: 0.75rem;
   grid-auto-flow: column;
+}
+
+@media (min-width: 640px) {
+  .nav .right {
+    grid-gap: 1.2rem;
+  }
 }
 
 .nav .right > * {

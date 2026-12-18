@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Download, FileText, Link2, Loader2, Printer } from '@lucide/vue'
+import { Check, Download, Link2, Loader2, Printer } from '@lucide/vue'
 import { Button } from '~/components/ui/button'
 import { siteLang } from '~/logics'
 
@@ -63,28 +63,6 @@ async function copyCvUrl() {
 <template>
   <div class="flex flex-wrap items-center gap-2 my-4 print:hidden">
     <Button
-      v-if="siteLang === 'vi'"
-      size="sm"
-      type="button"
-      @click="printCv"
-    >
-      <FileText data-icon="inline-start" />
-      <span>Lưu PDF (Tiếng Việt)</span>
-    </Button>
-    <Button
-      v-else
-      size="sm"
-      type="button"
-      :disabled="exporting"
-      @click="downloadPdf"
-    >
-      <Loader2 v-if="exporting" class="animate-spin" data-icon="inline-start" />
-      <FileText v-else data-icon="inline-start" />
-      <span>{{ exporting ? 'Generating PDF...' : 'Save / Export PDF' }}</span>
-    </Button>
-    <Button
-      v-if="siteLang === 'vi'"
-      variant="outline"
       size="sm"
       type="button"
       :disabled="exporting"
@@ -92,17 +70,22 @@ async function copyCvUrl() {
     >
       <Loader2 v-if="exporting" class="animate-spin" data-icon="inline-start" />
       <Download v-else data-icon="inline-start" />
-      <span>{{ exporting ? 'Đang tạo PDF...' : 'Tải nhanh PDF (EN)' }}</span>
+      <span>
+        {{
+          exporting
+            ? (siteLang === 'vi' ? 'Đang tạo PDF...' : 'Generating PDF...')
+            : (siteLang === 'vi' ? 'Tải PDF (EN)' : 'Save / Export PDF')
+        }}
+      </span>
     </Button>
     <Button
-      v-else
       variant="outline"
       size="sm"
       type="button"
       @click="printCv"
     >
       <Printer data-icon="inline-start" />
-      <span>Print</span>
+      <span>{{ siteLang === 'vi' ? 'In / Lưu PDF' : 'Print' }}</span>
     </Button>
     <Button
       variant="outline"

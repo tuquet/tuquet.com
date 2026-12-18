@@ -1,8 +1,8 @@
 ---
 title: Nguyen Dinh Tu - Curriculum Vitae
-titleVi: Nguyễn Đình Tú - Hồ sơ năng lực (CV)
+titleVi: Hồ sơ năng lực
 display: Curriculum Vitae
-displayVi: Hồ sơ năng lực (CV)
+displayVi: Hồ sơ năng lực
 description: Software Engineer and Architect with 10+ years of experience building enterprise web, mobile, and desktop apps, Java microservices, Data Warehouses, and AI agent workflows.
 image: https://avatars.githubusercontent.com/u/20990824?v=4
 lang: en
@@ -25,7 +25,7 @@ class: 'cv-page'
   <div class="cv-contact-grid flex flex-wrap gap-x-4 gap-y-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800">
     <div><strong class="text-zinc-800 dark:text-zinc-200"><span class="lang-en">Phone:</span><span class="lang-vi">Điện thoại:</span></strong> <a href="tel:+84936683088" class="hover:underline">+84 936 683 088</a></div>
     <div><strong class="text-zinc-800 dark:text-zinc-200">Email:</strong> <a href="mailto:tunyk.93@gmail.com" class="hover:underline">tunyk.93@gmail.com</a></div>
-    <div><strong class="text-zinc-800 dark:text-zinc-200"><span class="lang-en">Location:</span><span class="lang-vi">Vị trí:</span></strong> <span class="lang-en">Ha Noi, Vietnam</span><span class="lang-vi">Hà Nội, Việt Nam</span></div>
+    <div><strong class="text-zinc-800 dark:text-zinc-200"><span class="lang-en">Location:</span><span class="lang-vi">Địa điểm:</span></strong> <span class="lang-en">Ha Noi, Vietnam</span><span class="lang-vi">Hà Nội, Việt Nam</span></div>
     <div><strong class="text-zinc-800 dark:text-zinc-200">Website:</strong> <a href="https://tuquet.com/" target="_blank" rel="noopener">tuquet.com</a></div>
     <div><strong class="text-zinc-800 dark:text-zinc-200">GitHub:</strong> <a href="https://github.com/tuquet" target="_blank" rel="noopener">github.com/tuquet</a></div>
     <div><strong class="text-zinc-800 dark:text-zinc-200">LinkedIn:</strong> <a href="https://www.linkedin.com/in/tuquet" target="_blank" rel="noopener">linkedin.com/in/tuquet</a></div>
@@ -39,7 +39,7 @@ class: 'cv-page'
 ## SUMMARY
 
 - Software Engineer and Architect with over 10 years of experience building enterprise web, mobile, and desktop apps, Java microservices, and OLAP Data Warehouses. I served as Tech Lead, PM, and CPO.
-- I work with TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS), and Rust (Tokio). I cut Data Warehouse query times under 150ms, kept live telemetry grids at 60fps, and maintained 99.9% production uptime.
+- I work with TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS), and Rust (Tokio). My focus spans real-time EV telemetry portals, OLAP Data Warehouses, high-concurrency e-commerce, and high-availability services.
 - I lead mixed remote and onsite engineering teams for Korean and global companies. I also created [Operon](https://github.com/operon-system/operon), a local-first browser runtime in Rust and desktop app.
 
 ## TECHNICAL SKILLS
@@ -57,7 +57,7 @@ class: 'cv-page'
 
 ## FEATURED PROJECTS
 
-### 1. [09/2024 – Present] VinFast Digital Twin Portal ([vinfastauto.com](https://vinfastauto.com)) <span id="vinfast"></span>
+### 1. [09/2024 – Present] VinFast Digital Twin Portal ([vinfastauto.com](https://vinfastauto.com)) <span id="vinfast" data-cv-anchor="vinfast"></span>
 
 - **Role:** Technical Leader, 6-member team (Hybrid Remote and Onsite, Active)
 - **Key Impact:**
@@ -66,7 +66,7 @@ class: 'cv-page'
   - Set up API contracts, automated CI checks, and AI-assisted coding workflows for the team.
 - <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/telemetry-architecture-100k-evs">100k+ EV Telemetry Architecture</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Sustaining 60 FPS Dashboards</a></span>
 
-### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Phase 1 Delivery <span id="lotte"></span>
+### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Phase 1 Delivery <span id="lotte" data-cv-anchor="lotte"></span>
 
 - **Role:** Technical Leader, 6 members (Korea, Hybrid Remote and Onsite)
 - **Key Impact:**
@@ -74,7 +74,7 @@ class: 'cv-page'
   - Built a device-ID check with MS SQL and Redis so staff enter gates in under one second without tickets. Synced ride wait times every five minutes with 3D Unity park maps.
 - <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Theme Park Ticketing and Mobile WebView Bridge</a></span>
 
-### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Enterprise Social Listening and Business Intelligence <span id="socialbeat"></span>
+### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Enterprise Social Listening and Business Intelligence <span id="socialbeat" data-cv-anchor="socialbeat"></span>
 
 - **Role:** PM, Chief Product Officer (CPO), Principal Architect, 5+ engineers
 - **Key Impact:**
@@ -82,7 +82,7 @@ class: 'cv-page'
   - Maintained 99.9% uptime through Kubernetes CI/CD and automated Playwright tests for major banks and airlines.
 - **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />
 
-### 4. [12/2018 – 04/2020] ShopBase ([shopbase.com](https://www.shopbase.com)) – Cross-Border E-Commerce <span id="shopbase"></span>
+### 4. [12/2018 – 04/2020] ShopBase ([shopbase.com](https://www.shopbase.com)) – Cross-Border E-Commerce <span id="shopbase" data-cv-anchor="shopbase"></span>
 
 - **Role:** Senior Fullstack Engineer, 10 members
 - **Key Impact:**
@@ -91,13 +91,13 @@ class: 'cv-page'
 
 ### 5. [2014 – 2018] Earlier Experience (Fintech, Telemedicine, Web) <span id="foundation"></span>
 
-- **Confidential Fintech Platform (`Project Waku`, TDT Asia, 2018):** Built an Angular and RxJS trading UI and Java Spring Boot ledger services with exact currency math, role-based access control, and JUnit tests.
-- **Dr.HereOnline Telemedicine ([dochereonline.com](https://dochereonline.com), Lush Era, 2016–2018):** Built shared Java Spring REST APIs for Web, iOS, and Android apps, plus WebRTC video rooms for online consultations.
-- **Enterprise SEO Portals (50+ Clients, Bao Phat, 2014–2016):** Built technical SEO and PHP/WordPress sites for over 50 clients, including <CvClientList company-id="baophat" />.
+- <span data-cv-anchor="waku"></span>**Confidential Fintech Platform (Project Waku, TDT Asia, 2018):** Built an Angular and RxJS trading UI and Java Spring Boot ledger services with exact currency math, role-based access control, and JUnit tests.
+- <span data-cv-anchor="drhereonline"></span>**Dr.HereOnline Telemedicine ([dochereonline.com](https://dochereonline.com), Lush Era, 2016–2018):** Built shared Java Spring REST APIs for Web, iOS, and Android apps, plus WebRTC video rooms for online consultations.
+- <span data-cv-anchor="baophat"></span>**Enterprise SEO Portals (50+ Clients, Bao Phat, 2014–2016):** Built technical SEO and PHP/WordPress sites for over 50 clients, including <CvClientList company-id="baophat" />.
 
 ## OPEN-SOURCE ARCHITECTURE
 
-### [2024 – Present] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Runtime and Console <span id="operon"></span>
+### [2024 – Present] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Runtime and Console <span id="operon" data-cv-anchor="operon"></span>
 
 - **Role:** Creator, Principal Architect, Open-Source R&D
 - **Key Impact:**
@@ -117,8 +117,8 @@ class: 'cv-page'
 
 ## TÓM TẮT
 
-- Software Engineer and Architect với hơn 10 năm kinh nghiệm xây dựng hệ thống Web, Mobile, Desktop, Java Microservices và Data Warehouse (từng đảm nhiệm Tech Lead, PM, CPO).
-- Làm việc trực tiếp với TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS) và Rust (Tokio). Tôi tối ưu truy vấn Data Warehouse xuống dưới 150ms, giữ bảng telemetry chạy mượt ở 60fps và duy trì uptime 99.9%.
+- Kỹ sư Phần mềm và Kiến trúc sư Hệ thống với hơn 10 năm kinh nghiệm xây dựng ứng dụng Web, Mobile, Desktop, Java Microservices và OLAP Data Warehouse (từng đảm nhiệm Tech Lead, PM, CPO).
+- Làm việc trực tiếp với TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS) và Rust (Tokio). Tập trung vào cổng telemetry xe điện thời gian thực, kho dữ liệu OLAP, thương mại điện tử tải cao và hệ thống độ sẵn sàng cao.
 - Dẫn dắt các nhóm kỹ sư làm việc từ xa và tại văn phòng cho doanh nghiệp Hàn Quốc và quốc tế. Tác giả của [Operon](https://github.com/operon-system/operon), phần mềm quản lý trình duyệt local-first viết bằng Rust và Tauri.
 
 ## KỸ NĂNG CHUYÊN MÔN
@@ -136,7 +136,7 @@ class: 'cv-page'
 
 ## DỰ ÁN TIÊU BIỂU
 
-### 1. [09/2024 – Hiện tại] VinFast Digital Twin Portal ([vinfastauto.com](https://vinfastauto.com))
+### 1. [09/2024 – Hiện tại] VinFast Digital Twin Portal ([vinfastauto.com](https://vinfastauto.com)) <span data-cv-anchor="vinfast"></span>
 
 - **Vai trò:** Technical Leader, nhóm 6 người (Hybrid Remote và Onsite, Đang triển khai)
 - **Đóng góp chính:**
@@ -145,7 +145,7 @@ class: 'cv-page'
   - Chuẩn hóa hợp đồng API, các bước kiểm tra CI tự động và quy trình code có AI hỗ trợ cho cả nhóm.
 - <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/telemetry-architecture-100k-evs">Kiến trúc Telemetry 100k+ xe điện</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Tối ưu Dashboard 60 FPS</a></span>
 
-### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Hoàn tất GĐ 1
+### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Hoàn tất GĐ 1 <span data-cv-anchor="lotte"></span>
 
 - **Vai trò:** Technical Leader, 6 thành viên (Hàn Quốc, Hybrid Remote và Onsite)
 - **Đóng góp chính:**
@@ -153,7 +153,7 @@ class: 'cv-page'
   - Xây dựng bước kiểm tra device-ID với MS SQL và Redis để nhân viên vào cổng không cần vé trong chưa tới 1 giây. Đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ 3D Unity.
 - <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Kiến trúc Flash-Sale Vé Công Viên và WebView</a></span>
 
-### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Nền tảng Social Listening và Business Intelligence
+### 3. [05/2020 – 08/2024] SocialBeat ([socialbeat.vn](https://socialbeat.vn)) – Nền tảng Social Listening và Business Intelligence <span data-cv-anchor="socialbeat"></span>
 
 - **Vai trò:** PM, Giám đốc Sản phẩm (CPO), Kiến trúc sư trưởng, nhóm 5+ kỹ sư
 - **Đóng góp chính:**
@@ -161,7 +161,7 @@ class: 'cv-page'
   - Duy trì uptime 99.9% nhờ Kubernetes CI/CD và bộ kiểm thử Playwright tự động cho nhiều ngân hàng và hãng hàng không lớn.
 - **Khách hàng tiêu biểu:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />
 
-### 4. [12/2018 – 04/2020] ShopBase ([shopbase.com](https://www.shopbase.com)) – Thương mại điện tử xuyên biên giới
+### 4. [12/2018 – 04/2020] ShopBase ([shopbase.com](https://www.shopbase.com)) – Thương mại điện tử xuyên biên giới <span data-cv-anchor="shopbase"></span>
 
 - **Vai trò:** Senior Fullstack Engineer, 10 thành viên
 - **Đóng góp chính:**
@@ -170,13 +170,13 @@ class: 'cv-page'
 
 ### 5. [2014 – 2018] Dự án Giai đoạn Đầu (Fintech, Y tế, Web Doanh nghiệp)
 
-- **Nền tảng Giao dịch Fintech (`Project Waku`, TDT Asia, 2018):** Xây dựng giao diện giao dịch bằng Angular, RxJS và dịch vụ sổ cái Java Spring Boot, xử lý tính toán tiền tệ chính xác, phân quyền theo vai trò và kiểm thử JUnit.
-- **Dr.HereOnline Y tế từ xa ([dochereonline.com](https://dochereonline.com), Lush Era, 2016–2018):** Xây dựng hệ thống REST API Java Spring dùng chung cho Web, iOS, Android và phòng khám video trực tuyến WebRTC.
-- **Website Doanh nghiệp và SEO (50+ Khách hàng, Bao Phat, 2014–2016):** Triển khai Technical SEO và website PHP/WordPress cho hơn 50 doanh nghiệp, tiêu biểu <CvClientList company-id="baophat" />.
+- <span data-cv-anchor="waku"></span>**Nền tảng Giao dịch Fintech (Project Waku, TDT Asia, 2018):** Xây dựng giao diện giao dịch bằng Angular, RxJS và dịch vụ sổ cái Java Spring Boot, xử lý tính toán tiền tệ chính xác, phân quyền theo vai trò và kiểm thử JUnit.
+- <span data-cv-anchor="drhereonline"></span>**Dr.HereOnline Y tế từ xa ([dochereonline.com](https://dochereonline.com), Lush Era, 2016–2018):** Xây dựng hệ thống REST API Java Spring dùng chung cho Web, iOS, Android và phòng khám video trực tuyến WebRTC.
+- <span data-cv-anchor="baophat"></span>**Website Doanh nghiệp và SEO (50+ Khách hàng, Bao Phat, 2014–2016):** Triển khai Technical SEO và website PHP/WordPress cho hơn 50 doanh nghiệp, tiêu biểu <CvClientList company-id="baophat" />.
 
 ## KIẾN TRÚC MÃ NGUỒN MỞ
 
-### [2024 – Hiện tại] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Local-First và Console
+### [2024 – Hiện tại] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Local-First và Console <span data-cv-anchor="operon"></span>
 
 - **Vai trò:** Tác giả, Kiến trúc sư trưởng, Mã nguồn mở
 - **Đóng góp chính:**
@@ -203,6 +203,16 @@ class: 'cv-page'
   font-size: 1em;
 }
 
+.cv-page .prose table a.cv-scope-link {
+  border-bottom-color: transparent;
+  text-decoration: none;
+}
+
+.cv-page .prose table a.cv-scope-link:hover {
+  border-bottom-color: currentColor;
+  text-decoration: none;
+}
+
 @media (min-width: 640px) {
   .cv-page .prose table {
     display: table;
@@ -212,6 +222,11 @@ class: 'cv-page'
   .cv-page .prose table th,
   .cv-page .prose table td {
     min-width: auto;
+  }
+
+  .cv-page .prose table th:first-child,
+  .cv-page .prose table td:first-child {
+    white-space: nowrap;
   }
 }
 
