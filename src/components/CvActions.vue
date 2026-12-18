@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Download, Link2, Loader2, Printer } from '@lucide/vue'
+import { BookOpen, Check, Download, Link2, Loader2, Printer } from '@lucide/vue'
 import { Button } from '~/components/ui/button'
 import { siteLang } from '~/logics'
 
@@ -96,6 +96,16 @@ async function copyCvUrl() {
       <Check v-if="copied" class="text-primary" data-icon="inline-start" />
       <Link2 v-else data-icon="inline-start" />
       <span>{{ copied ? (siteLang === 'vi' ? 'Đã sao chép' : 'Copied Link') : (siteLang === 'vi' ? 'Sao chép link CV' : 'Copy CV Link') }}</span>
+    </Button>
+    <Button
+      variant="outline"
+      size="sm"
+      as-child
+    >
+      <RouterLink to="/cv/term">
+        <BookOpen data-icon="inline-start" />
+        <span>{{ siteLang === 'vi' ? 'Thuật ngữ' : 'Terms' }}</span>
+      </RouterLink>
     </Button>
   </div>
 </template>

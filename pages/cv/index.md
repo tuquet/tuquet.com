@@ -38,18 +38,18 @@ class: 'cv-page'
 
 ## SUMMARY
 
-- Software Engineer and Architect with over 10 years of experience building enterprise web, mobile, and desktop apps, Java microservices, and OLAP Data Warehouses. I served as Tech Lead, PM, and CPO.
-- I work with TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS), and Rust (Tokio). My focus spans real-time EV telemetry portals, OLAP Data Warehouses, high-concurrency e-commerce, and high-availability services.
-- I lead mixed remote and onsite engineering teams for Korean and global companies. I also created [Operon](https://github.com/operon-system/operon), a local-first browser runtime in Rust and desktop app.
+- Software Engineer and Architect with over 10 years of experience building enterprise platforms across web, mobile, and desktop, having served as Tech Lead, PM, and CPO.
+- Designed architectures for high-throughput systems including large-scale Social Listening data crawlers, analytical data warehouses, real-time EV telemetry portals, and cross-border e-commerce, while collaborating with engineering teams in Vietnam, Korea, and globally.
+- I'm looking for a Technical Leader or Software Architect role where I can design reliable systems, support engineering teams, and deliver clear product value.
 
 ## TECHNICAL SKILLS
 
 | Domain | Technologies |
 | :--- | :--- |
-| Architecture | Microservices, Micro-frontends, Design Systems, Local-First Desktop, AI Agents (MCP, Skills) |
-| Frontend | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
-| Backend | Java (Spring Boot), Rust (Tokio, Axum), Node.js (NestJS), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
-| Data, Cloud, QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS, AWS), OpenTelemetry, Playwright, JUnit |
+| Architecture | Microservices, Micro-frontends, Event-Driven, Design Systems, Local-First Architecture |
+| Frontend | TypeScript, React, Next.js, Vue, React Native, Tauri, Shadcn, Tailwind CSS, TanStack Query |
+| Backend | Java, Rust, Node.js, C#, Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
+| Data, Cloud, QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes, AWS, OpenTelemetry, Playwright, JUnit |
 
 ## WORK EXPERIENCE
 
@@ -117,18 +117,18 @@ class: 'cv-page'
 
 ## TÓM TẮT
 
-- Kỹ sư Phần mềm và Kiến trúc sư Hệ thống với hơn 10 năm kinh nghiệm xây dựng ứng dụng Web, Mobile, Desktop, Java Microservices và OLAP Data Warehouse (từng đảm nhiệm Tech Lead, PM, CPO).
-- Làm việc trực tiếp với TypeScript (React, Vue, Tauri), Java (Spring Boot), Node.js (NestJS) và Rust (Tokio). Tập trung vào cổng telemetry xe điện thời gian thực, kho dữ liệu OLAP, thương mại điện tử tải cao và hệ thống độ sẵn sàng cao.
-- Dẫn dắt các nhóm kỹ sư làm việc từ xa và tại văn phòng cho doanh nghiệp Hàn Quốc và quốc tế. Tác giả của [Operon](https://github.com/operon-system/operon), phần mềm quản lý trình duyệt local-first viết bằng Rust và Tauri.
+- Kỹ sư Phần mềm và Kiến trúc sư Hệ thống với hơn 10 năm kinh nghiệm xây dựng nền tảng doanh nghiệp đa kênh, từng đảm nhiệm vai trò Tech Lead, PM và CPO.
+- Trực tiếp thiết kế kiến trúc cho các hệ thống chịu tải cao gồm nền tảng Social Listening thu thập dữ liệu crawler quy mô lớn, kho dữ liệu phân tích, cổng vận hành xe điện thời gian thực và thương mại điện tử xuyên biên giới, đồng thời làm việc cùng các nhóm kỹ sư tại Việt Nam, Hàn Quốc và quốc tế.
+- Tôi đang tìm kiếm cơ hội hợp tác ở vai trò Technical Leader hoặc Software Architect, nơi có thể thiết kế các hệ thống bền vững, đồng hành cùng đội ngũ và tạo giá trị rõ rệt cho sản phẩm.
 
 ## KỸ NĂNG CHUYÊN MÔN
 
 | Lĩnh vực | Công nghệ chính |
 | :--- | :--- |
-| Kiến trúc | Microservices, Micro-frontends, Design Systems, Desktop Local-First, AI Agent (MCP, Skills) |
-| Frontend | TypeScript, React, Next.js, Vue, React Native (WebView Bridge), Tauri, Tailwind CSS, TanStack Query |
-| Backend | Java (Spring Boot), Rust (Tokio, Axum), Node.js (NestJS), C# (.NET Core), Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
-| Dữ liệu, Cloud, QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes (AKS, AWS), OpenTelemetry, Playwright, JUnit |
+| Kiến trúc | Microservices, Micro-frontends, Kiến trúc Hướng sự kiện, Design Systems, Kiến trúc Local-First |
+| Frontend | TypeScript, React, Next.js, Vue, React Native, Tauri, Shadcn, Tailwind CSS, TanStack Query |
+| Backend | Java, Rust, Node.js, C#, Python, REST, GraphQL, gRPC, WebSockets, Kafka, RabbitMQ |
+| Dữ liệu, Cloud, QA | PostgreSQL, ClickHouse, Apache Solr, MS SQL, Redis, Docker, Kubernetes, AWS, OpenTelemetry, Playwright, JUnit |
 
 ## KINH NGHIỆM LÀM VIỆC
 

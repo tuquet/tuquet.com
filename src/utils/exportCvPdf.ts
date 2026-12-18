@@ -1,6 +1,6 @@
 /**
  * Client-side A4 CV PDF exporter.
- * Reads `.cv-page .prose` DOM (`pages/cv.md` SSOT) and delegates vector PDF layout to `PdfDocBuilder`.
+ * Reads `.cv-page .prose` DOM (`pages/cv/index.md` SSOT) and delegates vector PDF layout to `PdfDocBuilder`.
  */
 
 import type { PdfTableData, TextRun } from './pdfWriter'
