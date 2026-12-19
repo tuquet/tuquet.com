@@ -1,6 +1,6 @@
 {
-  "total": 7,
-  "updatedAt": "2026-12-18T17:35:40.016Z",
+  "total": 8,
+  "updatedAt": "2026-12-19T04:41:45.220Z",
   "categories": {
     "Operon Ecosystem": [
       {
@@ -166,6 +166,23 @@
         "category": "Tools & Web Apps",
         "isArchived": false,
         "weight": 70
+      },
+      {
+        "name": "quiz-packs",
+        "repo": "operon-system/quiz-packs",
+        "url": "https://github.com/operon-system/quiz-packs",
+        "link": "https://github.com/operon-system/quiz-packs",
+        "homepage": null,
+        "description": "Operon Quiz Hub quiz packs (content)",
+        "desc": "Operon Quiz Hub quiz packs (content)",
+        "icon": "i-carbon-code",
+        "stars": 0,
+        "forks": 0,
+        "language": null,
+        "topics": [],
+        "category": "Tools & Web Apps",
+        "isArchived": false,
+        "weight": 30
       }
     ]
   },
