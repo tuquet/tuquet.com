@@ -109,7 +109,6 @@ class: 'cv-page'
 - **Key Impact:**
   - Built a local-first **Rust** runtime (Axum, Tokio, SQLite, AES-256-GCM, CDP) based on **5 years of experience building Avatar**, aiming for a small and reliable browser tool.
   - Paired the local daemon with a **Vue 3 + Tauri v2 + Shadcn UI** console of **10 micro-apps**, isolated Chromium profiles, an **MCP** server, and reusable **Agent Skills**.
-- **Ecosystem:** <CvEcosystemList />
 
 ### 2. Hugo BBQ ([hugobbq.com](https://hugobbq.com)) – POS & QR Table Ordering <span id="hugobbq" data-cv-anchor="hugobbq"></span>
 
@@ -202,7 +201,6 @@ class: 'cv-page'
 - **Đóng góp chính:**
   - Xây dựng lõi runtime **Rust** local-first (Axum, Tokio, SQLite, AES-256-GCM, CDP) từ **5 năm kinh nghiệm làm Avatar**, hướng tới công cụ trình duyệt gọn nhẹ và ổn định.
   - Kết hợp daemon cục bộ với giao diện **Vue 3 + Tauri v2 + Shadcn UI** gồm **10 micro-app**, cô lập hồ sơ Chromium, **MCP server** và **Agent Skills**.
-- **Hệ sinh thái:** <CvEcosystemList />
 
 ### 2. Hugo BBQ ([hugobbq.com](https://hugobbq.com)) – POS & Gọi món QR tại bàn <span data-cv-anchor="hugobbq"></span>
 
