@@ -105,7 +105,7 @@ class: 'cv-page'
 
 ### 1. [2024 – Present] Operon ([operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Browser Runtime & Console <span id="operon" data-cv-anchor="operon"></span>
 
-- **Role:** Creator, Open-Source Maintainer
+- **Role:** Creator, Open-Source Maintainer (MIT)
 - **Key Impact:**
   - Built a local-first **Rust** runtime (Axum, Tokio, SQLite, AES-256-GCM, CDP) based on **5 years of experience building Avatar**, aiming for a small and reliable browser tool.
   - Paired the local daemon with a **Vue 3 + Tauri v2 + Shadcn UI** console of **10 micro-apps**, isolated Chromium profiles, an **MCP** server, and reusable **Agent Skills**.
@@ -197,7 +197,7 @@ class: 'cv-page'
 
 ### 1. [2024 – Hiện tại] Operon ([operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Trình duyệt Local-First & Console <span data-cv-anchor="operon"></span>
 
-- **Vai trò:** Tác giả, duy trì mã nguồn mở
+- **Vai trò:** Tác giả, mã nguồn mở (MIT)
 - **Đóng góp chính:**
   - Xây dựng lõi runtime **Rust** local-first (Axum, Tokio, SQLite, AES-256-GCM, CDP) từ **5 năm kinh nghiệm làm Avatar**, hướng tới công cụ trình duyệt gọn nhẹ và ổn định.
   - Kết hợp daemon cục bộ với giao diện **Vue 3 + Tauri v2 + Shadcn UI** gồm **10 micro-app**, cô lập hồ sơ Chromium, **MCP server** và **Agent Skills**.
