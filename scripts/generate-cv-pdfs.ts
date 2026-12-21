@@ -7,6 +7,29 @@ import { chromium } from 'playwright'
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist')
 const OUT_DIR = path.join(DIST_DIR, 'cv')
+const FONTS_DIR = path.resolve(process.cwd(), 'scripts/fonts/cv')
+
+function buildStaticPdfFontCss(): string {
+  const faces: Array<[string, string, number, 'normal' | 'italic']> = [
+    ['RobotoPdf', 'Roboto-Regular.ttf', 400, 'normal'],
+    ['RobotoPdf', 'Roboto-Italic.ttf', 400, 'italic'],
+    ['RobotoPdf', 'Roboto-Medium.ttf', 500, 'normal'],
+    ['RobotoPdf', 'Roboto-SemiBold.ttf', 600, 'normal'],
+    ['RobotoPdf', 'Roboto-Bold.ttf', 700, 'normal'],
+    ['JetBrainsMonoPdf', 'JetBrainsMono-Medium.ttf', 500, 'normal'],
+  ]
+  // Use static TrueType fonts instead of UnoCSS variable WOFF2 files.
+  // Chromium Skia converts variable WOFF2 to Type3 fonts with broken kerning in PDFs.
+  const rules = faces.map(([family, file, weight, style]) => {
+    const data = fs.readFileSync(path.join(FONTS_DIR, file)).toString('base64')
+    return `@font-face { font-family: '${family}'; font-style: ${style}; font-weight: ${weight}; src: url(data:font/ttf;base64,${data}) format('truetype'); }`
+  })
+  rules.push(
+    `html, body, .cv-page, .cv-page *, .cv-page .prose { font-family: 'RobotoPdf', Arial, sans-serif !important; }`,
+    `.cv-page .prose code { font-family: 'JetBrainsMonoPdf', monospace !important; }`,
+  )
+  return rules.join('\n')
+}
 
 const MIME_TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
@@ -70,6 +93,7 @@ async function generate() {
   fs.mkdirSync(OUT_DIR, { recursive: true })
   const { server, url } = await startStaticServer(DIST_DIR)
   const executablePath = process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined
+  const staticFontCss = buildStaticPdfFontCss()
   const browser = await chromium.launch({ headless: true, executablePath })
 
   try {
@@ -95,6 +119,7 @@ async function generate() {
       })
 
       await page.goto(`${url}/cv?lang=${target.lang}`, { waitUntil: 'domcontentloaded' })
+      await page.addStyleTag({ content: staticFontCss })
       await page.evaluate(async (lang) => {
         document.documentElement.classList.remove('dark')
         document.documentElement.dataset.lang = lang
@@ -121,7 +146,7 @@ async function generate() {
         displayHeaderFooter: true,
         headerTemplate: '<div></div>',
         footerTemplate: `
-          <div style="width:100%;font-family:Roboto,Arial,sans-serif;font-size:7pt;color:#a1a1aa;padding:0 12.5mm;display:flex;justify-content:space-between;align-items:center;">
+          <div style="width:100%;font-family:Arial,Helvetica,sans-serif;font-size:7pt;color:#a1a1aa;padding:0 12.5mm;display:flex;justify-content:space-between;align-items:center;">
             <span>Nguyen Dinh Tu &middot; tuquet.com/cv</span>
             <span>${target.pageLabel} <span class="pageNumber"></span> / <span class="totalPages"></span></span>
           </div>
@@ -135,8 +160,8 @@ async function generate() {
       })
 
       const bytes = fs.statSync(outPath).size
-      const hasRoboto = loadedFonts.some(f => f.toLowerCase().includes('roboto'))
-      console.log(`[cv-pdf] Generated ${target.filename} (${Math.round(bytes / 1024)} KB, roboto=${hasRoboto})`)
+      const hasStaticRoboto = loadedFonts.some(f => f.includes('RobotoPdf'))
+      console.log(`[cv-pdf] Generated ${target.filename} (${Math.round(bytes / 1024)} KB, staticRoboto=${hasStaticRoboto})`)
 
       await context.close()
     }
