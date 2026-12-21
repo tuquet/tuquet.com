@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
-    <title>Tu Quet</title>
+    <title>Nguyen Dinh Tu</title>
     <link>https://tuquet.com</link>
-    <description>Tu Quet's Blog &amp; Engineering Portfolio</description>
+    <description>Nguyen Dinh Tu's Blog &amp; Engineering Portfolio</description>
     <language>en</language>
     <item>
       <title>Ra mắt Operon Quiz: Làm một góc học tập miễn phí giữa thời đại AI</title>
@@ -13,53 +13,53 @@
       <description>Tâm sự của một người viết phần mềm khi làm ra Operon Quiz miễn phí, không quảng cáo cho phụ huynh, học sinh và sinh viên — và lời mời cộng đồng cùng góp thêm từng bộ đề hay.</description>
     </item>
     <item>
-      <title>Keeping AI Coding Agents Honest: Spec DAGs, Anti-Slop Glossary Gates, and Single-Gateway MCP</title>
+      <title>Giữ cho AI Coding Agent luôn trung thực: Spec DAG, cổng kiểm tra Glossary và MCP qua một gateway duy nhất</title>
       <link>https://tuquet.com/posts/keeping-ai-agents-honest-spec-dags-glossary-mcp</link>
       <guid>https://tuquet.com/posts/keeping-ai-agents-honest-spec-dags-glossary-mcp</guid>
       <pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate>
-      <description>Why we built a single-ownership spec tree, an automated glossary CI gate, and single-gateway MCP routing to stop AI coding agents from drifting schemas, bloating docs, and spawning rogue browsers.</description>
+      <description>Lý do mình xây dựng cây spec đơn sở hữu, cổng CI kiểm tra thuật ngữ tự động và luồng định tuyến MCP qua một gateway duy nhất để AI agent không làm lệch schema, làm phình tài liệu hay tự mở trình duyệt ngoài kiểm soát.</description>
     </item>
     <item>
-      <title>Batch-Launching 8 Chromium Profiles Without OOM Crashes, Window Overlaps, or IP Leaks</title>
+      <title>Khởi chạy cùng lúc 8 profile Chromium mà không bị sập OOM, đè cửa sổ hay lộ IP</title>
       <link>https://tuquet.com/posts/batch-launching-browsers-without-overlaps-or-leaks</link>
       <guid>https://tuquet.com/posts/batch-launching-browsers-without-overlaps-or-leaks</guid>
       <pubDate>Sat, 12 Dec 2026 10:00:00 GMT</pubDate>
-      <description>How Operon enforces staggered RAM/CPU admission caps, single-flight driver downloads, fail-closed proxy forwarding, and DPI-safe window tiling across concurrent Chromium profiles.</description>
+      <description>Cách mình thiết kế cơ chế mở lệch nhịp theo RAM/CPU, tải driver một luồng duy nhất, chặn rò rỉ proxy kiểu fail-closed và chia lưới cửa sổ chuẩn DPI cho nhiều profile Chromium chạy song song.</description>
     </item>
     <item>
-      <title>Killing Cloud Creep: Why We Dropped Remote Sync &amp; OAuth for 100% Local-First</title>
+      <title>Cắt bỏ &apos;cloud phình to&apos;: Vì sao mình gỡ toàn bộ remote sync &amp; OAuth để quay về 100% local-first</title>
       <link>https://tuquet.com/posts/why-we-dropped-cloud-sync-for-local-first</link>
       <guid>https://tuquet.com/posts/why-we-dropped-cloud-sync-for-local-first</guid>
       <pubDate>Thu, 10 Dec 2026 10:00:00 GMT</pubDate>
-      <description>Why removing remote auth, paid-tier flags, and cloud sync eliminated schema shims, blocking UI screens, and credential exposure in Operon.</description>
+      <description>Lý do việc gỡ bỏ xác thực từ xa, cờ gói trả phí và cloud sync giúp Operon thoát khỏi chuỗi shim lệch schema, màn hình treo spinner và nguy cơ lộ thông tin nhạy cảm.</description>
     </item>
     <item>
-      <title>Building an Antidetect Browser from C++ Patched Chromium</title>
+      <title>Xây dựng trình duyệt Antidetect bằng cách vá trực tiếp mã nguồn C++ của Chromium</title>
       <link>https://tuquet.com/posts/building-antidetect-browser-native-chromium</link>
       <guid>https://tuquet.com/posts/building-antidetect-browser-native-chromium</guid>
       <pubDate>Tue, 06 Oct 2026 14:30:00 GMT</pubDate>
-      <description>Architectural guide to building a production-grade Antidetect Browser with native C++ Chromium patches: CLI flags, deterministic noise, profile isolation, and bypassing advanced bot detection.</description>
+      <description>Ghi chép kiến trúc khi tự xây dựng trình duyệt Antidetect bằng các bản vá C++ gốc trong Chromium: cờ dòng lệnh, nhiễu tất định, cô lập profile và vượt qua các bộ kiểm tra bot hiện đại.</description>
     </item>
     <item>
-      <title>Zero-Trust Architecture &amp; Risk Isolation: Survival Guide for Web Agencies and Freelancers</title>
+      <title>Kiến trúc Zero-Trust &amp; cô lập rủi ro: Bài học giữ an toàn cho agency và freelancer làm web</title>
       <link>https://tuquet.com/posts/zero-trust-architecture-agency-risk-management</link>
       <guid>https://tuquet.com/posts/zero-trust-architecture-agency-risk-management</guid>
       <pubDate>Mon, 05 Oct 2026 15:30:00 GMT</pubDate>
-      <description>How to protect self-hosted servers without open ports, and how to manage Cloudflare accounts across hundreds of clients without cascading suspension risks using zero-cost Email Routing.</description>
+      <description>Cách bảo vệ server tự dựng mà không cần mở cổng mạng, và cách tách riêng tài khoản Cloudflare cho hàng trăm khách hàng chỉ bằng Email Routing miễn phí để tránh sập dây chuyền.</description>
     </item>
     <item>
-      <title>Don&apos;t Let Your Resume Be Just a PDF: Why Every Developer Needs a Personal Blog</title>
+      <title>Đừng để CV chỉ là một file PDF: Vì sao anh em lập trình nên có một góc blog riêng</title>
       <link>https://tuquet.com/posts/why-developers-should-have-a-blog</link>
       <guid>https://tuquet.com/posts/why-developers-should-have-a-blog</guid>
       <pubDate>Sat, 03 Oct 2026 13:45:00 GMT</pubDate>
-      <description>In the era of AI, bullet-point resumes carry less weight than ever. Writing a blog isn&apos;t about lecturing others—it&apos;s about building living proof of work and preserving your own second brain.</description>
+      <description>Giữa thời đại AI viết CV trơn tru chỉ trong vài chục giây, viết blog không phải để dạy ai — mà là để giữ lại dấu ấn công việc thật và một bộ não thứ hai của chính mình.</description>
     </item>
     <item>
-      <title>Turning Telegram into a VPS Command Center &amp; GitHub Actions Watchdog</title>
+      <title>Biến Telegram thành bảng điều khiển VPS và người gác cổng GitHub Actions</title>
       <link>https://tuquet.com/posts/telegram-chatops-vps-monitoring</link>
       <guid>https://tuquet.com/posts/telegram-chatops-vps-monitoring</guid>
       <pubDate>Sat, 03 Oct 2026 12:30:00 GMT</pubDate>
-      <description>How to build a lightweight Node.js Telegram bot to monitor VPS server health, receive instant GitHub CI failure alerts, and trigger deployments from your phone.</description>
+      <description>Cách tự dựng một con bot Telegram gọn nhẹ bằng Node.js để theo dõi sức khỏe VPS, nhận cảnh báo lỗi GitHub CI tức thì và bấm deploy ngay trên điện thoại.</description>
     </item>
     <item>
       <title>Reliable SSH SOCKS5 Forwarding through Cloudflare WebSocket Bridges</title>
@@ -76,25 +76,25 @@
       <description></description>
     </item>
     <item>
-      <title>High-Throughput Theme Park Ticketing: Handling Flash Sales &amp; Optimizing Mobile WebViews</title>
+      <title>Bài toán bán vé công viên giải trí: Chịu tải flash sale và tối ưu Mobile WebView</title>
       <link>https://tuquet.com/posts/theme-park-ticketing-flash-sale-architecture</link>
       <guid>https://tuquet.com/posts/theme-park-ticketing-flash-sale-architecture</guid>
       <pubDate>Wed, 22 Jul 2026 10:00:00 GMT</pubDate>
-      <description>Lessons from engineering real-time ticketing and reservation infrastructure: Preventing overselling with Redis Lua scripts, virtual waiting rooms, and offline-capable mobile WebViews.</description>
+      <description>Kinh nghiệm thực tế khi xây dựng hạ tầng đặt vé và giữ chỗ thời gian thực: chống bán lố bằng Redis Lua script, phòng chờ ảo và tối ưu Mobile WebView kèm vé QR ngoại tuyến.</description>
     </item>
     <item>
-      <title>Optimizing EV Fleet Dashboards: Sustaining 60 FPS Under Heavy Telemetry Streams</title>
+      <title>Tối ưu dashboard đội xe điện: Giữ mượt 60 FPS dưới luồng telemetry dày đặc</title>
       <link>https://tuquet.com/posts/optimizing-60fps-ev-dashboard</link>
       <guid>https://tuquet.com/posts/optimizing-60fps-ev-dashboard</guid>
       <pubDate>Mon, 18 May 2026 10:00:00 GMT</pubDate>
-      <description>Solving main-thread bottlenecks and frame drops when rendering tens of thousands of real-time EV telemetry markers using Web Workers, OffscreenCanvas, and Zustand transient updates.</description>
+      <description>Cách mình cùng anh em xử lý nghẽn main thread và tụt khung hình khi hiển thị hàng chục nghìn xe điện thời gian thực bằng Web Worker, OffscreenCanvas và cập nhật trực tiếp qua Zustand.</description>
     </item>
     <item>
-      <title>Real-Time Telemetry Architecture for 100,000+ Connected Electric Vehicles</title>
+      <title>Kiến trúc telemetry thời gian thực cho hơn 100.000 xe điện kết nối</title>
       <link>https://tuquet.com/posts/telemetry-architecture-100k-evs</link>
       <guid>https://tuquet.com/posts/telemetry-architecture-100k-evs</guid>
       <pubDate>Sun, 15 Mar 2026 09:00:00 GMT</pubDate>
-      <description>Lessons from designing a high-throughput EV streaming pipeline with Kafka, WebSocket clusters, and backpressure mitigation at CMC Global.</description>
+      <description>Vài bài học rút ra khi thiết kế đường ống telemetry xe điện lưu lượng lớn với Kafka, cụm WebSocket và cơ chế giảm áp lực (backpressure).</description>
     </item>
   </channel>
 </rss>

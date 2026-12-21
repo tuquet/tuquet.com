@@ -1,29 +1,9 @@
 <script setup lang="ts">
-import { BookOpen, Check, Download, Link2, Loader2, Printer } from '@lucide/vue'
+import { BookOpen, Check, Download, Link2, Printer } from '@lucide/vue'
 import { Button } from '~/components/ui/button'
 import { siteLang } from '~/logics'
 
 const copied = ref(false)
-const exporting = ref(false)
-
-async function downloadPdf() {
-  if (typeof window === 'undefined' || exporting.value)
-    return
-
-  exporting.value = true
-  try {
-    const { generateAndDownloadCvPdf } = await import('~/utils/exportCvPdf')
-    if (siteLang.value === 'vi')
-      generateAndDownloadCvPdf('Nguyen_Dinh_Tu_CV_EN.pdf', { forceLang: 'en' })
-    else
-      generateAndDownloadCvPdf('Nguyen_Dinh_Tu_CV.pdf')
-  }
-  finally {
-    setTimeout(() => {
-      exporting.value = false
-    }, 300)
-  }
-}
 
 function printCv() {
   if (typeof window === 'undefined')
@@ -64,19 +44,23 @@ async function copyCvUrl() {
   <div class="flex flex-wrap items-center gap-2 my-4 print:hidden">
     <Button
       size="sm"
-      type="button"
-      :disabled="exporting"
-      @click="downloadPdf"
+      :variant="siteLang === 'vi' ? 'default' : 'outline'"
+      as-child
     >
-      <Loader2 v-if="exporting" class="animate-spin" data-icon="inline-start" />
-      <Download v-else data-icon="inline-start" />
-      <span>
-        {{
-          exporting
-            ? (siteLang === 'vi' ? 'Đang tạo PDF...' : 'Generating PDF...')
-            : (siteLang === 'vi' ? 'Tải PDF (EN)' : 'Save / Export PDF')
-        }}
-      </span>
+      <a href="/cv/Nguyen_Dinh_Tu_CV_VI.pdf" download="Nguyen_Dinh_Tu_CV_VI.pdf">
+        <Download data-icon="inline-start" />
+        <span>PDF (VI)</span>
+      </a>
+    </Button>
+    <Button
+      size="sm"
+      :variant="siteLang === 'en' ? 'default' : 'outline'"
+      as-child
+    >
+      <a href="/cv/Nguyen_Dinh_Tu_CV_EN.pdf" download="Nguyen_Dinh_Tu_CV_EN.pdf">
+        <Download data-icon="inline-start" />
+        <span>PDF (EN)</span>
+      </a>
     </Button>
     <Button
       variant="outline"
@@ -85,7 +69,7 @@ async function copyCvUrl() {
       @click="printCv"
     >
       <Printer data-icon="inline-start" />
-      <span>{{ siteLang === 'vi' ? 'In / Lưu PDF' : 'Print' }}</span>
+      <span>{{ siteLang === 'vi' ? 'In' : 'Print' }}</span>
     </Button>
     <Button
       variant="outline"

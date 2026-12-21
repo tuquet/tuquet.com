@@ -1,5 +1,5 @@
 ---
-title: Podcasts - Tu Quet
+title: Podcasts - Nguyen Dinh Tu
 titleVi: Podcast - Tú Quét
 display: ''
 art: plum

@@ -1,5 +1,5 @@
 ---
-title: Notes - Tu Quet
+title: Notes - Nguyen Dinh Tu
 titleVi: Ghi chú - Tú Quét
 art: plum
 display: ''

@@ -1,5 +1,5 @@
 ---
-title: Talks - Tu Quet
+title: Talks - Nguyen Dinh Tu
 titleVi: Chia sẻ & Diễn thuyết - Tú Quét
 display: ''
 art: plum

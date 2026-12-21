@@ -165,9 +165,9 @@ function generateRssFeed(posts: PageInfo[]): string {
   return `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
-    <title>Tu Quet</title>
+    <title>Nguyen Dinh Tu</title>
     <link>${BASE_URL}</link>
-    <description>Tu Quet's Blog &amp; Engineering Portfolio</description>
+    <description>Nguyen Dinh Tu's Blog &amp; Engineering Portfolio</description>
     <language>en</language>
 ${items}
   </channel>

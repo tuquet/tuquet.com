@@ -1,5 +1,5 @@
 ---
-title: Blog - Tu Quet
+title: Blog - Nguyen Dinh Tu
 titleVi: Bài viết - Tú Quét
 display: ''
 art: plum

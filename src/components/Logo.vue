@@ -1,6 +1,6 @@
 <template>
   <svg viewBox="-12 -6.88 90 90" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full select-none logo-tq">
-    <title>Tu Quet (tq)</title>
+    <title>Nguyen Dinh Tu (tq)</title>
     <path
       class="path1"
       d="M-3 19C7.5 22 21.5 22.5 32 17.5C13.5 36.5 22 1 15.5 0.5C12 0.5 14 24.5 14 44.5C15 53.5 22.0714 44.5 26 39C31 32 38.5 30 44 29C38.5 22 26 30 27 41C28 49 40 48 47 28C44 41 46 57.5 42.5 73C40.5 81.5 45 70 50 57C53.5 47.5 41 54 50 44.5C57.5 38.5 63.5 33.5 69 31"

@@ -1,6 +1,6 @@
-# Tu Quet (Nguyen Dinh Tu) - Software Engineer & Architect
+# Nguyen Dinh Tu - Software Engineer & Architect
 
-> Nguyen Dinh Tu (Tu Quet) is a Software Engineer & Architect specializing in local-first runtimes (Rust), micro-app desktop consoles (Vue 3 / Tauri v2), real-time telemetry streaming (Kafka, WebSocket clusters), and enterprise software platforms. This document summarizes the core flagship project (Operon) and technical deep dives published on tuquet.com.
+> Nguyen Dinh Tu is a Software Engineer & Architect specializing in local-first runtimes (Rust), micro-app desktop consoles (Vue 3 / Tauri v2), real-time telemetry streaming (Kafka, WebSocket clusters), and enterprise software platforms. This document summarizes the core flagship project (Operon) and technical deep dives published on tuquet.com.
 
 ## Flagship Open-Source Architecture: Operon
 
@@ -21,7 +21,7 @@
 
 ## Author & Contact Details
 
-- Name: Nguyen Dinh Tu (Tu Quet)
+- Name: Nguyen Dinh Tu
 - Role: Software Engineer & Architect
 - Canonical Domain: https://tuquet.com
 - Curriculum Vitae: https://tuquet.com/cv

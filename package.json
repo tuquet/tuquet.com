@@ -82,6 +82,7 @@
     "mermaid": "^12.1.0",
     "opentype.js": "catalog:",
     "pathe": "catalog:dev",
+    "playwright": "catalog:",
     "tsx": "catalog:dev",
     "typescript": "catalog:dev",
     "unocss": "catalog:build",

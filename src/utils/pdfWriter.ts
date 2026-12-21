@@ -351,7 +351,7 @@ export class PdfDocBuilder {
     this.moveDown(4)
   }
 
-  buildBlob(footerAuthor = 'Nguyen Dinh Tu (Tu Quet)  |  tuquet.com/cv'): Blob {
+  buildBlob(footerAuthor = 'Nguyen Dinh Tu  |  tuquet.com/cv'): Blob {
     const totalPages = this.pages.length
     for (let p = 0; p < totalPages; p++) {
       const footerY = 18

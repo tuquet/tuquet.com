@@ -45,7 +45,7 @@ export function getWelcomeGreeting(lang: string): string {
   const g = getTimeGreeting(lang)
   if (lang === 'vi')
     return `**${g}** Tôi là trợ lý AI portfolio của Tú Quét. Bạn muốn tìm hiểu về kiến trúc hệ thống, năng lực dẫn dắt kỹ thuật hay kinh nghiệm làm việc của anh ấy?`
-  return `**${g}** I am Tu Quet's portfolio AI assistant. How can I help you explore his systems architecture, engineering leadership, or background today?`
+  return `**${g}** I am Nguyen Dinh Tu's portfolio AI assistant. How can I help you explore his systems architecture, engineering leadership, or background today?`
 }
 
 export function getCopilotChips(lang: string): CopilotChip[] {
@@ -59,25 +59,25 @@ export function getCopilotChips(lang: string): CopilotChip[] {
     ]
   }
   return [
-    { label: 'CV / Resume', q: 'Where can I find Tu Quet\'s CV or Resume link?' },
-    { label: 'Executive Summary', q: 'Can you provide an executive summary of Tu Quet\'s background?' },
+    { label: 'CV / Resume', q: 'Where can I find Nguyen Dinh Tu\'s CV or Resume link?' },
+    { label: 'Executive Summary', q: 'Can you provide an executive summary of Nguyen Dinh Tu\'s background?' },
     { label: 'Operon Engine', q: 'Tell me about the Operon browser engine & console' },
     { label: 'EV Telemetry', q: 'Tell me about the Smart EV Telemetry platform' },
-    { label: 'Contact', q: 'How can I contact Tu Quet for an interview?' },
+    { label: 'Contact', q: 'How can I contact Nguyen Dinh Tu for an interview?' },
   ]
 }
 
 export const COPILOT_KNOWLEDGE: KnowledgeEntry[] = [
   {
     keys: ['cv', 'resume', 'curriculum vitae', 'profile', 'pdf', 'download cv', 'cv link', 'resume link', 'get cv', 'view cv', 'link to cv', 'download', 'pdf cv', 'experience', 'qualifications', 'hồ sơ', 'kinh nghiệm', 'tải cv', 'xem cv'],
-    answer: `**Tu Quet's Profile & Career Track (${COMPANIES.length} companies, 10+ years):**\n${companyLinesEn}\n- **Full CV & Instant PDF:** [tuquet.com/cv](https://tuquet.com/cv) · **Clients:** [tuquet.com/clients](https://tuquet.com/clients)`,
+    answer: `**Nguyen Dinh Tu's Profile & Career Track (${COMPANIES.length} companies, 10+ years):**\n${companyLinesEn}\n- **Full CV & Instant PDF:** [tuquet.com/cv](https://tuquet.com/cv) · **Clients:** [tuquet.com/clients](https://tuquet.com/clients)`,
     answerVi: `**Hồ sơ năng lực & Lộ trình (${COMPANIES.length} doanh nghiệp, 10+ năm):**\n${companyLinesVi}\n- **CV đầy đủ & Xuất PDF:** [tuquet.com/cv](https://tuquet.com/cv) · **Khách hàng:** [tuquet.com/clients](https://tuquet.com/clients)`,
   },
   {
     keys: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'greetings', 'morning', 'afternoon', 'evening', 'xin chào', 'chào'],
     answer: () => {
       const g = getTimeGreeting('en')
-      return `**${g}** Glad to connect with you. How can I help you explore Tu Quet's fullstack architecture, AI-native workflows, or technical leadership today? Feel free to ask or pick a suggestion below!`
+      return `**${g}** Glad to connect with you. How can I help you explore Nguyen Dinh Tu's fullstack architecture, AI-native workflows, or technical leadership today? Feel free to ask or pick a suggestion below!`
     },
     answerVi: () => {
       const g = getTimeGreeting('vi')
@@ -86,11 +86,11 @@ export const COPILOT_KNOWLEDGE: KnowledgeEntry[] = [
   },
   {
     keys: ['nda', 'confidential', 'waku', 'source code', 'proprietary', 'internal', 'bảo mật'],
-    answer: '**Confidentiality & Non-Disclosure (NDA) Notice:**\n- Proprietary source code, internal schemas, and confidential client engagements (such as `Project Waku`, an international fintech trading platform) are protected under **Non-Disclosure Agreements (NDAs)**.\n- For public engagements (**VinFast Digital Twin Portal**, **Lotte World Adventure App**, **SocialBeat**, **ShopBase**), Tu Quet welcomes technical deep-dives into **system architecture, Data Warehouse optimization, WebView bridges, and high-concurrency solutions** he directly engineered.',
+    answer: '**Confidentiality & Non-Disclosure (NDA) Notice:**\n- Proprietary source code, internal schemas, and confidential client engagements (such as `Project Waku`, an international fintech trading platform) are protected under **Non-Disclosure Agreements (NDAs)**.\n- For public engagements (**VinFast Digital Twin Portal**, **Lotte World Adventure App**, **SocialBeat**, **ShopBase**), Nguyen Dinh Tu welcomes technical deep-dives into **system architecture, Data Warehouse optimization, WebView bridges, and high-concurrency solutions** he directly engineered.',
     answerVi: '**Lưu ý về Bảo mật & Thỏa thuận NDA:**\n- Mã nguồn độc quyền, schema nội bộ và các dự án khách hàng bảo mật (như `Project Waku`, nền tảng giao dịch fintech quốc tế) được bảo vệ bởi **Thỏa thuận Bảo mật (NDA)**.\n- Với các dự án công khai (**VinFast Digital Twin Portal**, **Lotte World Adventure App**, **SocialBeat**, **ShopBase**), Tú Quét sẵn sàng trao đổi chuyên sâu về **kiến trúc hệ thống, tối ưu Data Warehouse, cầu nối WebView và xử lý tải cao** mà anh trực tiếp thiết kế.',
   },
   {
-    keys: ['summary', 'recruiter', 'who', 'about', 'tu quet', 'achievements', 'overview', 'highlights', 'hire', 'background', 'tóm tắt', 'giới thiệu', 'tổng quan', 'tuyển dụng'],
+    keys: ['summary', 'recruiter', 'who', 'about', 'Nguyen Dinh Tu', 'achievements', 'overview', 'highlights', 'hire', 'background', 'tóm tắt', 'giới thiệu', 'tổng quan', 'tuyển dụng'],
     answer: `**Executive Summary for Recruiters:**\n- **Role:** Software Engineer & Architect (10+ years) across Web, Mobile, Desktop, Java Microservices & Data Warehouses.\n- **Key Clients:** ${clientHighlights} ([tuquet.com/clients](https://tuquet.com/clients)).\n- **Open-Source Flagship:** **Operon** (Rust gateway + Vue / Tauri console + Supabase).\n- **Full CV & PDF Export:** [tuquet.com/cv](https://tuquet.com/cv)`,
     answerVi: `**Tóm tắt dành cho Nhà tuyển dụng:**\n- **Vai trò:** Software Engineer & Architect (10+ năm) qua Web, Mobile, Desktop, Java Microservices & Data Warehouse.\n- **Khách hàng tiêu biểu:** ${clientHighlights} ([tuquet.com/clients](https://tuquet.com/clients)).\n- **Dự án mã nguồn mở chủ lực:** **Operon** (Rust gateway + Vue / Tauri console + Supabase).\n- **CV đầy đủ & Xuất PDF:** [tuquet.com/cv](https://tuquet.com/cv)`,
   },
@@ -101,7 +101,7 @@ export const COPILOT_KNOWLEDGE: KnowledgeEntry[] = [
   },
   {
     keys: ['telemetry', 'ev', 'vinfast', 'digital twin', 'websocket', 'sse', 'realtime', 'streaming', 'fleet', 'automotive', 'xe điện'],
-    answer: '**VinFast Digital Twin Portal & EV Telemetry Architecture:**\n- Tu Quet serves as **Technical Leader** (6-member hybrid team at CMC Global) owning the fullstack architecture for **VinFast Digital Twin Portal**.\n- Paired a modular **React** & shared Design System frontend (Vite, TanStack Query, ECharts) with **Java & Spring Boot** APIs and WebSocket telemetry streams.\n- Cut Data Warehouse query latency to **`< 150ms`** while sustaining 60fps UI grids and `+25%` team delivery velocity with AI-assisted workflows.',
+    answer: '**VinFast Digital Twin Portal & EV Telemetry Architecture:**\n- Nguyen Dinh Tu serves as **Technical Leader** (6-member hybrid team at CMC Global) owning the fullstack architecture for **VinFast Digital Twin Portal**.\n- Paired a modular **React** & shared Design System frontend (Vite, TanStack Query, ECharts) with **Java & Spring Boot** APIs and WebSocket telemetry streams.\n- Cut Data Warehouse query latency to **`< 150ms`** while sustaining 60fps UI grids and `+25%` team delivery velocity with AI-assisted workflows.',
     answerVi: '**Kiến trúc Cổng VinFast Digital Twin & EV Telemetry:**\n- Tú Quét đảm nhiệm vai trò **Technical Leader** (đội ngũ 6 người hybrid tại CMC Global), sở hữu kiến trúc fullstack cho **VinFast Digital Twin Portal**.\n- Kết hợp frontend **React** dạng module & Design System dùng chung (Vite, TanStack Query, ECharts) với API **Java & Spring Boot** và luồng WebSocket telemetry.\n- Giảm độ trễ truy vấn Data Warehouse xuống **`< 150ms`**, giữ khung hình 60fps và tăng `+25%` tốc độ đội ngũ nhờ quy trình hỗ trợ AI.',
   },
   {
@@ -116,7 +116,7 @@ export const COPILOT_KNOWLEDGE: KnowledgeEntry[] = [
   },
   {
     keys: ['portal', 'theme park', 'lotte', 'lotte world', 'lotte group', 'booking', 'webview', 'hospitality', 'high-scale web', 'high-traffic'],
-    answer: '**Lotte World Adventure App – Seoul & Busan Parks (Korea, Paused):**\n- Tu Quet served as **Technical Leader** (6-member hybrid remote/onsite team at CMC Global) for the official **Lotte World App** (iOS / Android) and multi-service backend (project currently paused).\n- Led end-to-end delivery across **React Native <-> React WebView** bridges and **Java / Spring Boot** park & partner microservices.\n- Built a native device-ID extraction bridge paired with fail-closed MyBatis/MS SQL queries and Redis caching for sub-second ticketless Staff Entry Bypass, and synced 5-minute wait-time aggregation with 3D Unity map markers & AR navigation.',
+    answer: '**Lotte World Adventure App – Seoul & Busan Parks (Korea, Paused):**\n- Nguyen Dinh Tu served as **Technical Leader** (6-member hybrid remote/onsite team at CMC Global) for the official **Lotte World App** (iOS / Android) and multi-service backend (project currently paused).\n- Led end-to-end delivery across **React Native <-> React WebView** bridges and **Java / Spring Boot** park & partner microservices.\n- Built a native device-ID extraction bridge paired with fail-closed MyBatis/MS SQL queries and Redis caching for sub-second ticketless Staff Entry Bypass, and synced 5-minute wait-time aggregation with 3D Unity map markers & AR navigation.',
     answerVi: '**Ứng dụng Lotte World Adventure – Seoul & Busan (Hàn Quốc, đang tạm dừng):**\n- Tú Quét giữ vai trò **Technical Leader** (đội ngũ 6 thành viên tại CMC Global) cho ứng dụng chính thức **Lotte World App** (iOS / Android) và hệ thống dịch vụ backend (dự án hiện đang tạm dừng).\n- Dẫn dắt triển khai đầu-cuối qua cầu nối **React Native <-> React WebView** và các microservice **Java / Spring Boot**.\n- Xây dựng native device-ID bridge kết hợp truy vấn MyBatis/MS SQL fail-closed và Redis cache cho tính năng Staff Entry Bypass không cần vé dưới 1 giây, đồng thời đồng bộ thời gian chờ 5 phút/lần lên bản đồ 3D Unity & dẫn đường AR.',
   },
   {
@@ -136,7 +136,7 @@ export const COPILOT_KNOWLEDGE: KnowledgeEntry[] = [
   },
   {
     keys: ['contact', 'email', 'phone', 'location', 'interview', 'salary', 'connect', 'reach', 'schedule', 'liên hệ', 'phỏng vấn', 'hợp tác', 'địa chỉ'],
-    answer: '**Contact Information & Availability:**\n- Tu Quet is open to **Technical Leadership**, **Software Architecture**, and **Product Engineering** opportunities.\n- **Phone:** +84 936 683 088\n- **Email:** tunyk.93@gmail.com\n- **Location:** Ha Noi, Vietnam\n- **Online CV & PDF Export:** [tuquet.com/cv](https://tuquet.com/cv)\n- **GitHub:** [github.com/tuquet](https://github.com/tuquet)\n- **LinkedIn:** [linkedin.com/in/tuquet](https://www.linkedin.com/in/tuquet)',
+    answer: '**Contact Information & Availability:**\n- Nguyen Dinh Tu is open to **Technical Leadership**, **Software Architecture**, and **Product Engineering** opportunities.\n- **Phone:** +84 936 683 088\n- **Email:** tunyk.93@gmail.com\n- **Location:** Ha Noi, Vietnam\n- **Online CV & PDF Export:** [tuquet.com/cv](https://tuquet.com/cv)\n- **GitHub:** [github.com/tuquet](https://github.com/tuquet)\n- **LinkedIn:** [linkedin.com/in/tuquet](https://www.linkedin.com/in/tuquet)',
     answerVi: '**Thông tin Liên hệ & Sẵn sàng Hợp tác:**\n- Tú Quét sẵn sàng trao đổi về các cơ hội **Technical Leader**, **Software Architect** và **Phát triển Sản phẩm**.\n- **Điện thoại:** +84 936 683 088\n- **Email:** tunyk.93@gmail.com\n- **Vị trí:** Hà Nội, Việt Nam\n- **CV trực tuyến & Xuất PDF:** [tuquet.com/cv](https://tuquet.com/cv)\n- **GitHub:** [github.com/tuquet](https://github.com/tuquet)\n- **LinkedIn:** [linkedin.com/in/tuquet](https://www.linkedin.com/in/tuquet)',
   },
 ]
@@ -173,7 +173,7 @@ export function queryCopilotKnowledge(query: string, lang: string): string {
   if (!bestMatch) {
     if (lang === 'vi')
       return 'Tôi có thể giải đáp về **CV / Hồ sơ**, **Operon Runtime & Console**, **VinFast Digital Twin**, **Lotte World App**, **mức độ phù hợp vai trò** hoặc **thông tin liên hệ** của Tú Quét. Bạn có thể chọn nhanh một gợi ý bên dưới!'
-    return 'I can answer questions regarding Tu Quet\'s **CV / Resume**, **Operon Runtime & Console**, **VinFast Digital Twin**, **Lotte World App**, **role fit**, or **contact info**. Feel free to pick a prompt below!'
+    return 'I can answer questions regarding Nguyen Dinh Tu\'s **CV / Resume**, **Operon Runtime & Console**, **VinFast Digital Twin**, **Lotte World App**, **role fit**, or **contact info**. Feel free to pick a prompt below!'
   }
 
   return bestMatch

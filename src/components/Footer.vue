@@ -27,7 +27,7 @@ const stackItems = getFooterStackItems()
     </div>
 
     <div class="flex items-center">
-      <span class="text-sm op50"><a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" style="color:inherit">CC BY-NC-SA 4.0</a> 2021-PRESENT © Nguyen Dinh Tu (Tu Quet)</span>
+      <span class="text-sm op50"><a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" style="color:inherit">CC BY-NC-SA 4.0</a> 2021-PRESENT © Nguyen Dinh Tu</span>
       <div class="flex-auto" />
     </div>
   </footer>

@@ -160,7 +160,7 @@ const htmlContent = `<!DOCTYPE html>
     </div>
     
     <div class="main-text">
-      <h1>Nguyen Dinh Tu (Tu Quet)</h1>
+      <h1>Nguyen Dinh Tu</h1>
       <p class="desc">Engineering robust distributed systems, high-concurrency real-time telemetry streaming, and developer tooling at scale.</p>
     </div>
     

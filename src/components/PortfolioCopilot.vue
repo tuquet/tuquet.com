@@ -115,14 +115,14 @@ onUnmounted(() => {
       type="button"
       size="sm"
       class="rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
-      :aria-label="siteLang === 'vi' ? 'Hỏi Tú Quét AI' : 'Ask Tu Quet'"
+      :aria-label="siteLang === 'vi' ? 'Hỏi Tú Quét AI' : 'Ask Nguyen Dinh Tu'"
       @click="toggleOpen"
     >
       <Avatar class="size-4.5">
-        <AvatarImage src="https://avatars.githubusercontent.com/u/20990824?v=4" alt="Tu Quet" />
+        <AvatarImage src="https://avatars.githubusercontent.com/u/20990824?v=4" alt="Nguyen Dinh Tu" />
         <AvatarFallback>TQ</AvatarFallback>
       </Avatar>
-      <span>{{ siteLang === 'vi' ? 'Hỏi Tú Quét' : 'Ask Tu Quet' }}</span>
+      <span>{{ siteLang === 'vi' ? 'Hỏi Tú Quét' : 'Ask Nguyen Dinh Tu' }}</span>
       <Badge variant="secondary" class="px-1.5 py-0 text-[10px]">AI</Badge>
     </Button>
 
@@ -136,18 +136,18 @@ onUnmounted(() => {
           : 'w-auto md:w-[390px] h-[calc(100dvh-75px)] md:h-[530px] max-h-[580px]',
       )"
       role="dialog"
-      :aria-label="siteLang === 'vi' ? 'Trợ lý AI Tú Quét' : 'Tu Quet AI Assistant'"
+      :aria-label="siteLang === 'vi' ? 'Trợ lý AI Tú Quét' : 'Nguyen Dinh Tu AI Assistant'"
     >
       <!-- Dialog Header -->
       <CardHeader class="shrink-0 flex flex-row items-center justify-between px-4 py-3 border-b bg-muted/40 gap-2">
         <div class="flex items-center gap-2.5">
           <Avatar class="size-8 border">
-            <AvatarImage src="https://avatars.githubusercontent.com/u/20990824?v=4" alt="Tu Quet" />
+            <AvatarImage src="https://avatars.githubusercontent.com/u/20990824?v=4" alt="Nguyen Dinh Tu" />
             <AvatarFallback>TQ</AvatarFallback>
           </Avatar>
           <div>
             <div class="text-[13px] font-semibold text-foreground tracking-tight flex items-center gap-1.5">
-              <span>{{ siteLang === 'vi' ? 'Tú Quét AI' : 'Tu Quet AI' }}</span>
+              <span>{{ siteLang === 'vi' ? 'Tú Quét AI' : 'Nguyen Dinh Tu AI' }}</span>
               <Badge variant="secondary" class="text-[10px] px-1.5 py-0 font-normal">
                 {{ siteLang === 'vi' ? 'Trực tuyến' : 'Online' }}
               </Badge>
@@ -228,7 +228,7 @@ onUnmounted(() => {
           v-model="inputQuery"
           type="text"
           class="flex-1 text-[13px]"
-          :placeholder="siteLang === 'vi' ? 'Đặt câu hỏi về Tú Quét...' : 'Ask a question about Tu Quet...'"
+          :placeholder="siteLang === 'vi' ? 'Đặt câu hỏi về Tú Quét...' : 'Ask a question about Nguyen Dinh Tu...'"
           @keydown.enter="handleSend()"
         />
         <Button

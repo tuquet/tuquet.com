@@ -1,6 +1,6 @@
 {
   "total": 9,
-  "updatedAt": "2026-12-21T05:06:20.939Z",
+  "updatedAt": "2026-12-21T09:29:09.085Z",
   "categories": {
     "Operon Ecosystem": [
       {
@@ -66,11 +66,11 @@
         "forks": 0,
         "language": "TypeScript",
         "topics": [
-          "tauri",
-          "vue3",
           "micro-frontends",
           "operon",
-          "shadcn-ui"
+          "shadcn-ui",
+          "tauri",
+          "vue3"
         ],
         "category": "Operon Ecosystem",
         "isArchived": false,
@@ -138,8 +138,8 @@
           "antigravity",
           "claude",
           "cursor",
-          "skills",
-          "mcp"
+          "mcp",
+          "skills"
         ],
         "category": "Tools & Web Apps",
         "isArchived": false,

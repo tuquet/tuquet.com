@@ -48,6 +48,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm run build
 
+      - name: Install Playwright Chromium (CV PDFs)
+        run: pnpm exec playwright install chromium --with-deps
+
+      - name: Generate CV PDFs (EN & VI)
+        run: pnpm exec tsx scripts/generate-cv-pdfs.ts
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

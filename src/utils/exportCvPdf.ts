@@ -101,7 +101,7 @@ export function generateAndDownloadCvPdf(filename = 'Nguyen_Dinh_Tu_CV.pdf', opt
 
   const headerTop = prose.querySelector('.cv-header-top')
   const name = headerTop?.querySelector('strong')?.textContent?.trim() || 'Nguyen Dinh Tu'
-  const nickname = headerTop?.querySelector('.profile-nickname')?.textContent?.trim() || '(Tu Quet)'
+  const nickname = headerTop?.querySelector('.profile-nickname')?.textContent?.trim() || '(Nguyen Dinh Tu)'
   const role = headerTop?.querySelector('.cv-role-badge')?.textContent?.trim() || 'Software Engineer & Architect'
 
   const nameRuns: TextRun[] = [

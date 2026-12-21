@@ -57,6 +57,28 @@ export default defineConfig({
       },
     },
 
+    {
+      name: 'serve-generated-cv-pdfs',
+      apply: 'serve',
+      configureServer(server) {
+        server.middlewares.use('/cv', (req, res, next) => {
+          const reqPath = (req.url || '').split('?')[0]
+          if (!/^\/Nguyen_Dinh_Tu_CV_(?:EN|VI)\.pdf$/.test(reqPath))
+            return next()
+          const pdfPath = resolve(import.meta.dirname, 'dist/cv', reqPath.slice(1))
+          if (!fs.existsSync(pdfPath)) {
+            res.statusCode = 404
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+            res.end('PDF not built yet. Run `pnpm build && pnpm exec tsx scripts/generate-cv-pdfs.ts`.')
+            return
+          }
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'application/pdf')
+          fs.createReadStream(pdfPath).pipe(res)
+        })
+      },
+    },
+
     VueRouter({
       extensions: ['.vue', '.md'],
       routesFolder: 'pages',
@@ -253,15 +275,15 @@ export default defineConfig({
       const isRoot = route === '/' || route === ''
       const isPost = route.startsWith('/posts/') && route !== '/posts'
 
-      let pageTitle = 'Nguyen Dinh Tu (Tu Quet) | Software Engineer & Architect'
+      let pageTitle = 'Nguyen Dinh Tu | Software Engineer & Architect'
       if (!isRoot && fm?.title) {
-        if (fm.title.includes('Tu Quet') || fm.title.includes('Nguyen Dinh Tu'))
+        if (fm.title.includes('Nguyen Dinh Tu') || fm.title.includes('Nguyen Dinh Tu'))
           pageTitle = fm.title
         else
-          pageTitle = `${fm.title} · Tu Quet`
+          pageTitle = `${fm.title} · Nguyen Dinh Tu`
       }
 
-      const defaultDesc = 'Nguyen Dinh Tu (Tu Quet) — Software Engineer & Architect building enterprise software, web/mobile/desktop platforms, EV telemetry portals, and local-first developer tooling.'
+      const defaultDesc = 'Nguyen Dinh Tu — Software Engineer & Architect building enterprise software, web/mobile/desktop platforms, EV telemetry portals, and local-first developer tooling.'
       const pageDescription = fm?.description || defaultDesc
       const canonicalUrl = `https://tuquet.com${isRoot ? '/' : route}`
       const ogType = isPost ? 'article' : 'website'

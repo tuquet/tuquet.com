@@ -1,6 +1,6 @@
 ---
-title: Tu Quet
-description: Nguyen Dinh Tu (Tu Quet) — Software Engineer & Architect building enterprise software, web/mobile/desktop platforms, EV telemetry portals, and developer tooling.
+title: Nguyen Dinh Tu
+description: Nguyen Dinh Tu — Software Engineer & Architect building enterprise software, web/mobile/desktop platforms, EV telemetry portals, and developer tooling.
 image: https://tuquet.com/og.png
 art: plum
 class: 'home-page'
@@ -9,7 +9,7 @@ wrapperClass: 'max-w-4xl'
 
 <div class="home-lang home-lang-en">
 
-Hey, I'm **Tu Quet (Nguyen Dinh Tu)** — a **Software Engineer & Architect** building enterprise software and developer tools.
+Hey, I'm **Nguyen Dinh Tu** — a **Software Engineer & Architect** building enterprise software and developer tools.
 
 Working at {CMC Global}  
 Previously {iCOMM} {OpenCommerce} {TDT Asia}  

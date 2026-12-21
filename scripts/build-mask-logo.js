@@ -92,7 +92,7 @@ console.log('Total centerline length:', total.toFixed(2), 'px');
 // Save the complete SVG code
 const fullSvg = `<template>
   <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <title>Tu Quet (tq)</title>
+    <title>Nguyen Dinh Tu (tq)</title>
     <mask id="mask_tq_634" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="20" y="10" width="60" height="80">
       <path
         d="${maskD}"

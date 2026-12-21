@@ -1,5 +1,5 @@
 ---
-title: Streams - Tu Quet
+title: Streams - Nguyen Dinh Tu
 titleVi: Livestream - Tú Quét
 display: ''
 art: plum

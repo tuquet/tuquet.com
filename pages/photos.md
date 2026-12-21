@@ -1,7 +1,7 @@
 ---
-title: Photos - Tu Quet
+title: Photos - Nguyen Dinh Tu
 titleVi: Thư viện ảnh - Tú Quét
-description: Photos by Tu Quet
+description: Photos by Nguyen Dinh Tu
 display: ''
 ---
 
