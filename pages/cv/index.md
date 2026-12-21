@@ -96,7 +96,7 @@ class: 'cv-page'
   - **Umami Analytics Migration:** Moved Umami (Node.js) from PostgreSQL to ClickHouse, cutting dashboard queries from **~3s to 500ms–1s**.
   - **Applied AI & Reliability:** Built app microsites and joined AI quality reviews for facial recognition & OCR; maintained **99.9% uptime** with DevOps.
 - **Tech Stack:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (AI integration), Kubernetes CI/CD.
-- **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Tam Anh General Hospital, Thanh Tra Newspaper, and Public Sector / Government Agencies.
+- **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Tam Anh General Hospital, Bao Thanh Tra, and Public Sector / Government Agencies.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">ShopBase / Beeketing <span class="cv-entry-meta">— Cross-Border E-Commerce · <a href="https://www.shopbase.com" target="_blank" rel="noopener">shopbase.com</a></span></span><span class="cv-entry-date">12/2018 – 04/2020</span><span id="shopbase" data-cv-anchor="shopbase"></span></h3>
 

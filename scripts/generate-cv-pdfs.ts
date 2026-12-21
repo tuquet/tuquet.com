@@ -11,22 +11,20 @@ const FONTS_DIR = path.resolve(process.cwd(), 'scripts/fonts/cv')
 
 function buildStaticPdfFontCss(): string {
   const faces: Array<[string, string, number, 'normal' | 'italic']> = [
-    ['RobotoPdf', 'Roboto-Regular.ttf', 400, 'normal'],
-    ['RobotoPdf', 'Roboto-Italic.ttf', 400, 'italic'],
-    ['RobotoPdf', 'Roboto-Medium.ttf', 500, 'normal'],
-    ['RobotoPdf', 'Roboto-SemiBold.ttf', 600, 'normal'],
-    ['RobotoPdf', 'Roboto-Bold.ttf', 700, 'normal'],
-    ['JetBrainsMonoPdf', 'JetBrainsMono-Medium.ttf', 500, 'normal'],
+    ['InterPdf', 'Inter-Regular.ttf', 400, 'normal'],
+    ['InterPdf', 'Inter-Italic.ttf', 400, 'italic'],
+    ['InterPdf', 'Inter-Medium.ttf', 500, 'normal'],
+    ['InterPdf', 'Inter-SemiBold.ttf', 600, 'normal'],
+    ['InterPdf', 'Inter-Bold.ttf', 700, 'normal'],
   ]
-  // Use static TrueType fonts instead of UnoCSS variable WOFF2 files.
-  // Chromium Skia converts variable WOFF2 to Type3 fonts with broken kerning in PDFs.
+  // Use official static Inter v4.1 TrueType fonts (no STAT table / variable WOFF2)
+  // so Chromium Skia embeds clean CIDFontType2 vectors with Type3 = 0.
   const rules = faces.map(([family, file, weight, style]) => {
     const data = fs.readFileSync(path.join(FONTS_DIR, file)).toString('base64')
     return `@font-face { font-family: '${family}'; font-style: ${style}; font-weight: ${weight}; src: url(data:font/ttf;base64,${data}) format('truetype'); }`
   })
   rules.push(
-    `html, body, .cv-page, .cv-page *, .cv-page .prose { font-family: 'RobotoPdf', Arial, sans-serif !important; }`,
-    `.cv-page .prose code { font-family: 'JetBrainsMonoPdf', monospace !important; }`,
+    `html, body, .cv-page, .cv-page *, .cv-page .prose { font-family: 'InterPdf', Arial, sans-serif !important; }`,
   )
   return rules.join('\n')
 }
@@ -160,8 +158,8 @@ async function generate() {
       })
 
       const bytes = fs.statSync(outPath).size
-      const hasStaticRoboto = loadedFonts.some(f => f.includes('RobotoPdf'))
-      console.log(`[cv-pdf] Generated ${target.filename} (${Math.round(bytes / 1024)} KB, staticRoboto=${hasStaticRoboto})`)
+      const hasStaticInter = loadedFonts.some(f => f.includes('InterPdf'))
+      console.log(`[cv-pdf] Generated ${target.filename} (${Math.round(bytes / 1024)} KB, staticInter=${hasStaticInter})`)
 
       await context.close()
     }
