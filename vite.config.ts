@@ -41,6 +41,8 @@ export default defineConfig({
       '@vueuse/core',
       'dayjs',
       'dayjs/plugin/localizedFormat',
+      'mermaid',
+      '@braintree/sanitize-url',
     ],
   },
   plugins: [
@@ -88,7 +90,7 @@ export default defineConfig({
         if (!path)
           return
 
-        if (!path.includes('projects.md') && path.endsWith('.md')) {
+        if (path.endsWith('.md')) {
           const { data } = matter(fs.readFileSync(path, 'utf-8'))
           route.addToMeta({
             frontmatter: data,

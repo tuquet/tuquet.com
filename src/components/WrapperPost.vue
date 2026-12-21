@@ -1,3 +1,13 @@
+<script lang='ts'>
+let mermaidPromise: Promise<any> | null = null
+
+function loadMermaid() {
+  if (!mermaidPromise)
+    mermaidPromise = import('mermaid').then(m => m.default || m)
+  return mermaidPromise
+}
+</script>
+
 <script setup lang='ts'>
 import { formatDate, isDark, siteLang } from '~/logics'
 
@@ -16,7 +26,8 @@ const base = 'https://tuquet.com'
 const facebookUrl = 'https://fb.com/quet.jr'
 const tweetUrl = computed(() => `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Reading @quetjr's ${base}${route.path}\n\nI think...`)}`)
 
-let mermaidInstance: any = null
+let isRenderingMermaid = false
+let needsMermaidRerender = false
 
 async function renderMermaid() {
   if (typeof window === 'undefined' || !content.value)
@@ -26,13 +37,16 @@ async function renderMermaid() {
   if (!targets.length)
     return
 
-  try {
-    if (!mermaidInstance) {
-      const mermaidModule = await import('mermaid')
-      mermaidInstance = mermaidModule.default || mermaidModule
-    }
+  if (isRenderingMermaid) {
+    needsMermaidRerender = true
+    return
+  }
 
-    mermaidInstance.initialize({
+  isRenderingMermaid = true
+  try {
+    const mermaid = await loadMermaid()
+
+    mermaid.initialize({
       startOnLoad: false,
       theme: isDark.value ? 'dark' : 'default',
       securityLevel: 'loose',
@@ -52,7 +66,7 @@ async function renderMermaid() {
         container.dataset.mermaidCode = rawCode
         try {
           const id = `mermaid-${Date.now()}-${count++}`
-          const { svg, bindFunctions } = await mermaidInstance.render(id, rawCode)
+          const { svg, bindFunctions } = await mermaid.render(id, rawCode)
           container.innerHTML = svg
           pre.parentNode?.replaceChild(container, pre)
           bindFunctions?.(container)
@@ -68,7 +82,7 @@ async function renderMermaid() {
           continue
         try {
           const id = `mermaid-${Date.now()}-${count++}`
-          const { svg, bindFunctions } = await mermaidInstance.render(id, rawCode)
+          const { svg, bindFunctions } = await mermaid.render(id, rawCode)
           container.innerHTML = svg
           bindFunctions?.(container)
         }
@@ -80,6 +94,13 @@ async function renderMermaid() {
   }
   catch (err) {
     console.error('Failed to initialize or render Mermaid diagrams:', err)
+  }
+  finally {
+    isRenderingMermaid = false
+    if (needsMermaidRerender) {
+      needsMermaidRerender = false
+      void renderMermaid()
+    }
   }
 }
 

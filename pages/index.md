@@ -19,7 +19,7 @@ Daily tools {VS Code} {Obsidian} {GitHub} {OpenRouter} {Hermes Agent} {Supabase}
 
 By day, I lead cross-functional squads delivering real-time EV telemetry portals, Data Warehouse platforms, and high-concurrency consumer apps across web and mobile. By night, I build local-first developer tooling and AI agent workflows.
 
-Explore my [open-source projects](/projects), try live tools in [demos](/demos), or read engineering deep-dives in [posts](/posts). You can also view my full track record in my [curriculum vitae](/cv) and [clients](/clients).
+Explore [The Agent Browser](https://github.com/operon-system/operon) and [Operon Quiz](https://github.com/operon-system/console/tree/main/apps/quiz), try live tools in [demos](/demos), or read engineering deep-dives in [posts](/posts). You can also view my full track record in my [curriculum vitae](/cv) and [clients](/clients).
 
 Open to **Technical Leadership**, **Software Architecture**, and strategic engineering collaborations.
 
@@ -47,7 +47,7 @@ Công cụ hằng ngày {VS Code} {Obsidian} {GitHub} {OpenRouter} {Hermes Agent
 
 Ban ngày, mình dẫn dắt đội ngũ kỹ thuật xây dựng cổng telemetry xe điện (EV), nền tảng Data Warehouse và ứng dụng tiêu dùng tải cao trên web & mobile. Ban đêm, mình phát triển công cụ lập trình chạy local-first và quy trình tự động hoá bằng AI Agent.
 
-Xem thêm [dự án mã nguồn mở](/projects), trải nghiệm ứng dụng thực tế tại [demos](/demos), hoặc đọc bài phân tích hệ thống ở [bài viết chuyên môn](/posts). Hồ sơ năng lực đầy đủ được cập nhật tại [CV](/cv) và [khách hàng & đối tác](/clients).
+Xem thêm [The Agent Browser](https://github.com/operon-system/operon) và [Operon Quiz](https://github.com/operon-system/console/tree/main/apps/quiz), trải nghiệm ứng dụng thực tế tại [demos](/demos), hoặc đọc bài phân tích hệ thống ở [bài viết chuyên môn](/posts). Hồ sơ năng lực đầy đủ được cập nhật tại [CV](/cv) và [khách hàng & đối tác](/clients).
 
 **Sẵn sàng hợp tác** trong các vai trò **Technical Leader / Software Architect** và đồng hành kỹ thuật cùng doanh nghiệp.
 

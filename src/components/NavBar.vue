@@ -1,56 +1,29 @@
 <script setup lang="ts">
-import { ArrowUp, BookOpen, Boxes, ChevronDown, Code2, ExternalLink, HardDrive, Network, Rocket, Terminal } from '@lucide/vue'
+import { ArrowUp, BookOpen, ChevronDown, ExternalLink, Terminal } from '@lucide/vue'
 import { Button } from '~/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu'
-import { getRegistryEntry } from '~/data/registry'
 import { cn } from '~/lib/utils'
 import { siteLang, toggleSiteLang } from '~/logics'
 
-const yakMapUrl = getRegistryEntry('yak-map')?.url || 'https://yakmap.tuquet.com/'
-const operonConsoleUrl = getRegistryEntry('operon')?.url || 'https://operon.tuquet.com/'
-const storageUrl = getRegistryEntry('storage-hub')?.url || 'https://storage.tuquet.com/'
-const releasesUrl = getRegistryEntry('releases')?.url || 'https://release.tuquet.com/'
-
-const operonLinks = computed(() => [
+const projectLinks = [
   {
-    title: siteLang.value === 'vi' ? 'Đồ thị hệ sinh thái' : 'Ecosystem Graph',
-    subtitle: 'yakmap.tuquet.com',
-    href: yakMapUrl,
-    icon: Network,
-    featured: true,
-  },
-  {
-    title: 'Web Console',
-    subtitle: 'operon.tuquet.com',
-    href: operonConsoleUrl,
+    title: 'The Agent Browser',
+    subtitle: 'operon-system/operon',
+    href: 'https://github.com/operon-system/operon',
     icon: Terminal,
   },
   {
-    title: 'Storage Hub',
-    subtitle: 'storage.tuquet.com',
-    href: storageUrl,
-    icon: HardDrive,
-  },
-  {
-    title: siteLang.value === 'vi' ? 'Bản phát hành' : 'Releases',
-    subtitle: 'release.tuquet.com',
-    href: releasesUrl,
-    icon: Rocket,
-  },
-  {
-    title: siteLang.value === 'vi' ? 'Tài liệu' : 'Docs',
-    subtitle: 'docs.tuquet.com',
-    href: 'https://docs.tuquet.com/',
+    title: 'Operon Quiz',
+    subtitle: 'operon-system/console',
+    href: 'https://github.com/operon-system/console/tree/main/apps/quiz',
     icon: BookOpen,
   },
-])
+]
 
 function toTop() {
   window.scrollTo({
@@ -92,67 +65,35 @@ const { y: scroll } = useWindowScroll()
           <span class="lt-md:hidden">{{ siteLang === 'vi' ? 'Bài viết' : 'Blog' }}</span>
           <div i-ri-article-line md:hidden />
         </RouterLink>
-        <RouterLink to="/projects" :title="siteLang === 'vi' ? 'Dự án' : 'Projects'">
-          <span class="lt-md:hidden">{{ siteLang === 'vi' ? 'Dự án' : 'Projects' }}</span>
-          <div i-ri-lightbulb-line class="md:hidden" />
-        </RouterLink>
         <DropdownMenu>
           <DropdownMenuTrigger
             type="button"
             class="nav-dropdown-trigger inline-flex items-center gap-1 cursor-pointer bg-transparent border-0 p-0 text-inherit opacity-60 hover:opacity-100 data-[state=open]:opacity-100 transition-opacity outline-none"
-            :title="siteLang === 'vi' ? 'Hệ sinh thái & Đồ thị Operon' : 'Operon Ecosystem & Graph'"
-            aria-label="Operon"
+            :title="siteLang === 'vi' ? 'Dự án' : 'Projects'"
+            :aria-label="siteLang === 'vi' ? 'Dự án' : 'Projects'"
           >
             <span class="lt-md:hidden inline-flex items-center gap-0.5">
-              Operon
+              {{ siteLang === 'vi' ? 'Dự án' : 'Projects' }}
               <ChevronDown class="size-3.5 opacity-75" />
             </span>
-            <Boxes class="size-4.5 md:hidden" />
+            <div i-ri-lightbulb-line class="md:hidden" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" class="w-64">
-            <DropdownMenuLabel class="text-xs font-normal text-muted-foreground">
-              {{ siteLang === 'vi' ? 'Hệ sinh thái Operon' : 'Operon Ecosystem' }}
-            </DropdownMenuLabel>
-            <template v-for="(item, idx) in operonLinks" :key="item.href">
-              <DropdownMenuItem as-child>
-                <a
-                  :href="item.href"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex items-start gap-2.5 w-full cursor-pointer no-underline"
-                >
-                  <component
-                    :is="item.icon"
-                    class="size-4 mt-0.5 shrink-0"
-                    :class="item.featured ? 'text-foreground' : 'text-muted-foreground'"
-                  />
-                  <div class="flex flex-col min-w-0 flex-1">
-                    <span class="text-sm leading-tight" :class="item.featured ? 'font-medium' : ''">
-                      {{ item.title }}
-                    </span>
-                    <span class="text-xs text-muted-foreground truncate">
-                      {{ item.subtitle }}
-                    </span>
-                  </div>
-                  <ExternalLink class="size-3 mt-1 shrink-0 text-muted-foreground opacity-60" />
-                </a>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator v-if="idx === 0" />
-            </template>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem as-child>
+            <DropdownMenuItem
+              v-for="item in projectLinks"
+              :key="item.href"
+              as-child
+            >
               <a
-                href="https://github.com/operon-system/operon"
+                :href="item.href"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex items-start gap-2.5 w-full cursor-pointer no-underline"
               >
-                <Code2 class="size-4 mt-0.5 shrink-0 text-muted-foreground" />
+                <component :is="item.icon" class="size-4 mt-0.5 shrink-0 text-muted-foreground" />
                 <div class="flex flex-col min-w-0 flex-1">
-                  <span class="text-sm leading-tight">GitHub</span>
-                  <span class="text-xs text-muted-foreground truncate">
-                    github.com/operon-system/operon
-                  </span>
+                  <span class="text-sm leading-tight">{{ item.title }}</span>
+                  <span class="text-xs text-muted-foreground truncate">{{ item.subtitle }}</span>
                 </div>
                 <ExternalLink class="size-3 mt-1 shrink-0 text-muted-foreground opacity-60" />
               </a>

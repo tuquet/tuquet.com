@@ -111,8 +111,8 @@ export const COPILOT_KNOWLEDGE: KnowledgeEntry[] = [
   },
   {
     keys: ['diagram', 'architecture', 'diagrams', 'pipeline', 'visual', 'demo', 'showcase', 'live', 'projects', 'yakmap', 'graph', 'console', 'dự án', 'kiến trúc'],
-    answer: `**Live Web Apps & Ecosystem Links:**\n${ecosystemLinks}\n- **Projects Matrix:** [tuquet.com/projects](https://tuquet.com/projects) · **Demos:** [tuquet.com/demos](https://tuquet.com/demos)`,
-    answerVi: `**Ứng dụng trực tuyến & Hệ sinh thái:**\n${ecosystemLinks}\n- **Danh mục Dự án:** [tuquet.com/projects](https://tuquet.com/projects) · **Live Demos:** [tuquet.com/demos](https://tuquet.com/demos)`,
+    answer: `**Live Web Apps & Ecosystem Links:**\n${ecosystemLinks}\n- **The Agent Browser:** [github.com/operon-system/operon](https://github.com/operon-system/operon) · **Quiz:** [operon-system/console/apps/quiz](https://github.com/operon-system/console/tree/main/apps/quiz) · **Demos:** [tuquet.com/demos](https://tuquet.com/demos)`,
+    answerVi: `**Ứng dụng trực tuyến & Hệ sinh thái:**\n${ecosystemLinks}\n- **The Agent Browser:** [github.com/operon-system/operon](https://github.com/operon-system/operon) · **Quiz:** [operon-system/console/apps/quiz](https://github.com/operon-system/console/tree/main/apps/quiz) · **Live Demos:** [tuquet.com/demos](https://tuquet.com/demos)`,
   },
   {
     keys: ['portal', 'theme park', 'lotte', 'lotte world', 'lotte group', 'booking', 'webview', 'hospitality', 'high-scale web', 'high-traffic'],
