@@ -146,16 +146,16 @@ async function generate() {
         displayHeaderFooter: true,
         headerTemplate: '<div></div>',
         footerTemplate: `
-          <div style="width:100%;font-family:Arial,Helvetica,sans-serif;font-size:7pt;color:#a1a1aa;padding:0 12.5mm;display:flex;justify-content:space-between;align-items:center;">
+          <div style="box-sizing:border-box;width:100%;margin:0;padding:0 13mm;font-family:Arial,Helvetica,sans-serif;font-size:7pt;color:#71717a;display:flex;justify-content:space-between;align-items:center;">
             <span>Nguyen Dinh Tu &middot; tuquet.com/cv</span>
             <span>${target.pageLabel} <span class="pageNumber"></span> / <span class="totalPages"></span></span>
           </div>
         `,
         margin: {
-          top: '10.5mm',
-          right: '12.5mm',
-          bottom: '12.5mm',
-          left: '12.5mm',
+          top: '11mm',
+          right: '13mm',
+          bottom: '13mm',
+          left: '13mm',
         },
       })
 

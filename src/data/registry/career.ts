@@ -198,8 +198,8 @@ export const AWARDS_AND_EDUCATION: AwardEducationEntry[] = [
     organizationDomain: 'fpt.edu.vn',
     title: 'Website Design and Development (Associate Degree)',
     titleVi: 'Thiết kế và Phát triển Website (Hệ Cao đẳng)',
-    detail: 'GPA: 8.2/10 · English: Working conversational proficiency',
-    detailVi: 'GPA: 8.2/10 · Tiếng Anh: Giao tiếp & trao đổi công việc hàng ngày',
+    detail: 'GPA: 8.2/10',
+    detailVi: 'GPA: 8.2/10',
   },
 ]
 
