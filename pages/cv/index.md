@@ -102,9 +102,9 @@ class: 'cv-page'
 
 - <span data-cv-anchor="waku"></span><span data-cv-anchor="drhereonline"></span><span data-cv-anchor="baophat"></span>Delivered web, mobile, and client requirement engagements across **TDT Asia JSC** (Project Waku, 2018), **Lush Era** (Dr.HereOnline, 2016–2018), and **Bao Phat Web Solutions** (50+ corporate/SEO sites, 2014–2016, including <CvClientList company-id="baophat" />).
 
-## OPEN-SOURCE ARCHITECTURE
+## OPEN-SOURCE & PRODUCT LAB
 
-### [2024 – Present] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Browser Runtime & Console <span id="operon" data-cv-anchor="operon"></span>
+### 1. [2024 – Present] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Browser Runtime & Console <span id="operon" data-cv-anchor="operon"></span>
 
 - **Role:** Creator, Principal Architect, Open-Source R&D
 - **Key Impact:**
@@ -113,6 +113,13 @@ class: 'cv-page'
   - **Browser Isolation & AI Tooling:** Implemented isolated Chromium profiles, a **Model Context Protocol (MCP)** server, and reusable **Agent Skills**.
 - **Ecosystem:** <CvEcosystemList />
 - **Stack:** Rust, Axum, Tokio, SQLite, AES-256-GCM, CDP, TypeScript, Vue 3, Tauri v2, Shadcn UI, Turbo, MCP, Docker.
+
+### 2. Hugo BBQ ([hugobbq.com](https://hugobbq.com)) – Multi-Branch POS & QR Table Ordering <span id="hugobbq" data-cv-anchor="hugobbq"></span>
+
+- **Role:** Creator, Solo Engineer (100% self-built) · 9-branch Operations
+- **Key Impact:**
+  - Built and operate a production **POS and QR table-ordering** web application serving **9 restaurant branches** under my management.
+  - Live table-side QR ordering experience available at [hugobbq.com](https://hugobbq.com).
 
 ## EDUCATION AND AWARDS
 
@@ -188,9 +195,9 @@ class: 'cv-page'
 
 - <span data-cv-anchor="waku"></span><span data-cv-anchor="drhereonline"></span><span data-cv-anchor="baophat"></span>Phát triển ứng dụng web, mobile và làm việc trực tiếp thu thập yêu cầu khách hàng tại **TDT Asia JSC** (Project Waku, 2018), **Lush Era** (Dr.HereOnline, 2016–2018) và **Bao Phat Web Solutions** (50+ website doanh nghiệp/SEO, 2014–2016, tiêu biểu <CvClientList company-id="baophat" />).
 
-## KIẾN TRÚC MÃ NGUỒN MỞ
+## MÃ NGUỒN MỞ & DỰ ÁN THỰC TẾ
 
-### [2024 – Hiện tại] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Trình duyệt Local-First & Console <span data-cv-anchor="operon"></span>
+### 1. [2024 – Hiện tại] Operon ([github.com/operon-system/operon](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Trình duyệt Local-First & Console <span data-cv-anchor="operon"></span>
 
 - **Vai trò:** Tác giả, Kiến trúc sư trưởng, Mã nguồn mở
 - **Đóng góp chính:**
@@ -199,6 +206,13 @@ class: 'cv-page'
   - **Cô lập trình duyệt & AI Tooling:** Hỗ trợ tách riêng từng hồ sơ Chromium an toàn, tích hợp máy chủ **Model Context Protocol (MCP)** và các **Agent Skills**.
 - **Hệ sinh thái:** <CvEcosystemList />
 - **Công nghệ:** Rust, Axum, Tokio, SQLite, AES-256-GCM, CDP, TypeScript, Vue 3, Tauri v2, Shadcn UI, Turbo, MCP, Docker.
+
+### 2. Hugo BBQ ([hugobbq.com](https://hugobbq.com)) – POS & Gọi món QR tại bàn (9 cửa hàng) <span data-cv-anchor="hugobbq"></span>
+
+- **Vai trò:** Tác giả, tự phát triển 100% · Quản lý vận hành 9 cửa hàng
+- **Đóng góp chính:**
+  - Tự thiết kế, lập trình 100% và đưa vào vận hành thực tế ứng dụng **POS và gọi món QR tại bàn** cho hệ thống **9 cửa hàng** do bản thân quản lý.
+  - Có thể trải nghiệm trực tiếp luồng gọi món qua QR tại [hugobbq.com](https://hugobbq.com).
 
 ## HỌC VẤN VÀ GIẢI THƯỞNG
 
