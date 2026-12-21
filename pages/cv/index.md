@@ -117,6 +117,11 @@ class: 'cv-page'
 - **Key Impact:**
   - Built 100% end-to-end and operate a live **POS & QR table-ordering** platform for **9 restaurant branches** using **Vue** and **Supabase (Realtime, Edge Functions)**.
 
+### 3. Operon Quiz ([quiz.tuquet.com](https://quiz.tuquet.com/)) – Free Offline-First Learning App <span id="operon-quiz" data-cv-anchor="operon-quiz"></span>
+
+- **Role:** Creator, Open-Source Maintainer (MIT)
+- **Key Impact:** Built a zero-ads, no-login study app (`IndexedDB` offline-first) featuring **30 launch packs**, CSV/AI-prompt authoring, **A4 printable exams (1–4 shuffled codes)**, and a community pack repo (`quiz-packs`) auto-published via CI.
+
 ## EDUCATION AND AWARDS
 
 <CvAwardsTable lang="en" />
@@ -205,6 +210,11 @@ class: 'cv-page'
 - **Vai trò:** Tác giả, tự phát triển · Vận hành 9 cửa hàng
 - **Đóng góp chính:**
   - Tự phát triển 100% và đưa vào vận hành thực tế nền tảng **POS & gọi món QR tại bàn** cho **9 cửa hàng** đang quản lý bằng **Vue** và **Supabase (Realtime, Edge Functions)**.
+
+### 3. Operon Quiz ([quiz.tuquet.com](https://quiz.tuquet.com/)) – Ứng dụng học tập offline miễn phí <span data-cv-anchor="operon-quiz"></span>
+
+- **Vai trò:** Tác giả, mã nguồn mở (MIT)
+- **Đóng góp chính:** Xây dựng ứng dụng ôn tập không quảng cáo, không cần đăng nhập (`IndexedDB` offline-first) với **30 bộ đề khởi điểm**, hỗ trợ soạn đề CSV/AI Prompt, **in phiếu A4 (1–4 mã đề đảo)** và kho đề cộng đồng (`quiz-packs`) tự xuất bản qua CI.
 
 ## HỌC VẤN VÀ GIẢI THƯỞNG
 
