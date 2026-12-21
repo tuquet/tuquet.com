@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="quizGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#quizGrad)"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#14b8a6" stroke-opacity="0.45"/>
+  <!-- Open notebook + check spark -->
+  <path d="M8 10.5c0-1.1.9-2 2-2h5.2v14.8H10a2 2 0 0 1-2-2v-10.8Z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M24 10.5c0-1.1-.9-2-2-2h-5.2v14.8H22a2 2 0 0 0 2-2v-10.8Z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="m18.2 15.6 1.5 1.5 2.7-3.1" fill="none" stroke="#99f6e4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10.4 13h2.8M10.4 16.5h2.2" fill="none" stroke="#ccfbf1" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

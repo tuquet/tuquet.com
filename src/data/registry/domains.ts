@@ -17,6 +17,14 @@ export const DOMAIN_REGISTRY: DomainEntry[] = [
     groups: ['magic-link', 'ecosystem'],
   },
   {
+    id: 'operon-quiz',
+    name: 'Operon Quiz',
+    url: 'https://quiz.tuquet.com/',
+    aliases: ['Quiz'],
+    groups: ['magic-link', 'ecosystem'],
+    logoOverride: '/icons/quiz.svg',
+  },
+  {
     id: 'operon-core',
     name: 'Operon Core',
     url: 'https://github.com/operon-system/operon/tree/main/crates',

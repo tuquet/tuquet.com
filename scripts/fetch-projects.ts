@@ -54,6 +54,7 @@ const TITLE_MAP: Record<string, string> = {
   'console': 'Operon Console',
   'id': 'Operon ID',
   'storage': 'Storage Hub',
+  'quiz-packs': 'Operon Quiz Packs',
   'skills-pack': 'Skills Pack',
   'claude-agy': 'Claude-Agy',
   'yak-map': 'Yak Map',
@@ -93,6 +94,7 @@ function detectIcon(name: string, lang: string | null, topics: string[]): string
   if (n === 'console') return 'i-simple-icons-tauri'
   if (n === 'skills-pack') return 'i-carbon-tools'
   if (n === 'storage') return 'i-carbon-data-base'
+  if (n === 'quiz-packs') return 'i-carbon-catalog'
   if (n === 'yak-map') return 'i-carbon-network-4'
   if (n === 'claude-agy') return 'i-simple-icons-anthropic'
   if (n === 'releases') return 'i-carbon-rocket'
@@ -118,7 +120,7 @@ function resolveCategory(name: string, _topics: string[]): string {
   const n = name.toLowerCase()
 
   // Operon Platform & Control Plane
-  if (['operon', 'core', 'console', 'id', 'storage'].includes(n)) {
+  if (['operon', 'core', 'console', 'id', 'storage', 'quiz-packs'].includes(n)) {
     return 'Operon Ecosystem'
   }
 
@@ -131,12 +133,14 @@ const DESCRIPTION_OVERRIDES: Record<string, string> = {
   operon: 'Local-first antidetect browser engine, CDP runtime, and workstation console uniting core (Rust), console (Vue 3 / Tauri v2), and Supabase control plane',
   core: 'Device-local Rust engine (opn CLI, gateway :8765, SQLite runtime, antidetect Chromium driver manager, and MCP stdio server)',
   console: 'Micro-app workstation shell and Tauri v2 desktop app built with Vue 3, Shadcn UI, TanStack Query, and @operon/kernel',
+  'quiz-packs': 'Open community repository of JSON study packs powering Operon Quiz Hub — open a PR to contribute free lessons and practice tests',
   runner: 'Lightweight distributed task execution engine written in Rust',
 }
 
 const HOMEPAGE_OVERRIDES: Record<string, string> = {
   operon: 'https://operon.tuquet.com/',
   console: 'https://operon.tuquet.com/',
+  'quiz-packs': 'https://quiz.tuquet.com/hub',
 }
 
 const LANGUAGE_OVERRIDES: Record<string, string> = {
@@ -153,6 +157,7 @@ const WEIGHT_ORDER: Record<string, number> = {
   'operon': 100,
   'core': 95,
   'console': 90,
+  'quiz-packs': 88,
   'id': 85,
   'storage': 80,
   'skills-pack': 95,
@@ -253,6 +258,27 @@ async function fetchGithubRepos(): Promise<GitHubRepoRaw[]> {
   return merged
 }
 
+// Curated standalone web apps hosted inside a monorepo (preserved across GitHub API syncs)
+const CURATED_PROJECTS: SchemaProject[] = [
+  {
+    name: 'Operon Quiz',
+    repo: 'operon-system/console#quiz',
+    url: 'https://github.com/operon-system/console/tree/main/apps/quiz',
+    link: 'https://quiz.tuquet.com/',
+    homepage: 'https://quiz.tuquet.com/',
+    description: 'Free, offline-first community learning & quiz studio — interactive lessons, term flashcards, AI prompt pack builder, and A4 printable worksheets',
+    desc: 'Free, offline-first community learning & quiz studio — interactive lessons, term flashcards, AI prompt pack builder, and A4 printable worksheets',
+    icon: resolveRegistryLogo('operon-quiz'),
+    stars: 0,
+    forks: 0,
+    language: 'Vue 3 / TypeScript',
+    topics: ['quiz', 'education', 'community', 'free', 'offline-first', 'open-source'],
+    category: 'Operon Ecosystem',
+    isArchived: false,
+    weight: 92,
+  },
+]
+
 async function main() {
   console.log('Fetching repositories from GitHub API (SSOT)...')
   const repos = await fetchGithubRepos()
@@ -270,6 +296,8 @@ async function main() {
     if (topics.includes('customers')) continue
 
     const key = repo.name.toLowerCase()
+    if (key === 'quiz-packs' && !topics.includes('community'))
+      topics.push('community')
     const name = TITLE_MAP[key] || repo.name
     let description = DESCRIPTION_OVERRIDES[key] || (repo.description && repo.description.trim()) || FALLBACK_DESCRIPTIONS[key] || ''
     description = description.replace(/\bTuquet\s*/gi, '').replace(/^[:\s-]+/, '').trim()
@@ -302,6 +330,8 @@ async function main() {
       weight,
     })
   }
+
+  projectList.push(...CURATED_PROJECTS)
 
   // Sort by weight descending
   projectList.sort((a, b) => b.weight - a.weight)
