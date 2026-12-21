@@ -107,7 +107,7 @@ class: 'cv-page'
 
 - **Role:** Creator, Principal Architect, Open-Source R&D
 - **Key Impact:**
-  - Rebuilt the core engine in **Rust** (Axum, Tokio, SQLite, AES-256-GCM, CDP), fully replacing an earlier Node.js/NestJS prototype.
+  - Built a local-first **Rust** runtime (Axum, Tokio, SQLite, AES-256-GCM, CDP), distilling **5 years of production experience building Avatar** into a lightweight, reliable browser automation engine.
   - Paired the local daemon with a **Vue 3 + Tauri v2 + Shadcn UI** monorepo covering **10 micro-apps**, isolated Chromium profiles, an **MCP** server, and reusable **Agent Skills**.
 - **Ecosystem:** <CvEcosystemList />
 
@@ -201,7 +201,7 @@ class: 'cv-page'
 
 - **Vai trò:** Tác giả, Kiến trúc sư trưởng, Mã nguồn mở
 - **Đóng góp chính:**
-  - Viết lại lõi runtime bằng **Rust** (Axum, Tokio, SQLite, AES-256-GCM, CDP), thay thế hẳn bản thử nghiệm Node.js/NestJS cũ.
+  - Xây dựng lõi runtime **Rust** local-first (Axum, Tokio, SQLite, AES-256-GCM, CDP), đúc kết từ **5 năm kinh nghiệm thực chiến phát triển Avatar** thành engine tự động hóa trình duyệt gọn nhẹ, ổn định.
   - Kết hợp daemon cục bộ với monorepo **Vue 3 + Tauri v2 + Shadcn UI** gồm **10 micro-app**, cô lập hồ sơ Chromium, **MCP server** và **Agent Skills**.
 - **Hệ sinh thái:** <CvEcosystemList />
 
