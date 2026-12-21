@@ -48,9 +48,9 @@ class: 'cv-page'
 | :--- | :--- |
 | Leadership & Product | Engineering Management (Hiring, 1-on-1, Mentoring, Performance Reviews), Product KPI Delivery, Multi-Project Risk Management, Microservices, Micro-frontends, Event-Driven, Design Systems, Local-First Architecture |
 | Core Production | Java (Spring Boot), Rust (Axum, Tokio), C# (.NET Core), TypeScript, Vue, React, React Native, Tauri v2, Shadcn, Tailwind CSS, TanStack Query, ECharts |
-| Data & Infrastructure | Apache Doris (DorisDB), ClickHouse, Apache Solr, PostgreSQL, MS SQL, Redis, Kafka, RabbitMQ, Docker, Azure AKS, Kubernetes |
+| Data & Infrastructure | Apache Doris (DorisDB), ClickHouse, Apache Solr, PostgreSQL, MS SQL, Redis, Kafka, RabbitMQ, Supabase (Realtime, Edge Functions), Docker, Azure AKS, Kubernetes |
 | AI, Automation & QA | Model Context Protocol (MCP), Agent Skills, Chrome DevTools Protocol (CDP), Playwright, Selenium, Appium, ADB, Automa, Browser Extensions, Python (AI model integration), AI Quality Evaluation (OCR, Vision), JUnit |
-| Working Knowledge | Next.js, GraphQL (Supabase), gRPC, AWS *(personal projects)* |
+| Working Knowledge | Next.js, GraphQL, gRPC, AWS *(personal projects)* |
 
 ## WORK EXPERIENCE
 
@@ -119,7 +119,8 @@ class: 'cv-page'
 - **Role:** Creator, Solo Engineer (100% self-built) · 9-branch Operations
 - **Key Impact:**
   - Built and operate a production **POS and QR table-ordering** web application serving **9 restaurant branches** under my management.
-  - Live table-side QR ordering experience available at [hugobbq.com](https://hugobbq.com).
+  - Powered by **Vue** and **Supabase** (**Realtime** order synchronization and **Edge Functions**), with live table-side QR ordering at [hugobbq.com](https://hugobbq.com).
+- **Stack:** Vue, Supabase, Supabase Realtime, Edge Functions.
 
 ## EDUCATION AND AWARDS
 
@@ -141,9 +142,9 @@ class: 'cv-page'
 | :--- | :--- |
 | Lãnh đạo & Sản phẩm | Quản lý đội ngũ (Tuyển dụng, 1-on-1, Mentoring, Đánh giá hiệu suất), Quản trị KPI sản phẩm, Quản lý rủi ro đa dự án, Kiến trúc Microservices, Micro-frontends, Hướng sự kiện, Design Systems, Local-First |
 | Production Core | Java (Spring Boot), Rust (Axum, Tokio), C# (.NET Core), TypeScript, Vue, React, React Native, Tauri v2, Shadcn, Tailwind CSS, TanStack Query, ECharts |
-| Dữ liệu & Hạ tầng | Apache Doris (DorisDB), ClickHouse, Apache Solr, PostgreSQL, MS SQL, Redis, Kafka, RabbitMQ, Docker, Azure AKS, Kubernetes |
+| Dữ liệu & Hạ tầng | Apache Doris (DorisDB), ClickHouse, Apache Solr, PostgreSQL, MS SQL, Redis, Kafka, RabbitMQ, Supabase (Realtime, Edge Functions), Docker, Azure AKS, Kubernetes |
 | AI, Automation & QA | Model Context Protocol (MCP), Agent Skills, Chrome DevTools Protocol (CDP), Playwright, Selenium, Appium, ADB, Automa, Browser Extensions, Python (tích hợp model AI), Đánh giá chất lượng AI (OCR, Vision), JUnit |
-| Kiến thức mở rộng | Next.js, GraphQL (Supabase), gRPC, AWS *(dự án cá nhân)* |
+| Kiến thức mở rộng | Next.js, GraphQL, gRPC, AWS *(dự án cá nhân)* |
 
 ## KINH NGHIỆM LÀM VIỆC
 
@@ -212,7 +213,8 @@ class: 'cv-page'
 - **Vai trò:** Tác giả, tự phát triển 100% · Quản lý vận hành 9 cửa hàng
 - **Đóng góp chính:**
   - Tự thiết kế, lập trình 100% và đưa vào vận hành thực tế ứng dụng **POS và gọi món QR tại bàn** cho hệ thống **9 cửa hàng** do bản thân quản lý.
-  - Có thể trải nghiệm trực tiếp luồng gọi món qua QR tại [hugobbq.com](https://hugobbq.com).
+  - Xây dựng trên **Vue** và **Supabase** (**Realtime** đồng bộ đơn hàng và **Edge Functions**), trải nghiệm trực tiếp luồng gọi món qua QR tại [hugobbq.com](https://hugobbq.com).
+- **Công nghệ:** Vue, Supabase, Supabase Realtime, Edge Functions.
 
 ## HỌC VẤN VÀ GIẢI THƯỞNG
 
