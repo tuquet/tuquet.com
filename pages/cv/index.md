@@ -61,10 +61,11 @@ class: 'cv-page'
 
 - **Role:** Technical Leader, 6-member team (FE/BE/QA/BA, ~70% hands-on, Hybrid Remote and Onsite)
 - **Key Impact:**
-  - Designed React (Design System, ECharts, TanStack Query) and Java Spring Boot services with live WebSocket telemetry on Azure AKS, supporting operations across **nearly 30 countries** with different rules and environments.
-  - Cut grouped vehicle diagnostic (**DTC**) query time from **~30s to ~150ms** (at **~20M records/day** including duplicates during testing) by adding **Apache Doris (DorisDB)** alongside MySQL, with QueryDSL, JOOQ, materialized views, and Redis Pub/Sub; kept large live tables at **60fps**.
+  - Supported live vehicle operations across **nearly 30 countries** with different rules and environments.
+  - Cut grouped vehicle diagnostic (**DTC**) query time from **~30s to ~150ms** (at **~20M records/day** including duplicates during testing) and kept large live tables at **60fps**.
   - Built **FOTA campaign** tools that map ECUs to vehicle lines and release rules, supporting automated and semi-automated rollouts with clear analytics dashboards.
   - Set up shared API contracts, automated CI checks, and AI-assisted coding workflows with the team.
+- **Tech Stack:** React, Design System, ECharts, TanStack Query, Java, Spring Boot, WebSocket, Apache Doris (DorisDB), MySQL, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
 - <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/telemetry-architecture-100k-evs">100k+ EV Telemetry Architecture</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Sustaining 60 FPS Dashboards</a></span>
 
 ### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Phase 1 Delivery <span id="lotte" data-cv-anchor="lotte"></span>
@@ -72,34 +73,38 @@ class: 'cv-page'
 - **Role:** Technical Leader, 6 members (Jamsil/Seoul & Busan, Korea)
 - **Key Impact:**
   - Delivered **concurrently with VinFast**, managing meeting cadences, scope, and risks so both projects shipped without schedule overlap.
-  - Built **React Native to React WebView/iframe** bridges and Java Spring Boot integrations, including **device-fingerprint** checks matched to client rules.
-  - Built a device-ID check with MS SQL and Redis enabling ticketless staff gate entry in **under 1 second**, and synced ride wait times every 5 minutes to **3D Unity** park maps.
+  - Built mobile-to-web bridges and **device-fingerprint** checks matched to client rules.
+  - Enabled ticketless staff gate entry in **under 1 second** and synced ride wait times every 5 minutes to interactive park maps.
+- **Tech Stack:** React Native, React WebView/iframe, Java, Spring Boot, MS SQL, Redis, 3D Unity.
 - <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Theme Park Ticketing and Mobile WebView Bridge</a></span>
 
 ### 3. [05/2020 – 08/2024] Media, Traffic & Smart-City Intelligence Suite – iCOMM Tech. JSC <span id="socialbeat" data-cv-anchor="socialbeat"></span>
 
 - **Role:** PM · Principal Architect → **Chief Product Officer (CPO)** (appointed alongside 2022–2023 awards), leading up to **12 members**
-- **Leadership & Product Delivery (concept to release):**
+- **Key Impact:**
   - Handled **hiring, 1-on-1s, mentoring, and performance reviews**, planned roadmaps directly **with the CEO**, and worked toward an annual team KPI of **at least 6 new software products or major features per year**.
-  - **Media & Press Monitoring ([SocialBeat](https://socialbeat.vn)):** Tracked press and media authors for policy violations, saved **page snapshots** as evidence for administrative enforcement, and sent alerts via a crawler Command Center and Apache Solr.
-  - **Traffic Camera Monitoring:** Built real-time streams for **thousands of cameras** on **Kafka**, adding **virtual fences** and AI outputs (vehicle detection, congestion, license plates, violation alerts).
-  - **Avatar (Windows & Android Automation):** Built bot and data-collection workflows across **Android apps** and **Chromium on Windows** using **ADB, Appium, and WebSocket**.
+  - **Media & Press Monitoring ([SocialBeat](https://socialbeat.vn)):** Tracked press and media authors for policy violations, saved **page snapshots** as evidence for administrative enforcement, and sent alerts via a crawler Command Center.
+  - **Traffic Camera Monitoring:** Built real-time streams for **thousands of cameras**, adding **virtual fences** and AI outputs (vehicle detection, congestion, license plates, violation alerts).
+  - **Avatar (Windows & Android Automation):** Built bot and data-collection workflows spanning **Android apps** and **Chromium on Windows**.
   - **Smart City Operations (IOC):** Extended the traffic camera core into a shared operations dashboard with interactive maps and **POI** layers.
   - **Umami Analytics Migration:** Moved **Umami** from **PostgreSQL to ClickHouse**, cutting dashboard query time from **~3s to 500ms–1s**.
-  - **Applied AI & Reliability:** Built app microsites and joined cross-team AI quality reviews for **facial recognition and OCR** (**Python** for model integration). Worked closely with DevOps to keep **99.9% uptime** on Kubernetes CI/CD.
-- **Additional Stack:** .NET Core (C#), Vue (~80%) / React (~20%), RabbitMQ, Selenium → Playwright, Automa, Browser Extensions.
+  - **Applied AI & Reliability:** Built app microsites and joined cross-team AI quality reviews for **facial recognition and OCR**. Worked closely with DevOps to keep **99.9% uptime**.
+- **Tech Stack:** .NET Core (C#), Vue (~80%), React (~20%), Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (AI integration), Kubernetes CI/CD.
 - **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Tam Anh General Hospital, Thanh Tra Newspaper, and Public Sector / Government Agencies.
 
 ### 4. [12/2018 – 04/2020] ShopBase ([shopbase.com](https://www.shopbase.com)) – Cross-Border E-Commerce <span id="shopbase" data-cv-anchor="shopbase"></span>
 
 - **Role:** Senior Fullstack Engineer, 10 members
 - **Key Impact:**
-  - Built Vue and React storefronts (**LCP < 1.8s**) and Spring Boot cross-sell/upsell APIs (**< 60ms**), helping B2B merchants lift store conversion by **15–20%**.
-  - Contributed to distributed inventory locks, RabbitMQ webhook workers, and Stripe/PayPal checkout flows for flash sales.
+  - Built fast storefronts (**LCP < 1.8s**) and cross-sell/upsell APIs (**< 60ms**), helping B2B merchants lift store conversion by **15–20%**.
+  - Contributed to distributed inventory locks, webhook workers, and checkout flows for flash sales.
+- **Tech Stack:** Vue, React, Java, Spring Boot, RabbitMQ, Stripe, PayPal.
 
 ### 5. [2014 – 2018] Foundation Experience <span id="foundation"></span>
 
-- <span data-cv-anchor="waku"></span><span data-cv-anchor="drhereonline"></span><span data-cv-anchor="baophat"></span>Worked on web, mobile, and client requirements at **TDT Asia JSC** (Project Waku, 2018), **Lush Era** (Dr.HereOnline, 2016–2018), and **Bao Phat Web Solutions** (50+ corporate/SEO sites, 2014–2016, including <CvClientList company-id="baophat" />).
+- **Role:** Fullstack Web & Mobile Developer (TDT Asia JSC, Lush Era, Bao Phat Web Solutions)
+- **Key Impact:** <span data-cv-anchor="waku"></span><span data-cv-anchor="drhereonline"></span><span data-cv-anchor="baophat"></span>Worked on fintech (Project Waku, 2018), telemedicine (Dr.HereOnline, 2016–2018), and 50+ corporate/SEO sites (2014–2016, including <CvClientList company-id="baophat" />).
+- **Tech Stack:** Angular, RxJS, Java, Spring Boot, WebRTC, PHP, WordPress, MySQL.
 
 ## OPEN-SOURCE & PRODUCT LAB
 
@@ -107,18 +112,21 @@ class: 'cv-page'
 
 - **Role:** Creator, Open-Source Maintainer (MIT)
 - **Key Impact:**
-  - Built a local-first **Rust** runtime (Axum, Tokio, SQLite, AES-256-GCM, CDP) based on **5 years of experience building Avatar**, aiming for a small and reliable browser tool.
-  - Paired the local daemon with a **Vue 3 + Tauri v2 + Shadcn UI** console of **10 micro-apps**, isolated Chromium profiles, an **MCP** server, and reusable **Agent Skills**.
+  - Built a local-first browser runtime based on **5 years of experience building Avatar**, aiming for a small and reliable tool.
+  - Paired the local daemon with a desktop/web console of **10 micro-apps**, isolated Chromium profiles, an **MCP** server, and reusable **Agent Skills**.
+- **Tech Stack:** Rust, Axum, Tokio, SQLite, AES-256-GCM, CDP, Vue 3, Tauri v2, Shadcn UI, MCP.
 
 ### 2. Hugo BBQ ([hugobbq.com](https://hugobbq.com)) – POS & QR Table Ordering <span id="hugobbq" data-cv-anchor="hugobbq"></span>
 
 - **Role:** Creator, Solo Engineer · 9-branch Operations
-- **Key Impact:** Built and maintain a live **POS & QR table-ordering** app for **9 restaurant branches** I manage, using **Vue** and **Supabase (Realtime, Edge Functions)**.
+- **Key Impact:** Built and maintain a live **POS & QR table-ordering** app for **9 restaurant branches** I manage.
+- **Tech Stack:** Vue, Supabase (Realtime, Edge Functions).
 
 ### 3. Operon Quiz ([quiz.tuquet.com](https://quiz.tuquet.com/)) – Free Offline-First Learning App <span id="operon-quiz" data-cv-anchor="operon-quiz"></span>
 
 - **Role:** Creator, Open-Source Maintainer (MIT)
-- **Key Impact:** Created a free, ad-free, no-login study app (`IndexedDB` offline-first) for students, parents, and self-learners—with **30 starter packs**, CSV/AI-prompt authoring, **A4 printable tests (1–4 shuffled codes)**, and a community repo (`quiz-packs`) published via CI.
+- **Key Impact:** Created a free, ad-free, no-login study app for students, parents, and self-learners—with **30 starter packs**, CSV/AI-prompt authoring, **A4 printable tests (1–4 shuffled codes)**, and a community repo (`quiz-packs`) published via CI.
+- **Tech Stack:** Vue 3, TypeScript, Dexie (IndexedDB), Pinia, PWA.
 
 ## EDUCATION AND AWARDS
 
@@ -153,10 +161,11 @@ class: 'cv-page'
 
 - **Vai trò:** Technical Leader, đội ngũ 6 người (FE/BE/QA/BA, ~70% trực tiếp code, Hybrid Remote & Onsite)
 - **Đóng góp chính:**
-  - Thiết kế dịch vụ React (Design System, ECharts, TanStack Query) và Java Spring Boot với luồng WebSocket telemetry trên Azure AKS, phục vụ vận hành cho **gần 30 quốc gia** với quy định và môi trường khác nhau.
-  - Giảm thời gian truy vấn tổng hợp mã lỗi xe (**DTC**) từ **~30 giây xuống ~150ms** (với **~20 triệu bản ghi/ngày** gồm trùng lặp giai đoạn thử nghiệm) bằng cách bổ sung **Apache Doris (DorisDB)** song song với MySQL, kết hợp QueryDSL, JOOQ, materialized view và Redis Pub/Sub; giữ bảng dữ liệu lớn ổn định ở **60fps**.
+  - Phục vụ vận hành xe điện trực tiếp cho **gần 30 quốc gia** với quy định và môi trường khác nhau.
+  - Giảm thời gian truy vấn tổng hợp mã lỗi xe (**DTC**) từ **~30 giây xuống ~150ms** (với **~20 triệu bản ghi/ngày** gồm trùng lặp giai đoạn thử nghiệm) và giữ bảng dữ liệu lớn ổn định ở **60fps**.
   - Xây dựng công cụ chiến dịch **FOTA** (cập nhật phần mềm xe từ xa), ghép nối **ECU** theo dòng xe và quy tắc phát hành, hỗ trợ triển khai tự động & bán tự động cùng bảng phân tích rõ ràng.
   - Cùng nhóm thống nhất hợp đồng API, kiểm tra CI tự động và quy trình phát triển có AI hỗ trợ.
+- **Công nghệ:** React, Design System, ECharts, TanStack Query, Java, Spring Boot, WebSocket, Apache Doris (DorisDB), MySQL, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
 - <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/telemetry-architecture-100k-evs">Kiến trúc Telemetry 100k+ xe điện</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Tối ưu Dashboard 60 FPS</a></span>
 
 ### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Hoàn tất GĐ 1 <span data-cv-anchor="lotte"></span>
@@ -164,34 +173,38 @@ class: 'cv-page'
 - **Vai trò:** Technical Leader, 6 thành viên (Hàn Quốc — Jamsil/Seoul & Busan)
 - **Đóng góp chính:**
   - Triển khai **song song với VinFast**, linh hoạt điều phối họp, phạm vi và rủi ro để cả hai dự án bàn giao đúng tiến độ mà không chồng chéo.
-  - Xây dựng cầu nối **React Native sang React WebView / iframe** và tích hợp backend **Java Spring Boot**, kèm kiểm tra **device-fingerprint** theo quy tắc khách hàng.
-  - Triển khai kiểm tra device-ID với MS SQL & Redis giúp nhân viên qua cổng không cần vé trong **dưới 1 giây** và đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ **3D Unity**.
+  - Xây dựng cầu nối ứng dụng di động sang web và kiểm tra **device-fingerprint** theo quy tắc khách hàng.
+  - Hỗ trợ nhân viên qua cổng không cần vé trong **dưới 1 giây** và đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ công viên tương tác.
+- **Công nghệ:** React Native, React WebView/iframe, Java, Spring Boot, MS SQL, Redis, 3D Unity.
 - <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Kiến trúc Flash-Sale Vé Công Viên và WebView</a></span>
 
 ### 3. [05/2020 – 08/2024] Hệ sinh thái Giám sát Báo chí, Camera & Thành phố Thông minh – iCOMM Tech. JSC <span data-cv-anchor="socialbeat"></span>
 
 - **Vai trò:** PM · Principal Architect → **Giám đốc Sản phẩm (CPO)** (bổ nhiệm gắn với các giải thưởng 2022–2023), quản lý trực tiếp tối đa **12 thành viên**
-- **Lãnh đạo & Sản phẩm (từ ý tưởng đến phát hành):**
+- **Đóng góp chính:**
   - Phụ trách **tuyển dụng, 1-on-1, mentoring và đánh giá hiệu suất**, lập kế hoạch tiến độ trực tiếp **cùng CEO**, và bám sát **KPI bộ phận (≥ 6 sản phẩm/tính năng lớn mỗi năm)**.
-  - **Giám sát Báo chí & Truyền thông ([SocialBeat](https://socialbeat.vn)):** Theo dõi nguồn tin và tác giả vi phạm quy định, tự động lưu **snapshot trang** làm dẫn chứng xử lý hành chính và gửi cảnh báo qua Command Center & Apache Solr.
-  - **Giám sát Camera Giao thông:** Xây dựng luồng dữ liệu thời gian thực cho **hàng nghìn camera** trên **Kafka**, tích hợp **hàng rào ảo** và đầu ra AI (phát hiện phương tiện, ùn tắc, biển số, cảnh báo vi phạm).
-  - **Avatar (Tự động hóa Windows & Android):** Xây dựng luồng bot và thu thập dữ liệu giữa **ứng dụng Android** và **trình duyệt Chromium (Windows)** qua **ADB, Appium và WebSocket**.
+  - **Giám sát Báo chí & Truyền thông ([SocialBeat](https://socialbeat.vn)):** Theo dõi nguồn tin và tác giả vi phạm quy định, tự động lưu **snapshot trang** làm dẫn chứng xử lý hành chính và gửi cảnh báo qua Command Center.
+  - **Giám sát Camera Giao thông:** Xây dựng luồng dữ liệu thời gian thực cho **hàng nghìn camera**, tích hợp **hàng rào ảo** và đầu ra AI (phát hiện phương tiện, ùn tắc, biển số, cảnh báo vi phạm).
+  - **Avatar (Tự động hóa Windows & Android):** Xây dựng luồng bot và thu thập dữ liệu giữa **ứng dụng Android** và **trình duyệt Chromium (Windows)**.
   - **Giám sát Thành phố Thông minh (IOC):** Mở rộng lõi nền tảng camera thành bảng điều hành chung kết hợp bản đồ tương tác và các lớp điểm quan tâm (**POI**).
   - **Chuyển đổi Umami (Phân tích hành vi):** Chuyển cơ sở dữ liệu từ **PostgreSQL sang ClickHouse**, giảm thời gian truy vấn dashboard từ **~3 giây xuống 500ms–1s**.
-  - **Ứng dụng AI & Hạ tầng:** Xây dựng microsite ứng dụng và tham gia đánh giá chất lượng AI cho **nhận diện khuôn mặt & OCR** (**Python** tích hợp model); phối hợp cùng DevOps giữ **uptime 99.9%** trên Kubernetes CI/CD.
-- **Công nghệ bổ sung:** .NET Core (C#), Vue (~80%) / React (~20%), RabbitMQ, Selenium → Playwright, Automa, Browser Extensions.
+  - **Ứng dụng AI & Hạ tầng:** Xây dựng microsite ứng dụng và tham gia đánh giá chất lượng AI cho **nhận diện khuôn mặt & OCR**; phối hợp cùng DevOps giữ **uptime 99.9%**.
+- **Công nghệ:** .NET Core (C#), Vue (~80%), React (~20%), Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (tích hợp AI), Kubernetes CI/CD.
 - **Khách hàng tiêu biểu:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Bệnh viện Đa khoa Tâm Anh, Báo Thanh Tra và Khối cơ quan Nhà nước / Chính phủ.
 
 ### 4. [12/2018 – 04/2020] ShopBase ([shopbase.com](https://www.shopbase.com)) – Thương mại điện tử xuyên biên giới <span data-cv-anchor="shopbase"></span>
 
 - **Vai trò:** Senior Fullstack Engineer, 10 thành viên
 - **Đóng góp chính:**
-  - Xây dựng storefront Vue và React (**LCP < 1.8s**) cùng API cross-sell/upsell bằng Spring Boot (**< 60ms**), góp phần giúp tỷ lệ chuyển đổi cho nhà bán B2B tăng thêm **15–20%**.
-  - Tham gia cơ chế khóa tồn kho phân tán, worker xử lý webhook bằng RabbitMQ và luồng thanh toán Stripe/PayPal chịu tải trong các đợt flash sale.
+  - Xây dựng storefront tải nhanh (**LCP < 1.8s**) cùng API cross-sell/upsell (**< 60ms**), góp phần giúp tỷ lệ chuyển đổi cho nhà bán B2B tăng thêm **15–20%**.
+  - Tham gia cơ chế khóa tồn kho phân tán, worker xử lý webhook và luồng thanh toán chịu tải trong các đợt flash sale.
+- **Công nghệ:** Vue, React, Java, Spring Boot, RabbitMQ, Stripe, PayPal.
 
 ### 5. [2014 – 2018] Kinh nghiệm Nền tảng
 
-- <span data-cv-anchor="waku"></span><span data-cv-anchor="drhereonline"></span><span data-cv-anchor="baophat"></span>Phát triển ứng dụng web, mobile và làm việc trực tiếp thu thập yêu cầu khách hàng tại **TDT Asia JSC** (Project Waku, 2018), **Lush Era** (Dr.HereOnline, 2016–2018) và **Bao Phat Web Solutions** (50+ website doanh nghiệp/SEO, 2014–2016, tiêu biểu <CvClientList company-id="baophat" />).
+- **Vai trò:** Lập trình viên Web & Mobile (TDT Asia JSC, Lush Era, Bao Phat Web Solutions)
+- **Đóng góp chính:** <span data-cv-anchor="waku"></span><span data-cv-anchor="drhereonline"></span><span data-cv-anchor="baophat"></span>Tham gia dự án fintech (Project Waku, 2018), y tế từ xa (Dr.HereOnline, 2016–2018) và 50+ website doanh nghiệp/SEO (2014–2016, tiêu biểu <CvClientList company-id="baophat" />).
+- **Công nghệ:** Angular, RxJS, Java, Spring Boot, WebRTC, PHP, WordPress, MySQL.
 
 ## MÃ NGUỒN MỞ & DỰ ÁN THỰC TẾ
 
@@ -199,18 +212,21 @@ class: 'cv-page'
 
 - **Vai trò:** Tác giả, mã nguồn mở (MIT)
 - **Đóng góp chính:**
-  - Xây dựng lõi runtime **Rust** local-first (Axum, Tokio, SQLite, AES-256-GCM, CDP) từ **5 năm kinh nghiệm làm Avatar**, hướng tới công cụ trình duyệt gọn nhẹ và ổn định.
-  - Kết hợp daemon cục bộ với giao diện **Vue 3 + Tauri v2 + Shadcn UI** gồm **10 micro-app**, cô lập hồ sơ Chromium, **MCP server** và **Agent Skills**.
+  - Xây dựng lõi runtime trình duyệt local-first từ **5 năm kinh nghiệm làm Avatar**, hướng tới công cụ gọn nhẹ và ổn định.
+  - Kết hợp daemon cục bộ với giao diện desktop/web gồm **10 micro-app**, cô lập hồ sơ Chromium, **MCP server** và **Agent Skills**.
+- **Công nghệ:** Rust, Axum, Tokio, SQLite, AES-256-GCM, CDP, Vue 3, Tauri v2, Shadcn UI, MCP.
 
 ### 2. Hugo BBQ ([hugobbq.com](https://hugobbq.com)) – POS & Gọi món QR tại bàn <span data-cv-anchor="hugobbq"></span>
 
 - **Vai trò:** Tác giả, tự phát triển · Vận hành 9 cửa hàng
-- **Đóng góp chính:** Tự xây dựng và duy trì ứng dụng **POS & gọi món QR tại bàn** cho **9 cửa hàng** tôi quản lý bằng **Vue** và **Supabase (Realtime, Edge Functions)**.
+- **Đóng góp chính:** Tự xây dựng và duy trì ứng dụng **POS & gọi món QR tại bàn** cho **9 cửa hàng** tôi quản lý.
+- **Công nghệ:** Vue, Supabase (Realtime, Edge Functions).
 
 ### 3. Operon Quiz ([quiz.tuquet.com](https://quiz.tuquet.com/)) – Ứng dụng học tập offline miễn phí <span data-cv-anchor="operon-quiz"></span>
 
 - **Vai trò:** Tác giả, mã nguồn mở (MIT)
-- **Đóng góp chính:** Tạo ứng dụng ôn tập miễn phí, không quảng cáo, không cần đăng nhập (`IndexedDB` offline-first) cho học sinh, phụ huynh và người tự học—gồm **30 bộ đề khởi điểm**, soạn đề CSV/AI Prompt, **in phiếu A4 (1–4 mã đề đảo)** và kho đề cộng đồng (`quiz-packs`) tự xuất bản qua CI.
+- **Đóng góp chính:** Tạo ứng dụng ôn tập miễn phí, không quảng cáo, không cần đăng nhập cho học sinh, phụ huynh và người tự học—gồm **30 bộ đề khởi điểm**, soạn đề CSV/AI Prompt, **in phiếu A4 (1–4 mã đề đảo)** và kho đề cộng đồng (`quiz-packs`) tự xuất bản qua CI.
+- **Công nghệ:** Vue 3, TypeScript, Dexie (IndexedDB), Pinia, PWA.
 
 ## HỌC VẤN VÀ GIẢI THƯỞNG
 
