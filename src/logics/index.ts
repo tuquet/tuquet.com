@@ -1,36 +1,53 @@
 import dayjs from 'dayjs'
+import {
+  detectBrowserLang,
+  resolveSiteLang,
+  SITE_LANG_STORAGE_KEY,
+  type SiteLang,
+} from './locale'
+
+export type { SiteLang }
+export { detectBrowserLang, resolveSiteLang }
 
 export const isDark = useDark()
 export const englishOnly = useLocalStorage('english-only', false)
 export const galleryView = useLocalStorage<'cover' | 'contain'>('gallery-view', 'cover')
 
-export type SiteLang = 'en' | 'vi'
-
-export function detectBrowserLang(): SiteLang {
-  if (typeof navigator === 'undefined')
-    return 'en'
-  const langs = navigator.languages?.length ? navigator.languages : [navigator.language || 'en']
-  return langs.some(l => String(l).toLowerCase().startsWith('vi')) ? 'vi' : 'en'
-}
-
 export const siteLang = ref<SiteLang>('en')
+
+let isLanguageListenerBound = false
+
+function applySiteLang(lang: SiteLang) {
+  siteLang.value = lang
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.lang = lang
+    document.documentElement.lang = lang
+  }
+}
 
 export function initSiteLang() {
   if (typeof window === 'undefined')
     return
-  const saved = localStorage.getItem('tuquet-lang')
-  const resolved: SiteLang = saved === 'vi' || saved === 'en' ? saved : detectBrowserLang()
-  siteLang.value = resolved
-  document.documentElement.dataset.lang = resolved
-  document.documentElement.lang = resolved
+
+  applySiteLang(resolveSiteLang())
+
+  if (!isLanguageListenerBound) {
+    isLanguageListenerBound = true
+    window.addEventListener('languagechange', () => {
+      applySiteLang(resolveSiteLang())
+    })
+  }
 }
 
 export function setSiteLang(lang: SiteLang) {
-  siteLang.value = lang
+  applySiteLang(lang)
   if (typeof window !== 'undefined') {
-    localStorage.setItem('tuquet-lang', lang)
-    document.documentElement.dataset.lang = lang
-    document.documentElement.lang = lang
+    try {
+      window.localStorage.setItem(SITE_LANG_STORAGE_KEY, lang)
+    }
+    catch {
+      // Ignore storage write errors in sandboxed contexts
+    }
   }
 }
 

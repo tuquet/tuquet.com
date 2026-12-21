@@ -32,14 +32,44 @@
     <script>
       ;(function () {
         const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+        let setting = 'auto'
+        try {
+          setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+        } catch {}
         if (setting === 'dark' || (prefersDark && setting !== 'light'))
           document.documentElement.classList.toggle('dark', true)
 
-        const savedLang = localStorage.getItem('tuquet-lang')
-        const browserLangs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']
-        const detectedLang = browserLangs.some(l => String(l).toLowerCase().startsWith('vi')) ? 'vi' : 'en'
-        const resolvedLang = (savedLang === 'vi' || savedLang === 'en') ? savedLang : detectedLang
+        let queryLang = ''
+        let savedLang = ''
+        try {
+          queryLang = (new URLSearchParams(window.location.search).get('lang') || '').trim().toLowerCase()
+          savedLang = (localStorage.getItem('tuquet-lang') || '').trim().toLowerCase()
+        } catch {}
+
+        let resolvedLang = 'en'
+        if (queryLang === 'vi' || queryLang === 'en') {
+          resolvedLang = queryLang
+        } else if (savedLang === 'vi' || savedLang === 'en') {
+          resolvedLang = savedLang
+        } else {
+          const browserLangs = navigator.languages && navigator.languages.length
+            ? Array.from(navigator.languages)
+            : (navigator.language ? [navigator.language] : [])
+          let intlLocale = ''
+          let tz = ''
+          try {
+            const opts = Intl.DateTimeFormat().resolvedOptions()
+            intlLocale = opts.locale || ''
+            tz = (opts.timeZone || '').trim().toLowerCase()
+          } catch {}
+          const candidates = intlLocale ? browserLangs.concat([intlLocale]) : browserLangs
+          const hasViSignal = candidates.some(l => /^vi(?:$|[-_])|[-_]vn(?:$|[-_])/i.test(String(l).trim()))
+          const isVnTz = tz === 'asia/ho_chi_minh' || tz === 'asia/saigon'
+          const primary = String(browserLangs[0] || '').trim().toLowerCase()
+          const isNeutralEn = !primary || /^en(?:$|[-_])/.test(primary)
+          resolvedLang = (hasViSignal || (isVnTz && isNeutralEn)) ? 'vi' : 'en'
+        }
+
         document.documentElement.dataset.lang = resolvedLang
         document.documentElement.lang = resolvedLang
       })()
