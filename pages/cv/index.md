@@ -38,8 +38,8 @@ class: 'cv-page'
 
 ## SUMMARY
 
-- Software leader with 10+ years of experience building enterprise platforms, having served as **Technical Leader, PM, Principal Architect, and Chief Product Officer (CPO)** leading teams of up to **12 members**.
-- Combines **people & multi-project delivery leadership** with deep **high-volume OLAP / real-time architecture** and **applied AI & browser automation** experience across Vietnam, Korea, and global markets.
+- Over 10 years building software platforms for real users, working as **Technical Leader, PM, Principal Architect, and Chief Product Officer (CPO)** with teams of up to **12 people**.
+- I enjoy turning hard data and operations problems into simple, reliable products—combining **people leadership**, **OLAP / real-time systems**, and **practical AI & browser automation** across Vietnam, Korea, and global markets.
 
 ## TECHNICAL SKILLS
 
@@ -61,10 +61,10 @@ class: 'cv-page'
 
 - **Role:** Technical Leader, 6-member team (FE/BE/QA/BA, ~70% hands-on, Hybrid Remote and Onsite)
 - **Key Impact:**
-  - Designed fullstack React (Design System, ECharts, TanStack Query) and Java Spring Boot services with live WebSocket telemetry on Azure AKS, supporting operations across **nearly 30 international markets** with distinct regional policies and environment configs.
-  - Cut grouped vehicle diagnostic (**DTC**) query latency from **~30s down to ~150ms** (at **~20M records/day** including duplicates during testing) by introducing **Apache Doris (DorisDB)** OLAP alongside MySQL bottlenecks with QueryDSL, JOOQ, materialized views, and Redis Pub/Sub; kept large live data tables at **60fps**.
-  - Built **FOTA campaign** modules mapping ECUs to vehicle lines and release rules, supporting automated and semi-automated rollouts with enterprise analytics dashboards.
-  - Standardized API contracts, automated CI checks, and AI-assisted coding workflows for the squad.
+  - Designed React (Design System, ECharts, TanStack Query) and Java Spring Boot services with live WebSocket telemetry on Azure AKS, supporting operations across **nearly 30 countries** with different rules and environments.
+  - Cut grouped vehicle diagnostic (**DTC**) query time from **~30s to ~150ms** (at **~20M records/day** including duplicates during testing) by adding **Apache Doris (DorisDB)** alongside MySQL, with QueryDSL, JOOQ, materialized views, and Redis Pub/Sub; kept large live tables at **60fps**.
+  - Built **FOTA campaign** tools that map ECUs to vehicle lines and release rules, supporting automated and semi-automated rollouts with clear analytics dashboards.
+  - Set up shared API contracts, automated CI checks, and AI-assisted coding workflows with the team.
 - <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/telemetry-architecture-100k-evs">100k+ EV Telemetry Architecture</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Sustaining 60 FPS Dashboards</a></span>
 
 ### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Phase 1 Delivery <span id="lotte" data-cv-anchor="lotte"></span>
@@ -72,21 +72,21 @@ class: 'cv-page'
 - **Role:** Technical Leader, 6 members (Jamsil/Seoul & Busan, Korea)
 - **Key Impact:**
   - Delivered **concurrently with VinFast**, managing meeting cadences, scope, and risks so both projects shipped without schedule overlap.
-  - Built seamless **React Native to React WebView/iframe** bridges and Java Spring Boot integrations, including **device-fingerprint filtering** rules tailored to client requirements.
+  - Built **React Native to React WebView/iframe** bridges and Java Spring Boot integrations, including **device-fingerprint** checks matched to client rules.
   - Built a device-ID check with MS SQL and Redis enabling ticketless staff gate entry in **under 1 second**, and synced ride wait times every 5 minutes to **3D Unity** park maps.
 - <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Theme Park Ticketing and Mobile WebView Bridge</a></span>
 
 ### 3. [05/2020 – 08/2024] Media, Traffic & Smart-City Intelligence Suite – iCOMM Tech. JSC <span id="socialbeat" data-cv-anchor="socialbeat"></span>
 
 - **Role:** PM · Principal Architect → **Chief Product Officer (CPO)** (appointed alongside 2022–2023 awards), leading up to **12 members**
-- **Leadership & Product Delivery (end-to-end, concept to release):**
-  - Owned full engineering management (**hiring, 1-on-1s, mentoring, performance reviews**), planned roadmaps directly **with the CEO**, and delivered against an annual department KPI of **at least 6 new software products or major features per year**.
-  - **Media & Press Compliance Monitoring ([SocialBeat](https://socialbeat.vn)):** Tracked press/media authors for policy violations, captured **verifiable page snapshots** for administrative enforcement, and delivered evidence-backed alerts via a centralized crawler Command Center and Apache Solr.
-  - **Traffic Camera Monitoring:** Processed real-time streams across **thousands of cameras** on a **Kafka** engine, integrating **virtual fences** and AI outputs (vehicle detection, congestion, license plates, violation alerts).
-  - **Avatar (Windows & Android Automation):** Orchestrated automated bot and data-collection workflows spanning **Android mobile apps** and **Chromium browsers on Windows** via **ADB, Appium, and WebSocket**.
-  - **Smart City Operations (IOC):** Extended the traffic camera core into a unified operations interface combining interactive maps with **POI** layers.
-  - **Umami Behavioral Analytics Migration:** Migrated **Umami** from **PostgreSQL to ClickHouse**, cutting dashboard query latency from **~3s down to 500ms–1s**.
-  - **Applied AI & Reliability:** Built application microsites and led cross-team AI quality evaluation for **facial recognition and OCR** (**Python** for model integration). Partnered with DevOps to maintain **99.9% uptime** on Kubernetes CI/CD.
+- **Leadership & Product Delivery (concept to release):**
+  - Handled **hiring, 1-on-1s, mentoring, and performance reviews**, planned roadmaps directly **with the CEO**, and worked toward an annual team KPI of **at least 6 new software products or major features per year**.
+  - **Media & Press Monitoring ([SocialBeat](https://socialbeat.vn)):** Tracked press and media authors for policy violations, saved **page snapshots** as evidence for administrative enforcement, and sent alerts via a crawler Command Center and Apache Solr.
+  - **Traffic Camera Monitoring:** Built real-time streams for **thousands of cameras** on **Kafka**, adding **virtual fences** and AI outputs (vehicle detection, congestion, license plates, violation alerts).
+  - **Avatar (Windows & Android Automation):** Built bot and data-collection workflows across **Android apps** and **Chromium on Windows** using **ADB, Appium, and WebSocket**.
+  - **Smart City Operations (IOC):** Extended the traffic camera core into a shared operations dashboard with interactive maps and **POI** layers.
+  - **Umami Analytics Migration:** Moved **Umami** from **PostgreSQL to ClickHouse**, cutting dashboard query time from **~3s to 500ms–1s**.
+  - **Applied AI & Reliability:** Built app microsites and joined cross-team AI quality reviews for **facial recognition and OCR** (**Python** for model integration). Worked closely with DevOps to keep **99.9% uptime** on Kubernetes CI/CD.
 - **Additional Stack:** .NET Core (C#), Vue (~80%) / React (~20%), RabbitMQ, Selenium → Playwright, Automa, Browser Extensions.
 - **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Tam Anh General Hospital, Thanh Tra Newspaper, and Public Sector / Government Agencies.
 
@@ -99,28 +99,27 @@ class: 'cv-page'
 
 ### 5. [2014 – 2018] Foundation Experience <span id="foundation"></span>
 
-- <span data-cv-anchor="waku"></span><span data-cv-anchor="drhereonline"></span><span data-cv-anchor="baophat"></span>Delivered web, mobile, and client requirement engagements across **TDT Asia JSC** (Project Waku, 2018), **Lush Era** (Dr.HereOnline, 2016–2018), and **Bao Phat Web Solutions** (50+ corporate/SEO sites, 2014–2016, including <CvClientList company-id="baophat" />).
+- <span data-cv-anchor="waku"></span><span data-cv-anchor="drhereonline"></span><span data-cv-anchor="baophat"></span>Worked on web, mobile, and client requirements at **TDT Asia JSC** (Project Waku, 2018), **Lush Era** (Dr.HereOnline, 2016–2018), and **Bao Phat Web Solutions** (50+ corporate/SEO sites, 2014–2016, including <CvClientList company-id="baophat" />).
 
 ## OPEN-SOURCE & PRODUCT LAB
 
-### 1. [2024 – Present] Operon ([GitHub](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Browser Runtime & Console <span id="operon" data-cv-anchor="operon"></span>
+### 1. [2024 – Present] Operon ([operon.tuquet.com](https://operon.tuquet.com/)) – Local-First Browser Runtime & Console <span id="operon" data-cv-anchor="operon"></span>
 
-- **Role:** Creator, Principal Architect, Open-Source R&D
+- **Role:** Creator, Open-Source Maintainer
 - **Key Impact:**
-  - Built a local-first **Rust** runtime (Axum, Tokio, SQLite, AES-256-GCM, CDP), distilling **5 years of production experience building Avatar** into a lightweight, reliable browser automation engine.
-  - Paired the local daemon with a **Vue 3 + Tauri v2 + Shadcn UI** monorepo covering **10 micro-apps**, isolated Chromium profiles, an **MCP** server, and reusable **Agent Skills**.
+  - Built a local-first **Rust** runtime (Axum, Tokio, SQLite, AES-256-GCM, CDP) based on **5 years of experience building Avatar**, aiming for a small and reliable browser tool.
+  - Paired the local daemon with a **Vue 3 + Tauri v2 + Shadcn UI** console of **10 micro-apps**, isolated Chromium profiles, an **MCP** server, and reusable **Agent Skills**.
 - **Ecosystem:** <CvEcosystemList />
 
 ### 2. Hugo BBQ ([hugobbq.com](https://hugobbq.com)) – POS & QR Table Ordering <span id="hugobbq" data-cv-anchor="hugobbq"></span>
 
 - **Role:** Creator, Solo Engineer · 9-branch Operations
-- **Key Impact:**
-  - Built 100% end-to-end and operate a live **POS & QR table-ordering** platform for **9 restaurant branches** using **Vue** and **Supabase (Realtime, Edge Functions)**.
+- **Key Impact:** Built and maintain a live **POS & QR table-ordering** app for **9 restaurant branches** I manage, using **Vue** and **Supabase (Realtime, Edge Functions)**.
 
 ### 3. Operon Quiz ([quiz.tuquet.com](https://quiz.tuquet.com/)) – Free Offline-First Learning App <span id="operon-quiz" data-cv-anchor="operon-quiz"></span>
 
 - **Role:** Creator, Open-Source Maintainer (MIT)
-- **Key Impact:** Built a zero-ads, no-login study app (`IndexedDB` offline-first) featuring **30 launch packs**, CSV/AI-prompt authoring, **A4 printable exams (1–4 shuffled codes)**, and a community pack repo (`quiz-packs`) auto-published via CI.
+- **Key Impact:** Created a free, ad-free, no-login study app (`IndexedDB` offline-first) for students, parents, and self-learners—with **30 starter packs**, CSV/AI-prompt authoring, **A4 printable tests (1–4 shuffled codes)**, and a community repo (`quiz-packs`) published via CI.
 
 ## EDUCATION AND AWARDS
 
@@ -132,8 +131,8 @@ class: 'cv-page'
 
 ## TÓM TẮT
 
-- Hơn 10 năm kinh nghiệm xây dựng nền tảng phần mềm doanh nghiệp, từng đảm nhiệm vai trò **Technical Leader, PM, Principal Architect và Giám đốc Sản phẩm (CPO)**, dẫn dắt đội ngũ tối đa **12 thành viên**.
-- Kết hợp **lãnh đạo đội ngũ & điều phối đa dự án** với chiều sâu **kiến trúc dữ liệu lớn / OLAP thời gian thực** và **ứng dụng AI / tự động hóa trình duyệt** cho khách hàng tại Việt Nam, Hàn Quốc và quốc tế.
+- Hơn 10 năm xây dựng phần mềm phục vụ người dùng thực, từng làm **Technical Leader, PM, Principal Architect và Giám đốc Sản phẩm (CPO)** cùng đội ngũ tối đa **12 thành viên**.
+- Tôi thích biến những bài toán dữ liệu và vận hành khó thành sản phẩm đơn giản, bền bỉ—kết hợp **quản lý đội ngũ**, **hệ thống OLAP / thời gian thực** và **ứng dụng AI / tự động hóa trình duyệt** tại Việt Nam, Hàn Quốc và quốc tế.
 
 ## KỸ NĂNG CHUYÊN MÔN
 
@@ -155,10 +154,10 @@ class: 'cv-page'
 
 - **Vai trò:** Technical Leader, đội ngũ 6 người (FE/BE/QA/BA, ~70% trực tiếp code, Hybrid Remote & Onsite)
 - **Đóng góp chính:**
-  - Thiết kế kiến trúc fullstack React (Design System, ECharts, TanStack Query) và Java Spring Boot cùng luồng WebSocket telemetry trên Azure AKS, hỗ trợ vận hành cho **gần 30 thị trường quốc tế** với chính sách và cấu hình môi trường riêng biệt.
-  - Giảm độ trễ truy vấn tổng hợp mã lỗi xe (**DTC**) từ **~30 giây xuống ~150ms** (trong bối cảnh **~20 triệu bản ghi/ngày** bao gồm trùng lặp ở giai đoạn thử nghiệm) bằng **Apache Doris (DorisDB)** song song/thay thế điểm nghẽn MySQL, kết hợp QueryDSL, JOOQ, materialized view và Redis Pub/Sub; giữ bảng dữ liệu lớn ổn định ở **60fps**.
-  - Phát triển hệ thống chiến dịch **FOTA** (cập nhật phần mềm xe từ xa): ghép nối từng **ECU** với từng chiến dịch/dòng xe theo nghiệp vụ, hỗ trợ phát hành tự động & bán tự động cùng biểu đồ phân tích doanh nghiệp.
-  - Chuẩn hóa hợp đồng API, kiểm tra CI tự động và quy trình phát triển có AI hỗ trợ cho cả nhóm.
+  - Thiết kế dịch vụ React (Design System, ECharts, TanStack Query) và Java Spring Boot với luồng WebSocket telemetry trên Azure AKS, phục vụ vận hành cho **gần 30 quốc gia** với quy định và môi trường khác nhau.
+  - Giảm thời gian truy vấn tổng hợp mã lỗi xe (**DTC**) từ **~30 giây xuống ~150ms** (với **~20 triệu bản ghi/ngày** gồm trùng lặp giai đoạn thử nghiệm) bằng cách bổ sung **Apache Doris (DorisDB)** song song với MySQL, kết hợp QueryDSL, JOOQ, materialized view và Redis Pub/Sub; giữ bảng dữ liệu lớn ổn định ở **60fps**.
+  - Xây dựng công cụ chiến dịch **FOTA** (cập nhật phần mềm xe từ xa), ghép nối **ECU** theo dòng xe và quy tắc phát hành, hỗ trợ triển khai tự động & bán tự động cùng bảng phân tích rõ ràng.
+  - Cùng nhóm thống nhất hợp đồng API, kiểm tra CI tự động và quy trình phát triển có AI hỗ trợ.
 - <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/telemetry-architecture-100k-evs">Kiến trúc Telemetry 100k+ xe điện</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Tối ưu Dashboard 60 FPS</a></span>
 
 ### 2. [01/2025] Lotte World Adventure App ([adventure.lotteworld.com](https://adventure.lotteworld.com)) – Hoàn tất GĐ 1 <span data-cv-anchor="lotte"></span>
@@ -166,21 +165,21 @@ class: 'cv-page'
 - **Vai trò:** Technical Leader, 6 thành viên (Hàn Quốc — Jamsil/Seoul & Busan)
 - **Đóng góp chính:**
   - Triển khai **song song với VinFast**, linh hoạt điều phối họp, phạm vi và rủi ro để cả hai dự án bàn giao đúng tiến độ mà không chồng chéo.
-  - Xây dựng cầu nối mượt mà giữa **React Native** và **React WebView / iframe**, tích hợp backend **Java Spring Boot** và logic sàng lọc **device-fingerprint** theo quy tắc nghiệp vụ của khách hàng.
+  - Xây dựng cầu nối **React Native sang React WebView / iframe** và tích hợp backend **Java Spring Boot**, kèm kiểm tra **device-fingerprint** theo quy tắc khách hàng.
   - Triển khai kiểm tra device-ID với MS SQL & Redis giúp nhân viên qua cổng không cần vé trong **dưới 1 giây** và đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ **3D Unity**.
 - <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Kiến trúc Flash-Sale Vé Công Viên và WebView</a></span>
 
 ### 3. [05/2020 – 08/2024] Hệ sinh thái Giám sát Báo chí, Camera & Thành phố Thông minh – iCOMM Tech. JSC <span data-cv-anchor="socialbeat"></span>
 
 - **Vai trò:** PM · Principal Architect → **Giám đốc Sản phẩm (CPO)** (bổ nhiệm gắn với các giải thưởng 2022–2023), quản lý trực tiếp tối đa **12 thành viên**
-- **Lãnh đạo & Sản phẩm (phụ trách xuyên suốt từ ý tưởng đến phát hành):**
-  - Quản lý đầy đủ đội ngũ (**tuyển dụng, 1-on-1, mentoring, đánh giá hiệu suất**), lập kế hoạch tiến độ trực tiếp **cùng CEO** và chịu trách nhiệm **KPI doanh số bộ phận (≥ 6 sản phẩm/tính năng lớn mỗi năm)**.
-  - **Dịch vụ Giám sát Báo chí & Truyền thông ([SocialBeat](https://socialbeat.vn)):** Giám sát nguồn tin và tác giả vi phạm quy định, tự động lưu **snapshot đối chứng** phục vụ xử lý hành chính và cảnh báo kèm dẫn chứng trên Command Center & Apache Solr.
-  - **Giám sát Camera Giao thông:** Xử lý luồng dữ liệu **hàng nghìn camera** với **Kafka Engine**; tích hợp **hàng rào ảo** và đầu ra AI (phát hiện phương tiện, ùn tắc, biển số, cảnh báo vi phạm).
-  - **Avatar (Tự động hóa Windows & Android):** Điều phối bot thu thập dữ liệu từ **ứng dụng Android** tới **trình duyệt Chromium (Windows)** qua **ADB, Appium và WebSocket**.
-  - **Giám sát Thành phố Thông minh (Smart City / IOC):** Mở rộng từ lõi nền tảng camera thành giao diện điều hành tập trung kết hợp các lớp điểm quan tâm (**POI**) trên bản đồ số tương tác.
-  - **Chuyển đổi Umami (Phân tích hành vi người dùng):** Chuyển cơ sở dữ liệu từ **PostgreSQL → ClickHouse**, giảm độ trễ truy vấn dashboard từ **~3 giây xuống 500ms–1s**.
-  - **Ứng dụng AI & Hạ tầng:** Xây dựng microsite tầng ứng dụng và quản lý đánh giá chất lượng AI cho **nhận diện khuôn mặt & OCR** (**Python** tích hợp model); phối hợp DevOps duy trì **uptime 99.9%** trên Kubernetes CI/CD.
+- **Lãnh đạo & Sản phẩm (từ ý tưởng đến phát hành):**
+  - Phụ trách **tuyển dụng, 1-on-1, mentoring và đánh giá hiệu suất**, lập kế hoạch tiến độ trực tiếp **cùng CEO**, và bám sát **KPI bộ phận (≥ 6 sản phẩm/tính năng lớn mỗi năm)**.
+  - **Giám sát Báo chí & Truyền thông ([SocialBeat](https://socialbeat.vn)):** Theo dõi nguồn tin và tác giả vi phạm quy định, tự động lưu **snapshot trang** làm dẫn chứng xử lý hành chính và gửi cảnh báo qua Command Center & Apache Solr.
+  - **Giám sát Camera Giao thông:** Xây dựng luồng dữ liệu thời gian thực cho **hàng nghìn camera** trên **Kafka**, tích hợp **hàng rào ảo** và đầu ra AI (phát hiện phương tiện, ùn tắc, biển số, cảnh báo vi phạm).
+  - **Avatar (Tự động hóa Windows & Android):** Xây dựng luồng bot và thu thập dữ liệu giữa **ứng dụng Android** và **trình duyệt Chromium (Windows)** qua **ADB, Appium và WebSocket**.
+  - **Giám sát Thành phố Thông minh (IOC):** Mở rộng lõi nền tảng camera thành bảng điều hành chung kết hợp bản đồ tương tác và các lớp điểm quan tâm (**POI**).
+  - **Chuyển đổi Umami (Phân tích hành vi):** Chuyển cơ sở dữ liệu từ **PostgreSQL sang ClickHouse**, giảm thời gian truy vấn dashboard từ **~3 giây xuống 500ms–1s**.
+  - **Ứng dụng AI & Hạ tầng:** Xây dựng microsite ứng dụng và tham gia đánh giá chất lượng AI cho **nhận diện khuôn mặt & OCR** (**Python** tích hợp model); phối hợp cùng DevOps giữ **uptime 99.9%** trên Kubernetes CI/CD.
 - **Công nghệ bổ sung:** .NET Core (C#), Vue (~80%) / React (~20%), RabbitMQ, Selenium → Playwright, Automa, Browser Extensions.
 - **Khách hàng tiêu biểu:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Bệnh viện Đa khoa Tâm Anh, Báo Thanh Tra và Khối cơ quan Nhà nước / Chính phủ.
 
@@ -197,24 +196,23 @@ class: 'cv-page'
 
 ## MÃ NGUỒN MỞ & DỰ ÁN THỰC TẾ
 
-### 1. [2024 – Hiện tại] Operon ([GitHub](https://github.com/operon-system/operon) · [operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Trình duyệt Local-First & Console <span data-cv-anchor="operon"></span>
+### 1. [2024 – Hiện tại] Operon ([operon.tuquet.com](https://operon.tuquet.com/)) – Runtime Trình duyệt Local-First & Console <span data-cv-anchor="operon"></span>
 
-- **Vai trò:** Tác giả, Kiến trúc sư trưởng, Mã nguồn mở
+- **Vai trò:** Tác giả, duy trì mã nguồn mở
 - **Đóng góp chính:**
-  - Xây dựng lõi runtime **Rust** local-first (Axum, Tokio, SQLite, AES-256-GCM, CDP), đúc kết từ **5 năm kinh nghiệm thực chiến phát triển Avatar** thành engine tự động hóa trình duyệt gọn nhẹ, ổn định.
-  - Kết hợp daemon cục bộ với monorepo **Vue 3 + Tauri v2 + Shadcn UI** gồm **10 micro-app**, cô lập hồ sơ Chromium, **MCP server** và **Agent Skills**.
+  - Xây dựng lõi runtime **Rust** local-first (Axum, Tokio, SQLite, AES-256-GCM, CDP) từ **5 năm kinh nghiệm làm Avatar**, hướng tới công cụ trình duyệt gọn nhẹ và ổn định.
+  - Kết hợp daemon cục bộ với giao diện **Vue 3 + Tauri v2 + Shadcn UI** gồm **10 micro-app**, cô lập hồ sơ Chromium, **MCP server** và **Agent Skills**.
 - **Hệ sinh thái:** <CvEcosystemList />
 
 ### 2. Hugo BBQ ([hugobbq.com](https://hugobbq.com)) – POS & Gọi món QR tại bàn <span data-cv-anchor="hugobbq"></span>
 
 - **Vai trò:** Tác giả, tự phát triển · Vận hành 9 cửa hàng
-- **Đóng góp chính:**
-  - Tự phát triển 100% và đưa vào vận hành thực tế nền tảng **POS & gọi món QR tại bàn** cho **9 cửa hàng** đang quản lý bằng **Vue** và **Supabase (Realtime, Edge Functions)**.
+- **Đóng góp chính:** Tự xây dựng và duy trì ứng dụng **POS & gọi món QR tại bàn** cho **9 cửa hàng** tôi quản lý bằng **Vue** và **Supabase (Realtime, Edge Functions)**.
 
 ### 3. Operon Quiz ([quiz.tuquet.com](https://quiz.tuquet.com/)) – Ứng dụng học tập offline miễn phí <span data-cv-anchor="operon-quiz"></span>
 
 - **Vai trò:** Tác giả, mã nguồn mở (MIT)
-- **Đóng góp chính:** Xây dựng ứng dụng ôn tập không quảng cáo, không cần đăng nhập (`IndexedDB` offline-first) với **30 bộ đề khởi điểm**, hỗ trợ soạn đề CSV/AI Prompt, **in phiếu A4 (1–4 mã đề đảo)** và kho đề cộng đồng (`quiz-packs`) tự xuất bản qua CI.
+- **Đóng góp chính:** Tạo ứng dụng ôn tập miễn phí, không quảng cáo, không cần đăng nhập (`IndexedDB` offline-first) cho học sinh, phụ huynh và người tự học—gồm **30 bộ đề khởi điểm**, soạn đề CSV/AI Prompt, **in phiếu A4 (1–4 mã đề đảo)** và kho đề cộng đồng (`quiz-packs`) tự xuất bản qua CI.
 
 ## HỌC VẤN VÀ GIẢI THƯỞNG
 
