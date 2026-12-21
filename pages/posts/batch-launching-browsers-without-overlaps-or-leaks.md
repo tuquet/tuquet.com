@@ -1,29 +1,29 @@
 ---
-title: "Batch-Launching 8 Chromium Profiles Without OOM Crashes, Window Overlaps, or IP Leaks"
+title: "Khởi chạy cùng lúc 8 profile Chromium mà không bị sập OOM, đè cửa sổ hay lộ IP"
 date: 2026-12-12T10:00:00Z
-lang: en
+lang: vi
 duration: 8min
 type: blog
-description: "How Operon enforces staggered RAM/CPU admission caps, single-flight driver downloads, fail-closed proxy forwarding, and DPI-safe window tiling across concurrent Chromium profiles."
+description: "Cách mình thiết kế cơ chế mở lệch nhịp theo RAM/CPU, tải driver một luồng duy nhất, chặn rò rỉ proxy kiểu fail-closed và chia lưới cửa sổ chuẩn DPI cho nhiều profile Chromium chạy song song."
 ---
 
-Launching one patched Chromium window on a developer laptop is easy. Launching eight profiles at once across two monitors of different DPI scales exposes every edge case you did not plan for:
+Mở một cửa sổ Chromium đã vá lỗi trên máy cá nhân thì nhẹ nhàng lắm. Nhưng thử bấm mở cùng lúc tám profile trải đều trên hai màn hình khác tỷ lệ DPI mà xem — gần như mọi góc khuất mình chưa kịp lường trước đều lộ ra hết:
 
-- Eight Chromium instances spike CPU and RAM together until the host swaps or OOM-kills active sessions.
-- Window 7 spawns right on top of Window 0, hiding running tabs behind identical bounds.
-- A user clicks the native OS `X` button to close a window, leaving the profile marked "Running" and its grid slot permanently occupied.
-- A profile needs an uninstalled `browser driver`, leaving a half-downloaded zip or cryptic CLI instructions.
-- An authenticated proxy triggers Chromium's native basic-auth popup, or silently falls back to the direct host IP when the proxy config breaks.
+- Tám tiến trình Chromium đồng loạt ăn CPU và RAM đến mức máy phải swap ổ cứng hoặc bị hệ điều hành kill thẳng tay vì tràn bộ nhớ (OOM).
+- Cửa sổ số 7 nhảy ra nằm đè đúng lên cửa sổ số 0, che kín các tab đang chạy sau cùng một tọa độ.
+- Người dùng bấm nút `X` mặc định của hệ điều hành để đóng cửa sổ, thế là profile vẫn bị kẹt trạng thái "Running" và ô lưới đó coi như chiếm chỗ vĩnh viễn.
+- Một profile cần `browser driver` chưa được cài, kết quả là để lại file zip tải dở dang hoặc quăng ra một dòng lỗi dòng lệnh khó hiểu.
+- Proxy có mật khẩu lại bật popup hỏi tài khoản gốc của Chromium, hoặc tệ hơn là âm thầm rơi về IP thật của máy khi cấu hình proxy bị lỗi.
 
-These exact failure modes shaped Operon's browser runtime contracts (`SPEC-0301`, `SPEC-0303`, `SPEC-0304`).
+Chính những cú vấp rất thật đó đã định hình toàn bộ hợp đồng runtime trình duyệt trong Operon (`SPEC-0301`, `SPEC-0303`, `SPEC-0304`).
 
 ---
 
-## 1. Decision 1: Staggered Admission & Host Capacity Caps (`SPEC-0303`, `SPEC-0304`)
+## 1. Quyết định 1: Mở lệch nhịp & giới hạn sức chứa của máy (`SPEC-0303`, `SPEC-0304`)
 
-Spawning eight Chromium process trees in the same millisecond creates a massive CPU and disk I/O burst.
+Đẻ cùng lúc tám cây tiến trình Chromium trong cùng một mili-giây sẽ tạo ra một cú sốc CPU và ổ cứng rất nặng.
 
-We placed an explicit admission pipeline in front of every launch (`SPEC-0303 BR-2`, `SPEC-0304 BR-5`):
+Vì vậy, tụi mình đặt một cửa kiểm soát rõ ràng ngay trước mỗi lần khởi chạy (`SPEC-0303 BR-2`, `SPEC-0304 BR-5`):
 
 ```mermaid
 flowchart TD
@@ -40,53 +40,53 @@ flowchart TD
     Proxy -- "Valid" --> Spawn["Spawn Forwarder + Tile in Grid"]
 ```
 
-- **Idempotent double-click lock (`SPEC-0304 BR-5`):** Clicking **Launch** twice quickly locks on the profile ID and returns the existing running WebSocket (`wsUrl`) instead of spawning two browsers against the same `user-data-dir`.
-- **Stagger delay and live host capacity (`SPEC-0303 BR-2`):** Launches serialize behind a configurable stagger delay, clamp renderer threads safely to logical host CPU cores, and verify free RAM headroom before starting. If host limits are exceeded, the gateway returns `429 Too Many Requests` instead of triggering an OS crash.
-- **Batch resilience (`SPEC-0304 BR-5`):** During a batch launch, individual `Queued` profiles can be canceled without stopping profiles that already started, and any `429` or profile error leaves surviving sessions running while summarizing results (`Launched M of N profiles`).
+- **Khóa chống bấm đúp (`SPEC-0304 BR-5`):** Lỡ bấm nút **Launch** hai lần liền thì hệ thống khóa theo ID profile và trả lại đúng địa chỉ WebSocket (`wsUrl`) đang chạy, tuyệt đối không mở thêm trình duyệt thứ hai dùng chung `user-data-dir`.
+- **Độ trễ lệch nhịp & đo sức máy thật (`SPEC-0303 BR-2`):** Các lượt mở được xếp hàng với khoảng nghỉ cấu hình sẵn, giới hạn số luồng renderer an toàn theo số nhân CPU của máy, và kiểm tra lượng RAM trống trước khi cho chạy. Nếu chạm ngưỡng an toàn, gateway trả về `429 Too Many Requests` thay vì để hệ điều hành treo cứng.
+- **Chịu lỗi khi chạy theo lô (`SPEC-0304 BR-5`):** Khi mở hàng loạt, bạn vẫn có thể hủy từng profile đang nằm ở trạng thái `Queued` mà không ảnh hưởng các cửa sổ đã mở xong. Nếu có profile nào dính `429` hoặc lỗi riêng lẻ, những phiên còn lại vẫn sống bình thường và cuối cùng hệ thống báo gọn `Launched M of N profiles`.
 
 ---
 
-## 2. Decision 2: Single-Flight Missing Driver Recovery (`SPEC-0304`)
+## 2. Quyết định 2: Tự tải driver thiếu theo kiểu single-flight (`SPEC-0304`)
 
-Nothing stops first-time onboarding faster than clicking **Launch** and hitting a raw error telling the user to install a driver via terminal.
+Không có gì làm nản lòng người mới hơn việc vừa bấm **Launch** đã nhận ngay dòng lỗi lạnh lùng bảo mở terminal tự đi tải driver.
 
-When a profile references a driver that is not installed yet (`SPEC-0304 BR-1` to `BR-3`):
+Khi một profile trỏ tới phiên bản driver chưa có sẵn trên máy (`SPEC-0304 BR-1` đến `BR-3`):
 
-1. The backend takes a **single-flight download lock** per driver version so launching five profiles on the same missing runtime triggers one shared background download, not five competing writes.
-2. Admission slots (`maxConcurrentSessions`) are acquired only after the download finishes extracting.
-3. If the download fails or the user clicks `Cancel`, the gateway removes partial archives cleanly without touching saved cookies or profile folders, and surfaces inline `Retry` and `Open Drivers` actions.
+1. Backend giữ một **khóa tải single-flight** cho từng phiên bản driver. Nhờ vậy, dù bạn có bấm mở năm profile cùng thiếu một runtime, hệ thống cũng chỉ tải đúng một lượt dùng chung dưới nền chứ không ghi đè lẫn nhau.
+2. Chỉ sau khi tải và giải nén xong xuôi thì lượt đó mới chiếm slot chạy (`maxConcurrentSessions`).
+3. Nếu quá trình tải lỗi hoặc người dùng bấm `Cancel`, gateway dọn sạch file tải dở mà không động chạm tới cookie hay thư mục profile đã lưu, đồng thời hiện sẵn nút `Retry` và `Open Drivers`.
 
-> **Honest implementation note (`SPEC-0304` `partial` status):** Single-flight locking, rollback cleanup, and background gateway downloads across navigation are live. Two UX gaps remain open in our own spec: console batch launches still dispatch sequentially (so queued rows display waiting state rather than live shared `Driver XX%` bars), and refreshing the browser console clears active progress state until a dedicated live-download query attaches to the gateway.
-
----
-
-## 3. Decision 3: Local Proxy Forwarder & Fail-Closed Guards (`SPEC-0301`, `SPEC-0303`)
-
-Chromium does not accept inline `user:pass` credentials reliably in `--proxy-server` flags for HTTP or SOCKS5 upstreams without showing modal auth dialogs.
-
-Operon resolves proxies in strict priority order (per-launch override, inline profile `proxy`, then linked workspace `proxy pool` in `SPEC-0301 BR-4`) and routes authenticated upstreams through a lightweight localhost `proxy forwarder`. Chromium connects only to an unauthenticated local loop port while the Rust forwarder injects upstream credentials transparently, preventing auth popups and password leaks in command-line process lists.
-
-When **Proxy Fail-Closed** is enabled (`SPEC-0303 BR-4`, `SPEC-0304 BR-6`):
-
-- If an attached pool proxy is disabled, empty, or fails URI/forwarder initialization, launch aborts immediately with `409 Conflict` rather than leaking raw host IP traffic.
-- One open gap noted in `SPEC-0304`: launch validates configuration and forwarder startup, not live upstream reachability prior to opening Chromium.
+> **Chia sẻ thẳng thắn (`SPEC-0304` đang ở trạng thái `partial`):** Khóa single-flight, dọn file lỗi và tải nền ở gateway đều đã chạy thật. Hiện vẫn còn hai chỗ nhỏ về trải nghiệm mà tụi mình tự ghi lại rõ trong spec: giao diện console vẫn gửi lệnh mở theo tuần tự (nên các dòng đang chờ chỉ hiện trạng thái đợi chứ chưa hiện chung thanh `Driver XX%`), và nếu tải lại trang thì giao diện mất trạng thái tiến độ tạm cho đến khi gắn thêm API truy vấn trực tiếp từ gateway.
 
 ---
 
-## 4. Decision 4: DPI-Safe Window Grid & Unified Stop Hygiene (`SPEC-0303`)
+## 3. Quyết định 3: Proxy forwarder cục bộ & cơ chế fail-closed (`SPEC-0301`, `SPEC-0303`)
 
-Tiling eight windows cleanly sounds trivial until you test Windows mixed-DPI displays (`100%` next to `150%`) with auto-hide taskbars and invisible window shadow borders.
+Chromium không xử lý tốt thông tin đăng nhập `user:pass` gắn thẳng trong cờ `--proxy-server` cho HTTP hay SOCKS5 — rất dễ hiện popup hỏi mật khẩu làm gián đoạn luồng chạy.
 
-- **Verified work areas (`SPEC-0303 BR-3`):** Operon stores saved monitor regions as the single source of truth, compensates for OS window frame insets, verifies actual window bounds right after resizing, and supports live **Tile Windows** reordering across `normal` or `minimized` windows without restarting sessions.
-- **Unified cleanup (`SPEC-0303 BR-5`):** Whether a session ends via UI Stop, CLI `stop`, idle auto-stop timeout, or the user clicking the OS titlebar `X` close button, the same supervisor hook runs: it frees the grid slot, clears profile locks and optional volatile caches while preserving login cookies, auto-retiles remaining windows in `Auto-Fit` mode, and sets status back to `Stopped`.
+Operon giải quyết proxy theo thứ tự ưu tiên chặt chẽ (ghi đè riêng từng lần mở, cấu hình `proxy` trên profile, rồi tới `proxy pool` gắn trong workspace theo `SPEC-0301 BR-4`) và đi qua một `proxy forwarder` nhỏ chạy trên localhost. Chromium chỉ kết nối tới cổng nội bộ không cần mật khẩu, còn tiến trình Rust forwarder lặng lẽ gắn thông tin xác thực lên upstream. Cách này vừa triệt tiêu popup, vừa không làm lộ mật khẩu trên danh sách tiến trình hệ thống.
+
+Khi bật chế độ **Proxy Fail-Closed** (`SPEC-0303 BR-4`, `SPEC-0304 BR-6`):
+
+- Nếu proxy trong pool đang bị tắt, để trống, sai URI hoặc forwarder khởi tạo lỗi, lệnh mở sẽ dừng ngay lập tức với mã `409 Conflict` thay vì lỡ để lưu lượng đi ra bằng IP thật của máy.
+- Một giới hạn vẫn còn ghi nhận trong `SPEC-0304`: lúc mở trình duyệt mới kiểm tra cấu hình và trạng thái khởi động của forwarder, chưa kiểm tra khả năng kết nối sống tới proxy upstream trước khi bật Chromium.
 
 ---
 
-## 5. Bonus Ergonomics: Per-Profile Drivers & Input Sync Auto-Yield (`SPEC-0301`)
+## 4. Quyết định 4: Chia lưới cửa sổ chuẩn DPI & dọn dẹp thống nhất (`SPEC-0303`)
 
-Two smaller pains forced clean boundary rules in `SPEC-0301`:
+Chia tám cửa sổ cho gọn gàng nghe tưởng dễ, cho đến khi bạn thử trên Windows cắm hai màn hình lệch DPI (`100%` cạnh `150%`), có taskbar tự ẩn và phần viền bóng vô hình của cửa sổ.
 
-- **Per-profile driver pinning (`BR-1`, `BR-2`):** Moving driver files into a global store (`~/.operon/browser/runtimes/`) while binding `runtimeVersion` per profile lets teams run `v142` and `v148` profiles side by side. Switching a profile's driver adapts supported form fields dynamically without erasing saved custom parameters, and deleting a driver in active use is blocked (`409 Conflict`).
-- **Input sync auto-yield (`BR-10`):** Mirroring pointer clicks, scrolls, and typing from one leader session to follower sessions operates strictly inside **1 active tab per session**, with page-navigation mirroring off by default to stop double page loads. Higher-priority controls (tab switches, batch navigation, stealth audit, storage clear, evaluate, or stopping a session) automatically turn `input sync` off so manual automation never fights active mirroring.
+- **Vùng làm việc đã kiểm chứng (`SPEC-0303 BR-3`):** Operon lưu lại vùng màn hình chuẩn làm nguồn dữ liệu duy nhất, bù trừ phần viền bóng của hệ điều hành, đo lại kích thước thực tế ngay sau khi resize và cho phép bấm **Tile Windows** sắp xếp lại cả cửa sổ đang mở lẫn đang thu nhỏ mà không phải khởi động lại phiên.
+- **Một đường dọn dẹp duy nhất (`SPEC-0303 BR-5`):** Dù phiên trình duyệt dừng do bấm Stop trên UI, chạy `stop` bằng CLI, hết giờ rảnh tự tắt hay người dùng bấm nút `X` góc trên cửa sổ, cùng một hook giám sát sẽ chạy: trả lại ô lưới, gỡ khóa profile, dọn cache tạm nếu được bật (giữ nguyên cookie đăng nhập), tự xếp lại các cửa sổ còn lại ở chế độ `Auto-Fit` rồi cập nhật trạng thái về `Stopped`.
 
-Keeping eight browsers predictable is rarely about one clever Chromium flag. It is mostly admission discipline, atomic cleanup, and refusing to fail silently.
+---
+
+## 5. Vài chi tiết nhỏ nhưng rất sướng tay (`SPEC-0301`)
+
+Hai nỗi khó chịu nho nhỏ khác cũng buộc tụi mình đặt ra ranh giới thật rõ trong `SPEC-0301`:
+
+- **Ghim phiên bản driver theo từng profile (`BR-1`, `BR-2`):** Gom toàn bộ driver về một kho chung (`~/.operon/browser/runtimes/`) rồi gắn `runtimeVersion` cho từng profile giúp chạy song song cả `v142` lẫn `v148` cùng lúc. Đổi driver trên form thì các trường hỗ trợ tự thích nghi nhưng vẫn giữ lại tham số tùy biến cũ, và hệ thống chặn xóa (`409 Conflict`) nếu driver đó đang có profile dùng.
+- **Đồng bộ thao tác tự nhường quyền (`BR-10`):** Việc nhân bản thao tác click, cuộn và gõ phím từ cửa sổ chính sang các cửa sổ phụ chỉ áp dụng trong **1 tab đang mở của mỗi phiên**, mặc định tắt đồng bộ điều hướng trang để tránh tải lặp hai lần. Khi có thao tác ưu tiên cao hơn (đổi tab, điều hướng hàng loạt, kiểm tra stealth, xóa bộ nhớ tạm, chạy evaluate hoặc dừng phiên), `input sync` tự tắt ngay để thao tác tự động không bao giờ giằng co với con trỏ đang nhân bản.
+
+Giữ tám trình duyệt chạy êm ru và dễ đoán hiếm khi đến từ một cờ Chromium thần kỳ nào cả. Với mình, nó chủ yếu đến từ sự kỷ luật ở cửa kiểm soát đầu vào, dọn dẹp sạch sẽ khi dừng, và dứt khoát không để lỗi xảy ra trong im lặng.

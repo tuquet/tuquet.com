@@ -1,32 +1,32 @@
 ---
-title: "Turning Telegram into a VPS Command Center & GitHub Actions Watchdog"
+title: "Biến Telegram thành bảng điều khiển VPS và người gác cổng GitHub Actions"
 date: 2026-10-03T12:30:00Z
-lang: en
+lang: vi
 duration: 6min
 type: blog
-description: "How to build a lightweight Node.js Telegram bot to monitor VPS server health, receive instant GitHub CI failure alerts, and trigger deployments from your phone."
+description: "Cách tự dựng một con bot Telegram gọn nhẹ bằng Node.js để theo dõi sức khỏe VPS, nhận cảnh báo lỗi GitHub CI tức thì và bấm deploy ngay trên điện thoại."
 ---
 
-Have you ever found yourself in this scenario: It is Friday evening, and you have just run `git push` on a new feature branch before stepping out for dinner or grabbing coffee with friends. In the back of your mind, the questions linger:
+Không biết anh em có hay rơi vào cảnh này giống mình không: tối thứ Sáu vừa kịp chạy `git push` xong một nhánh tính năng rồi vội ra ngoài đi ăn tối hoặc cà phê với bạn bè, nhưng trong đầu vẫn cứ lấn cấn:
 
-> *"Did the CI test suite pass on GitHub Actions, or did a subtle lint check fail?"*  
-> *"Is the cron job on that personal VPS running fine, or did an unhandled edge case leak memory and freeze the node?"*
+> *"Không biết bộ test CI trên GitHub Actions có xanh không, hay lại trượt vì một lỗi lint lặt vặt?"*  
+> *"Con cron job trên VPS cá nhân còn chạy ổn không, hay lại rò bộ nhớ rồi treo máy mất rồi?"*
 
-Pulling out a laptop, tethering cellular data, typing SSH keys, and refreshing browser tabs in the middle of a social gathering is inconvenient.
+Đang ngồi nói chuyện với bạn bè mà phải lôi laptop ra, phát 4G, gõ khóa SSH rồi tải đi tải lại trình duyệt thì thật sự rất bất tiện.
 
-To solve this, I built a lightweight personal Telegram bot ([tuquet/bot](https://github.com/tuquet/bot), `@FlowupAI_bot`) to manage these tasks on the go. In this article, I share a straightforward blueprint to help you turn your phone into a pocket DevOps command center.
+Thế là mình tự làm một con bot Telegram nhỏ gọn ([tuquet/bot](https://github.com/tuquet/bot), `@FlowupAI_bot`) để lo mấy việc đó ngay trên điện thoại. Trong bài này, mình chia sẻ lại cách làm đơn giản nhất để bạn cũng có thể biến chiếc điện thoại thành góc theo dõi hệ thống bỏ túi.
 
 ---
 
-## 1. What Can the Bot Do?
+## 1. Con bot nhỏ này làm được những gì?
 
-Think of the bot as a **24/7 on-call sentinel** running quietly on your server:
+Cứ hình dung nó giống như một **anh bạn trực ca 24/7** chạy êm ru trên server của mình:
 
-* **Instant Server Health Metrics:** Send `/server`, and the bot immediately returns CPU load, available RAM, and disk utilization percentages.
-* **Multi-Repo CI/CD Tracking:** Send `/ci all`, and the bot queries your GitHub repositories to report green (passing) and red (failing) build statuses across branches.
-* **Actionable Error Logs:** When a GitHub Actions workflow fails, the bot extracts the last fifty lines of the relevant step log and sends them directly to your chat, allowing you to instantly diagnose missing environment variables or syntax bugs.
-* **Remote One-Tap Deployment:** When you are ready to publish a release, tapping the **Deploy** inline button triggers a repository dispatch event without touching a terminal.
-* **Automated Publication Announcements:** Whenever a new article is published or an open-source release is tagged, the bot notifies your channel with a summary link.
+* **Xem sức khỏe server tức thì:** Gõ `/server` là bot trả ngay % CPU, RAM còn trống và dung lượng ổ cứng.
+* **Theo dõi CI/CD nhiều repo:** Gõ `/ci all` để hỏi trạng thái build xanh/đỏ trên các nhánh GitHub mình đang chăm.
+* **Gửi kèm log lỗi dễ hiểu:** Khi GitHub Actions hỏng, bot lấy 50 dòng cuối của bước lỗi gửi thẳng vào tin nhắn — đọc lướt là biết ngay thiếu biến môi trường hay sai cú pháp.
+* **Bấm Deploy một chạm từ xa:** Khi sẵn sàng phát hành, chỉ cần chạm nút **Deploy** ngay dưới tin nhắn để kích hoạt repository dispatch mà không phải chạm tới terminal.
+* **Báo bài mới và bản release:** Mỗi khi mình đăng bài viết mới hoặc gắn tag bản phát hành mã nguồn mở, bot tự gửi tóm tắt kèm đường dẫn lên kênh theo dõi.
 
 ```text
 📱 Your Mobile Telegram Screen
@@ -45,27 +45,27 @@ Think of the bot as a **24/7 on-call sentinel** running quietly on your server:
 
 ---
 
-## 2. Why Telegram over Discord or Slack?
+## 2. Vì sao mình chọn Telegram thay vì Discord hay Slack?
 
-* **Native Mobile Experience:** Telegram opens instantly, has reliable push notifications, and natively supports interactive inline button keyboards designed for one-handed operation.
-* **Extremely Low Memory Footprint:** A Node.js Telegram bot using modern libraries consumes **less than 25MB of RAM**, making it practical even on minimal entry-level virtual servers (such as 1GB RAM instances).
-* **Zero Open Inbound Ports:** The bot connects via **Long Polling**—it initiates outbound HTTP requests to the Telegram API to pull updates. As a result, you **do not need a public domain, SSL certificates, or open firewall ports** on your server.
+* **Trải nghiệm trên điện thoại rất gọn:** Mở lên nhanh, thông báo đẩy ổn định, bàn phím nút bấm inline thiết kế vừa tay để dùng một tay.
+* **Ăn rất ít tài nguyên:** Một con bot Node.js với thư viện mới tốn **chưa tới 25MB RAM**, chạy thoải mái ngay trên những con VPS nhỏ nhất (như gói 1GB RAM).
+* **Không cần mở bất kỳ cổng nào:** Bot hoạt động bằng **Long Polling** — nó chủ động gọi ra ngoài tới API Telegram để lấy tin mới. Nhờ vậy bạn **không cần tên miền công khai, không cần chứng chỉ SSL và không phải mở port firewall**.
 
 ---
 
-## 3. Building the Bot in 4 Steps
+## 3. Tự dựng bot trong 4 bước đơn giản
 
-You can set up a functional ChatOps bot in minutes with Node.js and TypeScript.
+Chỉ mất vài phút với Node.js và TypeScript là bạn đã có ngay một con bot ChatOps chạy thật.
 
-### Step 1: Create the Bot Identity via BotFather
+### Bước 1: Tạo bot qua BotFather
 
-1. Open Telegram and search for `@BotFather`.
-2. Send `/newbot`, and follow the prompts to choose a display name and handle (e.g. `MyDevOpsBot`).
-3. BotFather will provide an authorization **API Token** formatted like `7123456789:AAFxxx_your_token_here`. Keep this credential secure.
+1. Mở Telegram và tìm `@BotFather`.
+2. Gửi `/newbot`, rồi làm theo hướng dẫn để đặt tên hiển thị và username (ví dụ `MyDevOpsBot`).
+3. BotFather sẽ gửi bạn một **API Token** dạng `7123456789:AAFxxx_your_token_here`. Nhớ giữ kỹ mã này nhé.
 
-### Step 2: Initialize Node.js with GrammY
+### Bước 2: Khởi tạo dự án Node.js với GrammY
 
-[GrammY](https://grammy.dev/) is an ergonomic, TypeScript-first Telegram Bot framework for Node.js:
+[GrammY](https://grammy.dev/) là thư viện viết bot Telegram cho Node.js rất dễ chịu, hỗ trợ TypeScript tốt từ đầu:
 
 ```bash
 mkdir my-bot && cd my-bot
@@ -73,7 +73,7 @@ npm init -y
 npm install grammy
 ```
 
-Create `bot.js`:
+Tạo file `bot.js`:
 
 ```javascript
 import { Bot, InlineKeyboard } from 'grammy';
@@ -113,38 +113,38 @@ bot.start();
 console.log('Bot process started via long polling...');
 ```
 
-Test it locally:
+Chạy thử ngay trên máy:
 
 ```bash
 TELEGRAM_TOKEN="your_token_here" node bot.js
 ```
 
-Open your bot in Telegram on your phone, send `/start`, tap **Inspect Server**, and your server responds within one second.
+Mở bot trên điện thoại, gửi `/start`, bấm **Inspect Server**, chưa đầy một giây sau là thấy số liệu server trả về ngay.
 
 ---
 
-## 4. Key Security Considerations for ChatOps
+## 4. Hai lưu ý bảo mật không nên bỏ qua
 
-Granting administrative server control to a messaging interface requires strict guardrails:
+Đã giao quyền điều khiển server cho một khung chat thì nhất định phải cẩn thận:
 
-### 1. Enforce Strict User Whitelisting
-Never expose administrative actions to unauthenticated users. If your bot resides in a group chat, write middleware that verifies `ctx.from.id`:
-* If the sender's ID does not match your administrator ID, reject destructive commands (`reboot`, `deploy`, or file inspection).
-* Non-whitelisted users should only see harmless public read-outs.
+### 1. Chặn chặt danh sách người được phép dùng
+Đừng bao giờ mở các lệnh quản trị cho người lạ. Nếu thả bot vào nhóm chat, nhớ thêm middleware kiểm tra `ctx.from.id`:
+* Ai không khớp đúng Admin ID của bạn thì từ chối thẳng các lệnh nhạy cảm (`reboot`, `deploy`, xem file).
+* Người ngoài danh sách chỉ nên xem được những thông tin công khai vô hại.
 
-### 2. Prefer Outbound Long Polling over Webhooks for Personal Nodes
-While webhooks provide a push-based mechanism, they require a public DNS record and open inbound ports (443/8443). Long Polling eliminates external attack surfaces entirely, running cleanly behind NAT routers and restrictive corporate firewalls.
-
----
-
-## Conclusion
-
-Automating server workflows via Telegram provides peace of mind without tying you to your desk. With a handful of lines of Node.js, you turn an everyday messaging app into an unobtrusive command console.
-
-The complete open-source implementation—including systemd service definitions and GitHub Actions webhooks—is available in the [tuquet/bot](https://github.com/tuquet/bot) repository.
+### 2. Ưu tiên Long Polling thay vì Webhook cho máy cá nhân
+Webhook tuy nhận đẩy nhanh, nhưng buộc bạn phải có tên miền công khai và mở cổng vào (443/8443). Long Polling gần như xóa sạch bề mặt tấn công từ ngoài internet, chạy êm cả sau NAT router lẫn mạng công ty siết firewall.
 
 ---
 
-### Related Infrastructure & Monitoring Architecture
-* [Zero-Trust Architecture & Risk Isolation: Survival Guide for Web Agencies and Freelancers](/posts/zero-trust-architecture-agency-risk-management)
-* [Reliable SSH SOCKS5 Forwarding through Cloudflare WebSocket Bridges](/posts/ssh-socks5-cloudflare-gateway)
+## Lời kết
+
+Tự động hóa những việc lặt vặt qua Telegram giúp mình yên tâm hơn rất nhiều mỗi khi rời khỏi bàn làm việc. Chỉ vài chục dòng Node.js thôi nhưng biến một ứng dụng nhắn tin quen thuộc thành góc theo dõi rất tiện tay.
+
+Mình để toàn bộ mã nguồn — gồm cả cấu hình systemd và luồng nối GitHub Actions — trong repo [tuquet/bot](https://github.com/tuquet/bot) cho bạn nào muốn tham khảo hoặc dùng thử.
+
+---
+
+### Bài viết liên quan về hạ tầng & giám sát
+* [Kiến trúc Zero-Trust & cô lập rủi ro cho agency và freelancer làm web](/posts/zero-trust-architecture-agency-risk-management)
+* [Chuyển tiếp SSH SOCKS5 ổn định qua cầu nối Cloudflare WebSocket](/posts/ssh-socks5-cloudflare-gateway)

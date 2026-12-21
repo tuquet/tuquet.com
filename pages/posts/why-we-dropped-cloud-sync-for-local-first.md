@@ -1,36 +1,36 @@
 ---
-title: "Killing Cloud Creep: Why We Dropped Remote Sync & OAuth for 100% Local-First"
+title: "Cắt bỏ 'cloud phình to': Vì sao mình gỡ toàn bộ remote sync & OAuth để quay về 100% local-first"
 date: 2026-12-10T10:00:00Z
-lang: en
+lang: vi
 duration: 7min
 type: blog
-description: "Why removing remote auth, paid-tier flags, and cloud sync eliminated schema shims, blocking UI screens, and credential exposure in Operon."
+description: "Lý do việc gỡ bỏ xác thực từ xa, cờ gói trả phí và cloud sync giúp Operon thoát khỏi chuỗi shim lệch schema, màn hình treo spinner và nguy cơ lộ thông tin nhạy cảm."
 ---
 
-Every developer tool starts simple. Then someone asks: "Can I see my profiles on another laptop?" Suddenly, a local browser tool grows an OAuth login flow, a remote Postgres database, background sync workers, and a subscription tier flag.
+Công cụ nào dành cho lập trình viên lúc mới làm cũng gọn lắm. Rồi một hôm có câu hỏi xuất hiện: *"Liệu mình xem được mấy profile này trên laptop khác không?"* Thế là từ một công cụ trình duyệt chạy cục bộ, nó mọc thêm luồng đăng nhập OAuth, cơ sở dữ liệu Postgres từ xa, worker đồng bộ nền và cả cờ phân gói tài khoản.
 
-We built that two-plane architecture in Operon. Then we deleted the cloud runtime completely.
+Tụi mình đã thật sự dựng hẳn kiến trúc hai tầng đó trong Operon. Rồi sau cùng, mình quyết định **xóa sạch phần cloud runtime**.
 
-This decision did not come from theory. It came from operational pain across local reliability, schema drift, UI deadlocks, and security boundaries documented in Operon's architecture contracts (`CONSTRAINTS.md`, `SPEC-0102`, `SPEC-0201`, `SPEC-0203`).
-
----
-
-## 1. The Pain: Four Ways Cloud Sync Broke a Local Tool
-
-Running remote state beside local Chromium processes created friction on every layer:
-
-1. **Compatibility shims masking schema drift:** Whenever a cloud table and local SQLite diverged, developers added fallback adapters and union types to paper over missing columns. Bugs surfaced days later during edge transitions instead of failing fast at startup.
-2. **Blocking screens when offline:** The UI treated an unreachable gateway or missing remote session as a fatal state, locking normal tables behind full-screen waiting spinners.
-3. **Token churn across restarts:** When a local gateway restarted and rotated its ephemeral token, open desktop windows got `401 Unauthorized` errors and dropped users back to login prompts.
-4. **Trusting remote infrastructure with local secrets:** Antidetect browser operators store proxy credentials, session cookies, and account logins. Routing those payloads through a remote backend creates a permanent breach target for a feature most single-machine operators did not ask for.
+Quyết định này không hề xuất phát từ lý thuyết đẹp đẽ trên giấy, mà từ rất nhiều mệt mỏi thật sự về độ ổn định cục bộ, lệch schema, UI kẹt chết và ranh giới bảo mật — đều được ghi thẳng trong các hợp đồng kiến trúc của Operon (`CONSTRAINTS.md`, `SPEC-0102`, `SPEC-0201`, `SPEC-0203`).
 
 ---
 
-## 2. Decision 1: Enforce One Local Root and Fail Fast (`SPEC-0102`)
+## 1. Nỗi đau: Bốn cách cloud sync làm hỏng một công cụ chạy trên máy
 
-We removed remote database fallbacks, OAuth callbacks, paid-tier workspace flags, and multi-tenant user tables from the runtime.
+Đặt thêm trạng thái từ xa nằm cạnh các tiến trình Chromium cục bộ sinh ra va chạm ở mọi tầng:
 
-All state now lives under one machine root (`~/.operon/`):
+1. **Lớp shim tương thích che giấu việc lệch schema:** Cứ mỗi lần bảng trên cloud lệch với SQLite dưới máy, người viết lại thêm adapter fallback hay union type để vá tạm cột thiếu. Lỗi không nổ ngay lúc mở app mà lặn xuống vài ngày sau mới bật ra ở những tình huống hiếm.
+2. **Màn hình kẹt cứng khi mất mạng:** UI xem chuyện chưa nối được gateway hay thiếu phiên từ xa là lỗi nghiêm trọng, khóa luôn cả mấy bảng bình thường sau một lớp vòng quay chờ vô tận.
+3. **Token đổi liên tục qua mỗi lần restart:** Khi gateway cục bộ khởi động lại và xoay token tạm, cửa sổ desktop đang mở dính ngay `401 Unauthorized` và đá người dùng ngược về màn hình đăng nhập.
+4. **Đặt bí mật của người dùng lên hạ tầng xa:** Anh em vận hành trình duyệt antidetect lưu mật khẩu proxy, cookie phiên và thông tin đăng nhập. Đưa từng đó thứ qua một backend từ xa tự nhiên tạo ra một mục tiêu tấn công lâu dài — chỉ để phục vụ một tính năng mà đa số người dùng trên một máy chẳng hề đòi hỏi.
+
+---
+
+## 2. Quyết định 1: Gom về một thư mục gốc và dừng nhanh khi lỗi (`SPEC-0102`)
+
+Tụi mình gỡ hẳn fallback DB từ xa, callback OAuth, cờ workspace trả phí và các bảng user đa khách hàng khỏi runtime.
+
+Toàn bộ dữ liệu giờ nằm gọn dưới đúng một thư mục trên máy (`~/.operon/`):
 
 ```text
 ~/.operon/
@@ -42,30 +42,30 @@ All state now lives under one machine root (`~/.operon/`):
 └── system/       # Encrypted secrets store & local machine key
 ```
 
-Two rules keep this storage layer predictable:
+Hai nguyên tắc giữ cho tầng lưu trữ luôn dễ đoán:
 
-- **Single root ownership:** No scattered state in legacy folders or ungrouped temp directories (`Invariant S1`).
-- **Fail-fast additive migrations (`SPEC-0102 BR-2`):** On startup, the gateway runs forward SQLite migrations for existing `workspaces`, `browser profiles`, `proxies`, and `tasks`. If a migration encounters invalid state or missing configuration, startup aborts with an explicit error instead of guessing defaults with shims (`Invariant S2`).
-
----
-
-## 3. Decision 2: Encrypt Secrets at Rest With Atomic Writes (`Invariant Z1`)
-
-Dropping the cloud backend does not mean storing passwords in plaintext SQLite columns or `.env` files.
-
-Saved account secrets and inline proxy credentials follow strict local encryption rules (`SPEC-0102 BR-3`):
-
-- Payloads encrypt with **AES-256-GCM** using a machine-local key before hitting `~/.operon/system/secrets.json`.
-- Writes serialize behind an in-process mutex and persist using **write-to-temp + atomic rename** so a sudden power loss or crash never corrupts the secret file.
-- Secret values never appear in HTTP error logs or gateway diagnostics.
+- **Một chủ sở hữu duy nhất:** Không để dữ liệu rải rác ở thư mục cũ hay temp lung tung (`Invariant S1`).
+- **Migration tiến tới và fail-fast (`SPEC-0102 BR-2`):** Lúc khởi động, gateway chạy các bản migration SQLite bổ sung cho `workspaces`, `browser profiles`, `proxies` và `tasks`. Nếu gặp dữ liệu sai hoặc thiếu cấu hình, app dừng lại và báo rõ lỗi thay vì đoán mò bằng shim (`Invariant S2`).
 
 ---
 
-## 4. Decision 3: One Gateway, Independent UI Lifecycles (`P1`, `P2`, `SPEC-0201`)
+## 3. Quyết định 2: Mã hóa bí mật khi lưu và ghi file nguyên tử (`Invariant Z1`)
 
-In early desktop prototypes, closing a window could leave orphan Chromium processes behind, or worse, send `SIGTERM` to a running gateway started by the CLI.
+Bỏ cloud backend không có nghĩa là lưu mật khẩu trần trong cột SQLite hay file `.env`.
 
-We split process ownership cleanly across `Invariant P1`, `P2`, and `P3`:
+Thông tin tài khoản và proxy đều tuân thủ quy tắc mã hóa cục bộ chặt chẽ (`SPEC-0102 BR-3`):
+
+- Dữ liệu được mã hóa bằng **AES-256-GCM** với khóa cục bộ trên máy trước khi ghi vào `~/.operon/system/secrets.json`.
+- Mọi thao tác ghi được xếp hàng qua mutex trong tiến trình và lưu theo kiểu **ghi ra file tạm rồi đổi tên nguyên tử**, nên lỡ mất điện hay crash đột ngột cũng không làm hỏng file bí mật.
+- Giá trị bí mật không bao giờ xuất hiện trong log lỗi HTTP hay thông tin chẩn đoán của gateway.
+
+---
+
+## 4. Quyết định 3: Một gateway duy nhất, tách rời vòng đời UI (`P1`, `P2`, `SPEC-0201`)
+
+Ở các bản desktop thử nghiệm đầu tiên, đóng một cửa sổ có thể bỏ lại tiến trình Chromium mồ côi, hoặc tệ hơn là gửi `SIGTERM` tắt luôn cả gateway mà CLI đang chạy.
+
+Tụi mình tách bạch quyền sở hữu tiến trình theo `Invariant P1`, `P2` và `P3`:
 
 ```mermaid
 flowchart LR
@@ -78,28 +78,28 @@ flowchart LR
     Gateway --> Chromium["Isolated Chromium Sessions"]
 ```
 
-- **Single gateway arbitration (`P1`):** Before spawning a gateway, CLI and UI clients call `GET /api/v1/health`. If one responds, they attach to it instead of binding a second instance.
-- **Independent lifecycles (`P2`):** Reloading or closing the Desktop app cleans up only client state and never stops running browser sessions.
-- **PID lock verification (`P3`):** Before terminating a stale PID lock, the gateway matches the target executable against the OS process list so it never kills an unrelated host process.
-- **Zero-account loopback auth (`SPEC-0201`):** A single local identity (`local_operator`) authenticates via a rotated per-boot `gateway.token` (with restrictive OS file permissions) or revocable personal tokens (`opn_tok_*`). When the gateway restarts, Desktop and local dev consoles reload the rotated token automatically instead of interrupting the operator.
+- **Trọng tài một gateway (`P1`):** Trước khi mở gateway mới, CLI và UI đều gọi `GET /api/v1/health`. Nếu đã có tiến trình đang trả lời thì bám vào dùng chung, không mở thêm bản thứ hai.
+- **Vòng đời độc lập (`P2`):** Tải lại hoặc đóng cửa sổ Desktop chỉ dọn trạng thái phía giao diện, tuyệt đối không làm tắt các phiên trình duyệt đang chạy.
+- **Xác minh khóa PID (`P3`):** Trước khi xóa một khóa PID cũ, gateway so khớp đường dẫn tiến trình với danh sách OS để không bao giờ tắt nhầm chương trình khác trên máy.
+- **Xác thực loopback không cần tài khoản (`SPEC-0201`):** Chỉ có một định danh cục bộ (`local_operator`) xác thực bằng `gateway.token` xoay theo mỗi lần khởi động (siết quyền file OS) hoặc token cá nhân thu hồi được (`opn_tok_*`). Khi gateway restart, Desktop và console dev tự nạp lại token mới mà không làm phiền người đang thao tác.
 
 ---
 
-## 5. Decision 4: Never Block the Workbench Offline (`SPEC-0203`)
+## 5. Quyết định 4: Không bao giờ khóa kín giao diện khi offline (`SPEC-0203`)
 
-Removing remote state also forced us to fix how the UI behaves when the local gateway is stopped.
+Gỡ bỏ trạng thái từ xa cũng nhắc tụi mình sửa lại cách UI cư xử khi gateway cục bộ đang tắt.
 
-Instead of gating every route behind a blocking "Connecting to gateway..." overlay (`b932362b`), micro-apps (`@operon/browsers`, `@operon/tasks`, and siblings) render normal navigation and standard empty tables immediately (`SPEC-0203 BR-4`). Gateway health lives quietly in the status bar popover, and mutations fail with clear local errors until the service starts.
+Thay vì phủ kín mọi trang bằng thông báo *"Connecting to gateway..."* (`b932362b`), các micro-app (`@operon/browsers`, `@operon/tasks` và các app anh em) vẫn mở bình thường menu điều hướng và bảng trống (`SPEC-0203 BR-4`). Trạng thái sức khỏe gateway nằm lặng lẽ dưới thanh status bar, còn các thao tác ghi dữ liệu sẽ báo lỗi cục bộ rõ ràng cho tới khi dịch vụ được bật lên.
 
 ---
 
-## Key Takeaways
+## Tóm lại vài điều mình tâm đắc
 
-| Pain Point | Architectural Decision | Source Contract |
+| Nỗi đau cũ | Quyết định kiến trúc | Hợp đồng nguồn |
 | :--- | :--- | :--- |
-| Schema drift & sync shims | Delete cloud sync; use additive local SQLite + fail-fast startup | `SPEC-0102`, `Invariant S2` |
-| Credential exposure risk | Encrypt at rest with AES-256-GCM and atomic temp+rename writes | `Invariant Z1`, `SPEC-0102 BR-3` |
-| UI closing active browser work | Decouple UI lifecycle from a single loopback gateway (`127.0.0.1:8765`) | `Invariant P1`, `Invariant P2` |
-| Blocking startup spinners | Render normal views & empty tables offline; surface health in status bar | `SPEC-0203 BR-4` |
+| Lệch schema & shim đồng bộ | Bỏ cloud sync; dùng SQLite cục bộ tiến tới + fail-fast khi mở app | `SPEC-0102`, `Invariant S2` |
+| Nguy cơ lộ thông tin đăng nhập | Mã hóa tại chỗ bằng AES-256-GCM và ghi nguyên tử temp + rename | `Invariant Z1`, `SPEC-0102 BR-3` |
+| Tắt UI làm chết việc đang chạy | Tách vòng đời UI khỏi gateway loopback duy nhất (`127.0.0.1:8765`) | `Invariant P1`, `Invariant P2` |
+| Màn hình kẹt spinner lúc mở | Mở sẵn giao diện & bảng trống khi offline; báo trạng thái ở thanh dưới | `SPEC-0203 BR-4` |
 
-Local-first is simpler to reason about, faster to debug, and safer for sensitive browser data, provided you have the discipline to stop bolting remote sync back on.
+Với mình, local-first dễ hiểu hơn, debug nhanh hơn và an toàn hơn hẳn cho dữ liệu trình duyệt nhạy cảm — miễn là mình đủ kỷ luật để không tự tay gắn lại remote sync vào mỗi khi thấy ngứa tay.

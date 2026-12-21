@@ -1,30 +1,30 @@
 ---
-title: "Keeping AI Coding Agents Honest: Spec DAGs, Anti-Slop Glossary Gates, and Single-Gateway MCP"
+title: "Giữ cho AI Coding Agent luôn trung thực: Spec DAG, cổng kiểm tra Glossary và MCP qua một gateway duy nhất"
 date: 2026-12-14T10:00:00Z
-lang: en
+lang: vi
 duration: 6min
 type: blog
-description: "Why we built a single-ownership spec tree, an automated glossary CI gate, and single-gateway MCP routing to stop AI coding agents from drifting schemas, bloating docs, and spawning rogue browsers."
+description: "Lý do mình xây dựng cây spec đơn sở hữu, cổng CI kiểm tra thuật ngữ tự động và luồng định tuyến MCP qua một gateway duy nhất để AI agent không làm lệch schema, làm phình tài liệu hay tự mở trình duyệt ngoài kiểm soát."
 ---
 
-AI coding agents write code fast. Give an agent a large monorepo (Rust crates, SQLite migrations, a Vue/Tauri desktop shell, and an MCP server) and it will ship features in minutes.
+AI coding agent viết code nhanh thật. Cứ đưa cho nó một monorepo lớn (crate Rust, SQLite migration, giao diện desktop Vue/Tauri cùng máy chủ MCP) là chỉ vài phút đã thấy tính năng chạy.
 
-It will also ship four subtle failures that compound silently until you stop them at the specification and CI level:
+Nhưng đi kèm tốc độ đó là bốn lỗi âm thầm rất khó chịu — cứ tích tụ dần nếu mình không chặn ngay từ tầng đặc tả (spec) và CI:
 
-1. **Synonym drift masking schema drift:** One prompt names a concept `profile`, the next writes `account`, and the third adds a "compatibility shim" fallback field when an API key stops matching.
-2. **Ornate AI prose hiding missing guarantees:** Docs fill up with "robust", "seamlessly", and "comprehensive", while nobody writes down what happens when a step returns `409 Conflict` or sits `Out-of-Scope`.
-3. **Resurrecting deleted architecture:** Agents reading stale comments attempt to restore removed cloud sync flags unless every spec explicitly fences off what is forbidden.
-4. **Rogue browsers and broken `stdio` framing:** An MCP tool spawns Chromium directly instead of going through the local gateway (bypassing RAM limits), or prints a debug line to `stdout`, corrupting JSON-RPC framing for the IDE host.
+1. **Dùng lẫn từ đồng nghĩa làm che mờ chuyện lệch schema:** Prompt trước gọi là `profile`, prompt sau đổi sang `account`, tới prompt thứ ba khi API lệch key thì agent tự thêm một "lớp shim tương thích" để giấu lỗi đi.
+2. **Văn phong hoa mỹ che giấu những cam kết còn bỏ ngỏ:** Tài liệu đầy rẫy những chữ nghe rất kêu như "bền vững", "mượt mà", "toàn diện", trong khi không ai ghi rõ hệ thống làm gì khi trả về `409 Conflict` hoặc ranh giới nào nằm ngoài phạm vi (`Out-of-Scope`).
+3. **Tự hồi sinh kiến trúc đã bỏ:** Chỉ cần đọc thấy một dòng comment cũ, agent rất dễ bật lại các cờ cloud sync đã gỡ bỏ nếu từng bản spec không vẽ ranh giới rõ ràng điều gì bị cấm.
+4. **Mở trình duyệt ngoài vòng kiểm soát & hỏng framing `stdio`:** Một công cụ MCP tự gọi thẳng Chromium thay vì đi qua gateway cục bộ (vượt qua cả giới hạn RAM), hoặc lỡ in một dòng debug ra `stdout` làm hỏng ngay luồng JSON-RPC với IDE.
 
-Those pains led directly to three guardrails in Operon (`SPEC-0100`, `SPEC-0402`, `SPEC-0501`, `GLOSSARY.json`).
+Chính những lần tự gỡ rối mệt nhoài đó dẫn tụi mình tới ba hàng rào bảo vệ trong Operon (`SPEC-0100`, `SPEC-0402`, `SPEC-0501`, `GLOSSARY.json`).
 
 ---
 
-## 1. Decision 1: Single-Ownership Spec DAG (`docs/specs/`)
+## 1. Quyết định 1: Cây Spec DAG mỗi hành vi một chủ sở hữu (`docs/specs/`)
 
-When multiple specs overlap on the same lifecycle behavior (for example, profile CRUD vs launch admission vs stop cleanup), both humans and agents edit the wrong file or contradict each other.
+Khi nhiều bản spec cùng mô tả chồng chéo lên một vòng đời (chẳng hạn CRUD profile, kiểm soát lúc launch và dọn dẹp lúc stop), cả người lẫn AI đều rất dễ sửa nhầm chỗ hoặc viết mâu thuẫn nhau.
 
-We refactored Operon's product specifications (`120f8b7e`) into a strict dependency DAG from **Foundations (`01-`)** through **Delivery & Ops (`05-`)**:
+Tụi mình sắp xếp lại toàn bộ tài liệu sản phẩm của Operon (`120f8b7e`) thành một đồ thị phụ thuộc một chiều (DAG), đi từ **Nền móng (`01-`)** tới **Vận hành & Triển khai (`05-`)**:
 
 ```mermaid
 flowchart LR
@@ -37,49 +37,49 @@ flowchart LR
     S301 --> S402["SPEC-0402 MCP Server"]
 ```
 
-Every spec obeys a strict contract (`docs/specs/README.md`):
+Mỗi bản spec đều giữ một quy ước rất gọn (`docs/specs/README.md`):
 
-- **Single ownership:** One behavior belongs to one spec (`SPEC-0301` owns profile/session lifecycle; `SPEC-0303` owns global settings, admission caps, and window grids; `SPEC-0304` owns missing-driver downloads and launch recovery).
-- **Explicit fences:** Every document declares **In-Scope**, **Out-of-Scope**, and **Deferred** boundaries so agents do not re-implement removed remote auth or speculative automation engines.
-- **No fake completion:** Incomplete rules stay visibly marked (`status: partial` with explicit `Gap:` notes in `SPEC-0304`) instead of pretending edge cases are finished.
-- **Separation of concerns:** Sections 1 to 4 state **what** the system guarantees (`BR-1`, acceptance scenarios, error codes); Section 5 isolates **where** code lives and how CI verifies it.
-
----
-
-## 2. Decision 2: Treat Terminology & Slop as a Failing CI Gate (`SPEC-0100`)
-
-Asking an LLM nicely to "use consistent names and write concise English" fails under context pressure. Moving those rules into CI does not.
-
-In Operon (`SPEC-0100`), `GLOSSARY.json` and `scripts/check-glossary.mjs` act as a hard pre-push gate (`node scripts/local-ci.mjs glossary`):
-
-- **Canonical nouns:** `browser profile`, `browser session`, `browser driver`, `workspace`, `proxy pool`, `gateway`, `host shell`, `micro-app`. Introducing non-canonical synonyms fails the check with exact file and line numbers.
-- **Simple English enforcement (`SPEC-0100 BR-2`):** Banned ornate slop words and vague marketing adjectives trigger immediate CI failures across UI English locales, specs, and docs.
-- **No compatibility shims (`Invariant S2`):** Instead of hiding mismatched API payloads behind fallback chains, code fails fast on schema drift.
+- **Một chủ sở hữu duy nhất:** Mỗi hành vi chỉ nằm ở đúng một spec (`SPEC-0301` giữ vòng đời profile/session; `SPEC-0303` giữ cài đặt toàn cục, giới hạn máy và lưới cửa sổ; `SPEC-0304` giữ phần tải driver thiếu và khôi phục khi khởi chạy).
+- **Vẽ ranh giới rõ ràng:** Tài liệu nào cũng ghi thẳng **In-Scope**, **Out-of-Scope** và **Deferred** để agent không vô tình code lại phần xác thực từ xa đã bỏ hay tự nghĩ ra engine chưa cần tới.
+- **Không giả vờ hoàn tất:** Quy tắc nào làm chưa xong thì để nguyên nhãn `status: partial` kèm dòng `Gap:` cụ thể (như trong `SPEC-0304`), thà nói thật còn hơn coi như mọi góc khuất đã ổn.
+- **Tách phần đảm bảo khỏi nơi đặt code:** Mục 1 đến 4 chỉ nói hệ thống **phải đảm bảo điều gì** (`BR-1`, kịch bản nghiệm thu, mã lỗi); mục 5 mới trỏ tới **chỗ đặt code** và cách CI kiểm chứng.
 
 ---
 
-## 3. Decision 3: Route Every MCP Call Through the Single Gateway (`SPEC-0402`)
+## 2. Quyết định 2: Biến thuật ngữ và văn phong sáo rỗng thành cổng CI bắt buộc (`SPEC-0100`)
 
-Giving an AI assistant browser automation tools via Model Context Protocol (`opn mcp`) is useful, right up until the MCP server spawns browsers behind the gateway's back or breaks its own wire protocol.
+Nhắn nhủ nhẹ nhàng với LLM rằng *"hãy dùng từ nhất quán và viết ngắn gọn thôi"* rất dễ trượt khi ngữ cảnh dài ra. Đưa thẳng luật đó vào CI thì khác hẳn.
 
-`SPEC-0402` enforces three hard rules on `opn mcp`:
+Trong Operon (`SPEC-0100`), cặp `GLOSSARY.json` và `scripts/check-glossary.mjs` đóng vai trò cổng gác cứng trước khi push (`node scripts/local-ci.mjs glossary`):
 
-1. **Strict `stdout` / `stderr` separation (`BR-3`):** In `stdio` JSON-RPC 2.0 mode, `stdout` belongs exclusively to protocol frames. Even one stray `println!` log breaks the host IDE parser, so all diagnostics go strictly to `stderr`.
-2. **Single-gateway routing (`BR-1`):** Browser tools (`browser_launch`, `browser_stop`, `browser_tile`, `browser_navigate`, `browser_screenshot`, `browser_evaluate`, `browser_interact`) never spawn Chromium out-of-band. Every mutation routes through the active gateway HTTP API (`127.0.0.1:8765`), preserving PID locks, SQLite consistency, proxy forwarders, and host RAM/CPU admission limits across CLI, Console UI, and AI agents alike.
-3. **Soft-delete default (`BR-2`):** When an AI assistant calls `browser_delete`, profiles move cleanly into `trash` rather than purging user-data directories immediately; permanent deletion requires passing `permanent: true` explicitly.
+- **Danh từ chuẩn duy nhất:** `browser profile`, `browser session`, `browser driver`, `workspace`, `proxy pool`, `gateway`, `host shell`, `micro-app`. Lỡ gõ lệch sang từ đồng nghĩa khác là lệnh kiểm tra báo fail ngay kèm đúng file và số dòng.
+- **Giữ ngôn ngữ giản dị (`SPEC-0100 BR-2`):** Những từ sáo rỗng kiểu marketing mơ hồ bị chặn thẳng trong chuỗi tiếng Anh của UI, spec và tài liệu.
+- **Nói không với shim tương thích (`Invariant S2`):** Thay vì lặng lẽ che giấu payload lệch schema bằng chuỗi fallback, code dừng nhanh để lộ vấn đề ngay từ sớm.
 
 ---
 
-## 4. The Local Pre-Push Pipeline (`SPEC-0501`)
+## 3. Quyết định 3: Mọi lệnh MCP đều đi qua một gateway duy nhất (`SPEC-0402`)
 
-Rules only protect velocity when contributors can run them cheaply before pushing:
+Cho trợ lý AI bộ công cụ tự động hóa trình duyệt qua Model Context Protocol (`opn mcp`) thực sự rất tiện — cho tới khi máy chủ MCP tự mở Chromium sau lưng gateway hoặc làm vỡ chính giao thức truyền tin của mình.
+
+`SPEC-0402` đặt ra ba nguyên tắc cứng cho `opn mcp`:
+
+1. **Tách bạch `stdout` và `stderr` (`BR-3`):** Ở chế độ `stdio` JSON-RPC 2.0, `stdout` thuộc về riêng khung giao thức. Chỉ cần một dòng `println!` đi lạc là parser của IDE vỡ ngay, nên mọi log chẩn đoán bắt buộc đi ra `stderr`.
+2. **Định tuyến qua một gateway duy nhất (`BR-1`):** Các công cụ trình duyệt (`browser_launch`, `browser_stop`, `browser_tile`, `browser_navigate`, `browser_screenshot`, `browser_evaluate`, `browser_interact`) không bao giờ tự gọi Chromium trực tiếp. Mọi thay đổi đều đi qua HTTP API của gateway đang chạy (`127.0.0.1:8765`), giúp giữ trọn khóa PID, tính nhất quán của SQLite, proxy forwarder và giới hạn RAM/CPU cho cả CLI, Console UI lẫn AI agent.
+3. **Mặc định xóa mềm (`BR-2`):** Khi AI gọi `browser_delete`, profile chỉ chuyển gọn vào `trash` thay vì xóa bay thư mục dữ liệu ngay; muốn xóa vĩnh viễn thì bắt buộc truyền rõ `permanent: true`.
+
+---
+
+## 4. Quy trình kiểm tra cục bộ trước khi push (`SPEC-0501`)
+
+Quy tắc chỉ thực sự giữ được nhịp làm việc khi anh em có thể chạy nó nhẹ nhàng ngay trên máy mình trước khi đẩy code:
 
 ```bash
 node scripts/local-ci.mjs all
 ```
 
-Running `glossary`, `core` (`cargo fmt`, `clippy -D warnings`, `cargo test`), `console` (architecture circular checks, typechecks, lint, unit tests), and `docker` in one sequence catches drift locally while still fresh in context, instead of burning CI minutes after the fact.
+Chạy liền một mạch `glossary`, `core` (`cargo fmt`, `clippy -D warnings`, `cargo test`), `console` (kiểm tra vòng lặp phụ thuộc, typecheck, lint, unit test) và `docker` giúp bắt lệch ngay khi đầu óc còn nhớ rõ mình vừa sửa gì, đỡ tốn thời gian chờ CI xa.
 
 ---
 
-Good tooling for AI-assisted engineering looks surprisingly similar to good tooling for distributed human teams: clear ownership per module, fail-fast contracts, one shared execution gateway, and automated gates that refuse vague wording before it lands on `main`.
+Viết công cụ tốt cho thời đại làm việc cùng AI thực ra rất giống làm việc với một đội ngũ kỹ sư ở xa: mỗi phần rõ một chủ, hợp đồng dừng nhanh khi sai, chung một cổng thực thi duy nhất, và có những bước kiểm tra tự động sẵn sàng nhắc mình mỗi khi câu chữ bắt đầu mơ hồ.

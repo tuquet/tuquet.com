@@ -1,91 +1,91 @@
 ---
-title: "Don't Let Your Resume Be Just a PDF: Why Every Developer Needs a Personal Blog"
+title: "Đừng để CV chỉ là một file PDF: Vì sao anh em lập trình nên có một góc blog riêng"
 date: 2026-10-03T13:45:00Z
-lang: en
+lang: vi
 duration: 5min
 type: blog
-description: "In the era of AI, bullet-point resumes carry less weight than ever. Writing a blog isn't about lecturing others—it's about building living proof of work and preserving your own second brain."
+description: "Giữa thời đại AI viết CV trơn tru chỉ trong vài chục giây, viết blog không phải để dạy ai — mà là để giữ lại dấu ấn công việc thật và một bộ não thứ hai của chính mình."
 ---
 
-Here is a question junior and mid-level developers often ask:
+Có một câu hỏi mình rất hay nghe từ các bạn mới vào nghề hoặc đang ở mức mid:
 
-> *"In an era where ChatGPT and Claude can answer almost anything and official framework documentation is everywhere, why should I bother writing a technical blog? Who is going to read it?"*
+> *"Thời này ChatGPT hay Claude hỏi gì cũng trả lời được, tài liệu chính thức của framework thì chỗ nào cũng có. Vậy em viết blog kỹ thuật làm gì nữa? Liệu có ai buồn đọc không?"*
 
-A few years ago, I thought the exact same thing. I assumed blogging was reserved for "industry gurus", published authors, or conference keynoters. I felt like an ordinary software engineer writing code day in and day out—what novel insight could I possibly share?
+Thú thật là vài năm trước chính mình cũng nghĩ y hệt như vậy. Mình từng tưởng viết blog là việc của những "cây đa cây đề", tác giả sách hay người đi nói chuyện ở hội thảo lớn. Còn mình chỉ là một đứa kỹ sư ngày ngày ngồi code bình thường thôi — thì biết viết gì cho mới mẻ?
 
-Yet after more than eight years in software engineering, navigating projects from scrappy prototypes to large-scale distributed backends, I came to realize the opposite: **Writing a technical blog is one of the highest-ROI personal investments a software engineer can ever make.**
+Nhưng đi qua hơn tám năm làm nghề, từ những bản demo chắp vá cho tới các hệ thống backend phân tán lớn dần, mình lại nhận ra điều ngược lại: **Viết blog kỹ thuật là một trong những khoản đầu tư cá nhân bền vững nhất mà một lập trình viên có thể làm cho chính mình.**
 
-In the current wave of generative AI, having your own space on the web is more critical than ever. Here is why.
-
----
-
-## 1. Proof of Work Beats a Generic Resume
-
-Put yourself in the shoes of an engineering manager or client looking for a Tech Lead:
-
-* Every day, they review dozens of PDF resumes filled with identical bullet points: *"Experienced in high-throughput architectures"*, *"Proficient in microservices"*, *"Strong clean code mindset"*. With modern AI assistants, anyone can generate a polished, flawless resume in thirty seconds.
-* But when they click through to a personal blog: they read a first-hand postmortem of a midnight memory leak, how you diagnosed the profiler graph, the invalid hypotheses you discarded along the way, and the exact architectural fix that reclaimed 80% of server RAM.
-
-That is authentic **Proof of Work**.
-
-Anyone can polish bullet points on a CV, but no one can fake the authentic struggle with hard bugs, the measured evaluation of technical trade-offs, and your deliberate problem-solving arc documented over months and years.
+Nhất là giữa làn sóng AI bây giờ, có một góc nhỏ mang tên mình trên internet lại càng đáng quý.
 
 ---
 
-## 2. Writing for Yourself Six Months Later (Your Second Brain)
+## 1. Bằng chứng làm việc thật nặng ký hơn một bản CV bóng bẩy
 
-Have you ever encountered an obscure edge-case bug, spent an entire day digging through GitHub issues, tested ten different workarounds, finally fixed it, and closed your laptop with a sigh of relief?
+Thử đặt mình vào vị trí của một anh trưởng nhóm kỹ thuật hay khách hàng đang tìm người làm Tech Lead:
 
-Only to encounter **the exact same bug six months later** on a completely new project—and your mind is a complete blank about which configuration flag or file resolved it?
+* Mỗi ngày họ đọc hàng chục file PDF đầy những gạch đầu dòng na ná nhau: *"Có kinh nghiệm hệ thống tải cao"*, *"Thành thạo microservices"*, *"Tư duy clean code tốt"*. Nhờ AI bây giờ, ai cũng sửa được một chiếc CV nghe trơn tru chỉ trong ba mươi giây.
+* Nhưng khi họ bấm qua trang blog cá nhân: họ đọc được một bài ghi lại cảnh bạn thức khuya lần theo con bug rò bộ nhớ, cách bạn soi biểu đồ profiler, những giả thuyết sai bạn tự gạch bỏ và cuối cùng cách giải quyết giúp thu hồi lại phần lớn RAM cho server.
 
-> If you don't document your discoveries, your hard-won experience evaporates over time.
+Đó mới là **bằng chứng làm việc thật (Proof of Work)**.
 
-When you write a focused post detailing a solution, you are building an external **Second Brain**:
-* You are the first and most loyal reader of your own writing.
-* The next time you hit the issue, a quick search on your own domain brings up the exact snippet and rationale, saving hours of repetitive frustration.
-
----
-
-## 3. If You Cannot Explain It Simply, You Do Not Truly Understand It
-
-When coding in isolation, it is easy to fall into the trap of thinking, *"This is straightforward; I know how this works."*
-
-The moment you sit down to explain it clearly in writing to someone else:
-* You pause: *"Wait, why does the data pipeline actually branch here?"*
-* You re-open the source repository, re-read the RFC or specification, and re-draw the sequence diagram in your head.
-
-Writing forces you to untangle fuzzy assumptions and structure them into coherent, logical concepts. **Teaching is the fastest and most rigorous path to genuine mastery.**
+Ai cũng trau chuốt được câu chữ trên CV, nhưng chẳng ai giả mạo nổi những lần vất vả với bug khó, những lúc cân đo đánh đổi giữa các phương án và hành trình tư duy rõ ràng tích lũy qua nhiều tháng năm.
 
 ---
 
-## 4. Inbound Opportunities Replace Blind Outreach
+## 2. Viết cho chính mình của sáu tháng sau (Bộ não thứ hai)
 
-A personal blog on your own domain functions as a **digital workshop that never closes**.
+Bạn đã bao giờ gặp một lỗi oái oăm, mất nguyên cả ngày lùng sục GitHub issue, thử đủ mười cách rồi mới sửa xong, nhẹ nhõm đóng máy đi ngủ...
 
-While you are sleeping or having coffee with friends, your technical writing continues working on your behalf:
-* A fellow engineer discovers your network troubleshooting post, bookmarks it, and shares it with their team.
-* A Tech Lead at an innovative team reads your system architecture breakdown and reaches out directly with an interesting collaboration.
-* An international client looking for architectural consulting reads your technical depth and trusts you with a key contract without putting you through arbitrary trivia quizzes.
+Để rồi đúng **sáu tháng sau**, sang một dự án hoàn toàn mới, bạn đụng lại **y chang con bug đó** — và đầu óc trống rỗng, chẳng nhớ nổi hôm trước mình đã chỉnh cờ cấu hình nào hay sửa ở file nào?
 
-The most rewarding career opportunities are almost always **inbound**—people reaching out because they already respect how you think.
+> Nếu không ghi lại những điều mình từng tìm ra, kinh nghiệm phải trả bằng rất nhiều giờ mồ hôi sẽ rơi rụng dần theo thời gian.
 
----
-
-## 5. Don't Wait Until You Are an "Expert" to Start
-
-The most common hesitation among developers is: *"I'm not senior enough yet; I'm afraid people will judge my code."*
-
-Keep three realities in mind:
-1. **The web has plenty of abstract reference manuals, but rarely enough relatable learning journeys.** Beginners often find official specs opaque. A post written by someone who navigated the obstacle yesterday is frequently more helpful and empathetic than vendor docs.
-2. **Respectable engineers do not mock sincere effort.** The engineering community values practitioners who openly document their process and share takeaways.
-3. **Start with micro-notes.** You don't need a 5,000-word academic thesis. A 200-word note explaining: *"Here is why our WebSocket timed out behind Nginx and the exact proxy header that resolved it"* is genuinely useful engineering documentation.
+Mỗi khi bạn viết một bài ngắn gọn ghi lại cách gỡ rối, bạn đang tự xây một **bộ não thứ hai** cho riêng mình:
+* Chính bạn mới là người đọc đầu tiên và trung thành nhất của bài viết đó.
+* Lần sau đụng lại, chỉ cần gõ tìm trên tên miền của mình là có ngay đoạn snippet cùng lý do đi kèm, đỡ tốn biết bao nhiêu tiếng bực bội lặp lại.
 
 ---
 
-## Final Thoughts
+## 3. Chưa giải thích được cho dễ hiểu nghĩa là mình chưa hiểu thật sâu
 
-The code you write for an employer, no matter how elegant, belongs to the company. When you change jobs or projects pivot, access is revoked, and you cannot take that repository with you.
+Khi chỉ ngồi code một mình, rất dễ rơi vào cảm giác tự tin kiểu: *"Đoạn này đơn giản mà, mình nắm rõ rồi."*
 
-Your **domain name, your writing, and your demonstrated engineering philosophy** belong 100% to you. They compound in value across your entire career.
+Nhưng ngay lúc ngồi xuống cố diễn giải thành câu chữ cho một người khác đọc hiểu:
+* Bạn sẽ khựng lại: *"Ủa khoan, sao luồng dữ liệu lại rẽ nhánh ở đúng chỗ này nhỉ?"*
+* Rồi bạn mở lại mã nguồn, đọc lại RFC hay spec, vẽ lại luồng xử lý trong đầu cho rõ từng bước.
 
-This weekend, instead of scrolling endless feeds, register your personal domain and publish your very first note!
+Viết lách buộc mình tháo gỡ những giả định mơ hồ để sắp xếp lại thành mạch tư duy gọn gàng. Với mình, **cố giảng lại thật giản dị chính là con đường học sâu nhất**.
+
+---
+
+## 4. Cơ hội tốt tự tìm đến thay vì đi rải CV trong im lặng
+
+Một trang blog gắn với tên miền riêng giống như **một góc xưởng nhỏ không bao giờ đóng cửa**.
+
+Ngay cả lúc bạn đang ngủ hay đang ngồi cà phê cuối tuần, những bài viết đó vẫn âm thầm làm việc giúp bạn:
+* Một anh đồng nghiệp vô tình tìm thấy bài hướng dẫn sửa lỗi mạng của bạn, lưu lại rồi gửi cho cả team đọc cùng.
+* Một Tech Lead ở một đội làm sản phẩm thú vị đọc bài chia sẻ kiến trúc của bạn rồi chủ động nhắn tin mời cộng tác.
+* Một khách hàng cần tư vấn giải pháp đọc thấy chiều sâu cách bạn suy nghĩ và tin tưởng giao việc mà chẳng cần hỏi mấy câu mẹo đánh đố.
+
+Những cơ hội quý giá nhất trong sự nghiệp thường đến từ chiều ngược lại như thế — từ những người đã kịp quý trọng cách bạn làm nghề trước khi buổi trò chuyện đầu tiên bắt đầu.
+
+---
+
+## 5. Đừng chờ tới lúc thành "chuyên gia" mới dám viết
+
+Điều khiến nhiều anh em ngại nhất thường là: *"Mình chưa đủ giỏi đâu, sợ viết ra bị người ta chê code kém."*
+
+Mình mong bạn nhớ ba điều nhỏ thôi:
+1. **Trên mạng thừa tài liệu tra cứu khô khan, nhưng lại thiếu những hành trình học thật.** Người mới đọc tài liệu chính hãng nhiều khi thấy rất rối. Một bài viết của chính người vừa vượt qua chỗ vấp đó hôm qua thường gần gũi và dễ hiểu hơn nhiều.
+2. **Những người làm nghề tử tế không ai cười chê sự chân thành cả.** Cộng đồng luôn trân trọng những ai dám mở lòng ghi lại quá trình mình học và sửa sai.
+3. **Bắt đầu từ những ghi chú nhỏ xíu.** Không cần phải là bài phân tích dài 5.000 chữ đâu. Chỉ cần một ghi chú 200 chữ kiểu: *"Vì sao WebSocket bên mình cứ đứt sau Nginx và đúng dòng proxy header đã cứu tình thế"* đã đủ có ích cho rất nhiều người rồi.
+
+---
+
+## Đôi lời gửi lại
+
+Mã nguồn bạn viết cho công ty dù có đẹp đến đâu thì cũng thuộc về công ty. Khi chuyển chỗ làm hay dự án khép lại, quyền truy cập cũng đóng lại, bạn không thể mang cả kho code đó theo mình.
+
+Nhưng **tên miền riêng, những bài viết và cách bạn nhìn nhận kỹ thuật** thì thuộc về riêng bạn trọn đời. Giá trị của chúng cứ thế nhân lên cùng từng năm tháng làm nghề.
+
+Cuối tuần này, thay vì lướt mạng xã hội vô định, thử chọn một ghi chú nhỏ và đăng bài viết đầu tiên của riêng bạn xem sao nhé!

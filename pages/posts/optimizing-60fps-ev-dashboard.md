@@ -1,40 +1,40 @@
 ---
-title: "Optimizing EV Fleet Dashboards: Sustaining 60 FPS Under Heavy Telemetry Streams"
+title: "Tối ưu dashboard đội xe điện: Giữ mượt 60 FPS dưới luồng telemetry dày đặc"
 date: 2026-05-18T10:00:00Z
-lang: en
+lang: vi
 duration: 8min
 type: blog
-description: "Solving main-thread bottlenecks and frame drops when rendering tens of thousands of real-time EV telemetry markers using Web Workers, OffscreenCanvas, and Zustand transient updates."
+description: "Cách mình cùng anh em xử lý nghẽn main thread và tụt khung hình khi hiển thị hàng chục nghìn xe điện thời gian thực bằng Web Worker, OffscreenCanvas và cập nhật trực tiếp qua Zustand."
 ---
 
-When managing a nationwide fleet of connected smart electric vehicles, the Fleet Monitoring Dashboard serves as mission control for operations engineers. On a single display, the interface must continuously visualize tens of thousands of vehicles: real-time GPS coordinates overlaid onto satellite maps, battery cell voltage charts (SoC/SoH), motor temperatures, active charging wattage, and critical CAN bus alarms.
+Khi theo dõi một đội xe điện thông minh quy mô toàn quốc, màn hình giám sát gần như là trung tâm điều phối của anh em vận hành. Trên cùng một khung hình, giao diện phải cập nhật liên tục hàng chục nghìn phương tiện: tọa độ GPS trên bản đồ vệ tinh, biểu đồ điện áp/pin (SoC/SoH), nhiệt độ động cơ, công suất sạc đang chạy và các cảnh báo lỗi CAN bus quan trọng.
 
-When incoming packets from the WebSocket Gateway cluster surge into tens of thousands of payloads per second, the ultimate bottleneck is no longer server compute or network bandwidth—it is the **browser's Main Thread**.
+Khi lượng gói tin từ cụm WebSocket Gateway đổ về lên tới hàng chục nghìn bản tin mỗi giây, nút thắt cổ chai lớn nhất không còn nằm ở server hay đường truyền mạng nữa — mà nằm ngay tại **Main Thread của trình duyệt**.
 
 > [!NOTE]
-> Architectural metrics and solutions presented here stem from direct production leadership on large-scale fleet telemetry dashboards. Client-identifying information has been omitted under NDA guidelines.
+> Các con số và giải pháp trong bài được đúc kết từ quá trình mình tham gia thiết kế và dẫn dắt kỹ thuật cho các dashboard giám sát đội xe quy mô lớn. Thông tin nhận diện khách hàng được lược bỏ theo thỏa thuận bảo mật (NDA).
 
 ---
 
-## 1. The Performance Bottleneck: Why the Traditional DOM Breaks Down
+## 1. Nút thắt hiệu năng: Vì sao DOM truyền thống gục ngã?
 
-In standard single-page React applications, state updates follow a predictable lifecycle:
+Trong một ứng dụng React thông thường, luồng cập nhật trạng thái đi theo vòng khá quen thuộc:
 
 ```
 WebSocket onmessage ──> setState() ──> Virtual DOM Diffing ──> Re-render ──> Browser Paint
 ```
 
-At modest update rates (1-2 updates per second), this model works seamlessly. But when 5,000 active vehicles emit telemetry updates every 500ms:
+Với nhịp cập nhật chậm (chỉ 1–2 lần/giây), cách này cực kỳ gọn nhẹ và dễ bảo trì. Nhưng khi 5.000 xe đồng thời gửi tín hiệu mỗi 500ms thì mọi chuyện đổi khác hoàn toàn:
 
-1. **Main Thread Contention (Long Tasks > 100ms):** JSON/Protobuf deserialization and Virtual DOM reconciliations continuously block the main thread. User interactions—such as panning map layers or clicking inspection panels—freeze with noticeable input lag.
-2. **Garbage Collection (GC) Thrashing:** Instantiating tens of thousands of transient JavaScript objects every second triggers frequent garbage collection cycles, causing abrupt frame drops from 60 FPS down to 10-15 FPS.
-3. **Layout & Style Recalculation Overhead:** Thousands of DOM nodes mutating style attributes simultaneously trigger heavy browser Reflow and Style Recalculation across the entire tree.
+1. **Nghẽn Main Thread (Long Tasks > 100ms):** Việc giải mã JSON/Protobuf cộng với so sánh Virtual DOM chặn liên tục luồng chính. Người dùng kéo bản đồ hay bấm mở bảng chi tiết sẽ thấy khựng rõ rệt.
+2. **Garbage Collection (GC) chạy dày đặc:** Khởi tạo hàng chục nghìn object JavaScript ngắn hạn mỗi giây khiến trình thu gom rác phải dọn liên tục, khung hình rơi thẳng từ 60 FPS xuống còn 10–15 FPS.
+3. **Chi phí Reflow & tính lại Style:** Hàng nghìn node DOM cùng đổi thuộc tính style một lúc buộc trình duyệt tính toán lại bố cục trên cả cây DOM rất tốn kém.
 
 ---
 
-## 2. Architectural Remedy: Decoupling from the Main Thread
+## 2. Hướng giải quyết: Tách việc nặng khỏi Main Thread
 
-To guarantee a stable 60 FPS refresh rate, we restructured the client-side data pipeline into four decoupled layers:
+Để giữ được nhịp hiển thị ổn định ở 60 FPS, tụi mình sắp xếp lại luồng dữ liệu phía trình duyệt thành bốn lớp tách biệt:
 
 ```
 [WebSocket Stream]
@@ -49,26 +49,26 @@ To guarantee a stable 60 FPS refresh rate, we restructured the client-side data 
         └──> [Direct DOM Node Ref Updates] (Live km/h & SoC% without React renders)
 ```
 
-### Step 1: Offloading Parsing and Computation to a Web Worker
+### Bước 1: Đẩy giải mã và tính toán sang Web Worker
 
-Modern browsers provide multi-threaded execution through Web Workers. We moved all incoming WebSocket connections and stream ingestion logic off the main thread:
+Trình duyệt hiện đại cho phép chạy đa luồng rất tốt qua Web Worker. Tụi mình chuyển toàn bộ kết nối WebSocket và phần xử lý gói tin ra khỏi luồng giao diện:
 
-* **Binary Protocol Decoding:** Raw telemetry packets are transmitted as compact Protocol Buffers and decoded directly inside the worker thread without touching UI cycles.
-* **Dead Reckoning & Motion Interpolation:** Vehicles report coordinates at 1-2 second intervals. The worker computes smooth micro-interpolation vectors between consecutive GPS fixes.
-* **Display Refresh Synchronization (Tick Batching):** Instead of posting messages to the main thread on every incoming packet, the worker batches state deltas aligned with the browser's 60Hz display refresh cycle (~16.6ms).
+* **Giải mã dữ liệu nhị phân:** Các gói telemetry được truyền dưới dạng Protocol Buffers gọn nhẹ và giải mã thẳng trong worker mà không đụng gì tới chu kỳ vẽ UI.
+* **Nội suy chuyển động mượt:** Xe thường gửi tọa độ mỗi 1–2 giây. Worker tự tính các bước nội suy nhỏ giữa hai mốc GPS để biểu tượng di chuyển liền mạch trên bản đồ thay vì nhảy giật.
+* **Gom nhịp theo màn hình (Tick Batching):** Thay vì đẩy tin về main thread ngay khi nhận từng gói, worker gom thay đổi theo nhịp 60Hz của màn hình (~16.6ms).
 
-### Step 2: Replacing DOM Elements with Canvas & WebGL for High-Density Maps
+### Bước 2: Thay DOM bằng Canvas & WebGL cho bản đồ mật độ cao
 
-Rather than mounting thousands of individual React component nodes for map pins:
+Thay vì dựng hàng nghìn component React rời cho từng điểm ghim trên bản đồ:
 
-* We utilize **HTML5 Canvas / WebGL** to batch-render all vehicle markers and charging vectors. GPU shaders handle coordinate projections and animated pulse rings with virtually zero memory overhead compared to maintaining tens of thousands of `<div>` tags in the DOM.
-* We leverage **OffscreenCanvas** so that complex battery telemetry graphs can render directly inside the worker thread, completely freeing the main thread for user interaction.
+* Dùng **HTML5 Canvas / WebGL** để vẽ gộp toàn bộ biểu tượng xe và vệt di chuyển. GPU đảm nhiệm phần chiếu tọa độ và hiệu ứng xung sáng với mức tốn bộ nhớ gần như không đáng kể so với hàng chục nghìn thẻ `<div>`.
+* Kết hợp **OffscreenCanvas** để các biểu đồ pin phức tạp có thể vẽ ngay trong worker, giải phóng hoàn toàn luồng chính cho thao tác của người dùng.
 
-### Step 3: Direct DOM Updates Bypassing React Re-renders (Transient Updates)
+### Bước 3: Cập nhật thẳng lên DOM, bỏ qua re-render của React
 
-Certain UI readouts—such as speedometer digits (km/h), available battery percentage (SoC %), or charger voltage—update multiple times per second.
+Có những con số đổi liên tục mỗi giây như vận tốc (km/h), phần trăm pin (SoC %) hay điện áp sạc.
 
-Placing these fast-changing fields in React component state triggers full subtree re-renders. Instead, we use **Zustand Transient Subscriptions** with direct DOM element mutations:
+Nếu nhét chúng vào React state thông thường, cả cây component con sẽ phải vẽ lại không cần thiết. Tụi mình dùng **Zustand Transient Subscriptions** kết hợp cập nhật thẳng qua ref của DOM:
 
 ```typescript
 // Maintain direct reference to the target DOM element
@@ -88,22 +88,22 @@ useEffect(() => {
 }, [])
 ```
 
-By mutating the text node directly, numerical values update instantaneously with negligible CPU cost, skipping Virtual DOM diffing altogether.
+Thay đổi trực tiếp text node giúp con số nhảy tức thì, chi phí CPU gần như bằng không vì không phải đi qua vòng diffing của Virtual DOM.
 
 ---
 
-## 3. Production Benchmark Results
+## 3. Kết quả đo thực tế sau khi tối ưu
 
-Following this architectural refactor:
+Sau khi cấu trúc lại luồng dữ liệu như trên:
 
-* **Frame Rate:** Maintained a consistent 58–60 FPS even when rendering more than 20,000 active vehicles on screen simultaneously.
-* **Interaction to Next Paint (INP):** Dropped from 380ms down to **under 120ms**, comfortably reaching the top tier of Google's Core Web Vitals.
-* **RAM Allocation:** Reduced client-side memory footprint by over 55% by transferring `ArrayBuffer` objects across thread boundaries rather than cloning nested JavaScript dictionaries.
+* **Tốc độ khung hình:** Giữ đều **58–60 FPS** ngay cả khi hiển thị hơn 20.000 xe hoạt động cùng lúc trên màn hình.
+* **Interaction to Next Paint (INP):** Giảm từ 380ms xuống **dưới 120ms**, đạt nhóm tốt theo chuẩn Core Web Vitals.
+* **Bộ nhớ RAM:** Giảm hơn 55% dung lượng RAM phía client nhờ chuyển `ArrayBuffer` qua lại giữa các luồng thay vì nhân bản các object JavaScript lồng nhau.
 
-A responsive, high-performance UI ensures operations engineers can dispatch roadside assistance and coordinate charging infrastructure without interface hesitation when managing fleets on the road.
+Một giao diện nhẹ và phản hồi ngay thực sự có ý nghĩa rất lớn — khi có sự cố ngoài đường, anh em điều phối có thể tra cứu và hỗ trợ kịp thời mà không phải chờ màn hình "thở".
 
 ---
 
-### Related Fleet Telemetry Architecture
-* [Real-Time Telemetry Architecture for 100,000+ Connected Electric Vehicles](/posts/telemetry-architecture-100k-evs)
-* [Preventing Memory Bloat with Bounded Channels in High-Rate Telemetry](/posts/bounded-channels-telemetry)
+### Bài viết liên quan về telemetry đội xe
+* [Kiến trúc telemetry thời gian thực cho hơn 100.000 xe điện kết nối](/posts/telemetry-architecture-100k-evs)
+* [Chặn phình bộ nhớ bằng bounded channel trong luồng telemetry tốc độ cao](/posts/bounded-channels-telemetry)
