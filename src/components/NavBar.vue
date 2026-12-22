@@ -12,15 +12,15 @@ import { siteLang, toggleSiteLang } from '~/logics'
 
 const projectLinks = [
   {
-    title: 'The Agent Browser',
-    subtitle: 'operon-system/operon',
-    href: 'https://github.com/operon-system/operon',
+    title: 'Operon',
+    subtitle: 'operon.tuquet.com',
+    href: 'https://operon.tuquet.com/',
     icon: Terminal,
   },
   {
     title: 'Operon Quiz',
-    subtitle: 'operon-system/console',
-    href: 'https://github.com/operon-system/console/tree/main/apps/quiz',
+    subtitle: 'quiz.tuquet.com',
+    href: 'https://quiz.tuquet.com/',
     icon: BookOpen,
   },
 ]
