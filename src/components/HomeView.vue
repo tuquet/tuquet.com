@@ -117,21 +117,17 @@ onKeyStroke((e) => {
       </p>
 
       <p class="m-0">
-        I also architect
-        <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground hover:opacity-75 transition-opacity no-underline">Operon</a>,
-        a software ecosystem with two products:
-        <a href="https://operon.tuquet.com/browser" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Browser</a>
-        and
-        <a href="https://quiz.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/quiz.svg" alt=""></span>Quiz</a>.
+        I also build
+        <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
+          <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Operon</a>,
+        a free software ecosystem.
       </p>
 
       <p class="m-0">
-        Alongside it sits
+        To keep it running long term,
         <a href="https://store.tuquet.com/" target="_blank" rel="noopener" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Store</a>,
-        where I share practical courses and positive picks to sustain the work long term.
+          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Store</a>
+        offers practical courses and positive picks.
       </p>
 
       <p class="m-0">
@@ -174,27 +170,23 @@ onKeyStroke((e) => {
           <span class="inline-brand-icon bleed"><img src="/logos/tdt.png" alt=""></span>TDT Asia</a>
         và các khách hàng lớn như
         <a href="https://www.vietcombank.com.vn" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon"><img src="/logos/vietcombank.svg" alt=""></span>Vietcombank</a>,
+          <span class="inline-brand-icon"><img src="/logos/vietcombank.svg" alt=""></span>Vietcombank</a>
+        và
         <a href="https://www.vietnamairlines.com" target="_blank" rel="noopener noreferrer" class="inline-brand">
           <span class="inline-brand-icon"><img src="/logos/vietnam-airlines.png" alt=""></span>Vietnam Airlines</a>.
       </p>
 
       <p class="m-0">
-        Mình cũng kiến tạo hệ sinh thái phần mềm
-        <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground hover:opacity-75 transition-opacity no-underline">Operon</a>
-        — với hai sản phẩm là
-        <a href="https://operon.tuquet.com/browser" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Browser</a>
-        và
-        <a href="https://quiz.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/quiz.svg" alt=""></span>Quiz</a>.
+        Mình cũng kiến tạo hệ sinh thái phần mềm miễn phí
+        <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
+          <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Operon</a>.
       </p>
 
       <p class="m-0">
-        Song hành cùng đó là
+        Để duy trì lâu dài, mình mở
         <a href="https://store.tuquet.com/" target="_blank" rel="noopener" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Store</a>,
-        nơi mình chia sẻ khóa học thực tế và những giá trị tích cực để hệ sinh thái đi đường dài.
+          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Store</a>
+        chia sẻ khóa học thực tế và những sản phẩm tích cực.
       </p>
 
       <p class="m-0">
