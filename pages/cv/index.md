@@ -51,7 +51,7 @@ class: 'cv-page'
 | Leadership & Product | Engineering Management (Hiring, 1-on-1, Mentoring, Performance Reviews), Product KPI Delivery, Multi-Project Risk Management, Microservices, Micro-frontends, Event-Driven, Design Systems, Local-First Architecture |
 | Core Production | Java (Spring Boot), Golang, Rust (Axum, Tokio), C# (.NET Core), Node.js, PHP (CakePHP, WordPress), TypeScript, Vue, React, React Native, Tauri v2, Shadcn, Tailwind CSS, TanStack Query, ECharts |
 | Data & Infrastructure | Apache Doris (DorisDB), ClickHouse, Apache Solr, Apache Cassandra, PostgreSQL, MS SQL (SQL Server), MySQL, Redis, Kafka, RabbitMQ, Supabase (Realtime, Edge Functions), Docker, AWS, Azure AKS, Kubernetes |
-| AI, Automation & QA | Model Context Protocol (MCP), Agent Skills, Chrome DevTools Protocol (CDP), Playwright, Selenium, Appium, ADB, Automa, Browser Extensions, Python (AI model integration), AI Quality Evaluation (OCR, Vision), JUnit |
+| AI, Automation & QA | AI Tooling (Claude, Codex, Antigravity, OpenRouter), Model Context Protocol (MCP), Agent Skills & Harnesses, Chrome DevTools Protocol (CDP), Playwright, Selenium, Appium, ADB, Automa, Browser Extensions, Python (AI model integration), AI Quality Evaluation (OCR, Vision), JUnit |
 | Working Knowledge | Next.js, GraphQL, gRPC *(personal projects)* |
 | Languages | Vietnamese (Native), English (Working conversational proficiency) |
 
@@ -94,7 +94,7 @@ class: 'cv-page'
   - **Avatar (Windows & Android Automation):** Built bot and data-collection workflows spanning Android apps and Chromium on Windows.
   - **Smart City Operations (IOC):** Extended the traffic camera core into a shared operations dashboard with interactive maps and POI layers.
   - **Umami Analytics Migration:** Moved Umami (Node.js) from PostgreSQL to ClickHouse, cutting dashboard queries from **~3s to 500ms–1s**.
-  - **Applied AI & Reliability:** Built app microsites and joined AI quality reviews for facial recognition & OCR; maintained **99.9% uptime** with DevOps.
+  - **Agentic Harness & Applied AI:** Contributed to an internal agentic harness *(confidential)*, built app microsites, and joined AI quality reviews for facial recognition & OCR; maintained **99.9% uptime** with DevOps.
 - **Tech Stack:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (AI integration), Kubernetes CI/CD.
 - **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Tam Anh General Hospital, Bao Thanh Tra, and Public Sector / Government Agencies.
 
@@ -134,6 +134,12 @@ class: 'cv-page'
   - Paired the local daemon with a desktop/web console of **10 micro-apps**, isolated Chromium profiles, an MCP server, and reusable Agent Skills.
 - **Tech Stack:** Rust, Axum, Tokio, SQLite, AES-256-GCM, CDP, Vue 3, Tauri v2, Shadcn UI, MCP.
 
+<h3 class="cv-entry-head"><span class="cv-entry-title">Operon Agent Skills <span class="cv-entry-meta">— First-Party Skills Pack (MIT) · <a href="https://github.com/operon-system/skills" target="_blank" rel="noopener">github.com/operon-system/skills</a></span></span><span class="cv-entry-date">2026</span><span id="operon-skills" data-cv-anchor="operon-skills"></span></h3>
+
+- **Role:** Creator, Maintainer · Public proof of agentic-harness &amp; multi-tool workflow fluency
+- **Key Impact:** Packaged **11 cross-agent skills** (agentskills.io, openai.yaml, CI checks) covering SOLID, conventions, and stack playbooks (plus <a href="https://github.com/tuquet/skills-pack" target="_blank" rel="noopener">skills-pack</a>), used fluently across **Claude, Codex, Antigravity**, and **OpenRouter**.
+- **Tech Stack:** TypeScript, Agent Skills, MCP, Claude, Codex, Antigravity, OpenRouter, GitHub Actions.
+
 <h3 class="cv-entry-head"><span class="cv-entry-title">Hugo BBQ <span class="cv-entry-meta">— POS &amp; QR Table Ordering · <a href="https://hugobbq.com" target="_blank" rel="noopener">hugobbq.com</a></span></span><span class="cv-entry-date">Live</span><span id="hugobbq" data-cv-anchor="hugobbq"></span></h3>
 
 - **Role:** Creator, Solo Engineer · 9-branch Operations
@@ -167,7 +173,7 @@ class: 'cv-page'
 | Lãnh đạo & Sản phẩm | Quản lý đội ngũ (Tuyển dụng, 1-on-1, Mentoring, Đánh giá hiệu suất), Quản trị KPI sản phẩm, Quản lý rủi ro đa dự án, Kiến trúc Microservices, Micro-frontends, Hướng sự kiện, Design Systems, Local-First |
 | Production Core | Java (Spring Boot), Golang, Rust (Axum, Tokio), C# (.NET Core), Node.js, PHP (CakePHP, WordPress), TypeScript, Vue, React, React Native, Tauri v2, Shadcn, Tailwind CSS, TanStack Query, ECharts |
 | Dữ liệu & Hạ tầng | Apache Doris (DorisDB), ClickHouse, Apache Solr, Apache Cassandra, PostgreSQL, MS SQL (SQL Server), MySQL, Redis, Kafka, RabbitMQ, Supabase (Realtime, Edge Functions), Docker, AWS, Azure AKS, Kubernetes |
-| AI, Automation & QA | Model Context Protocol (MCP), Agent Skills, Chrome DevTools Protocol (CDP), Playwright, Selenium, Appium, ADB, Automa, Browser Extensions, Python (tích hợp model AI), Đánh giá chất lượng AI (OCR, Vision), JUnit |
+| AI, Automation & QA | Công cụ AI (Claude, Codex, Antigravity, OpenRouter), Model Context Protocol (MCP), Agent Skills & Harness, Chrome DevTools Protocol (CDP), Playwright, Selenium, Appium, ADB, Automa, Browser Extensions, Python (tích hợp model AI), Đánh giá chất lượng AI (OCR, Vision), JUnit |
 | Kiến thức mở rộng | Next.js, GraphQL, gRPC *(dự án cá nhân)* |
 | Ngôn ngữ | Tiếng Việt (Bản ngữ), Tiếng Anh (Giao tiếp & trao đổi công việc hàng ngày) |
 
@@ -210,7 +216,7 @@ class: 'cv-page'
   - **Avatar (Tự động hóa Windows & Android):** Xây dựng luồng bot và thu thập dữ liệu giữa ứng dụng Android và trình duyệt Chromium (Windows).
   - **Giám sát Thành phố Thông minh (IOC):** Mở rộng lõi camera thành bảng điều hành chung kết hợp bản đồ tương tác và các lớp POI.
   - **Chuyển đổi Umami (Phân tích hành vi):** Chuyển cơ sở dữ liệu Umami (Node.js) từ PostgreSQL sang ClickHouse, giảm truy vấn dashboard từ **~3s xuống 500ms–1s**.
-  - **Ứng dụng AI & Hạ tầng:** Xây dựng microsite ứng dụng, đánh giá chất lượng AI (nhận diện khuôn mặt, OCR); cùng DevOps giữ **uptime 99.9%**.
+  - **Agentic Harness & AI ứng dụng:** Tham gia xây dựng agentic harness nội bộ *(bảo mật)*, phát triển microsite ứng dụng và đánh giá chất lượng AI (nhận diện khuôn mặt, OCR); cùng DevOps giữ **uptime 99.9%**.
 - **Công nghệ:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (tích hợp AI), Kubernetes CI/CD.
 - **Khách hàng tiêu biểu:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Bệnh viện Đa khoa Tâm Anh, Báo Thanh Tra và Khối cơ quan Nhà nước / Chính phủ.
 
@@ -249,6 +255,12 @@ class: 'cv-page'
   - Xây dựng lõi runtime trình duyệt local-first từ **5 năm kinh nghiệm làm Avatar**, hướng tới công cụ gọn nhẹ và ổn định.
   - Kết hợp daemon cục bộ với giao diện desktop/web gồm **10 micro-app**, cô lập hồ sơ Chromium, MCP server và Agent Skills.
 - **Công nghệ:** Rust, Axum, Tokio, SQLite, AES-256-GCM, CDP, Vue 3, Tauri v2, Shadcn UI, MCP.
+
+<h3 class="cv-entry-head"><span class="cv-entry-title">Operon Agent Skills <span class="cv-entry-meta">— Bộ Skills Chính Chủ (MIT) · <a href="https://github.com/operon-system/skills" target="_blank" rel="noopener">github.com/operon-system/skills</a></span></span><span class="cv-entry-date">2026</span><span data-cv-anchor="operon-skills"></span></h3>
+
+- **Vai trò:** Tác giả, bảo trì · Minh chứng công khai cho năng lực xây dựng agentic harness &amp; làm chủ công cụ AI
+- **Đóng góp chính:** Đóng gói **11 skill đa công cụ** (agentskills.io, openai.yaml, CI kiểm định) về SOLID, convention và techstack (cùng <a href="https://github.com/tuquet/skills-pack" target="_blank" rel="noopener">skills-pack</a>), vận hành thành thạo với **Claude, Codex, Antigravity** và **OpenRouter**.
+- **Công nghệ:** TypeScript, Agent Skills, MCP, Claude, Codex, Antigravity, OpenRouter, GitHub Actions.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Hugo BBQ <span class="cv-entry-meta">— POS &amp; Gọi món QR tại bàn · <a href="https://hugobbq.com" target="_blank" rel="noopener">hugobbq.com</a></span></span><span class="cv-entry-date">Live</span><span data-cv-anchor="hugobbq"></span></h3>
 
@@ -397,8 +409,8 @@ class: 'cv-page'
     --fg-deep: #09090b;
     --fg-deeper: #09090b;
     max-width: 100% !important;
-    font-size: 9.55px !important;
-    line-height: 1.44 !important;
+    font-size: 9.35px !important;
+    line-height: 1.37 !important;
     color: #27272a !important;
   }
 
@@ -510,8 +522,8 @@ class: 'cv-page'
     letter-spacing: -0.015em !important;
     text-transform: none !important;
     color: #09090b !important;
-    margin-top: 15px !important;
-    margin-bottom: 5.5px !important;
+    margin-top: 11.5px !important;
+    margin-bottom: 4.5px !important;
     padding-bottom: 0 !important;
     border-bottom: none !important;
     break-after: avoid;
@@ -544,8 +556,8 @@ class: 'cv-page'
     align-items: baseline !important;
     justify-content: space-between !important;
     gap: 10px !important;
-    margin-top: 10px !important;
-    margin-bottom: 2.5px !important;
+    margin-top: 8px !important;
+    margin-bottom: 2px !important;
     opacity: 1 !important;
     break-after: avoid;
     page-break-after: avoid;
@@ -605,8 +617,8 @@ class: 'cv-page'
 
   .cv-page .prose ul > li {
     padding-left: 1.5px !important;
-    margin-top: 1.4px !important;
-    margin-bottom: 1.4px !important;
+    margin-top: 0.9px !important;
+    margin-bottom: 0.9px !important;
     color: #27272a !important;
     break-inside: avoid;
     page-break-inside: avoid;
@@ -639,7 +651,7 @@ class: 'cv-page'
   .cv-page .prose table th,
   .cv-page .prose table td {
     min-width: auto !important;
-    padding: 4.5px 10px 4.5px 0 !important;
+    padding: 3.3px 10px 3.3px 0 !important;
     vertical-align: top !important;
     border: none !important;
     text-align: left !important;

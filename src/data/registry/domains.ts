@@ -61,6 +61,14 @@ export const DOMAIN_REGISTRY: DomainEntry[] = [
     logoOverride: '/icons/skills.svg',
   },
   {
+    id: 'operon-skills',
+    name: 'Operon Skills',
+    url: 'https://github.com/operon-system/skills',
+    aliases: ['operon-system/skills'],
+    groups: ['magic-link', 'ecosystem'],
+    logoOverride: '/icons/skills.svg',
+  },
+  {
     id: 'telegram-bot',
     name: 'Telegram Bot',
     url: 'https://github.com/tuquet/bot',

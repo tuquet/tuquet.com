@@ -41,8 +41,8 @@ export const COMPANIES: CompanyEntry[] = [
     from: '05/2020',
     to: '08/2024',
     timeline: '05/2020 – 08/2024',
-    desc: 'PM, Principal Architect, and appointed Chief Product Officer (CPO) leading 12 members across media compliance, traffic camera monitoring, Avatar automation (Windows/Android), smart-city IOC, and ClickHouse analytics.',
-    descVi: 'PM, Principal Architect và Giám đốc Sản phẩm (CPO) dẫn dắt 12 thành viên triển khai nền tảng giám sát báo chí, camera giao thông, điều phối tự động hóa Avatar (Windows/Android), thành phố thông minh (IOC) và phân tích ClickHouse.',
+    desc: 'PM, Principal Architect, and appointed Chief Product Officer (CPO) leading 12 members across media compliance, traffic camera monitoring, Avatar automation (Windows/Android), internal agentic harness (confidential), smart-city IOC, and ClickHouse analytics.',
+    descVi: 'PM, Principal Architect và Giám đốc Sản phẩm (CPO) dẫn dắt 12 thành viên triển khai nền tảng giám sát báo chí, camera giao thông, điều phối tự động hóa Avatar (Windows/Android), agentic harness nội bộ (bảo mật), thành phố thông minh (IOC) và phân tích ClickHouse.',
     tags: [
       '.NET Core',
       'Node.js',
@@ -51,6 +51,7 @@ export const COMPANIES: CompanyEntry[] = [
       'ClickHouse',
       'Kafka',
       'Playwright',
+      'Agentic Harness',
     ],
     weight: 85,
   },
