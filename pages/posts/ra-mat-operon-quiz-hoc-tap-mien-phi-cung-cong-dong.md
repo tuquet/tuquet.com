@@ -10,7 +10,7 @@ description: "Tâm sự của một người viết phần mềm khi làm ra Ope
 
 Mình làm nghề viết phần mềm đến nay cũng hơn tám năm. Ban ngày xoay quanh những hệ thống doanh nghiệp, kiến trúc backend hay các quy trình tự động hóa; tối về nhà, thói quen khó bỏ nhất của một đứa mê code vẫn là mở trình soạn thảo lên, tự hỏi hôm nay có thứ gì nhỏ nhỏ mình làm ra được để giải quyết một việc rất thật ngoài đời hay không.
 
-Gần đây, mình dành khá nhiều buổi tối để hoàn thiện và cho ra mắt **[Operon Quiz](https://quiz.tuquet.com/)** — một ứng dụng học và ôn tập trắc nghiệm hoàn toàn miễn phí, không quảng cáo, không cần đăng nhập, chạy trực tiếp ngay trên trình duyệt tại địa chỉ [quiz.tuquet.com](https://quiz.tuquet.com/).
+Gần đây, mình dành khá nhiều buổi tối để hoàn thiện và cho ra mắt **[Operon Quiz](https://quiz.tuquet.com/)** — một ứng dụng học và ôn tập trắc nghiệm hoàn toàn miễn phí, không quảng cáo, không cần đăng nhập, chạy trực tiếp ngay trên trình duyệt.
 
 Hôm nay viết bài này, mình muốn kể thật lòng lý do vì sao mình lại đi làm một ứng dụng học tập giữa thời buổi AI cái gì cũng trả lời được, định hướng sắp tới của nó ra sao, và tha thiết mong nhận được sự chung tay góp sức của các bậc phụ huynh, thầy cô, các bạn học sinh – sinh viên cũng như anh em đồng nghiệp.
 
@@ -71,6 +71,6 @@ Trong thời đại mà mọi thứ đều có thể được AI tạo ra hàng 
 
 Mình sẽ tiếp tục duy trì và hoàn thiện Operon Quiz như một dự án vì cộng đồng dài hơi — hoàn toàn miễn phí, không quảng cáo, và luôn mở cửa đón nhận mọi đóng góp từ nhỏ nhất.
 
-Nếu có thời gian rảnh, mời bạn ghé thử **[quiz.tuquet.com](https://quiz.tuquet.com/)**, mở một bộ đề trong [Kho đề](https://quiz.tuquet.com/hub) cho con em mình làm thử hoặc thử ôn lại một chủ đề bạn quan tâm. Nếu thấy chỗ nào chưa ổn hoặc có ý tưởng gì hay, đừng ngại nhắn cho mình một tiếng nhé.
+Nếu có thời gian rảnh, mời bạn ghé thử **[Operon Quiz](https://quiz.tuquet.com/)**, mở một bộ đề trong [Kho đề](https://quiz.tuquet.com/hub) cho con em mình làm thử hoặc thử ôn lại một chủ đề bạn quan tâm. Nếu thấy chỗ nào chưa ổn hoặc có ý tưởng gì hay, đừng ngại nhắn cho mình một tiếng nhé.
 
 Cảm ơn bạn đã đọc tới đây. Chúc các bạn nhỏ học vui, chúc các bạn sinh viên vững vàng trên hành trình tự học, và chúc anh em làm nghề luôn giữ được ngọn lửa tò mò và tử tế với từng dòng code của mình.
