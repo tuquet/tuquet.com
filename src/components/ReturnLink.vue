@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { CornerUpLeft } from '@lucide/vue'
+import { Button } from '~/components/ui/button'
 import { siteLang } from '~/logics'
 
 withDefaults(defineProps<{
@@ -13,11 +15,19 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <RouterLink
-    :to="to"
-    class="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-colors no-underline border-none! mb-9 print:hidden select-none"
+  <Button
+    variant="ghost"
+    size="xs"
+    as-child
+    class="group -ml-1.5 mb-8 font-normal text-muted-foreground hover:text-foreground no-underline border-none! print:hidden select-none"
   >
-    <span aria-hidden="true" class="text-[12px] leading-none">↩</span>
-    <span>{{ siteLang === 'vi' ? labelVi : label }}</span>
-  </RouterLink>
+    <RouterLink :to="to">
+      <CornerUpLeft
+        data-icon="inline-start"
+        aria-hidden="true"
+        class="transition-transform duration-150 group-hover:-translate-x-0.5"
+      />
+      <span>{{ siteLang === 'vi' ? labelVi : label }}</span>
+    </RouterLink>
+  </Button>
 </template>
