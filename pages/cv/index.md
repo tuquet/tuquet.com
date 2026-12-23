@@ -68,7 +68,7 @@ class: 'cv-page'
   - Led fleet telemetry delivery for EV operations across **nearly 30 countries**, adapting to market-specific environments and rules.
   - Cut grouped vehicle diagnostic (DTC) query time from **~30s to ~150ms** (~20M records/day) at **60fps**.
   - Built **FOTA campaign** tools mapping ECUs to vehicle lines and release rules with rollout analytics dashboards.
-  - Set up shared API contracts, automated CI checks, and AI-assisted coding workflows with the team.
+  - Contributed to an internal agentic harness *(confidential)*, shared API contracts, automated CI checks, and AI-assisted coding workflows.
 - **Tech Stack:** React, Design System, ECharts, TanStack Query, Java, Spring Boot, WebSocket, Apache Doris, MySQL, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
 - <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/telemetry-architecture-100k-evs">100k+ EV Telemetry Architecture</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Sustaining 60 FPS Dashboards</a></span>
 
@@ -94,7 +94,7 @@ class: 'cv-page'
   - **Avatar (Windows & Android Automation):** Built bot and data-collection workflows spanning Android apps and Chromium on Windows.
   - **Smart City Operations (IOC):** Extended the traffic camera core into a shared operations dashboard with interactive maps and POI layers.
   - **Umami Analytics Migration:** Moved Umami (Node.js) from PostgreSQL to ClickHouse, cutting dashboard queries from **~3s to 500ms–1s**.
-  - **Agentic Harness & Applied AI:** Contributed to an internal agentic harness *(confidential)*, built app microsites, and joined AI quality reviews for facial recognition & OCR; maintained **99.9% uptime** with DevOps.
+  - **Applied AI & Reliability:** Built app microsites and joined AI quality reviews for facial recognition & OCR; maintained **99.9% uptime** with DevOps.
 - **Tech Stack:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (AI integration), Kubernetes CI/CD.
 - **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Tam Anh General Hospital, Bao Thanh Tra, and Public Sector / Government Agencies.
 
@@ -190,7 +190,7 @@ class: 'cv-page'
   - Dẫn dắt phân hệ dữ liệu vận hành xe điện tại **gần 30 quốc gia**, đảm bảo ổn định theo môi trường và quy định từng thị trường.
   - Giảm thời gian truy vấn tổng hợp mã lỗi xe (DTC) từ **~30s xuống ~150ms** (~20M bản ghi/ngày) ở **60fps**.
   - Xây dựng công cụ chiến dịch **FOTA** ghép nối ECU theo dòng xe và quy tắc phát hành cùng bảng phân tích triển khai.
-  - Cùng nhóm thống nhất hợp đồng API, kiểm tra CI tự động và quy trình phát triển có AI hỗ trợ.
+  - Tham gia xây dựng agentic harness nội bộ *(bảo mật)*, cùng nhóm thống nhất hợp đồng API, kiểm tra CI tự động và quy trình phát triển có AI hỗ trợ.
 - **Công nghệ:** React, Design System, ECharts, TanStack Query, Java, Spring Boot, WebSocket, Apache Doris, MySQL, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
 - <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/telemetry-architecture-100k-evs">Kiến trúc Telemetry 100k+ xe điện</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Tối ưu Dashboard 60 FPS</a></span>
 
@@ -216,7 +216,7 @@ class: 'cv-page'
   - **Avatar (Tự động hóa Windows & Android):** Xây dựng luồng bot và thu thập dữ liệu giữa ứng dụng Android và trình duyệt Chromium (Windows).
   - **Giám sát Thành phố Thông minh (IOC):** Mở rộng lõi camera thành bảng điều hành chung kết hợp bản đồ tương tác và các lớp POI.
   - **Chuyển đổi Umami (Phân tích hành vi):** Chuyển cơ sở dữ liệu Umami (Node.js) từ PostgreSQL sang ClickHouse, giảm truy vấn dashboard từ **~3s xuống 500ms–1s**.
-  - **Agentic Harness & AI ứng dụng:** Tham gia xây dựng agentic harness nội bộ *(bảo mật)*, phát triển microsite ứng dụng và đánh giá chất lượng AI (nhận diện khuôn mặt, OCR); cùng DevOps giữ **uptime 99.9%**.
+  - **Ứng dụng AI & Hạ tầng:** Xây dựng microsite ứng dụng, đánh giá chất lượng AI (nhận diện khuôn mặt, OCR); cùng DevOps giữ **uptime 99.9%**.
 - **Công nghệ:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (tích hợp AI), Kubernetes CI/CD.
 - **Khách hàng tiêu biểu:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Bệnh viện Đa khoa Tâm Anh, Báo Thanh Tra và Khối cơ quan Nhà nước / Chính phủ.
 
