@@ -117,20 +117,22 @@ onKeyStroke((e) => {
       </p>
 
       <p class="m-0">
-        I also build the
+        I also architect the
         <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
           <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Operon</a>
-        ecosystem — including
+        ecosystem — <strong>The Browser Agent</strong>,
+        <a href="https://quiz.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
+          <span class="inline-brand-icon bleed"><img src="/icons/quiz.svg" alt=""></span>Operon Quiz</a>
+        (The Quiz Studio), and
         <a href="https://github.com/operon-system/skills" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/skills.svg" alt=""></span>Operon Skills</a>
-        and local-first tools for work and study.
+          <span class="inline-brand-icon bleed"><img src="/icons/skills.svg" alt=""></span>Operon Skills</a>.
       </p>
 
       <p class="m-0">
-        Alongside those free apps,
+        Alongside those free products,
         <a href="https://store.tuquet.com/" target="_blank" rel="noopener" class="inline-brand">
           <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Operon Store</a>
-        is where I share practical courses and positive picks to help keep the ecosystem going long term.
+        is where I share practical courses and positive picks to sustain the ecosystem long term.
       </p>
 
       <p class="m-0">
@@ -179,20 +181,22 @@ onKeyStroke((e) => {
       </p>
 
       <p class="m-0">
-        Mình cũng xây dựng hệ sinh thái
+        Mình cũng kiến tạo hệ sinh thái
         <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
           <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Operon</a>
-        — gồm
+        — gồm <strong>The Browser Agent</strong>,
+        <a href="https://quiz.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
+          <span class="inline-brand-icon bleed"><img src="/icons/quiz.svg" alt=""></span>Operon Quiz</a>
+        (The Quiz Studio), và
         <a href="https://github.com/operon-system/skills" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/skills.svg" alt=""></span>Operon Skills</a>
-        và các công cụ ưu tiên cục bộ phục vụ công việc lẫn học tập.
+          <span class="inline-brand-icon bleed"><img src="/icons/skills.svg" alt=""></span>Operon Skills</a>.
       </p>
 
       <p class="m-0">
-        Song hành cùng các sản phẩm miễn phí là
+        Song hành cùng các sản phẩm cộng đồng là
         <a href="https://store.tuquet.com/" target="_blank" rel="noopener" class="inline-brand">
           <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Operon Store</a>,
-        nơi mình chia sẻ khóa học thực tế và những giá trị tích cực để dự án có thể đi đường dài.
+        nơi mình chia sẻ khóa học thực tế và những giá trị tích cực để hệ sinh thái đi đường dài.
       </p>
 
       <p class="m-0">
