@@ -117,19 +117,20 @@ onKeyStroke((e) => {
       </p>
 
       <p class="m-0">
-        I also build
+        I also build the
         <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Operon</a>,
-        a local-first Rust/Tauri browser runtime, and
+          <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Operon</a>
+        ecosystem — including
         <a href="https://github.com/operon-system/skills" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/skills.svg" alt=""></span>Operon Skills</a>,
-        a pack of 11 agent skills built for Claude, Codex, Antigravity, and OpenRouter.
+          <span class="inline-brand-icon bleed"><img src="/icons/skills.svg" alt=""></span>Operon Skills</a>
+        and local-first tools for work and study.
       </p>
 
       <p class="m-0">
-        To help keep these free tools running, I share practical courses and positive picks at
+        Alongside those free apps,
         <a href="https://store.tuquet.com/" target="_blank" rel="noopener" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Tuquet Store</a>.
+          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Operon Store</a>
+        is where I share practical courses and positive picks to help keep the ecosystem going long term.
       </p>
 
       <p class="m-0">
@@ -178,19 +179,20 @@ onKeyStroke((e) => {
       </p>
 
       <p class="m-0">
-        Mình cũng phát triển
+        Mình cũng xây dựng hệ sinh thái
         <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
           <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Operon</a>
-        — runtime trình duyệt local-first viết bằng Rust/Tauri, cùng
+        — gồm
         <a href="https://github.com/operon-system/skills" target="_blank" rel="noopener noreferrer" class="inline-brand">
           <span class="inline-brand-icon bleed"><img src="/icons/skills.svg" alt=""></span>Operon Skills</a>
-        — bộ 11 agent skills cho Claude, Codex, Antigravity và OpenRouter.
+        và các công cụ ưu tiên cục bộ phục vụ công việc lẫn học tập.
       </p>
 
       <p class="m-0">
-        Để có thêm kinh phí duy trì các phần mềm miễn phí, mình chia sẻ khóa học thực tế và những sản phẩm tích cực tại
+        Song hành cùng các sản phẩm miễn phí là
         <a href="https://store.tuquet.com/" target="_blank" rel="noopener" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Tuquet Store</a>.
+          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Operon Store</a>,
+        nơi mình chia sẻ khóa học thực tế và những giá trị tích cực để dự án có thể đi đường dài.
       </p>
 
       <p class="m-0">
