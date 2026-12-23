@@ -302,12 +302,10 @@ html.dark .keycap {
 }
 
 .inline-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
+  display: inline;
   font-weight: 500;
-  line-height: 1.2;
   vertical-align: baseline;
+  white-space: nowrap;
   color: hsl(var(--foreground));
   text-decoration: none;
   border-bottom: none !important;
@@ -319,18 +317,18 @@ html.dark .keycap {
 }
 
 .inline-brand-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
+  position: relative;
   width: 1.125rem;
   height: 1.125rem;
-  flex-shrink: 0;
+  margin-right: 0.32rem;
+  vertical-align: calc(0.38em - 0.5625rem);
   border-radius: 0.3rem;
   border: 1px solid rgb(0 0 0 / 0.1);
   background: #fff;
   padding: 1.5px;
   overflow: hidden;
-  line-height: 1;
+  line-height: 0;
 }
 
 html.dark .inline-brand-icon {
@@ -365,6 +363,12 @@ html.dark .inline-brand-icon.solid {
   object-fit: contain;
   margin: 0 !important;
   display: block;
+}
+
+.inline-brand-icon svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
 }
 
 .inline-brand-icon.bleed img {
