@@ -136,8 +136,8 @@ class: 'cv-page'
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Operon Agent Skills <span class="cv-entry-meta">— First-Party Skills Pack (MIT) · <a href="https://github.com/operon-system/skills" target="_blank" rel="noopener">github.com/operon-system/skills</a></span></span><span class="cv-entry-date">2026</span><span id="operon-skills" data-cv-anchor="operon-skills"></span></h3>
 
-- **Role:** Creator, Maintainer · Public proof of agentic-harness &amp; multi-tool workflow fluency
-- **Key Impact:** Packaged **11 cross-agent skills** (agentskills.io, openai.yaml, CI checks) covering SOLID, conventions, and stack playbooks (plus <a href="https://github.com/tuquet/skills-pack" target="_blank" rel="noopener">skills-pack</a>), used fluently across **Claude, Codex, Antigravity**, and **OpenRouter**.
+- **Role:** Creator, Maintainer
+- **Key Impact:** Packaged **11 cross-agent skills** (agentskills.io, openai.yaml, CI checks) covering SOLID, conventions, and stack playbooks (plus <a href="https://github.com/tuquet/skills-pack" target="_blank" rel="noopener">skills-pack</a>), used across **Claude, Codex, Antigravity**, and **OpenRouter**.
 - **Tech Stack:** TypeScript, Agent Skills, MCP, Claude, Codex, Antigravity, OpenRouter, GitHub Actions.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Hugo BBQ <span class="cv-entry-meta">— POS &amp; QR Table Ordering · <a href="https://hugobbq.com" target="_blank" rel="noopener">hugobbq.com</a></span></span><span class="cv-entry-date">Live</span><span id="hugobbq" data-cv-anchor="hugobbq"></span></h3>
@@ -258,8 +258,8 @@ class: 'cv-page'
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Operon Agent Skills <span class="cv-entry-meta">— Bộ Skills Chính Chủ (MIT) · <a href="https://github.com/operon-system/skills" target="_blank" rel="noopener">github.com/operon-system/skills</a></span></span><span class="cv-entry-date">2026</span><span data-cv-anchor="operon-skills"></span></h3>
 
-- **Vai trò:** Tác giả, bảo trì · Minh chứng công khai cho năng lực xây dựng agentic harness &amp; làm chủ công cụ AI
-- **Đóng góp chính:** Đóng gói **11 skill đa công cụ** (agentskills.io, openai.yaml, CI kiểm định) về SOLID, convention và techstack (cùng <a href="https://github.com/tuquet/skills-pack" target="_blank" rel="noopener">skills-pack</a>), vận hành thành thạo với **Claude, Codex, Antigravity** và **OpenRouter**.
+- **Vai trò:** Tác giả, bảo trì
+- **Đóng góp chính:** Đóng gói **11 skill đa công cụ** (agentskills.io, openai.yaml, CI kiểm định) về SOLID, convention và techstack (cùng <a href="https://github.com/tuquet/skills-pack" target="_blank" rel="noopener">skills-pack</a>), dùng chung cho **Claude, Codex, Antigravity** và **OpenRouter**.
 - **Công nghệ:** TypeScript, Agent Skills, MCP, Claude, Codex, Antigravity, OpenRouter, GitHub Actions.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Hugo BBQ <span class="cv-entry-meta">— POS &amp; Gọi món QR tại bàn · <a href="https://hugobbq.com" target="_blank" rel="noopener">hugobbq.com</a></span></span><span class="cv-entry-date">Live</span><span data-cv-anchor="hugobbq"></span></h3>
