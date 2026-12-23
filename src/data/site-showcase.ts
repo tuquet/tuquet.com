@@ -96,10 +96,10 @@ export const PROJECTS: ProjectRow[] = [
 export const LAB_ITEMS: LabItem[] = [
   {
     id: 'operon-console',
-    title: 'Operon Console',
-    titleVi: 'Operon Console',
+    title: 'Browser',
+    titleVi: 'Browser',
     date: '23 Dec',
-    href: 'https://operon.tuquet.com/',
+    href: 'https://operon.tuquet.com/browser',
     preview: 'console',
   },
   {
@@ -120,16 +120,16 @@ export const LAB_ITEMS: LabItem[] = [
   },
   {
     id: 'storage-hub',
-    title: 'Storage Hub',
-    titleVi: 'Storage Hub',
+    title: 'Storage',
+    titleVi: 'Storage',
     date: '19 Nov',
     href: 'https://storage.tuquet.com/',
     preview: 'storage',
   },
   {
     id: 'operon-quiz',
-    title: 'Operon Quiz',
-    titleVi: 'Operon Quiz',
+    title: 'Quiz',
+    titleVi: 'Quiz',
     date: '04 Nov',
     href: 'https://quiz.tuquet.com/',
     preview: 'quiz',

@@ -1,16 +1,16 @@
 ---
-title: "Ra mắt Operon Quiz: Làm một góc học tập miễn phí giữa thời đại AI"
+title: "Ra mắt Quiz — Operon: Làm một góc học tập miễn phí giữa thời đại AI"
 date: 2026-12-21T12:00:00Z
 lang: vi
 duration: 7min
 type: blog
 art: plum
-description: "Tâm sự của một người viết phần mềm khi làm ra Operon Quiz miễn phí, không quảng cáo cho phụ huynh, học sinh và sinh viên — và lời mời cộng đồng cùng góp thêm từng bộ đề hay."
+description: "Tâm sự của một người viết phần mềm khi làm ra Quiz miễn phí, không quảng cáo cho phụ huynh, học sinh và sinh viên — và lời mời cộng đồng cùng góp thêm từng bộ đề hay."
 ---
 
 Mình làm nghề viết phần mềm đến nay cũng hơn tám năm. Ban ngày xoay quanh những hệ thống doanh nghiệp, kiến trúc backend hay các quy trình tự động hóa; tối về nhà, thói quen khó bỏ nhất của một đứa mê code vẫn là mở trình soạn thảo lên, tự hỏi hôm nay có thứ gì nhỏ nhỏ mình làm ra được để giải quyết một việc rất thật ngoài đời hay không.
 
-Gần đây, mình dành khá nhiều buổi tối để hoàn thiện và cho ra mắt **[Operon Quiz](https://quiz.tuquet.com/)** — một ứng dụng học và ôn tập trắc nghiệm hoàn toàn miễn phí, không quảng cáo, không cần đăng nhập, chạy trực tiếp ngay trên trình duyệt.
+Gần đây, mình dành khá nhiều buổi tối để hoàn thiện và cho ra mắt **[Quiz](https://quiz.tuquet.com/)** — một ứng dụng học và ôn tập trắc nghiệm hoàn toàn miễn phí, không quảng cáo, không cần đăng nhập, chạy trực tiếp ngay trên trình duyệt.
 
 Hôm nay viết bài này, mình muốn kể thật lòng lý do vì sao mình lại đi làm một ứng dụng học tập giữa thời buổi AI cái gì cũng trả lời được, định hướng sắp tới của nó ra sao, và tha thiết mong nhận được sự chung tay góp sức của các bậc phụ huynh, thầy cô, các bạn học sinh – sinh viên cũng như anh em đồng nghiệp.
 
@@ -26,11 +26,11 @@ Còn với các bậc phụ huynh muốn kèm con tự học buổi tối ở nh
 
 Mình nghĩ: **tại sao không tận dụng sức mạnh của AI và phần mềm hiện đại để làm một chỗ học thật tử tế, sạch sẽ và miễn phí cho mọi người dùng chung?**
 
-Đó là lúc [Operon Quiz](https://quiz.tuquet.com/) bắt đầu thành hình.
+Đó là lúc [Quiz](https://quiz.tuquet.com/) bắt đầu thành hình.
 
 ---
 
-## Operon Quiz hiện làm được những gì?
+## Quiz hiện làm được những gì?
 
 Mình giữ cho ứng dụng gọn nhất có thể để ai mở lên cũng dùng được ngay, từ phụ huynh mở bằng điện thoại đến các bạn sinh viên ngồi máy tính trong thư viện:
 
@@ -69,8 +69,8 @@ Nếu bạn đang đọc bài viết này và thấy ý tưởng này có ích c
 
 Trong thời đại mà mọi thứ đều có thể được AI tạo ra hàng loạt với tốc độ chóng mặt, mình vẫn tin những sản phẩm giữ được giá trị lâu dài nhất là những sản phẩm được làm ra với **sự tử tế của con người** — có người thật ngồi kiểm tra lại từng câu chữ giải thích, nghĩ giùm người học xem đọc câu này có dễ hiểu không, in ra tờ giấy có rõ chữ cho mắt tụi nhỏ không.
 
-Mình sẽ tiếp tục duy trì và hoàn thiện Operon Quiz như một dự án vì cộng đồng dài hơi — hoàn toàn miễn phí, không quảng cáo, và luôn mở cửa đón nhận mọi đóng góp từ nhỏ nhất.
+Mình sẽ tiếp tục duy trì và hoàn thiện Quiz như một dự án vì cộng đồng dài hơi — hoàn toàn miễn phí, không quảng cáo, và luôn mở cửa đón nhận mọi đóng góp từ nhỏ nhất.
 
-Nếu có thời gian rảnh, mời bạn ghé thử **[Operon Quiz](https://quiz.tuquet.com/)**, mở một bộ đề trong [Kho đề](https://quiz.tuquet.com/hub) cho con em mình làm thử hoặc thử ôn lại một chủ đề bạn quan tâm. Nếu thấy chỗ nào chưa ổn hoặc có ý tưởng gì hay, đừng ngại nhắn cho mình một tiếng nhé.
+Nếu có thời gian rảnh, mời bạn ghé thử **[Quiz](https://quiz.tuquet.com/)**, mở một bộ đề trong [Kho đề](https://quiz.tuquet.com/hub) cho con em mình làm thử hoặc thử ôn lại một chủ đề bạn quan tâm. Nếu thấy chỗ nào chưa ổn hoặc có ý tưởng gì hay, đừng ngại nhắn cho mình một tiếng nhé.
 
 Cảm ơn bạn đã đọc tới đây. Chúc các bạn nhỏ học vui, chúc các bạn sinh viên vững vàng trên hành trình tự học, và chúc anh em làm nghề luôn giữ được ngọn lửa tò mò và tử tế với từng dòng code của mình.

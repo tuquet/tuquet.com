@@ -146,7 +146,7 @@ class: 'cv-page'
 - **Key Impact:** Built and maintain a live POS & QR table-ordering app for **9 restaurant branches** I manage.
 - **Tech Stack:** Vue, Supabase (Realtime, Edge Functions).
 
-<h3 class="cv-entry-head"><span class="cv-entry-title">Operon Quiz <span class="cv-entry-meta">— Free Offline-First Learning App · <a href="https://quiz.tuquet.com/" target="_blank" rel="noopener">quiz.tuquet.com</a></span></span><span class="cv-entry-date">Live</span><span id="operon-quiz" data-cv-anchor="operon-quiz"></span></h3>
+<h3 class="cv-entry-head"><span class="cv-entry-title">Quiz <span class="cv-entry-meta">— Free Offline-First Learning App · <a href="https://quiz.tuquet.com/" target="_blank" rel="noopener">quiz.tuquet.com</a></span></span><span class="cv-entry-date">Live</span><span id="operon-quiz" data-cv-anchor="operon-quiz"></span></h3>
 
 - **Role:** Creator, Open-Source Maintainer (MIT)
 - **Key Impact:** Created a free, ad-free, no-login study app with **30 starter packs**, CSV/AI-prompt authoring, A4 printable tests (1–4 shuffled codes), and the community quiz-packs repo published via CI.
@@ -268,7 +268,7 @@ class: 'cv-page'
 - **Đóng góp chính:** Tự xây dựng và duy trì ứng dụng POS & gọi món QR tại bàn cho **9 cửa hàng** tôi quản lý.
 - **Công nghệ:** Vue, Supabase (Realtime, Edge Functions).
 
-<h3 class="cv-entry-head"><span class="cv-entry-title">Operon Quiz <span class="cv-entry-meta">— Ứng dụng học tập offline miễn phí · <a href="https://quiz.tuquet.com/" target="_blank" rel="noopener">quiz.tuquet.com</a></span></span><span class="cv-entry-date">Live</span><span data-cv-anchor="operon-quiz"></span></h3>
+<h3 class="cv-entry-head"><span class="cv-entry-title">Quiz <span class="cv-entry-meta">— Ứng dụng học tập offline miễn phí · <a href="https://quiz.tuquet.com/" target="_blank" rel="noopener">quiz.tuquet.com</a></span></span><span class="cv-entry-date">Live</span><span data-cv-anchor="operon-quiz"></span></h3>
 
 - **Vai trò:** Tác giả, mã nguồn mở (MIT)
 - **Đóng góp chính:** Tạo ứng dụng ôn tập miễn phí, không quảng cáo, không cần đăng nhập với **30 bộ đề khởi điểm**, soạn đề CSV/AI Prompt, in phiếu A4 (1–4 mã đề đảo) và kho đề quiz-packs tự xuất bản qua CI.
