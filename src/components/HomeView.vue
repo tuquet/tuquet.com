@@ -73,7 +73,7 @@ onKeyStroke((e) => {
       <img
         src="/avatar.jpg"
         alt="Nguyen Dinh Tu"
-        class="no-preview size-12 rounded-xl object-cover object-top grayscale contrast-105 border border-border/70 shadow-2xs shrink-0"
+        class="no-preview size-12 rounded-xl object-cover object-top border border-border/70 shadow-2xs shrink-0"
       >
       <div class="leading-tight">
         <h1 class="text-[15px] font-semibold tracking-tight text-foreground m-0">
@@ -119,7 +119,7 @@ onKeyStroke((e) => {
       <p class="m-0">
         I also build
         <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Operon</a>,
+          <span class="inline-brand-icon bleed"><img src="/icons/operon.svg" alt=""></span>Operon</a>,
         a free software ecosystem.
       </p>
 
@@ -179,7 +179,7 @@ onKeyStroke((e) => {
       <p class="m-0">
         Mình cũng kiến tạo hệ sinh thái phần mềm miễn phí
         <a href="https://operon.tuquet.com/" target="_blank" rel="noopener noreferrer" class="inline-brand">
-          <span class="inline-brand-icon bleed"><img src="/icons/cli.svg" alt=""></span>Operon</a>.
+          <span class="inline-brand-icon bleed"><img src="/icons/operon.svg" alt=""></span>Operon</a>.
       </p>
 
       <p class="m-0">
