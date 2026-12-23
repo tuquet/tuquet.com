@@ -311,8 +311,10 @@ html.dark .keycap {
 .inline-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.32rem;
   font-weight: 500;
+  line-height: 1.2;
+  vertical-align: baseline;
   color: hsl(var(--foreground));
   text-decoration: none;
   border-bottom: none !important;
@@ -327,15 +329,41 @@ html.dark .keycap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1.125rem;
+  height: 1.125rem;
   flex-shrink: 0;
-  border-radius: 0.25rem;
-  border: 1px solid hsl(var(--border));
+  border-radius: 0.3rem;
+  border: 1px solid rgb(0 0 0 / 0.1);
   background: #fff;
   padding: 1.5px;
-  transform: translateY(-0.5px);
   overflow: hidden;
+  line-height: 1;
+}
+
+html.dark .inline-brand-icon {
+  border-color: rgb(255 255 255 / 0.14);
+}
+
+.inline-brand-icon.bleed {
+  padding: 0;
+  border-color: rgb(0 0 0 / 0.08);
+  background: transparent;
+}
+
+html.dark .inline-brand-icon.bleed {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+.inline-brand-icon.solid {
+  padding: 0;
+  border: none;
+  background: #18181b;
+  color: #fff;
+}
+
+html.dark .inline-brand-icon.solid {
+  background: #f4f4f5;
+  color: #09090b;
 }
 
 .inline-brand-icon img {
@@ -343,14 +371,9 @@ html.dark .keycap {
   height: 100%;
   object-fit: contain;
   margin: 0 !important;
-  border-radius: 1px;
+  display: block;
 }
 
-html.dark .inline-brand-icon.invert-dark {
-  background: #18181b;
-}
-
-html.dark .inline-brand-icon.invert-dark img,
-html.dark .inline-brand-icon.invert-dark svg {
-  filter: invert(1);
+.inline-brand-icon.bleed img {
+  object-fit: cover;
 }
