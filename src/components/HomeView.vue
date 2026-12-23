@@ -137,6 +137,13 @@ onKeyStroke((e) => {
       </p>
 
       <p class="m-0">
+        To help keep these free tools running, I share practical courses and positive picks at
+        <a href="https://store.tuquet.com/" target="_blank" rel="noopener" class="inline-brand">
+          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Tuquet Store
+        </a>.
+      </p>
+
+      <p class="m-0">
         Find me on
         <a href="https://github.com/tuquet" target="_blank" rel="noopener noreferrer" class="inline-brand">
           <span class="inline-brand-icon solid">
@@ -201,6 +208,13 @@ onKeyStroke((e) => {
           <span class="inline-brand-icon bleed"><img src="/icons/skills.svg" alt=""></span>Operon Skills
         </a>
         — bộ 11 agent skills cho Claude, Codex, Antigravity và OpenRouter.
+      </p>
+
+      <p class="m-0">
+        Để có thêm kinh phí duy trì các phần mềm miễn phí, mình chia sẻ khóa học thực tế và những sản phẩm tích cực tại
+        <a href="https://store.tuquet.com/" target="_blank" rel="noopener" class="inline-brand">
+          <span class="inline-brand-icon bleed"><img src="/icons/store.svg" alt=""></span>Tuquet Store
+        </a>.
       </p>
 
       <p class="m-0">
