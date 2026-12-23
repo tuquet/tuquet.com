@@ -5,6 +5,8 @@ display: ''
 art: plum
 ---
 
+<!-- @layout-full-width -->
+
 <SubNav />
 
 <ListPosts only-date type="blog" />

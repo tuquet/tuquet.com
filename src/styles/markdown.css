@@ -298,33 +298,39 @@ h6:focus .header-anchor {
 .markdown-magic-link {
   display: inline-flex;
   align-items: center;
-  background: #8882;
-  transform: translateY(3px);
-  line-height: 100%;
-  color: var(--fg-light) !important;
-  --uno: gap-1.5 transition rounded px2 py1.2 important-border-0 font-condensed;
+  gap: 0.3rem;
+  color: var(--fg-deeper) !important;
+  font-weight: 500;
+  line-height: 1.2;
+  vertical-align: baseline;
+  border-bottom: none !important;
+  transition: opacity 0.15s ease;
 }
 
 .markdown-magic-link:hover {
-  background: #8883;
-  color: var(--fg) !important;
+  opacity: 0.72;
 }
 
 .markdown-magic-link-image {
   display: inline-block;
   flex-shrink: 0;
-  height: 1.35em;
-  width: 1.35em;
+  height: 1.05em;
+  width: 1.05em;
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
   border-radius: 3px;
+  border: 1px solid hsl(var(--border));
+  background-color: #fff;
+  padding: 1px;
+  transform: translateY(1px);
 }
 
 .dark .markdown-magic-link-image[style*='github.com.svg'],
 .dark .markdown-magic-link-image[style*='rust-lang.org.svg'],
 .dark .markdown-magic-link-image[style*='nextjs.org.ico'] {
   filter: invert(1) brightness(1.1);
+  background-color: #18181b;
 }
 
 .markdown-magic-link.markdown-magic-link-github-at {

@@ -62,6 +62,9 @@ function collectPages(): { pages: PageInfo[]; posts: PageInfo[] } {
   // Core pages mapping (exclude hidden placeholder routes)
   const corePages: Record<string, { route: string; priority: string; changefreq: string }> = {
     'index.md': { route: '/', priority: '1.0', changefreq: 'daily' },
+    'projects.md': { route: '/projects', priority: '0.9', changefreq: 'weekly' },
+    'lab.md': { route: '/lab', priority: '0.8', changefreq: 'weekly' },
+    'skills.md': { route: '/skills', priority: '0.9', changefreq: 'weekly' },
     'cv/index.md': { route: '/cv', priority: '0.9', changefreq: 'weekly' },
     'cv/term.md': { route: '/cv/term', priority: '0.6', changefreq: 'monthly' },
     'notes.md': { route: '/notes', priority: '0.8', changefreq: 'weekly' },

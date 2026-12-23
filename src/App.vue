@@ -68,20 +68,34 @@ onKeyStroke('ArrowLeft', (e) => {
   }
 })
 
+const router = useRouter()
+const route = useRoute()
+
 onKeyStroke('Escape', (e) => {
   if (imageModel.value) {
     imageModel.value = undefined
+    e.preventDefault()
+    return
+  }
+  const active = document.activeElement as HTMLElement | null
+  if (active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable))
+    return
+  if (route.path !== '/') {
+    const segments = route.path.replace(/\/$/, '').split('/').filter(Boolean)
+    const target = segments.length > 1 ? `/${segments.slice(0, -1).join('/')}` : '/'
+    router.push(target)
     e.preventDefault()
   }
 })
 </script>
 
 <template>
-  <NavBar />
-  <main class="px-7 py-10 of-x-hidden">
-    <RouterView />
-    <Footer />
-  </main>
+  <div class="min-h-screen flex flex-col bg-[var(--c-bg)]">
+    <main class="flex-1 w-full px-6 pt-12 sm:pt-20 pb-10 of-x-hidden">
+      <RouterView />
+    </main>
+    <SiteFooter />
+  </div>
   <Transition name="fade">
     <div v-if="imageModel" fixed top-0 left-0 right-0 bottom-0 z-500 backdrop-blur-7 @click="imageModel = undefined">
       <div absolute top-0 left-0 right-0 bottom-0 bg-white:75 dark:bg-black:50 z--1 />

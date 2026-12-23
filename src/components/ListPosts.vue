@@ -47,71 +47,53 @@ function getGroupName(p: Post) {
 </script>
 
 <template>
-  <ul>
-    <template v-if="!posts.length">
-      <div py2 op50>
-        {{ siteLang === 'vi' ? '{ chưa có bài viết }' : '{ nothing here yet }' }}
-      </div>
-    </template>
+  <section class="max-w-[620px] mx-auto">
+    <div v-if="!posts.length" class="py-4 text-[14px] text-muted-foreground">
+      {{ siteLang === 'vi' ? 'Chưa có bài viết.' : 'Nothing here yet.' }}
+    </div>
 
     <template v-for="(route, idx) in posts" :key="route.path">
       <div
         v-if="!isSameGroup(route, posts[idx - 1])"
-        select-none relative h20 pointer-events-none slide-enter
-        :style="{
-          '--enter-stage': idx - 2,
-          '--enter-step': '60ms',
-        }"
+        class="flex items-center gap-3 mt-8 mb-3 first:mt-2 select-none"
       >
-        <span text-8em color-transparent absolute left--3rem top--2rem font-bold text-stroke-2 text-stroke-hex-aaa op10>{{ getGroupName(route) }}</span>
+        <span class="font-mono text-[12px] text-muted-foreground tabular-nums">
+          {{ getGroupName(route) }}
+        </span>
+        <div class="h-px flex-1 bg-border/60" />
       </div>
-      <div
-        class="slide-enter"
-        :style="{
-          '--enter-stage': idx,
-          '--enter-step': '60ms',
-        }"
-      >
-        <component
-          :is="route.path.includes('://') ? 'a' : 'RouterLink'"
-          v-bind="
-            route.path.includes('://') ? {
-              href: route.path,
-              target: '_blank',
-              rel: 'noopener noreferrer',
-            } : {
-              to: route.path,
-            }
-          "
-          class="item block font-normal mb-6 mt-2 no-underline"
-        >
-          <li class="no-underline" flex="~ col md:row gap-2 md:items-center">
-            <div class="title text-lg leading-1.2em" flex="~ gap-2">
-              <span align-middle>{{ route.title }}</span>
-              <span
-                v-if="route.redirect"
-                align-middle op50 flex-none text-xs ml--1.5
-                i-carbon-arrow-up-right
-                title="External"
-              />
-            </div>
 
-            <div flex="~ gap-2 items-center">
-              <span
-                v-if="siteLang === 'vi' && (!route.lang || route.lang === 'en')"
-                class="text-[10px] font-mono px-1.5 py-0.2 rounded border border-base op55"
-                title="Bài viết bằng Tiếng Anh"
-              >
-                EN
-              </span>
-              <span text-sm op50 ws-nowrap>
-                {{ formatDate(route.date, true) }}
-              </span>
-              <span v-if="route.duration" text-sm op40 ws-nowrap>· {{ route.duration }}</span>
-            </div>
-          </li>
-        </component>
-      </div>
+      <component
+        :is="route.path.includes('://') ? 'a' : 'RouterLink'"
+        v-bind="
+          route.path.includes('://') ? {
+            href: route.path,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+          } : {
+            to: route.path,
+          }
+        "
+        class="group py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6 no-underline hover:opacity-75 transition-opacity"
+      >
+        <span class="text-[14.5px] font-medium text-foreground leading-snug">
+          {{ route.title }}
+          <span
+            v-if="route.redirect"
+            class="inline-block ml-1 text-[11px] text-muted-foreground i-carbon-arrow-up-right align-middle"
+          />
+        </span>
+
+        <span class="inline-flex items-center gap-2 text-[13px] text-muted-foreground whitespace-nowrap shrink-0 tabular-nums">
+          <span
+            v-if="siteLang === 'vi' && (!route.lang || route.lang === 'en')"
+            class="text-[10px] font-mono px-1 rounded border border-border/70"
+          >
+            EN
+          </span>
+          <span>{{ formatDate(route.date, true) }}</span>
+        </span>
+      </component>
     </template>
-  </ul>
+  </section>
 </template>

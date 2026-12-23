@@ -179,59 +179,75 @@ onMounted(() => {
   })
 })
 
-const ArtComponent = computed(() => {
-  let art = frontmatter.art
-  if (art === 'random')
-    art = 'plum'
-  if (typeof window !== 'undefined') {
-    if (art === 'plum')
-      return defineAsyncComponent(() => import('./ArtPlum.vue'))
-    else if (art === 'dots')
-      return defineAsyncComponent(() => import('./ArtDots.vue'))
-  }
-  return undefined
+const returnTarget = computed(() => {
+  const clean = route.path.replace(/\/$/, '')
+  if (clean.startsWith('/posts/'))
+    return { to: '/posts', label: 'return', labelVi: 'quay lại' }
+  if (clean.startsWith('/cv/'))
+    return { to: '/cv', label: 'return', labelVi: 'quay lại' }
+  return { to: '/', label: 'return', labelVi: 'quay lại' }
+})
+
+const showPageHeader = computed(() =>
+  route.path !== '/' && Boolean(frontmatter.display ?? frontmatter.title),
+)
+
+const headerWidthClass = computed(() => {
+  if (frontmatter.wrapperClass)
+    return frontmatter.wrapperClass
+  if (route.path.startsWith('/lab') || route.path.startsWith('/demos'))
+    return 'max-w-[720px]'
+  if (route.path.startsWith('/cv') || route.path.startsWith('/clients'))
+    return 'max-w-[56rem]'
+  if (route.path.startsWith('/posts/') && route.path !== '/posts/')
+    return 'max-w-[700px]'
+  return 'max-w-[620px]'
 })
 </script>
 
 <template>
-  <ClientOnly v-if="ArtComponent">
-    <component :is="ArtComponent" />
-  </ClientOnly>
+  <div v-if="route.path !== '/'" :class="['mx-auto print:hidden', headerWidthClass]">
+    <ReturnLink :to="returnTarget.to" :label="returnTarget.label" :label-vi="returnTarget.labelVi" />
+  </div>
   <div
-    v-if="frontmatter.display ?? frontmatter.title"
-    class="prose m-auto mb-8"
+    v-if="showPageHeader"
+    class="mx-auto mb-8"
     :lang="siteLang === 'vi' && (frontmatter.displayVi || frontmatter.titleVi) ? 'vi' : frontmatter.lang"
-    :class="[frontmatter.wrapperClass]"
+    :class="[headerWidthClass, route.path.startsWith('/cv') ? 'print:hidden' : '']"
   >
-    <h1 class="mb-0 slide-enter-50">
+    <h1
+      :class="route.path.startsWith('/posts/') && route.path !== '/posts/'
+        ? 'text-2xl sm:text-3xl font-semibold tracking-tight text-foreground m-0 mb-2'
+        : 'text-[15px] font-semibold tracking-tight text-foreground m-0 mb-1'"
+    >
       {{ siteLang === 'vi' ? (frontmatter.displayVi ?? frontmatter.display ?? frontmatter.titleVi ?? frontmatter.title) : (frontmatter.display ?? frontmatter.title) }}
     </h1>
     <p
       v-if="frontmatter.date || frontmatter.updated"
-      class="opacity-50 !-mt-6 slide-enter-50"
+      class="text-[13px] text-muted-foreground m-0"
     >
       <span v-if="frontmatter.updated">{{ siteLang === 'vi' ? 'Cập nhật:' : 'Last updated:' }} {{ siteLang === 'vi' && frontmatter.updatedVi ? frontmatter.updatedVi : (typeof frontmatter.updated === 'string' ? frontmatter.updated : formatDate(frontmatter.date, false)) }}</span>
       <span v-else>{{ formatDate(frontmatter.date, false) }}</span>
       <span v-if="frontmatter.duration"> · {{ frontmatter.duration }}</span>
     </p>
-    <p v-if="frontmatter.place" class="mt--4!">
-      <span op50>at </span>
-      <a v-if="frontmatter.placeLink" :href="frontmatter.placeLink" target="_blank">
+    <p v-if="frontmatter.place" class="text-[13px] text-muted-foreground mt-1 mb-0">
+      <span>at </span>
+      <a v-if="frontmatter.placeLink" :href="frontmatter.placeLink" target="_blank" class="underline decoration-border underline-offset-4 hover:text-foreground">
         {{ frontmatter.place }}
       </a>
-      <span v-else font-bold>
+      <span v-else class="font-medium text-foreground">
         {{ frontmatter.place }}
       </span>
     </p>
     <p
       v-if="frontmatter.subtitle"
-      class="opacity-50 !-mt-6 italic slide-enter"
+      class="text-[14px] text-muted-foreground m-0"
     >
       {{ siteLang === 'vi' ? (frontmatter.subtitleVi ?? frontmatter.subtitle) : frontmatter.subtitle }}
     </p>
     <p
       v-if="frontmatter.draft"
-      class="slide-enter" bg-orange-4:10 text-orange-4 border="l-3 orange-4" px4 py2
+      class="mt-3 text-sm bg-orange-4:10 text-orange-4 border-l-2 border-orange-4 px-3 py-2"
     >
       This is a draft post, the content may be incomplete. Please check back later.
     </p>
@@ -243,20 +259,10 @@ const ArtComponent = computed(() => {
   >
     <slot />
   </article>
-  <div v-if="route.path !== '/'" class="prose m-auto mt-8 mb-8 slide-enter animate-delay-500 print:hidden" :class="[frontmatter.wrapperClass]">
-    <template v-if="frontmatter.duration">
-      <span op50>> </span>
-      <span op50>{{ siteLang === 'vi' ? 'thảo luận trên ' : 'discuss on ' }}</span>
-      <a :href="facebookUrl" target="_blank" op50>facebook</a>
-      <span op25> / </span>
-      <a :href="tweetUrl" target="_blank" op50>twitter</a>
-    </template>
-    <br>
-    <span op50>> </span>
-    <RouterLink
-      :to="route.path.split('/').slice(0, -1).join('/') || '/'"
-      class="op50 hover:op75"
-      v-text="'cd ..'"
-    />
+  <div v-if="frontmatter.duration" :class="['mx-auto mt-10 mb-4 text-[13px] text-muted-foreground print:hidden', headerWidthClass]">
+    <span>{{ siteLang === 'vi' ? 'Thảo luận trên ' : 'Discuss on ' }}</span>
+    <a :href="facebookUrl" target="_blank" rel="noopener" class="hover:text-foreground underline decoration-border underline-offset-4">facebook</a>
+    <span class="opacity-40"> / </span>
+    <a :href="tweetUrl" target="_blank" rel="noopener" class="hover:text-foreground underline decoration-border underline-offset-4">x</a>
   </div>
 </template>

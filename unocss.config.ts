@@ -98,8 +98,8 @@ export default defineConfig({
       fonts: {
         sans: [
           {
-            name: 'Roboto',
-            weights: ['400', '500', '700'],
+            name: 'Inter',
+            weights: ['400', '500', '600', '700'],
             italic: true,
           },
         ],
@@ -118,11 +118,7 @@ export default defineConfig({
         ],
         condensed: [
           {
-            name: 'Roboto Condensed',
-            weights: ['400', '500'],
-          },
-          {
-            name: 'Roboto',
+            name: 'Inter',
             provider: 'none',
           },
           {
