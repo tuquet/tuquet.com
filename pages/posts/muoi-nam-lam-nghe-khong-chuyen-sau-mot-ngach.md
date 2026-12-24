@@ -16,9 +16,9 @@ Không phải kiểu im lặng vì không biết làm. Mà là lúc vừa sửa 
 
 Người khác nhìn rất gọn. Ông này đào sâu database tới mức đọc được cách trang dữ liệu nằm trên ổ cứng. Bà kia cả đời chỉ làm hạ tầng, tối ưu từng mili-giây mạng. Có bạn suốt sáu năm chỉ gọt đúng một mảng frontend cho sắc như dao.
 
-Còn mình? Giao diện từng làm, thư viện tự viết tay từng làm, backend nhảy đủ ngôn ngữ cũng từng làm, dữ liệu lớn từng sờ, công cụ tự động hóa từng nuôi, hệ thống cũ nát chẳng ai dám nhận cũng từng chui vào gỡ cho kịp ngày ra mắt.
+Còn mình? Giao diện từng làm, **thư viện dùng lại được cũng từng tự viết từ đầu**, backend nhảy đủ ngôn ngữ cũng từng làm, dữ liệu lớn từng sờ, **registry hệ thống hay đường đi của network cũng từng phải tự mò xuống tận gốc**, công cụ tự động hóa từng nuôi, hệ thống cũ nát chẳng ai dám nhận cũng từng chui vào gỡ cho kịp ngày ra mắt.
 
-Mười năm nhìn lại, không phải không làm được việc. Chỉ là **thứ gì cũng chạm sâu vừa đủ để giải quyết, nhưng không thứ nào mang danh "trùm cuối"**. Và đôi lúc, cái cảm giác đó nó khó chịu thật sự.
+Thật lòng mà nói, mười năm đó **không hề nông**. Chỉ là thứ gì cũng tự đào đủ sâu để giải cho xong bài toán thật, nhưng không thứ nào chịu dán mác "trùm cuối một ngách". Và đôi lúc, cái cảm giác đó nó khó chịu thật sự.
 
 ---
 
