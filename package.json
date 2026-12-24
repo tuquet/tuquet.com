@@ -63,6 +63,7 @@
     "@types/markdown-it-link-attributes": "catalog:types",
     "@types/node": "catalog:types",
     "@types/nprogress": "catalog:types",
+    "@types/web-push": "catalog:",
     "@unocss/preset-web-fonts": "catalog:build",
     "@unpic/placeholder": "catalog:frontend",
     "@vitejs/plugin-vue": "catalog:build",
@@ -93,6 +94,7 @@
     "vite-plugin-inspect": "catalog:build",
     "vite-plugin-optimize-exclude": "catalog:build",
     "vite-ssg": "catalog:build",
-    "vite-svg-loader": "catalog:build"
+    "vite-svg-loader": "catalog:build",
+    "web-push": "catalog:"
   }
 }

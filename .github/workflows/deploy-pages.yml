@@ -46,6 +46,8 @@ jobs:
       - name: Build Static Site (Vite-SSG)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VITE_PUSH_API_URL: https://hooks.tuquet.com/web-push
+          VITE_VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
         run: pnpm run build
 
       - name: Install Playwright Chromium (CV PDFs)
@@ -65,6 +67,39 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-web-push:
+    name: Notify Web Push Subscribers
+    needs: [build-and-deploy]
+    if: success() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Send Web Push for New Blog Posts
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          PUSH_API_URL: https://hooks.tuquet.com/web-push
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT || 'mailto:tunyk.93@gmail.com' }}
+        run: pnpm exec tsx scripts/notify-web-push.ts
 
   notify:
     name: Notify Telegram

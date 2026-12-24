@@ -203,6 +203,13 @@ const headerWidthClass = computed(() => {
     return 'max-w-[700px]'
   return 'max-w-[620px]'
 })
+const isBlogPost = computed(() => {
+  const clean = route.path.replace(/\/$/, '')
+  if (!clean.startsWith('/posts/'))
+    return false
+  const types = String(frontmatter.type || 'blog').split('+').map(t => t.trim().toLowerCase())
+  return types.includes('blog') && Boolean(frontmatter.duration)
+})
 </script>
 
 <template>
@@ -259,10 +266,13 @@ const headerWidthClass = computed(() => {
   >
     <slot />
   </article>
-  <div v-if="frontmatter.duration" :class="['mx-auto mt-10 mb-4 text-[13px] text-muted-foreground print:hidden', headerWidthClass]">
-    <span>{{ siteLang === 'vi' ? 'Thảo luận trên ' : 'Discuss on ' }}</span>
-    <a :href="facebookUrl" target="_blank" rel="noopener" class="hover:text-foreground underline decoration-border underline-offset-4">facebook</a>
-    <span class="opacity-40"> / </span>
-    <a :href="tweetUrl" target="_blank" rel="noopener" class="hover:text-foreground underline decoration-border underline-offset-4">x</a>
+  <div v-if="frontmatter.duration" :class="['mx-auto mt-10 mb-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted-foreground print:hidden', headerWidthClass]">
+    <div>
+      <span>{{ siteLang === 'vi' ? 'Thảo luận trên ' : 'Discuss on ' }}</span>
+      <a :href="facebookUrl" target="_blank" rel="noopener" class="hover:text-foreground underline decoration-border underline-offset-4">facebook</a>
+      <span class="opacity-40"> / </span>
+      <a :href="tweetUrl" target="_blank" rel="noopener" class="hover:text-foreground underline decoration-border underline-offset-4">x</a>
+    </div>
+    <PushNotifyButton v-if="isBlogPost" compact />
   </div>
 </template>

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "tuquet-web-push",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-24",
+  "routes": [
+    {
+      "pattern": "hooks.tuquet.com/web-push/*",
+      "zone_name": "tuquet.com"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tuquet-web-push-d1",
+      "database_id": "1f42ce07-4604-46f6-aa97-1f20ccee1356"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
