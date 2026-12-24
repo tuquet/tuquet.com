@@ -89,15 +89,15 @@ class: 'cv-page'
 
 - **Role:** PM · Principal Architect → **Chief Product Officer (CPO)** (2022–2023 awards), leading up to **12 members**
 - **Key Impact:**
-  - Handled hiring, 1-on-1s, mentoring, and reviews; planned roadmaps with the CEO toward a team KPI of **≥ 6 new products or major features/year**.
+  - Handled Agile delivery, hiring, 1-on-1s, and roadmaps with the CEO (**≥ 6 new products or major features/year**).
   - **Shared UI & BFF Query Builder:** Designed an internal component library and BFF query layer; hand-built dynamic-filter tables, infinite scroll, and table-to-card layouts in a library-restricted public-sector environment.
   - **Media & Press Monitoring (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>):** Tracked press and media authors using **Apache Solr** for crawled news articles, saved page snapshots as enforcement evidence, and sent alerts via a crawler Command Center.
-  - **Traffic Camera Monitoring:** Planned with the core team to index AI JSON object-segmentation outputs into **Elasticsearch** for fast search, powering virtual fences and violation alerts across **thousands of cameras**.
-  - **Avatar (Windows & Android Automation):** Built multi-channel crawlers (browser extensions for raw HTML, APIs, Android bots) and a **low-code action-to-workflow** platform mimicking human web interaction.
-  - **Smart City Operations (IOC):** Extended the traffic camera core into a shared operations dashboard with interactive maps and POI layers.
-  - **Umami Analytics Migration:** Moved Umami (Node.js) from PostgreSQL to ClickHouse, cutting dashboard queries from **~3s to 500ms–1s**.
+  - **Traffic Camera Monitoring:** Planned with the core team a **Kafka → ClickHouse / Redis** pipeline with **TimescaleDB / PostGIS** storage and **S3 / MinIO** presigned snapshots, powering virtual fences and alerts across **thousands of cameras**.
+  - **Avatar (Windows & Android Automation):** Built multi-channel crawlers (extensions, APIs, Android) for **300–400 concurrent bots** with a **low-code action-to-workflow** builder and **ClickHouse** reporting.
+  - **Command Center (Smart-City Ops):** Built cluster and camera-schema management screens with interactive maps and POI layers.
+  - **Umami Analytics Migration:** Added a **ClickHouse** stream alongside PostgreSQL for Umami (Node.js) dashboards, cutting queries from **~3s to 500ms–1s**.
   - **Applied AI & Reliability:** Built app microsites and joined AI quality reviews for facial recognition & OCR; maintained **99.9% uptime** with DevOps.
-- **Tech Stack:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Elasticsearch, Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (AI integration), Kubernetes CI/CD.
+- **Tech Stack:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), PostgreSQL, TimescaleDB, PostGIS, ClickHouse, SQL Server, Elasticsearch, Apache Solr, Redis, Kafka, RabbitMQ, WebSocket, S3 / MinIO, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (AI integration), Kubernetes CI/CD.
 - **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Tam Anh General Hospital, Bao Thanh Tra, and Public Sector / Government Agencies.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">ShopBase / Beeketing <span class="cv-entry-meta">— Cross-Border E-Commerce · <a href="https://www.shopbase.com" target="_blank" rel="noopener">shopbase.com</a></span></span><span class="cv-entry-date">12/2018 – 04/2020</span><span id="shopbase" data-cv-anchor="shopbase"></span></h3>
@@ -213,15 +213,15 @@ class: 'cv-page'
 
 - **Vai trò:** PM · Principal Architect → **Giám đốc Sản phẩm (CPO)** (giải thưởng 2022–2023), quản lý tối đa **12 thành viên**
 - **Đóng góp chính:**
-  - Phụ trách tuyển dụng, 1-on-1, mentoring và đánh giá hiệu suất; lập lộ trình cùng CEO bám sát KPI bộ phận (**≥ 6 sản phẩm/tính năng lớn mỗi năm**).
+  - Điều phối theo **Agile**, phụ trách tuyển dụng, 1-on-1 và lộ trình cùng CEO bám sát KPI bộ phận (**≥ 6 sản phẩm/tính năng lớn mỗi năm**).
   - **Component Library & BFF Query Builder:** Tự thiết kế microsite, thư viện component nội bộ và lớp truy vấn kiểu BFF; tự viết tay bảng dynamic filter, infinite scroll và table-to-card trong môi trường Nhà nước hạn chế thư viện ngoài.
   - **Giám sát Báo chí & Truyền thông (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>):** Dùng **Apache Solr** tìm kiếm bài viết đã crawl, tự động lưu snapshot làm dẫn chứng và cảnh báo qua Command Center.
-  - **Giám sát Camera Giao thông:** Phối hợp core team đưa JSON segmentation AI (stream/local) vào **Elasticsearch** để tìm kiếm object nhanh, phục vụ hàng rào ảo và cảnh báo trên **hàng nghìn camera**.
-  - **Avatar (Tự động hóa Windows & Android):** Xây dựng crawler đa kênh (extension lấy HTML raw, API, bot Android) và **nền tảng low-code ghép action thành workflow** tương tác web giống con người.
-  - **Giám sát Thành phố Thông minh (IOC):** Mở rộng lõi camera thành bảng điều hành chung kết hợp bản đồ tương tác và các lớp POI.
-  - **Chuyển đổi Umami (Phân tích hành vi):** Chuyển cơ sở dữ liệu Umami (Node.js) từ PostgreSQL sang ClickHouse, giảm truy vấn dashboard từ **~3s xuống 500ms–1s**.
+  - **Giám sát Camera Giao thông:** Phối hợp core team dựng luồng **Kafka → ClickHouse / Redis**, lưu trữ **TimescaleDB / PostGIS** và ảnh **S3 / MinIO** (presigned URL), phục vụ hàng rào ảo và cảnh báo trên **hàng nghìn camera**.
+  - **Avatar (Tự động hóa Windows & Android):** Xây dựng crawler đa kênh (extension, API, Android) cho **300–400 bot song song**, nền tảng **low-code ghép action thành workflow** và báo cáo **ClickHouse**.
+  - **Command Center (Thành phố Thông minh):** Xây dựng màn quản lý cluster, camera schema, bản đồ tương tác và các lớp POI.
+  - **Chuyển đổi Umami (Phân tích hành vi):** Bổ sung luồng **ClickHouse** bên cạnh PostgreSQL cho dashboard Umami (Node.js), giảm thời gian truy vấn từ **~3s xuống 500ms–1s**.
   - **Ứng dụng AI & Hạ tầng:** Xây dựng microsite ứng dụng, đánh giá chất lượng AI (nhận diện khuôn mặt, OCR); cùng DevOps giữ **uptime 99.9%**.
-- **Công nghệ:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Elasticsearch, Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (tích hợp AI), Kubernetes CI/CD.
+- **Công nghệ:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), PostgreSQL, TimescaleDB, PostGIS, ClickHouse, SQL Server, Elasticsearch, Apache Solr, Redis, Kafka, RabbitMQ, WebSocket, S3 / MinIO, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (tích hợp AI), Kubernetes CI/CD.
 - **Khách hàng tiêu biểu:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Bệnh viện Đa khoa Tâm Anh, Báo Thanh Tra và Khối cơ quan Nhà nước / Chính phủ.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">ShopBase / Beeketing <span class="cv-entry-meta">— Thương mại điện tử xuyên biên giới · <a href="https://www.shopbase.com" target="_blank" rel="noopener">shopbase.com</a></span></span><span class="cv-entry-date">12/2018 – 04/2020</span><span data-cv-anchor="shopbase"></span></h3>
