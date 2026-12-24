@@ -50,7 +50,7 @@ class: 'cv-page'
 | :--- | :--- |
 | Leadership & Product | Engineering Management (Hiring, 1-on-1, Mentoring, Performance Reviews), Product KPI Delivery, Multi-Project Risk Management, Microservices, Micro-frontends, Event-Driven, Design Systems, Local-First Architecture |
 | Core Production | Java (Spring Boot), Golang, Rust (Axum, Tokio), C# (.NET Core), Node.js, PHP (CakePHP, WordPress), TypeScript, Vue, React, React Native, Tauri v2, Shadcn, Tailwind CSS, TanStack Query, ECharts |
-| Data & Infrastructure | Apache Doris (DorisDB), ClickHouse, Apache Solr, Apache Cassandra, PostgreSQL, MS SQL (SQL Server), MySQL, Redis, Kafka, RabbitMQ, Supabase (Realtime, Edge Functions), Docker, AWS, Azure AKS, Kubernetes |
+| Data & Infrastructure | Apache Doris (DorisDB), ClickHouse, Elasticsearch, Apache Solr, Apache Cassandra, PostgreSQL, MS SQL (SQL Server), MySQL, Redis, Kafka, RabbitMQ, Supabase (Realtime, Edge Functions), Docker, AWS, Azure AKS, Kubernetes |
 | AI, Automation & QA | AI Tooling (Claude, Codex, Antigravity, OpenRouter), Model Context Protocol (MCP), Agent Skills & Harnesses, Chrome DevTools Protocol (CDP), Playwright, Selenium, Appium, ADB, Automa, Browser Extensions, Python (AI model integration), AI Quality Evaluation (OCR, Vision), JUnit |
 | Working Knowledge | Next.js, GraphQL, gRPC *(personal projects)* |
 | Languages | Vietnamese (Native), English (Working conversational proficiency) |
@@ -65,19 +65,20 @@ class: 'cv-page'
 
 - **Role:** Technical Leader, 6-member team (FE/BE/QA/BA, ~70% hands-on, Hybrid Remote and Onsite)
 - **Key Impact:**
-  - Led fleet telemetry delivery for EV operations across **nearly 30 countries**, adapting to market-specific environments and rules.
-  - Cut grouped vehicle diagnostic (DTC) query time from **~30s to ~150ms** (~20M records/day) at **60fps**.
-  - Built **FOTA campaign** tools mapping ECUs to vehicle lines and release rules with rollout analytics dashboards.
+  - Led fleet DTC & FOTA delivery across **nearly 30 countries**, adapting to market-specific environments and rules.
+  - Proactively proposed **Apache Doris (DorisDB)** before release to offload heavy **DTC × VIN × model × platform** joins from the main DB; built **Kafka consumer → batch** ingestion cutting grouped DTC queries from **~30s to ~150ms** (~20M records/day).
+  - Designed a **unified API contract** for dynamic dashboard widgets (`timeRange`, dynamic filters, distinct `VIN`/`DTC`/`location`), lightweight **choropleth world map** (GeoJSON/TopoJSON via Mapshaper), **TanStack Query** background cache, and **virtual scroll** at **60fps**.
+  - Built **FOTA campaign** scheduling (filtering `platform`/`model` to VIN lists) with real-time rollout status via **Redis Pub/Sub → SSE**.
+  - Delivered async DTC exports (worker zip → **S3 presigned URL** with configurable TTL → **notification**) and migrated the Twin frontend from **JS to TypeScript (SOLID)**.
   - Contributed to an internal agentic harness *(confidential)*, shared API contracts, automated CI checks, and AI-assisted coding workflows.
-- **Tech Stack:** React, Design System, ECharts, TanStack Query, Java, Spring Boot, WebSocket, Apache Doris, MySQL, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
+- **Tech Stack:** React, TypeScript, Design System, ECharts, TanStack Query, Java, Spring Boot, SSE, Apache Doris, MySQL, S3, Kafka, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
 - <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/telemetry-architecture-100k-evs">100k+ EV Telemetry Architecture</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Sustaining 60 FPS Dashboards</a></span>
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Lotte World Adventure App <span class="cv-entry-meta">— Lotte Group, Korea · <a href="https://adventure.lotteworld.com" target="_blank" rel="noopener">adventure.lotteworld.com</a> · Phase 1</span></span><span class="cv-entry-date">01/2025</span><span id="lotte" data-cv-anchor="lotte"></span></h3>
 
 - **Role:** Technical Leader, 6 members (Jamsil/Seoul & Busan, Korea)
 - **Key Impact:**
-  - Led delivery across two flagship parks in Korea, shipping Phase 1 on schedule **concurrently with VinFast** without overlap.
-  - Built mobile-to-web bridges and device-fingerprint checks matched to client rules.
+  - Mapped multi-year legacy flows across standalone web, React Native, embedded **WebView** (`postMessage` session/role handoff), device-fingerprint checks, and department rules to prevent regressions and pass Phase 1 QA **concurrently with VinFast**.
   - Enabled ticketless staff gate entry in **under 1 second** and synced ride wait times every 5 minutes to park maps.
 - **Tech Stack:** React Native, React WebView/iframe, Java, Spring Boot, MS SQL, Redis, 3D Unity.
 - <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Theme Park Ticketing and Mobile WebView Bridge</a></span>
@@ -89,13 +90,14 @@ class: 'cv-page'
 - **Role:** PM · Principal Architect → **Chief Product Officer (CPO)** (2022–2023 awards), leading up to **12 members**
 - **Key Impact:**
   - Handled hiring, 1-on-1s, mentoring, and reviews; planned roadmaps with the CEO toward a team KPI of **≥ 6 new products or major features/year**.
-  - **Media & Press Monitoring (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>):** Tracked press and media authors for policy violations, saved page snapshots as enforcement evidence, and sent alerts via a crawler Command Center.
-  - **Traffic Camera Monitoring:** Built real-time streams for **thousands of cameras**, integrating virtual fences and AI outputs (vehicle detection, congestion, license plates, violation alerts).
-  - **Avatar (Windows & Android Automation):** Built bot and data-collection workflows spanning Android apps and Chromium on Windows.
+  - **Shared UI & BFF Query Builder:** Designed an internal component library and BFF query layer; hand-built dynamic-filter tables, infinite scroll, and table-to-card layouts in a library-restricted public-sector environment.
+  - **Media & Press Monitoring (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>):** Tracked press and media authors using **Apache Solr** for crawled news articles, saved page snapshots as enforcement evidence, and sent alerts via a crawler Command Center.
+  - **Traffic Camera Monitoring:** Planned with the core team to index AI JSON object-segmentation outputs into **Elasticsearch** for fast search, powering virtual fences and violation alerts across **thousands of cameras**.
+  - **Avatar (Windows & Android Automation):** Built multi-channel crawlers (browser extensions for raw HTML, APIs, Android bots) and a **low-code action-to-workflow** platform mimicking human web interaction.
   - **Smart City Operations (IOC):** Extended the traffic camera core into a shared operations dashboard with interactive maps and POI layers.
   - **Umami Analytics Migration:** Moved Umami (Node.js) from PostgreSQL to ClickHouse, cutting dashboard queries from **~3s to 500ms–1s**.
   - **Applied AI & Reliability:** Built app microsites and joined AI quality reviews for facial recognition & OCR; maintained **99.9% uptime** with DevOps.
-- **Tech Stack:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (AI integration), Kubernetes CI/CD.
+- **Tech Stack:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Elasticsearch, Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (AI integration), Kubernetes CI/CD.
 - **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Tam Anh General Hospital, Bao Thanh Tra, and Public Sector / Government Agencies.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">ShopBase / Beeketing <span class="cv-entry-meta">— Cross-Border E-Commerce · <a href="https://www.shopbase.com" target="_blank" rel="noopener">shopbase.com</a></span></span><span class="cv-entry-date">12/2018 – 04/2020</span><span id="shopbase" data-cv-anchor="shopbase"></span></h3>
@@ -103,19 +105,19 @@ class: 'cv-page'
 - **Role:** Senior Fullstack Engineer, 10 members
 - **Key Impact:**
   - Built fast storefronts (**LCP < 1.8s**) and cross-sell/upsell APIs (**< 60ms**), helping B2B merchants lift store conversion by **15–20%**.
-  - Contributed to **Golang** checkout services, webhook workers, and distributed inventory locks on Apache Cassandra for flash sales.
-- **Tech Stack:** Golang, Apache Cassandra, Vue, React, RabbitMQ, Stripe, PayPal.
+  - Contributed to **Golang** checkout services, webhook workers, and **Elasticsearch / Apache Cassandra** services.
+- **Tech Stack:** Golang, Elasticsearch, Apache Cassandra, Vue, React, RabbitMQ, Stripe, PayPal.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Project Waku <span class="cv-entry-meta">— TDT Asia JSC · <a href="https://tdt-asia.com" target="_blank" rel="noopener">tdt-asia.com</a></span></span><span class="cv-entry-date">05/2018 – 12/2018</span><span id="waku" data-cv-anchor="waku"></span></h3>
 
 - **Role:** Fullstack Engineer
-- **Key Impact:** Built and maintained backend/frontend features for a confidential fintech trading platform deployed on AWS Cloud.
+- **Key Impact:** Built and maintained backend/frontend features (user wallet, wallet history, and loan flows) for a confidential fintech trading platform deployed on AWS Cloud.
 - **Tech Stack:** Java, Spring Boot, Spring Batch, Angular, RxJS, SQL Server, AWS.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Dr.HereOnline <span class="cv-entry-meta">— Lush Era · <a href="https://dochereonline.com" target="_blank" rel="noopener">dochereonline.com</a></span></span><span class="cv-entry-date">12/2016 – 04/2018</span><span id="drhereonline" data-cv-anchor="drhereonline"></span></h3>
 
 - **Role:** Fullstack Web &amp; Mobile Developer
-- **Key Impact:** Developed telemedicine web/mobile features and real-time consultation updates via WebSocket.
+- **Key Impact:** Developed telemedicine web/mobile features including credit top-up/deduction billing and real-time consultation updates via WebSocket.
 - **Tech Stack:** PHP, CakePHP, WebSocket, MySQL.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Corporate &amp; SEO Websites <span class="cv-entry-meta">— Bao Phat Web Solutions · <a href="https://baophat.com" target="_blank" rel="noopener">baophat.com</a></span></span><span class="cv-entry-date">09/2014 – 11/2016</span><span id="baophat" data-cv-anchor="baophat"></span></h3>
@@ -172,7 +174,7 @@ class: 'cv-page'
 | :--- | :--- |
 | Lãnh đạo & Sản phẩm | Quản lý đội ngũ (Tuyển dụng, 1-on-1, Mentoring, Đánh giá hiệu suất), Quản trị KPI sản phẩm, Quản lý rủi ro đa dự án, Kiến trúc Microservices, Micro-frontends, Hướng sự kiện, Design Systems, Local-First |
 | Production Core | Java (Spring Boot), Golang, Rust (Axum, Tokio), C# (.NET Core), Node.js, PHP (CakePHP, WordPress), TypeScript, Vue, React, React Native, Tauri v2, Shadcn, Tailwind CSS, TanStack Query, ECharts |
-| Dữ liệu & Hạ tầng | Apache Doris (DorisDB), ClickHouse, Apache Solr, Apache Cassandra, PostgreSQL, MS SQL (SQL Server), MySQL, Redis, Kafka, RabbitMQ, Supabase (Realtime, Edge Functions), Docker, AWS, Azure AKS, Kubernetes |
+| Dữ liệu & Hạ tầng | Apache Doris (DorisDB), ClickHouse, Elasticsearch, Apache Solr, Apache Cassandra, PostgreSQL, MS SQL (SQL Server), MySQL, Redis, Kafka, RabbitMQ, Supabase (Realtime, Edge Functions), Docker, AWS, Azure AKS, Kubernetes |
 | AI, Automation & QA | Công cụ AI (Claude, Codex, Antigravity, OpenRouter), Model Context Protocol (MCP), Agent Skills & Harness, Chrome DevTools Protocol (CDP), Playwright, Selenium, Appium, ADB, Automa, Browser Extensions, Python (tích hợp model AI), Đánh giá chất lượng AI (OCR, Vision), JUnit |
 | Kiến thức mở rộng | Next.js, GraphQL, gRPC *(dự án cá nhân)* |
 | Ngôn ngữ | Tiếng Việt (Bản ngữ), Tiếng Anh (Giao tiếp & trao đổi công việc hàng ngày) |
@@ -187,19 +189,20 @@ class: 'cv-page'
 
 - **Vai trò:** Technical Leader, đội ngũ 6 người (FE/BE/QA/BA, ~70% trực tiếp code, Hybrid Remote & Onsite)
 - **Đóng góp chính:**
-  - Dẫn dắt phân hệ dữ liệu vận hành xe điện tại **gần 30 quốc gia**, đảm bảo ổn định theo môi trường và quy định từng thị trường.
-  - Giảm thời gian truy vấn tổng hợp mã lỗi xe (DTC) từ **~30s xuống ~150ms** (~20M bản ghi/ngày) ở **60fps**.
-  - Xây dựng công cụ chiến dịch **FOTA** ghép nối ECU theo dòng xe và quy tắc phát hành cùng bảng phân tích triển khai.
+  - Dẫn dắt phân hệ DTC & FOTA tại **gần 30 quốc gia**, đảm bảo ổn định theo môi trường và quy định từng thị trường.
+  - Chủ động đề xuất **Apache Doris (DorisDB)** trước khi release để tách tải **DTC × VIN × model × platform** khỏi DB nghiệp vụ; dựng luồng **Kafka consumer → batch** giảm truy vấn nhóm DTC từ **~30s xuống ~150ms** (~20M bản ghi/ngày).
+  - Thiết kế **1 API contract thống nhất** cho toàn bộ widget dynamic (`timeRange`, bộ lọc, distinct `VIN`/`DTC`/`location`), bản đồ **choropleth thế giới** nhẹ (GeoJSON/TopoJSON qua Mapshaper), **TanStack Query** cache nền và **virtual scroll** giữ **60fps**.
+  - Xây dựng **FOTA Campaign** (lọc `platform`/`model` ra danh sách VIN để đặt lịch update) với tiến trình cập nhật trực tiếp qua **Redis Pub/Sub → SSE**.
+  - Làm luồng xuất file DTC bất đồng bộ (worker zip → **S3 presigned URL** mở config TTL → **notification**) và chuyển toàn bộ frontend Twin từ **JS sang TypeScript (SOLID)**.
   - Tham gia xây dựng agentic harness nội bộ *(bảo mật)*, cùng nhóm thống nhất hợp đồng API, kiểm tra CI tự động và quy trình phát triển có AI hỗ trợ.
-- **Công nghệ:** React, Design System, ECharts, TanStack Query, Java, Spring Boot, WebSocket, Apache Doris, MySQL, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
+- **Công nghệ:** React, TypeScript, Design System, ECharts, TanStack Query, Java, Spring Boot, SSE, Apache Doris, MySQL, S3, Kafka, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
 - <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/telemetry-architecture-100k-evs">Kiến trúc Telemetry 100k+ xe điện</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Tối ưu Dashboard 60 FPS</a></span>
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Lotte World Adventure App <span class="cv-entry-meta">— Lotte Group, Korea · <a href="https://adventure.lotteworld.com" target="_blank" rel="noopener">adventure.lotteworld.com</a> · GĐ 1</span></span><span class="cv-entry-date">01/2025</span><span data-cv-anchor="lotte"></span></h3>
 
 - **Vai trò:** Technical Leader, 6 thành viên (Hàn Quốc — Jamsil/Seoul & Busan)
 - **Đóng góp chính:**
-  - Phụ trách kỹ thuật 2 công viên lớn tại Hàn Quốc, bàn giao GĐ 1 đúng mốc **song song với VinFast** không chồng chéo.
-  - Xây dựng cầu nối ứng dụng di động sang web và kiểm tra device-fingerprint theo quy tắc khách hàng.
+  - Bóc tách toàn bộ luồng legacy nhiều năm giữa web độc lập, React Native, **WebView** nhúng (lắng nghe `postMessage` session/role), device-fingerprint và rule phòng ban để chặn rủi ro và pass QA test GĐ 1 **song song với VinFast**.
   - Hỗ trợ nhân viên qua cổng không cần vé trong **dưới 1 giây**, đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ công viên.
 - **Công nghệ:** React Native, React WebView/iframe, Java, Spring Boot, MS SQL, Redis, 3D Unity.
 - <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Kiến trúc Flash-Sale Vé Công Viên và WebView</a></span>
@@ -211,13 +214,14 @@ class: 'cv-page'
 - **Vai trò:** PM · Principal Architect → **Giám đốc Sản phẩm (CPO)** (giải thưởng 2022–2023), quản lý tối đa **12 thành viên**
 - **Đóng góp chính:**
   - Phụ trách tuyển dụng, 1-on-1, mentoring và đánh giá hiệu suất; lập lộ trình cùng CEO bám sát KPI bộ phận (**≥ 6 sản phẩm/tính năng lớn mỗi năm**).
-  - **Giám sát Báo chí & Truyền thông (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>):** Theo dõi nguồn tin và tác giả vi phạm quy định, tự động lưu snapshot làm dẫn chứng xử lý hành chính và cảnh báo qua Command Center.
-  - **Giám sát Camera Giao thông:** Xây dựng luồng thời gian thực cho **hàng nghìn camera**, tích hợp hàng rào ảo và đầu ra AI (phương tiện, ùn tắc, biển số, vi phạm).
-  - **Avatar (Tự động hóa Windows & Android):** Xây dựng luồng bot và thu thập dữ liệu giữa ứng dụng Android và trình duyệt Chromium (Windows).
+  - **Component Library & BFF Query Builder:** Tự thiết kế microsite, thư viện component nội bộ và lớp truy vấn kiểu BFF; tự viết tay bảng dynamic filter, infinite scroll và table-to-card trong môi trường Nhà nước hạn chế thư viện ngoài.
+  - **Giám sát Báo chí & Truyền thông (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>):** Dùng **Apache Solr** tìm kiếm bài viết đã crawl, tự động lưu snapshot làm dẫn chứng và cảnh báo qua Command Center.
+  - **Giám sát Camera Giao thông:** Phối hợp core team đưa JSON segmentation AI (stream/local) vào **Elasticsearch** để tìm kiếm object nhanh, phục vụ hàng rào ảo và cảnh báo trên **hàng nghìn camera**.
+  - **Avatar (Tự động hóa Windows & Android):** Xây dựng crawler đa kênh (extension lấy HTML raw, API, bot Android) và **nền tảng low-code ghép action thành workflow** tương tác web giống con người.
   - **Giám sát Thành phố Thông minh (IOC):** Mở rộng lõi camera thành bảng điều hành chung kết hợp bản đồ tương tác và các lớp POI.
   - **Chuyển đổi Umami (Phân tích hành vi):** Chuyển cơ sở dữ liệu Umami (Node.js) từ PostgreSQL sang ClickHouse, giảm truy vấn dashboard từ **~3s xuống 500ms–1s**.
   - **Ứng dụng AI & Hạ tầng:** Xây dựng microsite ứng dụng, đánh giá chất lượng AI (nhận diện khuôn mặt, OCR); cùng DevOps giữ **uptime 99.9%**.
-- **Công nghệ:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (tích hợp AI), Kubernetes CI/CD.
+- **Công nghệ:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), Elasticsearch, Apache Solr, ClickHouse, PostgreSQL, Kafka, RabbitMQ, WebSocket, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (tích hợp AI), Kubernetes CI/CD.
 - **Khách hàng tiêu biểu:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Bệnh viện Đa khoa Tâm Anh, Báo Thanh Tra và Khối cơ quan Nhà nước / Chính phủ.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">ShopBase / Beeketing <span class="cv-entry-meta">— Thương mại điện tử xuyên biên giới · <a href="https://www.shopbase.com" target="_blank" rel="noopener">shopbase.com</a></span></span><span class="cv-entry-date">12/2018 – 04/2020</span><span data-cv-anchor="shopbase"></span></h3>
@@ -225,19 +229,19 @@ class: 'cv-page'
 - **Vai trò:** Senior Fullstack Engineer, 10 thành viên
 - **Đóng góp chính:**
   - Xây dựng storefront tải nhanh (**LCP < 1.8s**) cùng API cross-sell/upsell (**< 60ms**), giúp tỷ lệ chuyển đổi nhà bán B2B tăng **15–20%**.
-  - Tham gia phát triển luồng **Golang** checkout & webhook, cùng cơ chế khóa tồn kho phân tán trên Apache Cassandra cho flash sale.
-- **Công nghệ:** Golang, Apache Cassandra, Vue, React, RabbitMQ, Stripe, PayPal.
+  - Tham gia phát triển các luồng **Golang** checkout & webhook cùng dịch vụ **Elasticsearch / Apache Cassandra**.
+- **Công nghệ:** Golang, Elasticsearch, Apache Cassandra, Vue, React, RabbitMQ, Stripe, PayPal.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Project Waku <span class="cv-entry-meta">— TDT Asia JSC · <a href="https://tdt-asia.com" target="_blank" rel="noopener">tdt-asia.com</a></span></span><span class="cv-entry-date">05/2018 – 12/2018</span><span data-cv-anchor="waku"></span></h3>
 
 - **Vai trò:** Fullstack Engineer
-- **Đóng góp chính:** Phát triển tính năng backend/frontend cho nền tảng giao dịch fintech bảo mật triển khai trên AWS Cloud.
+- **Đóng góp chính:** Phát triển tính năng backend/frontend (user wallet, lịch sử ví, luồng khoản vay) cho nền tảng giao dịch fintech bảo mật triển khai trên AWS Cloud.
 - **Công nghệ:** Java, Spring Boot, Spring Batch, Angular, RxJS, SQL Server, AWS.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Dr.HereOnline <span class="cv-entry-meta">— Lush Era · <a href="https://dochereonline.com" target="_blank" rel="noopener">dochereonline.com</a></span></span><span class="cv-entry-date">12/2016 – 04/2018</span><span data-cv-anchor="drhereonline"></span></h3>
 
 - **Vai trò:** Lập trình viên Web &amp; Mobile
-- **Đóng góp chính:** Phát triển chức năng nền tảng y tế từ xa (web/mobile) và cập nhật thời gian thực qua WebSocket.
+- **Đóng góp chính:** Phát triển chức năng nền tảng y tế từ xa (web/mobile), luồng nạp xu/trừ tiền và cập nhật thời gian thực qua WebSocket.
 - **Công nghệ:** PHP, CakePHP, WebSocket, MySQL.
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Website Doanh nghiệp &amp; SEO <span class="cv-entry-meta">— Bao Phat Web Solutions · <a href="https://baophat.com" target="_blank" rel="noopener">baophat.com</a></span></span><span class="cv-entry-date">09/2014 – 11/2016</span><span data-cv-anchor="baophat"></span></h3>

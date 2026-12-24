@@ -48,6 +48,7 @@ export const COMPANIES: CompanyEntry[] = [
       '.NET Core',
       'Node.js',
       'Vue',
+      'Elasticsearch',
       'Apache Solr',
       'ClickHouse',
       'Kafka',
@@ -72,6 +73,7 @@ export const COMPANIES: CompanyEntry[] = [
     descVi: 'Senior Fullstack Engineer xây dựng storefront thương mại điện tử xuyên biên giới ShopBase / Beeketing, luồng checkout/webhook bằng Golang và dịch vụ Apache Cassandra.',
     tags: [
       'Golang',
+      'Elasticsearch',
       'Apache Cassandra',
       'Vue.js',
       'React',
@@ -279,11 +281,12 @@ export const CLIENTS: ClientEntry[] = [
     desc: 'Cross-border e-commerce storefront builder and high-converting upsell app suite for global merchants.',
     descVi: 'Nền tảng tạo storefront thương mại điện tử xuyên biên giới và bộ ứng dụng tăng chuyển đổi cho nhà bán hàng toàn cầu.',
     tags: [
+      'Golang',
+      'Elasticsearch',
+      'Apache Cassandra',
       'Vue.js',
       'React',
-      'Java / Spring Boot',
       'RabbitMQ',
-      'AWS',
     ],
     weight: 64,
   },
@@ -441,7 +444,6 @@ export const CLIENTS: ClientEntry[] = [
     tags: [
       'Java',
       'Spring Boot',
-      'WebRTC',
       'WebSocket',
     ],
     weight: 46,
