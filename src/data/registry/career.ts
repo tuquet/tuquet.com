@@ -17,8 +17,8 @@ export const COMPANIES: CompanyEntry[] = [
     toVi: 'Hiện tại',
     timeline: '09/2024 – Present',
     timelineVi: '09/2024 – Hiện tại',
-    desc: 'Technical Leader delivering VinFast Digital Twin (DorisDB DTC, FOTA campaigns, ~30 global markets, internal agentic harness — confidential) and Lotte World Adventure App in parallel.',
-    descVi: 'Technical Leader triển khai VinFast Digital Twin (DorisDB DTC, chiến dịch FOTA, ~30 thị trường, agentic harness nội bộ — bảo mật) song song với Lotte World Adventure App.',
+    desc: 'Technical Leader delivering VinFast Digital Twin (diagnostics & FOTA across ~30 global markets) and Lotte World Adventure App in parallel.',
+    descVi: 'Technical Leader triển khai VinFast Digital Twin (chẩn đoán xe & FOTA tại ~30 thị trường) song song với Lotte World Adventure App.',
     tags: [
       'Apache Doris',
       'FOTA',

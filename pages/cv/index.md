@@ -65,23 +65,19 @@ class: 'cv-page'
 
 - **Role:** Technical Leader, 6-member team (FE/BE/QA/BA, ~70% hands-on, Hybrid Remote and Onsite)
 - **Key Impact:**
-  - Led fleet DTC & FOTA delivery across **nearly 30 countries**, adapting to market-specific environments and rules.
-  - Adopted **Apache Doris (DorisDB)** before release to offload heavy **DTC × VIN × model × platform** joins from the main DB; built **Kafka consumer → batch** ingestion cutting grouped DTC queries from **~30s to ~150ms** (~20M records/day).
-  - Designed a **unified API contract** for dynamic dashboard widgets (`timeRange`, dynamic filters, distinct `VIN`/`DTC`/`location`), lightweight **choropleth world map** (GeoJSON/TopoJSON via Mapshaper), **TanStack Query** background cache, and **virtual scroll** at **60fps**.
-  - Built **FOTA campaign** scheduling (filtering `platform`/`model` to VIN lists) with real-time rollout status via **Redis Pub/Sub → SSE**.
-  - Delivered async DTC exports (worker zip → **S3 presigned URL** with configurable TTL → **notification**) and migrated the Twin frontend from **JS to TypeScript (SOLID)**.
-  - Contributed to an internal agentic harness *(confidential)*, shared API contracts, automated CI checks, and AI-assisted coding workflows.
+  - Led fullstack delivery of vehicle diagnostics (DTC) and OTA campaign portals across **nearly 30 markets**.
+  - Offloaded heavy analytics workloads to an OLAP database prior to release, cutting grouped dashboard queries from **~30s to ~150ms**.
+  - Delivered real-time **60fps** dashboards with unified API contracts, interactive world maps, and asynchronous large-data exports.
+  - Migrated the legacy frontend from **JavaScript to TypeScript (SOLID)** and standardized team CI quality checks.
 - **Tech Stack:** React, TypeScript, Design System, ECharts, TanStack Query, Java, Spring Boot, SSE, Apache Doris, MySQL, S3, Kafka, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
-- <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/telemetry-architecture-100k-evs">100k+ EV Telemetry Architecture</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Sustaining 60 FPS Dashboards</a></span>
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Lotte World Adventure App <span class="cv-entry-meta">— Lotte Group, Korea · <a href="https://adventure.lotteworld.com" target="_blank" rel="noopener">adventure.lotteworld.com</a> · Phase 1</span></span><span class="cv-entry-date">01/2025</span><span id="lotte" data-cv-anchor="lotte"></span></h3>
 
 - **Role:** Technical Leader, 6 members (Jamsil/Seoul & Busan, Korea)
 - **Key Impact:**
-  - Mapped multi-year legacy flows across standalone web, React Native, embedded **WebView** (`postMessage` session/role handoff), device-fingerprint checks, and department rules to prevent regressions and pass Phase 1 QA **concurrently with VinFast**.
-  - Enabled ticketless staff gate entry in **under 1 second** and synced ride wait times every 5 minutes to park maps.
+  - Audited and stabilized multi-year legacy flows across web, mobile, and embedded WebView to prevent regressions and pass Phase 1 QA on schedule **concurrently with VinFast**.
+  - Supported fast mobile gate-entry flows and periodic park-map status synchronization.
 - **Tech Stack:** React Native, React WebView/iframe, Java, Spring Boot, MS SQL, Redis, 3D Unity.
-- <span class="print:hidden"><strong>Architecture Notes:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Theme Park Ticketing and Mobile WebView Bridge</a></span>
 
 <h2 class="cv-page2-head">Featured projects <span class="cv-entry-meta">(continued)</span></h2>
 
@@ -89,14 +85,11 @@ class: 'cv-page'
 
 - **Role:** PM · Principal Architect → **Chief Product Officer (CPO)** (2022–2023 awards), leading up to **12 members**
 - **Key Impact:**
-  - Handled Agile delivery, hiring, 1-on-1s, and roadmaps with the CEO (**≥ 6 new products or major features/year**).
-  - **Shared UI & BFF Query Builder:** Designed an internal component library and BFF query layer; hand-built dynamic-filter tables, infinite scroll, and table-to-card layouts in a library-restricted public-sector environment.
-  - **Media & Press Monitoring (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>):** Tracked press and media authors using **Apache Solr** for crawled news articles, saved page snapshots as enforcement evidence, and sent alerts via a crawler Command Center.
-  - **Traffic Camera Monitoring:** Planned with the core team a **Kafka → ClickHouse / Redis** pipeline with **TimescaleDB / PostGIS** storage and **S3 / MinIO** presigned snapshots, powering virtual fences and alerts across **thousands of cameras**.
-  - **Avatar (Windows & Android Automation):** Built multi-channel crawlers (extensions, APIs, Android) for **300–400 concurrent bots** with a **low-code action-to-workflow** builder and **ClickHouse** reporting.
-  - **Command Center (Smart-City Ops):** Built cluster and camera-schema management screens with interactive maps and POI layers.
-  - **Umami Analytics Migration:** Added a **ClickHouse** stream alongside PostgreSQL for Umami (Node.js) dashboards, cutting queries from **~3s to 500ms–1s**.
-  - **Applied AI & Reliability:** Built app microsites and joined AI quality reviews for facial recognition & OCR; maintained **99.9% uptime** with DevOps.
+  - Led Agile delivery, hiring, 1-on-1s, and roadmaps with the CEO (**≥ 6 new products or major features/year**).
+  - **Shared UI & Query Layer:** Designed an internal component library, microsites, and BFF query layer in a library-restricted enterprise environment.
+  - **Media & Monitoring Platforms:** Built press monitoring (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>), traffic camera operations, and **Command Center** management dashboards at scale.
+  - **Automation & Analytics:** Delivered multi-channel workflow automation and **ClickHouse** analytics migrations, cutting dashboard queries from **~3s to 500ms–1s**.
+  - **AI Quality & Reliability:** Contributed to applied AI evaluations (vision/OCR) and maintained **99.9% uptime** with DevOps.
 - **Tech Stack:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), PostgreSQL, TimescaleDB, PostGIS, ClickHouse, SQL Server, Elasticsearch, Apache Solr, Redis, Kafka, RabbitMQ, WebSocket, S3 / MinIO, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (AI integration), Kubernetes CI/CD.
 - **Enterprise Clients:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Tam Anh General Hospital, Bao Thanh Tra, and Public Sector / Government Agencies.
 
@@ -189,23 +182,19 @@ class: 'cv-page'
 
 - **Vai trò:** Technical Leader, đội ngũ 6 người (FE/BE/QA/BA, ~70% trực tiếp code, Hybrid Remote & Onsite)
 - **Đóng góp chính:**
-  - Dẫn dắt phân hệ DTC & FOTA tại **gần 30 quốc gia**, đảm bảo ổn định theo môi trường và quy định từng thị trường.
-  - Chuyển sang **Apache Doris (DorisDB)** trước khi release để tách tải **DTC × VIN × model × platform** khỏi DB nghiệp vụ; dựng luồng **Kafka consumer → batch** giảm truy vấn nhóm DTC từ **~30s xuống ~150ms** (~20M bản ghi/ngày).
-  - Thiết kế **1 API contract thống nhất** cho toàn bộ widget dynamic (`timeRange`, bộ lọc, distinct `VIN`/`DTC`/`location`), bản đồ **choropleth thế giới** nhẹ (GeoJSON/TopoJSON qua Mapshaper), **TanStack Query** cache nền và **virtual scroll** giữ **60fps**.
-  - Xây dựng **FOTA Campaign** (lọc `platform`/`model` ra danh sách VIN để đặt lịch update) với tiến trình cập nhật trực tiếp qua **Redis Pub/Sub → SSE**.
-  - Làm luồng xuất file DTC bất đồng bộ (worker zip → **S3 presigned URL** mở config TTL → **notification**) và chuyển toàn bộ frontend Twin từ **JS sang TypeScript (SOLID)**.
-  - Tham gia xây dựng agentic harness nội bộ *(bảo mật)*, cùng nhóm thống nhất hợp đồng API, kiểm tra CI tự động và quy trình phát triển có AI hỗ trợ.
+  - Dẫn dắt fullstack các phân hệ chẩn đoán xe (DTC) và chiến dịch cập nhật phần mềm (FOTA) phục vụ **gần 30 thị trường**.
+  - Tách tải phân tích sang cơ sở dữ liệu OLAP trước khi release, giảm truy vấn tổng hợp từ **~30s xuống ~150ms**.
+  - Xây dựng dashboard thời gian thực mượt **60fps** với hợp đồng API thống nhất, bản đồ thế giới tương tác và luồng xuất dữ liệu bất đồng bộ.
+  - Chuyển đổi toàn bộ frontend từ **JavaScript sang TypeScript (SOLID)** và chuẩn hóa kiểm tra chất lượng tự động qua CI.
 - **Công nghệ:** React, TypeScript, Design System, ECharts, TanStack Query, Java, Spring Boot, SSE, Apache Doris, MySQL, S3, Kafka, QueryDSL, JOOQ, Redis Pub/Sub, Azure AKS.
-- <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/telemetry-architecture-100k-evs">Kiến trúc Telemetry 100k+ xe điện</a> · <a href="/posts/optimizing-60fps-ev-dashboard">Tối ưu Dashboard 60 FPS</a></span>
 
 <h3 class="cv-entry-head"><span class="cv-entry-title">Lotte World Adventure App <span class="cv-entry-meta">— Lotte Group, Korea · <a href="https://adventure.lotteworld.com" target="_blank" rel="noopener">adventure.lotteworld.com</a> · GĐ 1</span></span><span class="cv-entry-date">01/2025</span><span data-cv-anchor="lotte"></span></h3>
 
 - **Vai trò:** Technical Leader, 6 thành viên (Hàn Quốc — Jamsil/Seoul & Busan)
 - **Đóng góp chính:**
-  - Bóc tách toàn bộ luồng legacy nhiều năm giữa web độc lập, React Native, **WebView** nhúng (lắng nghe `postMessage` session/role), device-fingerprint và rule phòng ban để chặn rủi ro và pass QA test GĐ 1 **song song với VinFast**.
-  - Hỗ trợ nhân viên qua cổng không cần vé trong **dưới 1 giây**, đồng bộ thời gian chờ trò chơi mỗi 5 phút lên bản đồ công viên.
+  - Rà soát và kiểm soát rủi ro trên hệ thống legacy đa nền tảng (web, mobile, WebView nhúng) để pass QA test GĐ 1 đúng hạn **song song với VinFast**.
+  - Hỗ trợ luồng soát vé nhanh trên mobile và đồng bộ trạng thái bản đồ công viên định kỳ.
 - **Công nghệ:** React Native, React WebView/iframe, Java, Spring Boot, MS SQL, Redis, 3D Unity.
-- <span class="print:hidden"><strong>Bài viết kiến trúc:</strong> <a href="/posts/theme-park-ticketing-flash-sale-architecture">Kiến trúc Flash-Sale Vé Công Viên và WebView</a></span>
 
 <h2 class="cv-page2-head">Dự án tiêu biểu <span class="cv-entry-meta">(tiếp)</span></h2>
 
@@ -213,14 +202,11 @@ class: 'cv-page'
 
 - **Vai trò:** PM · Principal Architect → **Giám đốc Sản phẩm (CPO)** (giải thưởng 2022–2023), quản lý tối đa **12 thành viên**
 - **Đóng góp chính:**
-  - Điều phối theo **Agile**, phụ trách tuyển dụng, 1-on-1 và lộ trình cùng CEO bám sát KPI bộ phận (**≥ 6 sản phẩm/tính năng lớn mỗi năm**).
-  - **Component Library & BFF Query Builder:** Tự thiết kế microsite, thư viện component nội bộ và lớp truy vấn kiểu BFF; tự viết tay bảng dynamic filter, infinite scroll và table-to-card trong môi trường Nhà nước hạn chế thư viện ngoài.
-  - **Giám sát Báo chí & Truyền thông (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>):** Dùng **Apache Solr** tìm kiếm bài viết đã crawl, tự động lưu snapshot làm dẫn chứng và cảnh báo qua Command Center.
-  - **Giám sát Camera Giao thông:** Phối hợp core team dựng luồng **Kafka → ClickHouse / Redis**, lưu trữ **TimescaleDB / PostGIS** và ảnh **S3 / MinIO** (presigned URL), phục vụ hàng rào ảo và cảnh báo trên **hàng nghìn camera**.
-  - **Avatar (Tự động hóa Windows & Android):** Xây dựng crawler đa kênh (extension, API, Android) cho **300–400 bot song song**, nền tảng **low-code ghép action thành workflow** và báo cáo **ClickHouse**.
-  - **Command Center (Thành phố Thông minh):** Xây dựng màn quản lý cluster, camera schema, bản đồ tương tác và các lớp POI.
-  - **Chuyển đổi Umami (Phân tích hành vi):** Bổ sung luồng **ClickHouse** bên cạnh PostgreSQL cho dashboard Umami (Node.js), giảm thời gian truy vấn từ **~3s xuống 500ms–1s**.
-  - **Ứng dụng AI & Hạ tầng:** Xây dựng microsite ứng dụng, đánh giá chất lượng AI (nhận diện khuôn mặt, OCR); cùng DevOps giữ **uptime 99.9%**.
+  - Điều phối theo **Agile**, phụ trách tuyển dụng, 1-on-1 và lộ trình cùng CEO bám sát KPI (**≥ 6 sản phẩm/tính năng lớn mỗi năm**).
+  - **Shared UI & Query Layer:** Tự thiết kế thư viện component nội bộ, microsite và lớp truy vấn kiểu BFF trong môi trường doanh nghiệp/Nhà nước hạn chế thư viện ngoài.
+  - **Nền tảng Giám sát & Command Center:** Xây dựng hệ thống giám sát báo chí (<a href="https://socialbeat.vn" target="_blank" rel="noopener">SocialBeat</a>), camera giao thông và màn điều hành **Command Center** quy mô lớn.
+  - **Tự động hóa & Phân tích dữ liệu:** Phát triển nền tảng workflow tự động hóa đa kênh và chuyển đổi báo cáo sang **ClickHouse**, giảm truy vấn dashboard từ **~3s xuống 500ms–1s**.
+  - **AI & Hạ tầng:** Tham gia đánh giá chất lượng AI (vision/OCR) và phối hợp DevOps duy trì **uptime 99.9%**.
 - **Công nghệ:** .NET Core (C#), Node.js, Vue (~80%), React (~20%), PostgreSQL, TimescaleDB, PostGIS, ClickHouse, SQL Server, Elasticsearch, Apache Solr, Redis, Kafka, RabbitMQ, WebSocket, S3 / MinIO, ADB, Appium, Selenium → Playwright, Automa, Browser Extensions, Python (tích hợp AI), Kubernetes CI/CD.
 - **Khách hàng tiêu biểu:** <CvClientList company-id="icomm" :exclude-ids="['socialbeat']" />, Bệnh viện Đa khoa Tâm Anh, Báo Thanh Tra và Khối cơ quan Nhà nước / Chính phủ.
 
