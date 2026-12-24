@@ -20,197 +20,7 @@
   <meta name="twitter:description" content="Bản đồ tương tác 7 tab so sánh Java/Node.js/Go/Rust, ngân sách độ trễ 7 tầng, mô phỏng C10K epoll/Goroutine, Kafka vs RabbitMQ, 18 mảnh ghép và 24 thuật ngữ Backend." />
   <meta name="twitter:image" content="https://tuquet.com/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Backend Lab","headline":"Backend Lab — Bản đồ tương tác Request, Concurrency, Queue & Reliability · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab so sánh Java/Node.js/Go/Rust, ngân sách độ trễ 7 tầng, mô phỏng C10K epoll/Goroutine, Kafka vs RabbitMQ, 18 mảnh ghép và 24 thuật ngữ Backend.","url":"https://tuquet.com/posts/ban-do-giai-phau-he-thong-backend/lab.html","inLanguage":"vi","datePublished":"2026-12-23","dateModified":"2026-12-23","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-he-thong-backend"}}</script>
-  <style>
-    :root {
-      --bg: #fafafa;
-      --card: #ffffff;
-      --content: #f4f4f5;
-      --border: #e4e4e7;
-      --fg: #18181b;
-      --muted: #71717a;
-      --primary: #18181b;
-      --primary-fg: #fafafa;
-      --accent: #f4f4f5;
-      --success: #047857;
-      --warning: #9a5b00;
-      --error: #b91c1c;
-      --chart-1: #0f766e;
-      --chart-2: #c2410c;
-      --chart-3: #6d28d9;
-      --chart-4: #1d4ed8;
-      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
-    }
-    [data-theme="dark"] {
-      --bg: #09090b;
-      --card: #111113;
-      --content: #18181b;
-      --border: #27272a;
-      --fg: #fafafa;
-      --muted: #a1a1aa;
-      --primary: #fafafa;
-      --primary-fg: #09090b;
-      --accent: #27272a;
-      --success: #4ade80;
-      --warning: #eab308;
-      --error: #f87171;
-      --chart-1: #4db6ac;
-      --chart-2: #d98a52;
-      --chart-3: #9b87d4;
-      --chart-4: #6897d4;
-      --shadow: none;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    code, .mono { font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
-    code {
-      background: var(--content); border: 1px solid var(--border); border-radius: 4px;
-      padding: 1px 5px; font-size: 12px;
-    }
-
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
-    @media (min-width: 640px) { .container { padding: 28px 24px 48px; } }
-
-    .header {
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border);
-    }
-    .header-left { max-width: 720px; }
-    .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-    @media (min-width: 640px) { h1 { font-size: 26px; } }
-    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-    h2 { margin: 0; font-size: 15px; font-weight: 650; }
-    h3 { margin: 0; font-size: 14px; font-weight: 650; }
-    p { margin: 0; }
-
-    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .legend-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
-      font-size: 12px; color: var(--muted);
-    }
-    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .theme-btn {
-      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--primary); }
-
-    .tab-nav { overflow-x: auto; padding-bottom: 4px; }
-    .tab-strip { display: inline-flex; gap: 8px; white-space: nowrap; }
-    .tab-btn {
-      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer;
-    }
-    .tab-btn:hover { border-color: var(--primary); }
-    .tab-btn[aria-selected="true"] {
-      background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
-    }
-
-    .panel { display: flex; flex-direction: column; gap: 16px; }
-    .hidden { display: none !important; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; box-shadow: var(--shadow);
-    }
-    .card-tight { padding: 13px 14px; }
-    .controls { display: flex; flex-direction: column; gap: 12px; }
-    @media (min-width: 900px) { .controls-row { flex-direction: row; align-items: center; justify-content: space-between; } }
-    .ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .seg-btn {
-      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--content); color: var(--fg); font-size: 12px; cursor: pointer; font-weight: 500;
-    }
-    .seg-btn:hover { border-color: var(--primary); }
-    .seg-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--primary); font-weight: 700; }
-
-    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
-    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 960px) {
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (min-width: 640px) and (max-width: 959px) {
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .svg-wrap { overflow-x: auto; padding-bottom: 4px; }
-    .svg-wrap svg { display: block; width: 100%; height: auto; }
-    .svg-node { cursor: pointer; transition: opacity 150ms ease; }
-    .svg-node:hover rect.node-box { stroke-width: 2.3; }
-    .flow-dash { stroke-dasharray: 6 4; animation: flowMove 1.4s linear infinite; }
-    @keyframes flowMove { to { stroke-dashoffset: -20; } }
-    @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
-
-    .inspector {
-      border: 1px solid var(--border); background: var(--content); border-radius: 8px;
-      padding: 11px 13px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
-      font-size: 12px; border: 1px solid var(--border); background: var(--content); color: var(--muted); white-space: nowrap;
-    }
-    .badge-native { color: var(--success); border-color: var(--success); background: transparent; font-weight: 600; }
-    .badge-gc { color: var(--warning); border-color: var(--warning); background: transparent; font-weight: 600; }
-    .badge-hybrid { color: var(--primary); border-color: var(--primary); background: transparent; font-weight: 600; }
-
-    .bar-track {
-      width: 100%; height: 11px; border-radius: 999px; background: var(--content);
-      border: 1px solid var(--border); overflow: hidden;
-    }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 280ms ease; }
-
-    .search-input {
-      width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px;
-    }
-    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--content); white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-    .table-wrap { overflow-x: auto; }
-
-    .term-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
-    }
-    .term-row { font-size: 12.5px; line-height: 1.5; }
-    .term-row.analogy {
-      background: var(--content); border-left: 3px solid var(--primary);
-      padding: 7px 10px; border-radius: 0 6px 6px 0;
-    }
-    .term-row.pitfall { color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
-
-    .muted { color: var(--muted); }
-    .small { font-size: 12px; }
-    .fw-600 { font-weight: 600; }
-    .fw-700 { font-weight: 700; }
-    .space-y-2 > * + * { margin-top: 8px; }
-    .space-y-3 > * + * { margin-top: 12px; }
-    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
-  
-    .lab-back {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
-    }
-    .lab-back a {
-      color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
-      transition: color 140ms ease, border-color 140ms ease;
-    }
-    .lab-back a:hover { color: var(--fg); border-bottom-color: var(--border); }
-    .lab-back a.back-primary { color: var(--fg); font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="/posts/lab.css" />
 </head>
 <body>
   <div class="container">
@@ -232,10 +42,10 @@
         </p>
       </div>
       <div class="header-right">
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-2);"></span>Java/Spring</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-3);"></span>Node.js</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-4);"></span>Go</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-1);"></span>Rust/Axum</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-2));"></span>Java/Spring</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-3));"></span>Node.js</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-4));"></span>Go</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-1));"></span>Rust/Axum</span>
         <button id="theme-toggle" class="theme-btn" type="button">Giao diện: Sáng</button>
       </div>
     </header>
@@ -288,25 +98,25 @@
       </div>
 
       <div class="grid grid-4">
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-2);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-2));">
           <div class="flex-between"><h3>Java / Spring Boot</h3><span class="badge mono">JVM</span></div>
           <p class="small muted"><strong>Thread Pool hoặc Virtual Threads (Java 21+).</strong> Hệ sinh thái transaction, security, Kafka rất chín.</p>
-          <p class="small fw-600" style="color:var(--warning);">→ RAM lớn; canh Heap/GC &amp; Tomcat pool.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-warning));">→ RAM lớn; canh Heap/GC &amp; Tomcat pool.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-3);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-3));">
           <div class="flex-between"><h3>Node.js / NestJS</h3><span class="badge mono">V8 + libuv</span></div>
           <p class="small muted"><strong>1-thread Event Loop</strong> dùng <code>epoll</code>. Viết API I/O cực nhanh, chung TypeScript với Frontend.</p>
-          <p class="small fw-600" style="color:var(--error);">→ 1 vòng lặp nặng CPU treo toàn bộ server!</p>
+          <p class="small fw-600" style="color:hsl(var(--destructive));">→ 1 vòng lặp nặng CPU treo toàn bộ server!</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-4);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-4));">
           <div class="flex-between"><h3>Go (Gin / Echo)</h3><span class="badge mono">M:N GC</span></div>
           <p class="small muted"><strong>Goroutines ~2 KB/task</strong>, binary tĩnh, khởi động &lt; 100 ms. Cân bằng nhất cho API &amp; gateway.</p>
-          <p class="small fw-600" style="color:var(--success);">→ Concurrency tự nhiên, dễ vận hành.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-success));">→ Concurrency tự nhiên, dễ vận hành.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-1);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-1));">
           <div class="flex-between"><h3>Rust / Axum</h3><span class="badge mono">Tokio · No GC</span></div>
           <p class="small muted"><strong>Async State Machine</strong> trên heap vài trăm byte, không GC pause. Tối ưu CPU/RAM cực hạn.</p>
-          <p class="small fw-600" style="color:var(--success);">→ P99 phẳng nhất; học &amp; dev MVP lâu hơn.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-success));">→ P99 phẳng nhất; học &amp; dev MVP lâu hơn.</p>
         </article>
       </div>
     </section>
@@ -347,7 +157,7 @@
           <label class="small muted" style="display:flex;align-items:center;gap:10px;">
             <span>Kết nối</span>
             <input id="conn-slider" type="range" min="0" max="4" value="2" style="width:160px;" />
-            <span id="conn-val" class="mono fw-700" style="color:var(--fg);width:85px;text-align:right;">10.000</span>
+            <span id="conn-val" class="mono fw-700" style="color:hsl(var(--foreground));width:85px;text-align:right;">10.000</span>
           </label>
         </div>
         <div id="conc-cards" class="grid grid-4"></div>
@@ -358,18 +168,18 @@
           <h3>Kiểu cũ: Blocking Polling (1 thread = 1 khách ngồi chờ)</h3>
           <div class="svg-wrap">
             <svg viewBox="0 0 460 155" style="min-width:360px;" aria-label="Blocking threads">
-              <rect x="10" y="16" width="128" height="32" rx="6" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5"/>
-              <text x="74" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">Thread 1 (~1 MB)</text>
-              <rect x="10" y="58" width="128" height="32" rx="6" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5"/>
-              <text x="74" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">Thread 2 (~1 MB)</text>
-              <rect x="10" y="100" width="128" height="32" rx="6" fill="var(--content)" stroke="var(--error)" stroke-width="1.5"/>
-              <text x="74" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">Thread N... (OOM)</text>
-              <line x1="140" y1="32" x2="210" y2="74" stroke="var(--muted)" stroke-width="1.5"/>
-              <line x1="140" y1="74" x2="210" y2="74" stroke="var(--muted)" stroke-width="1.5"/>
-              <line x1="140" y1="116" x2="210" y2="74" stroke="var(--error)" stroke-width="1.5"/>
-              <rect x="216" y="42" width="234" height="64" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.6"/>
-              <text x="333" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">CPU đốt cho Context Switch</text>
-              <text x="333" y="88" text-anchor="middle" font-size="12" fill="var(--muted)">95% thời gian thread ngủ chờ DB/mạng</text>
+              <rect x="10" y="16" width="128" height="32" rx="6" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.5"/>
+              <text x="74" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">Thread 1 (~1 MB)</text>
+              <rect x="10" y="58" width="128" height="32" rx="6" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.5"/>
+              <text x="74" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">Thread 2 (~1 MB)</text>
+              <rect x="10" y="100" width="128" height="32" rx="6" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.5"/>
+              <text x="74" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">Thread N... (OOM)</text>
+              <line x1="140" y1="32" x2="210" y2="74" stroke="hsl(var(--muted-foreground))" stroke-width="1.5"/>
+              <line x1="140" y1="74" x2="210" y2="74" stroke="hsl(var(--muted-foreground))" stroke-width="1.5"/>
+              <line x1="140" y1="116" x2="210" y2="74" stroke="hsl(var(--destructive))" stroke-width="1.5"/>
+              <rect x="216" y="42" width="234" height="64" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.6"/>
+              <text x="333" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">CPU đốt cho Context Switch</text>
+              <text x="333" y="88" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">95% thời gian thread ngủ chờ DB/mạng</text>
             </svg>
           </div>
         </article>
@@ -377,21 +187,21 @@
           <h3>Kiểu mới: <code>epoll</code> / <code>io_uring</code> + Task nhẹ (M:N / Async)</h3>
           <div class="svg-wrap">
             <svg viewBox="0 0 460 155" style="min-width:360px;" aria-label="epoll multiplexing">
-              <rect x="10" y="20" width="118" height="106" rx="8" fill="var(--content)" stroke="var(--chart-4)" stroke-width="1.6"/>
-              <text x="69" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-4)">10.000+ Socket</text>
-              <text x="69" y="72" text-anchor="middle" font-size="12" fill="var(--muted)">Đang rảnh /</text>
-              <text x="69" y="90" text-anchor="middle" font-size="12" fill="var(--muted)">chờ I/O mạng</text>
-              <line x1="130" y1="73" x2="178" y2="73" stroke="var(--success)" stroke-width="2" class="flow-dash"/>
-              <polygon points="184,73 175,68 175,78" fill="var(--success)"/>
-              <rect x="188" y="34" width="108" height="78" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
-              <text x="242" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--success)">Kernel epoll</text>
-              <text x="242" y="86" text-anchor="middle" font-size="12" fill="var(--muted)">Chỉ báo fd sẵn</text>
-              <line x1="298" y1="73" x2="334" y2="73" stroke="var(--chart-1)" stroke-width="2"/>
-              <polygon points="340,73 331,68 331,78" fill="var(--chart-1)"/>
-              <rect x="344" y="28" width="106" height="90" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
-              <text x="397" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">4–8 OS Core</text>
-              <text x="397" y="78" text-anchor="middle" font-size="12" fill="var(--muted)">Ôm hết task</text>
-              <text x="397" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">vài KB / task</text>
+              <rect x="10" y="20" width="118" height="106" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--chart-4))" stroke-width="1.6"/>
+              <text x="69" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-4))">10.000+ Socket</text>
+              <text x="69" y="72" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Đang rảnh /</text>
+              <text x="69" y="90" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">chờ I/O mạng</text>
+              <line x1="130" y1="73" x2="178" y2="73" stroke="hsl(var(--status-success))" stroke-width="2" class="flow-dash"/>
+              <polygon points="184,73 175,68 175,78" fill="hsl(var(--status-success))"/>
+              <rect x="188" y="34" width="108" height="78" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+              <text x="242" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--status-success))">Kernel epoll</text>
+              <text x="242" y="86" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Chỉ báo fd sẵn</text>
+              <line x1="298" y1="73" x2="334" y2="73" stroke="hsl(var(--chart-1))" stroke-width="2"/>
+              <polygon points="340,73 331,68 331,78" fill="hsl(var(--chart-1))"/>
+              <rect x="344" y="28" width="106" height="90" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--chart-1))" stroke-width="1.8"/>
+              <text x="397" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">4–8 OS Core</text>
+              <text x="397" y="78" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Ôm hết task</text>
+              <text x="397" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">vài KB / task</text>
             </svg>
           </div>
         </article>
@@ -422,32 +232,32 @@
       <div class="card space-y-3">
         <h3>7 mẫu thiết kế chịu lỗi bắt buộc (Production Reliability Checklist)</h3>
         <div class="grid grid-3" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
-          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--primary);">1. Timeout Budget</p>
+          <div style="padding:11px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--primary));">1. Timeout Budget</p>
             <p class="small muted">Mọi I/O đều có deadline nhỏ dần: <code>Gateway 3s → A 2s → B 800ms</code>.</p>
           </div>
-          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-2);">2. Retry + Backoff + Jitter</p>
+          <div style="padding:11px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-2));">2. Retry + Backoff + Jitter</p>
             <p class="small muted">Đợi tăng dần + ngẫu nhiên chống Thundering Herd; chỉ retry hàm idempotent.</p>
           </div>
-          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--error);">3. Circuit Breaker</p>
+          <div style="padding:11px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--destructive));">3. Circuit Breaker</p>
             <p class="small muted">Downstream lỗi liên tục → ngắt ngay (fail-fast) trả fallback.</p>
           </div>
-          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--success);">4. Idempotency Key</p>
+          <div style="padding:11px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--status-success));">4. Idempotency Key</p>
             <p class="small muted">User bấm thanh toán 3 lần vẫn chỉ xử lý đúng 1 giao dịch.</p>
           </div>
-          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-1);">5. Transactional Outbox</p>
+          <div style="padding:11px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-1));">5. Transactional Outbox</p>
             <p class="small muted">Ghi DB + bảng <code>outbox</code> chung 1 transaction chống mất event Kafka.</p>
           </div>
-          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-3);">6. Rate Limit + Backpressure</p>
+          <div style="padding:11px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-3));">6. Rate Limit + Backpressure</p>
             <p class="small muted">Bounded queue + Token Bucket (<code>429</code>/<code>503</code>) chống OOM khi spike.</p>
           </div>
-          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--warning);">7. Graceful Shutdown</p>
+          <div style="padding:11px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--status-warning));">7. Graceful Shutdown</p>
             <p class="small muted">Tắt Readiness trước → xử lý nốt request đang bay → rồi mới đóng DB pool.</p>
           </div>
         </div>
@@ -470,7 +280,7 @@
         </div>
       </div>
       <div id="cost-bars" class="grid grid-3"></div>
-      <div id="cost-takeaway" class="card" style="border-left:4px solid var(--primary);font-size:13.5px;"></div>
+      <div id="cost-takeaway" class="card" style="border-left:4px solid hsl(var(--primary));font-size:13.5px;"></div>
     </section>
 
     <!-- TAB 6: UNIVERSAL BACKEND MAP -->
@@ -478,28 +288,28 @@
       <div class="card space-y-3">
         <h2>Khung 6 câu hỏi giải phẫu MỌI hệ thống Backend mới trong 5 phút</h2>
         <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--primary);">1. Ingress &amp; Protocol?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--primary));">1. Ingress &amp; Protocol?</p>
             <p class="small muted">REST JSON, gRPC, WS, GraphQL? L4 hay L7 LB?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-2);">2. Concurrency?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-2));">2. Concurrency?</p>
             <p class="small muted">Thread Pool, Event Loop, Goroutine hay Tokio?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-1);">3. State &amp; Cache?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-1));">3. State &amp; Cache?</p>
             <p class="small muted">Stateless? Pool size DB bao nhiêu? Cache layer nào?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-3);">4. Async / Broker?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-3));">4. Async / Broker?</p>
             <p class="small muted">Sync chain hay Kafka (replay) / RabbitMQ (DLQ)?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--error);">5. Resilience?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--destructive));">5. Resilience?</p>
             <p class="small muted">Timeout, Retry+Jitter, Idempotency, Outbox, Saga?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--success);">6. Obs &amp; Security?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--status-success));">6. Obs &amp; Security?</p>
             <p class="small muted">OTel trace_id, P99, JWT/OAuth2, Rate limit?</p>
           </div>
         </div>
@@ -549,57 +359,57 @@
         </div>
         <div class="svg-wrap">
           <svg viewBox="0 0 980 236" style="min-width:740px;" role="img" aria-label="6 tầng mạng Linux Backend">
-            <rect x="14" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
-            <rect x="14" y="16" width="144" height="7" rx="3" fill="var(--chart-2)"/>
-            <text x="86" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">1. CLIENT / MẠNG</text>
-            <text x="86" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">DNS + TCP + TLS</text>
-            <text x="86" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">10–150 ms RTT</text>
-            <text x="86" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Keep-Alive / HTTP/2</text>
-            <text x="86" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">bỏ handshake lặp</text>
+            <rect x="14" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.8"/>
+            <rect x="14" y="16" width="144" height="7" rx="3" fill="hsl(var(--chart-2))"/>
+            <text x="86" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-2))">1. CLIENT / MẠNG</text>
+            <text x="86" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">DNS + TCP + TLS</text>
+            <text x="86" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">10–150 ms RTT</text>
+            <text x="86" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Keep-Alive / HTTP/2</text>
+            <text x="86" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">bỏ handshake lặp</text>
 
-            <rect x="176" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
-            <rect x="176" y="16" width="144" height="7" rx="3" fill="var(--error)"/>
-            <text x="248" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">2. PHẦN CỨNG</text>
-            <text x="248" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">NIC (Card mạng)</text>
-            <text x="248" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">DMA đẩy gói tin</text>
-            <text x="248" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">lên Ring Buffer</text>
-            <text x="248" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">→ ngắt IRQ / NAPI</text>
+            <rect x="176" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.8"/>
+            <rect x="176" y="16" width="144" height="7" rx="3" fill="hsl(var(--destructive))"/>
+            <text x="248" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--destructive))">2. PHẦN CỨNG</text>
+            <text x="248" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">NIC (Card mạng)</text>
+            <text x="248" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">DMA đẩy gói tin</text>
+            <text x="248" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">lên Ring Buffer</text>
+            <text x="248" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">→ ngắt IRQ / NAPI</text>
 
-            <rect x="338" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8"/>
-            <rect x="338" y="16" width="144" height="7" rx="3" fill="var(--primary)"/>
-            <text x="410" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">3. KERNEL OS</text>
-            <text x="410" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">TCP/IP &amp; Socket</text>
-            <text x="410" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Receive/Send Buf</text>
-            <text x="410" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">SYN queue / Accept</text>
-            <text x="410" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">queue (giới hạn!)</text>
+            <rect x="338" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--primary))" stroke-width="1.8"/>
+            <rect x="338" y="16" width="144" height="7" rx="3" fill="hsl(var(--primary))"/>
+            <text x="410" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--primary))">3. KERNEL OS</text>
+            <text x="410" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">TCP/IP &amp; Socket</text>
+            <text x="410" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Receive/Send Buf</text>
+            <text x="410" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">SYN queue / Accept</text>
+            <text x="410" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">queue (giới hạn!)</text>
 
-            <rect x="500" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
-            <rect x="500" y="16" width="144" height="7" rx="3" fill="var(--success)"/>
-            <text x="572" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">4. BÁO HIỆU</text>
-            <text x="572" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">epoll / io_uring</text>
-            <text x="572" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">1 thread theo dõi</text>
-            <text x="572" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">chục nghìn fd</text>
-            <text x="572" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">không cần poll mù</text>
+            <rect x="500" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+            <rect x="500" y="16" width="144" height="7" rx="3" fill="hsl(var(--status-success))"/>
+            <text x="572" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--status-success))">4. BÁO HIỆU</text>
+            <text x="572" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">epoll / io_uring</text>
+            <text x="572" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">1 thread theo dõi</text>
+            <text x="572" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">chục nghìn fd</text>
+            <text x="572" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">không cần poll mù</text>
 
-            <rect x="662" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.8"/>
-            <rect x="662" y="16" width="144" height="7" rx="3" fill="var(--chart-3)"/>
-            <text x="734" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3)">5. USER SPACE</text>
-            <text x="734" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">App Runtime</text>
-            <text x="734" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Parse HTTP/JSON</text>
-            <text x="734" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Thread / Loop / Go</text>
-            <text x="734" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Syscall có chi phí</text>
+            <rect x="662" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-3))" stroke-width="1.8"/>
+            <rect x="662" y="16" width="144" height="7" rx="3" fill="hsl(var(--chart-3))"/>
+            <text x="734" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-3))">5. USER SPACE</text>
+            <text x="734" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">App Runtime</text>
+            <text x="734" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Parse HTTP/JSON</text>
+            <text x="734" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Thread / Loop / Go</text>
+            <text x="734" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Syscall có chi phí</text>
 
-            <rect x="824" y="16" width="142" height="178" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
-            <rect x="824" y="16" width="142" height="7" rx="3" fill="var(--chart-1)"/>
-            <text x="895" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">6. HẠ TẦNG ĐÍCH</text>
-            <text x="895" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Pool → DB/Queue</text>
-            <text x="895" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Redis · Kafka · DB</text>
-            <text x="895" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Nơi chiếm 80–95%</text>
-            <text x="895" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">latency API thực tế</text>
+            <rect x="824" y="16" width="142" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-1))" stroke-width="1.8"/>
+            <rect x="824" y="16" width="142" height="7" rx="3" fill="hsl(var(--chart-1))"/>
+            <text x="895" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-1))">6. HẠ TẦNG ĐÍCH</text>
+            <text x="895" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">Pool → DB/Queue</text>
+            <text x="895" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Redis · Kafka · DB</text>
+            <text x="895" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Nơi chiếm 80–95%</text>
+            <text x="895" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">latency API thực tế</text>
 
-            <line x1="30" y1="214" x2="950" y2="214" stroke="var(--muted)" stroke-width="1.6"/>
-            <polygon points="956,214 946,209 946,219" fill="var(--muted)"/>
-            <text x="490" y="230" text-anchor="middle" font-size="12" fill="var(--muted)">Đường vào của 1 Request (Kafka sendfile đẩy ngược từ OS PageCache thẳng ra NIC mà né tầng 5!)</text>
+            <line x1="30" y1="214" x2="950" y2="214" stroke="hsl(var(--muted-foreground))" stroke-width="1.6"/>
+            <polygon points="956,214 946,209 946,219" fill="hsl(var(--muted-foreground))"/>
+            <text x="490" y="230" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Đường vào của 1 Request (Kafka sendfile đẩy ngược từ OS PageCache thẳng ra NIC mà né tầng 5!)</text>
           </svg>
         </div>
       </div>
@@ -631,13 +441,16 @@
     const root = document.documentElement;
     const themeBtn = document.getElementById('theme-toggle');
     function applyTheme(t) {
+      const isDark = t === 'dark';
+      root.classList.toggle('dark', isDark);
       root.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? 'Giao diện: Tối' : 'Giao diện: Sáng';
-      try { localStorage.setItem('be-lab-theme', t); } catch (_) {}
+      themeBtn.textContent = isDark ? 'Giao diện: Tối' : 'Giao diện: Sáng';
+      try { localStorage.setItem('vueuse-color-scheme', t); } catch (_) {}
     }
-    const saved = (() => { try { return localStorage.getItem('be-lab-theme'); } catch (_) { return null; } })();
-    applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-    themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+    const savedTheme = (() => { try { return localStorage.getItem('vueuse-color-scheme') || 'auto'; } catch (_) { return 'auto'; } })();
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark) ? 'dark' : 'light');
+    themeBtn.addEventListener('click', () => applyTheme(root.classList.contains('dark') ? 'light' : 'dark'));
 
     const state = {
       tab: 'flow',
@@ -667,14 +480,14 @@
         const t = el('text', {
           x, y: sy + i * lh, 'text-anchor': opts.anchor || 'middle',
           'font-size': opts.size || 12, 'font-weight': opts.weight || '400',
-          fill: opts.fill || 'var(--fg)',
+          fill: opts.fill || 'hsl(var(--foreground))',
         }, p);
         t.textContent = line;
       });
     }
     function addDefs(svg) {
       const defs = el('defs', {}, svg);
-      [['m-muted','var(--muted)'],['m-ok','var(--success)'],['m-warn','var(--warning)'],['m-err','var(--error)'],['m-pri','var(--primary)']].forEach(([id,c]) => {
+      [['m-muted','hsl(var(--muted-foreground))'],['m-ok','hsl(var(--status-success))'],['m-warn','hsl(var(--status-warning))'],['m-err','hsl(var(--destructive))'],['m-pri','hsl(var(--primary))']].forEach(([id,c]) => {
         const m = el('marker', { id, viewBox:'0 0 10 10', refX:'8.5', refY:'5', markerWidth:'6.5', markerHeight:'6.5', orient:'auto-start-reverse' }, defs);
         el('path', { d:'M 0 1 L 10 5 L 0 9 z', fill:c }, m);
       });
@@ -682,16 +495,16 @@
 
     // TAB 1: REQUEST BRANCHING
     const FLOW_META = {
-      java: ['Java / Spring Boot (JVM): Thread Pool / Virtual Threads (21+)', 'JVM · GC + Tomcat/Netty', 'var(--chart-2)',
+      java: ['Java / Spring Boot (JVM): Thread Pool / Virtual Threads (21+)', 'JVM · GC + Tomcat/Netty', 'hsl(var(--chart-2))',
         ['Thread Pool / Loom', 'Virtual Thread ~2KB'],
         'Với Tomcat cũ: mỗi request chiếm 1 OS thread ~1MB (dễ cạn pool nếu downstream chậm). Bật Virtual Threads (Java 21+) cho phép ôm chục nghìn I/O chờ nhẹ nhàng.'],
-      node: ['Node.js / NestJS (V8 + libuv): Single-thread Event Loop', 'epoll / kqueue + Worker 4', 'var(--chart-3)',
+      node: ['Node.js / NestJS (V8 + libuv): Single-thread Event Loop', 'epoll / kqueue + Worker 4', 'hsl(var(--chart-3))',
         ['Event Loop (1 thread)', 'epoll / libuv'],
         'Cực nhẹ cho I/O API/WebSocket vì không tốn context switch. BẪY CHẾT NGƯỜI: parse JSON cực lớn hoặc vòng lặp CPU nặng trên luồng chính sẽ đứng hình mọi user!'],
-      go: ['Go / Gin / Echo: Goroutines M:N Scheduler', 'Binary tĩnh · ~2KB/task', 'var(--chart-4)',
+      go: ['Go / Gin / Echo: Goroutines M:N Scheduler', 'Binary tĩnh · ~2KB/task', 'hsl(var(--chart-4))',
         ['Go Scheduler (M:N)', 'Goroutine (~2KB)'],
         'Mỗi request tạo 1 Goroutine nhẹ (~2KB). Khi chờ DB/HTTP, Go netpoller tự nhường OS thread cho goroutine khác — viết code đồng bộ dễ đọc mà hiệu năng cao!'],
-      rust: ['Rust / Axum (Tokio): Async State Machine không GC', 'Work-Stealing · Zero GC', 'var(--chart-1)',
+      rust: ['Rust / Axum (Tokio): Async State Machine không GC', 'Work-Stealing · Zero GC', 'hsl(var(--chart-1))',
         ['Tokio Runtime', 'Future (~vài trăm B)'],
         'Không có GC pause, memory footprint nhỏ nhất. Mỗi task async được compiler biến thành state machine tí hon. Phù hợp nhất cho gateway/proxy/realtime chịu tải cao.'],
     };
@@ -706,35 +519,35 @@
       const mode = state.fm;
 
       const nodes = [
-        { id:'c', x:16, y:170, w:132, h:72, tag:'INGRESS', c:'var(--primary)', lines:['Client → TLS','LB / Gateway'], modes:['fast','async','cold'],
+        { id:'c', x:16, y:170, w:132, h:72, tag:'INGRESS', c:'hsl(var(--primary))', lines:['Client → TLS','LB / Gateway'], modes:['fast','async','cold'],
           info:'DNS → TLS Termination → L7 Load Balancer / API Gateway kiểm tra Auth JWT, Rate Limit (Token Bucket) trước khi vào app.' },
         { id:'g', x:196, y:160, w:162, h:92, tag:'RUNTIME', c:color, lines:gateLines, modes:['fast','async','cold'], info:gateInfo },
-        { id:'fast', x:424, y:34, w:222, h:80, tag:'NHÁNH 1 · FAST', c:'var(--success)', lines:['Local / Redis HIT','Trả thẳng < 2–5 ms'], modes:['fast'],
+        { id:'fast', x:424, y:34, w:222, h:80, tag:'NHÁNH 1 · FAST', c:'hsl(var(--status-success))', lines:['Local / Redis HIT','Trả thẳng < 2–5 ms'], modes:['fast'],
           info:'L1 cache in-process hoặc Redis Cache-Aside HIT. Không chạm đĩa DB, giải phóng worker/task cực nhanh.' },
-        { id:'async', x:424, y:166, w:222, h:84, tag:'NHÁNH 2 · ASYNC', c:'var(--warning)', lines:['Đẩy Queue / Outbox','Trả 202 Accepted'], modes:['async'],
+        { id:'async', x:424, y:166, w:222, h:84, tag:'NHÁNH 2 · ASYNC', c:'hsl(var(--status-warning))', lines:['Đẩy Queue / Outbox','Trả 202 Accepted'], modes:['async'],
           info:'Việc chậm (email, PDF, AI, đồng bộ OLAP) tách ra Kafka/RabbitMQ. Nhớ ghi Outbox chung transaction DB chống mất event!' },
-        { id:'cold', x:424, y:300, w:222, h:86, tag:'NHÁNH 3 · COLD', c:'var(--error)', lines:['Conn Pool → DB','+ External HTTP'], modes:['cold'],
+        { id:'cold', x:424, y:300, w:222, h:86, tag:'NHÁNH 3 · COLD', c:'hsl(var(--destructive))', lines:['Conn Pool → DB','+ External HTTP'], modes:['cold'],
           info:'Bắt buộc đi qua Connection Pool có giới hạn (10–30 conn/pod) + Timeout + Circuit Breaker chống 1 service chậm treo cả cụm.' },
         { id:'ser', x:708, y:148, w:140, h:116, tag:'SERIALIZE', c:color, lines:['Middleware','JSON / Protobuf','OTel trace_id'], modes:['fast','async','cold'],
           info:'Đóng gói response, gắn header trace_id để tra Jaeger/Tempo, ghi log structured + metric RED (Rate/Error/Duration).' },
-        { id:'out', x:882, y:174, w:86, h:64, tag:'OUT', c:'var(--success)', lines:['HTTP 200','/ 202'], modes:['fast','async','cold'],
+        { id:'out', x:882, y:174, w:86, h:64, tag:'OUT', c:'hsl(var(--status-success))', lines:['HTTP 200','/ 202'], modes:['fast','async','cold'],
           info:'Ghi vào socket Send Buffer → kernel TCP đẩy qua card mạng về Client.' },
       ];
       const edges = [
-        ['c','g','Route L7',['fast','async','cold'],'var(--primary)','m-pri'],
-        ['g','fast','Cache HIT',['fast'],'var(--success)','m-ok'],
-        ['g','async','Tách việc nặng',['async'],'var(--warning)','m-warn'],
-        ['g','cold','MISS / Ghi DB',['cold'],'var(--error)','m-err'],
-        ['fast','ser','Response',['fast'],'var(--success)','m-ok'],
-        ['async','ser','ACK broker',['async'],'var(--warning)','m-warn'],
-        ['cold','ser','Commit/Read',['cold'],'var(--error)','m-err'],
-        ['ser','out','Flush',['fast','async','cold'],'var(--success)','m-ok'],
+        ['c','g','Route L7',['fast','async','cold'],'hsl(var(--primary))','m-pri'],
+        ['g','fast','Cache HIT',['fast'],'hsl(var(--status-success))','m-ok'],
+        ['g','async','Tách việc nặng',['async'],'hsl(var(--status-warning))','m-warn'],
+        ['g','cold','MISS / Ghi DB',['cold'],'hsl(var(--destructive))','m-err'],
+        ['fast','ser','Response',['fast'],'hsl(var(--status-success))','m-ok'],
+        ['async','ser','ACK broker',['async'],'hsl(var(--status-warning))','m-warn'],
+        ['cold','ser','Commit/Read',['cold'],'hsl(var(--destructive))','m-err'],
+        ['ser','out','Flush',['fast','async','cold'],'hsl(var(--status-success))','m-ok'],
       ];
       const map = Object.fromEntries(nodes.map(n => [n.id, n]));
 
       [[16,132,'1. GATEWAY'],[196,162,'2. RUNTIME'],[424,222,'3. RẼ NHÁNH XỬ LÝ'],[708,140,'4. RESPONSE'],[882,86,'5. CLIENT']]
         .forEach(([x,w,l]) => {
-          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'var(--muted)' }, svg);
+          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'hsl(var(--muted-foreground))' }, svg);
           t.textContent = l;
         });
 
@@ -743,18 +556,18 @@
         const x1=f.x+f.w, y1=f.y+f.h/2, x2=t.x, y2=t.y+t.h/2, mx=(x1+x2)/2;
         const on = mode==='all' || ms.includes(mode);
         el('path', { d:`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, fill:'none',
-          stroke:on?c:'var(--border)', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
+          stroke:on?c:'hsl(var(--border))', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
           'marker-end':`url(#${on?mk:'m-muted'})`, class:on&&mode!=='all'?'flow-dash':'' }, svg);
         const pw = Math.min(126, Math.max(64, lbl.length*6.5+14)), ly=(y1+y2)/2-8;
-        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'var(--card)', stroke:on?'var(--border)':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
-        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':12, fill:on?'var(--fg)':'var(--muted)', opacity:on?1:0.35 }, svg);
+        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'hsl(var(--card))', stroke:on?'hsl(var(--border))':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
+        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':12, fill:on?'hsl(var(--foreground))':'hsl(var(--muted-foreground))', opacity:on?1:0.35 }, svg);
         tx.textContent = lbl;
       });
 
       nodes.forEach(n => {
         const on = mode==='all' || n.modes.includes(mode);
         const g = el('g', { class:'svg-node', opacity:on?1:0.34, tabindex:'0', role:'button' }, svg);
-        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'var(--content)', stroke:on?n.c:'var(--border)', 'stroke-width':on?1.8:1.2 }, g);
+        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'hsl(var(--muted))', stroke:on?n.c:'hsl(var(--border))', 'stroke-width':on?1.8:1.2 }, g);
         el('rect', { x:n.x, y:n.y, width:n.w, height:6, rx:3, fill:n.c, opacity:on?0.9:0.3 }, g);
         const tg = el('text', { x:n.x+10, y:n.y+22, 'font-size':12, 'font-weight':'700', fill:n.c }, g);
         tg.textContent = n.tag;
@@ -771,16 +584,16 @@
     const ANAT = {
       rest: { title:'REST JSON chuẩn (TLS Keep-Alive + 1 câu SQL có index)', total:'~38 ms', max:40,
         note:'Code logic của bạn chỉ chiếm ~1 ms! Thời gian chủ yếu là mạng Client↔Server (16 ms) và DB round-trip (14 ms).',
-        steps:[['1. TLS + LB / Gateway (Keep-Alive)',8,'var(--primary)'],['2. Auth JWT + Rate Limit',2,'var(--chart-3)'],['3. Deserialize JSON + Validate',1,'var(--chart-1)'],['4. Business Logic (CPU)',1,'var(--success)'],['5. DB Query (Conn Pool, có index)',14,'var(--chart-2)'],['6. Serialize JSON',1,'var(--chart-1)'],['7. Network Return về Client',11,'var(--primary)']] },
+        steps:[['1. TLS + LB / Gateway (Keep-Alive)',8,'hsl(var(--primary))'],['2. Auth JWT + Rate Limit',2,'hsl(var(--chart-3))'],['3. Deserialize JSON + Validate',1,'hsl(var(--chart-1))'],['4. Business Logic (CPU)',1,'hsl(var(--status-success))'],['5. DB Query (Conn Pool, có index)',14,'hsl(var(--chart-2))'],['6. Serialize JSON',1,'hsl(var(--chart-1))'],['7. Network Return về Client',11,'hsl(var(--primary))']] },
       n1: { title:'Thảm họa N+1 Query (1 lấy list + 50 query lẻ trong vòng lặp!)', total:'~340 ms (chậm 9×!)', max:300,
         note:'Code vẫn chạy 1 ms! Nhưng ORM lazy-load bắn 50 round-trip nối tiếp xuống DB. Sửa bằng JOIN / WHERE IN gom 1 query.',
-        steps:[['1. TLS + LB / Gateway',8,'var(--primary)'],['2. Auth JWT + Rate Limit',2,'var(--chart-3)'],['3. Deserialize JSON',1,'var(--chart-1)'],['4. Business Logic',2,'var(--success)'],['5. DB: 1 + 50 queries (N+1!)',305,'var(--error)'],['6. Serialize JSON lớn',11,'var(--warning)'],['7. Network Return',11,'var(--primary)']] },
+        steps:[['1. TLS + LB / Gateway',8,'hsl(var(--primary))'],['2. Auth JWT + Rate Limit',2,'hsl(var(--chart-3))'],['3. Deserialize JSON',1,'hsl(var(--chart-1))'],['4. Business Logic',2,'hsl(var(--status-success))'],['5. DB: 1 + 50 queries (N+1!)',305,'hsl(var(--destructive))'],['6. Serialize JSON lớn',11,'hsl(var(--status-warning))'],['7. Network Return',11,'hsl(var(--primary))']] },
       fast: { title:'Nội bộ Service-to-Service: gRPC Protobuf + Redis Pipeline', total:'~5.5 ms', max:10,
         note:'Bỏ TLS ngoài internet (mTLS keep-alive nội bộ), Protobuf siêu gọn, Redis Pipeline gom 10 lệnh thành 1 round-trip.',
-        steps:[['1. Internal LB (HTTP/2 mux)',0.6,'var(--primary)'],['2. Service Auth / mTLS',0.4,'var(--chart-3)'],['3. Decode Protobuf',0.2,'var(--chart-1)'],['4. Business Logic',0.5,'var(--success)'],['5. Redis Pipeline (1 RTT)',2.8,'var(--chart-4)'],['6. Encode Protobuf',0.2,'var(--chart-1)'],['7. Network Return LAN',0.8,'var(--primary)']] },
+        steps:[['1. Internal LB (HTTP/2 mux)',0.6,'hsl(var(--primary))'],['2. Service Auth / mTLS',0.4,'hsl(var(--chart-3))'],['3. Decode Protobuf',0.2,'hsl(var(--chart-1))'],['4. Business Logic',0.5,'hsl(var(--status-success))'],['5. Redis Pipeline (1 RTT)',2.8,'hsl(var(--chart-4))'],['6. Encode Protobuf',0.2,'hsl(var(--chart-1))'],['7. Network Return LAN',0.8,'hsl(var(--primary))']] },
       event: { title:'Ghi đơn hàng kiểu chịu tải cao: DB + Outbox → trả 202 ngay', total:'~24 ms (tách gửi mail/AI)', max:30,
         note:'Thay vì bắt user đứng chờ gửi email (800 ms) + gọi AI/payment sync (2 s), ghi DB + outbox trong 1 TX rồi trả kết quả ngay!',
-        steps:[['1. TLS + LB / Gateway',8,'var(--primary)'],['2. Auth + Idempotency Key',2,'var(--chart-3)'],['3. Deserialize JSON',1,'var(--chart-1)'],['4. Validate đơn hàng',1,'var(--success)'],['5. DB TX: orders + outbox',7,'var(--chart-2)'],['6. Serialize 202 Accepted',0.5,'var(--chart-1)'],['7. Network Return (job chạy sau!)',4.5,'var(--primary)']] },
+        steps:[['1. TLS + LB / Gateway',8,'hsl(var(--primary))'],['2. Auth + Idempotency Key',2,'hsl(var(--chart-3))'],['3. Deserialize JSON',1,'hsl(var(--chart-1))'],['4. Validate đơn hàng',1,'hsl(var(--status-success))'],['5. DB TX: orders + outbox',7,'hsl(var(--chart-2))'],['6. Serialize 202 Accepted',0.5,'hsl(var(--chart-1))'],['7. Network Return (job chạy sau!)',4.5,'hsl(var(--primary))']] },
     };
     function renderAnatomy() {
       const d = ANAT[state.an];
@@ -788,7 +601,7 @@
       document.getElementById('anat-total').textContent = `Tổng: ${d.total}`;
       document.getElementById('anat-bars').innerHTML = d.steps.map(([name,ms,c]) => {
         const pct = Math.min(100, Math.max(2, (ms / d.max) * 100));
-        return `<div style="padding:9px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+        return `<div style="padding:9px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
           <div class="flex-between small" style="margin-bottom:5px;"><span class="fw-600">${name}</span><span class="mono fw-700" style="color:${c};">${ms} ms</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c};"></div></div></div>`;
       }).join('');
@@ -802,33 +615,33 @@
       const n = CONNS[state.connIdx];
       document.getElementById('conn-val').textContent = n.toLocaleString('vi-VN');
       const models = [
-        { name:'Thread-per-Request', sub:'Java/Spring cũ (-Xss1m)', c:'var(--chart-2)', mb:n*1,
+        { name:'Thread-per-Request', sub:'Java/Spring cũ (-Xss1m)', c:'hsl(var(--chart-2))', mb:n*1,
           note: n>=10000 ? 'BÙM RAM stack + bão Context Switch!' : n>=1000 ? 'Căng RAM & OS scheduler.' : 'Ổn ở tải nhỏ, dễ debug.' },
-        { name:'Event Loop (1 thread)', sub:'Node.js / Nginx / Redis', c:'var(--chart-3)', mb:n*0.006,
+        { name:'Event Loop (1 thread)', sub:'Node.js / Nginx / Redis', c:'hsl(var(--chart-3))', mb:n*0.006,
           note: 'Nhẹ I/O nhưng 1 vòng lặp CPU nặng làm lag mọi kết nối!' },
-        { name:'Goroutines / VThreads', sub:'Go (~2–4KB) / Java 21', c:'var(--chart-4)', mb:n*0.003,
+        { name:'Goroutines / VThreads', sub:'Go (~2–4KB) / Java 21', c:'hsl(var(--chart-4))', mb:n*0.003,
           note: 'Điểm ngọt: viết code tuần tự dễ đọc mà ôm chục nghìn I/O.' },
-        { name:'Tokio Async (Rust)', sub:'State machine (~1KB)', c:'var(--chart-1)', mb:n*0.001,
+        { name:'Tokio Async (Rust)', sub:'State machine (~1KB)', c:'hsl(var(--chart-1))', mb:n*0.001,
           note: 'Nhẹ nhất, không GC pause — P99 phẳng cả ở tải cực cao.' },
       ];
       document.getElementById('conc-cards').innerHTML = models.map(m => {
-        const danger = m.mb >= 4096 ? 'var(--error)' : m.mb >= 512 ? 'var(--warning)' : 'var(--success)';
+        const danger = m.mb >= 4096 ? 'hsl(var(--destructive))' : m.mb >= 512 ? 'hsl(var(--status-warning))' : 'hsl(var(--status-success))';
         return `<article class="card card-tight space-y-2" style="border-top:3px solid ${m.c};">
           <div><h3>${m.name}</h3><p class="small muted">${m.sub}</p></div>
           <p class="mono fw-700" style="font-size:22px;color:${danger};">${fmtMB(m.mb)}</p>
           <p class="small muted">ước tính RAM stack/task</p>
-          <p class="small" style="padding-top:6px;border-top:1px solid var(--border);">${m.note}</p>
+          <p class="small" style="padding-top:6px;border-top:1px solid hsl(var(--border));">${m.note}</p>
         </article>`;
       }).join('');
     }
 
     // TAB 4: ASYNC / BROKER
     const ASYNC_MODELS = {
-      sync: { c:'var(--error)', note:'Chuỗi đồng bộ A → B → C → D: độ trễ cộng dồn, chỉ cần service D chậm 5s là cả chuỗi kẹt hết thread pool (Cascading Failure). Chỉ dùng khi bắt buộc cần kết quả ngay.',
+      sync: { c:'hsl(var(--destructive))', note:'Chuỗi đồng bộ A → B → C → D: độ trễ cộng dồn, chỉ cần service D chậm 5s là cả chuỗi kẹt hết thread pool (Cascading Failure). Chỉ dùng khi bắt buộc cần kết quả ngay.',
         steps:[['Client','Gọi POST /order\n(chờ suốt!)'],['Service A','Giữ thread mở\nchờ B'],['Service B','Giữ thread mở\nchờ C'],['Service C','Chờ Mail/AI/Bank\n(chậm 3–10s!)'],['Sập dây chuyền','Hết pool → 504\ncho cả hệ thống']] },
-      kafka: { c:'var(--chart-1)', note:'Apache Kafka (Java/Scala nhưng né Heap bằng OS PageCache + sendfile!): ghi nối append-only theo Partition. Nhiều Consumer Group độc lập tự đọc theo Offset — REPLAY lại dữ liệu cũ thoải mái!',
+      kafka: { c:'hsl(var(--chart-1))', note:'Apache Kafka (Java/Scala nhưng né Heap bằng OS PageCache + sendfile!): ghi nối append-only theo Partition. Nhiều Consumer Group độc lập tự đọc theo Offset — REPLAY lại dữ liệu cũ thoải mái!',
         steps:[['Producer','Ghi Order + Outbox\n→ push Kafka'],['Partition Log','Ghi tuần tự đĩa\n(giữ 7–30 ngày)'],['Group: Billing','Đọc Offset riêng\n(trừ tiền)'],['Group: OLAP','Batch đẩy sang\nApache Doris'],['Group: Replay','Bug xong tua lại\nOffset đọc lại!']] },
-      rabbit: { c:'var(--chart-2)', note:'RabbitMQ (Erlang/BEAM): Broker thông minh. Exchange định tuyến linh hoạt (Direct/Topic/Fanout) vào từng Queue. Worker xong mới ACK — lỗi đẩy sang Retry Queue rồi Dead Letter Queue (DLQ) để điều tra.',
+      rabbit: { c:'hsl(var(--chart-2))', note:'RabbitMQ (Erlang/BEAM): Broker thông minh. Exchange định tuyến linh hoạt (Direct/Topic/Fanout) vào từng Queue. Worker xong mới ACK — lỗi đẩy sang Retry Queue rồi Dead Letter Queue (DLQ) để điều tra.',
         steps:[['Producer','Gửi job email/PDF\nvào Exchange'],['Exchange','Route theo routing\nkey / topic'],['Queue','Đợi worker rảnh\n(chặn unbounded)'],['Worker + ACK','Xử lý xong báo ACK\n(xóa khỏi queue)'],['DLQ (nếu lỗi)','Retry N lần fail\n→ đẩy DLQ debug']] },
     };
     function renderAsync() {
@@ -837,14 +650,14 @@
       svg.innerHTML = '';
       const boxW=166, boxH=128, gap=30, startX=16, y=60;
       m.steps.forEach((st,i) => {
-        const x=startX+i*(boxW+gap), last=i===4, c=last&&state.as==='sync'?'var(--error)':m.c;
-        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'var(--content)', stroke:c, 'stroke-width':1.8 }, svg);
+        const x=startX+i*(boxW+gap), last=i===4, c=last&&state.as==='sync'?'hsl(var(--destructive))':m.c;
+        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'hsl(var(--muted))', stroke:c, 'stroke-width':1.8 }, svg);
         el('rect', { x, y, width:boxW, height:6, rx:3, fill:c }, svg);
         const sb = el('text', { x:x+12, y:y+26, 'font-size':12, 'font-weight':'700', fill:c }, svg);
         sb.textContent = `BƯỚC ${i+1}`;
-        const tt = el('text', { x:x+boxW/2, y:y+54, 'text-anchor':'middle', 'font-size':13, 'font-weight':'700', fill:'var(--fg)' }, svg);
+        const tt = el('text', { x:x+boxW/2, y:y+54, 'text-anchor':'middle', 'font-size':13, 'font-weight':'700', fill:'hsl(var(--foreground))' }, svg);
         tt.textContent = st[0];
-        addTextLines(svg, x+boxW/2, y+90, st[1].split('\n'), { fill:'var(--muted)', lh:17 });
+        addTextLines(svg, x+boxW/2, y+90, st[1].split('\n'), { fill:'hsl(var(--muted-foreground))', lh:17 });
         if (!last) {
           const ax=x+boxW+gap-2, ay=y+boxH/2;
           el('line', { x1:x+boxW, y1:ay, x2:ax, y2:ay, stroke:m.c, 'stroke-width':2.2 }, svg);
@@ -867,7 +680,7 @@
       mvp: { t:'Startup ship sản phẩm MVP nhanh nhất (đặc biệt team Fullstack TS): Node.js/NestJS/Fastify hoặc Go ăn điểm mạnh. Đừng premature-optimize bằng Rust khi chưa có PMF!',
         m:[['Thời gian ra MVP',{node:16,go:28,java:44,rust:78}],['Tuyển nhân sự dễ',{node:18,java:22,go:40,rust:78}],['RAM cơ bản',{rust:12,go:26,node:46,java:74}],['Chi phí debug sớm',{node:28,go:26,java:34,rust:62}],['Chịu tải giai đoạn sau',{rust:10,go:22,java:26,node:44}]] },
     };
-    const RTL = [['java','Java/Spring','var(--chart-2)'],['node','Node.js','var(--chart-3)'],['go','Go','var(--chart-4)'],['rust','Rust/Axum','var(--chart-1)']];
+    const RTL = [['java','Java/Spring','hsl(var(--chart-2))'],['node','Node.js','hsl(var(--chart-3))'],['go','Go','hsl(var(--chart-4))'],['rust','Rust/Axum','hsl(var(--chart-1))']];
     function renderCost() {
       const d = COST_DATA[state.cs];
       document.getElementById('cost-bars').innerHTML = d.m.map(([n,vs]) => `

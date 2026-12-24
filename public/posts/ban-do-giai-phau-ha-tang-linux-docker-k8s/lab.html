@@ -20,223 +20,7 @@
   <meta name="twitter:description" content="Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 &amp; CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ." />
   <meta name="twitter:image" content="https://tuquet.com/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Infra Lab","headline":"Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups & Kubernetes · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 & CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ.","url":"https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/lab.html","inLanguage":"vi","datePublished":"2026-12-21","dateModified":"2026-12-21","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s"}}</script>
-  <style>
-    :root {
-      --bg: #fafafa;
-      --card: #ffffff;
-      --content: #f4f4f5;
-      --border: #e4e4e7;
-      --fg: #18181b;
-      --muted: #71717a;
-      --primary: #18181b;
-      --primary-fg: #fafafa;
-      --accent: #f4f4f5;
-      --success: #047857;
-      --warning: #9a5b00;
-      --error: #b91c1c;
-      --chart-1: #0f766e;
-      --chart-2: #c2410c;
-      --chart-3: #6d28d9;
-      --chart-4: #1d4ed8;
-      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
-    }
-    [data-theme="dark"] {
-      --bg: #09090b;
-      --card: #111113;
-      --content: #18181b;
-      --border: #27272a;
-      --fg: #fafafa;
-      --muted: #a1a1aa;
-      --primary: #fafafa;
-      --primary-fg: #09090b;
-      --accent: #27272a;
-      --success: #4ade80;
-      --warning: #eab308;
-      --error: #f87171;
-      --chart-1: #4db6ac;
-      --chart-2: #d98a52;
-      --chart-3: #9b87d4;
-      --chart-4: #6897d4;
-      --shadow: none;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    code, .mono { font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
-    code {
-      background: var(--content); border: 1px solid var(--border); border-radius: 4px;
-      padding: 1px 5px; font-size: 12px;
-    }
-    pre {
-      margin: 0; padding: 12px 14px; border-radius: 8px;
-      background: var(--content); border: 1px solid var(--border);
-      font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-      font-size: 12px; line-height: 1.55; overflow-x: auto; color: var(--fg);
-    }
-
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
-    @media (min-width: 640px) { .container { padding: 28px 24px 48px; } }
-
-    .header {
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border);
-    }
-    .header-left { max-width: 720px; }
-    .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-    @media (min-width: 640px) { h1 { font-size: 26px; } }
-    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-    h2 { margin: 0; font-size: 15px; font-weight: 650; }
-    h3 { margin: 0; font-size: 14px; font-weight: 650; }
-    p { margin: 0; }
-
-    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .legend-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
-      font-size: 12px; color: var(--muted);
-    }
-    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .theme-btn {
-      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--primary); }
-
-    .tab-nav { overflow-x: auto; padding-bottom: 4px; }
-    .tab-strip { display: inline-flex; gap: 8px; white-space: nowrap; }
-    .tab-btn {
-      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer;
-    }
-    .tab-btn:hover { border-color: var(--primary); }
-    .tab-btn[aria-selected="true"] {
-      background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
-    }
-
-    .panel { display: flex; flex-direction: column; gap: 16px; }
-    .hidden { display: none !important; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; box-shadow: var(--shadow);
-    }
-    .card-tight { padding: 13px 14px; }
-    .controls { display: flex; flex-direction: column; gap: 12px; }
-    @media (min-width: 900px) { .controls-row { flex-direction: row; align-items: center; justify-content: space-between; } }
-    .ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .seg-btn {
-      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--content); color: var(--fg); font-size: 12px; cursor: pointer; font-weight: 500;
-    }
-    .seg-btn:hover { border-color: var(--primary); }
-    .seg-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--primary); font-weight: 700; }
-
-    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
-    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 960px) {
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (min-width: 640px) and (max-width: 959px) {
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .svg-wrap { overflow-x: auto; padding-bottom: 4px; }
-    .svg-wrap svg { display: block; width: 100%; height: auto; }
-    .svg-node { cursor: pointer; transition: opacity 150ms ease; }
-    .svg-node:hover rect.node-box { stroke-width: 2.3; }
-    .flow-dash { stroke-dasharray: 6 4; animation: flowMove 1.4s linear infinite; }
-    @keyframes flowMove { to { stroke-dashoffset: -20; } }
-    @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
-
-    .inspector {
-      border: 1px solid var(--border); background: var(--content); border-radius: 8px;
-      padding: 11px 13px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
-      font-size: 12px; border: 1px solid var(--border); background: var(--content); color: var(--muted); white-space: nowrap;
-    }
-    .badge-ok { color: var(--success); border-color: var(--success); background: transparent; font-weight: 600; }
-    .badge-warn { color: var(--warning); border-color: var(--warning); background: transparent; font-weight: 600; }
-    .badge-err { color: var(--error); border-color: var(--error); background: transparent; font-weight: 600; }
-    .badge-pri { color: var(--primary); border-color: var(--primary); background: transparent; font-weight: 600; }
-
-    .bar-track {
-      width: 100%; height: 11px; border-radius: 999px; background: var(--content);
-      border: 1px solid var(--border); overflow: hidden;
-    }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 280ms ease; }
-
-    .layer-stack { display: flex; flex-direction: column; gap: 6px; }
-    .layer-box {
-      border: 1px solid var(--border); border-left: 4px solid var(--primary);
-      border-radius: 8px; padding: 9px 12px; background: var(--content);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .layer-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .layer-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .status-banner {
-      border-radius: 10px; padding: 13px 15px; border: 1.5px solid var(--border);
-      background: var(--content); display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 10px;
-    }
-    .status-ok { border-color: var(--success); }
-    .status-warn { border-color: var(--warning); }
-    .status-err { border-color: var(--error); }
-
-    .search-input {
-      width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px;
-    }
-    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--content); white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-    .table-wrap { overflow-x: auto; }
-
-    .term-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
-    }
-    .term-row { font-size: 12.5px; line-height: 1.5; }
-    .term-row.analogy {
-      background: var(--content); border-left: 3px solid var(--primary);
-      padding: 7px 10px; border-radius: 0 6px 6px 0;
-    }
-    .term-row.pitfall { color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
-
-    .muted { color: var(--muted); }
-    .small { font-size: 12px; }
-    .fw-600 { font-weight: 600; }
-    .fw-700 { font-weight: 700; }
-    .space-y-2 > * + * { margin-top: 8px; }
-    .space-y-3 > * + * { margin-top: 12px; }
-    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .slider-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
-  
-    .lab-back {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
-    }
-    .lab-back a {
-      color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
-      transition: color 140ms ease, border-color 140ms ease;
-    }
-    .lab-back a:hover { color: var(--fg); border-bottom-color: var(--border); }
-    .lab-back a.back-primary { color: var(--fg); font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="/posts/lab.css" />
 </head>
 <body>
   <div class="container">
@@ -258,10 +42,10 @@
         </p>
       </div>
       <div class="header-right">
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-2);"></span>Bare Metal / VPS</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-3);"></span>Docker Compose</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-4);"></span>Kubernetes</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-1);"></span>Edge / Workers</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-2));"></span>Bare Metal / VPS</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-3));"></span>Docker Compose</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-4));"></span>Kubernetes</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-1));"></span>Edge / Workers</span>
         <button id="theme-toggle" class="theme-btn" type="button">Giao diện: Sáng</button>
       </div>
     </header>
@@ -314,25 +98,25 @@
       </div>
 
       <div class="grid grid-4">
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-2);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-2));">
           <div class="flex-between"><h3>Bare Metal / VPS</h3><span class="badge mono">Systemd</span></div>
           <p class="small muted"><strong>1 OS host trực tiếp:</strong> gói tin đi từ NIC → <code>nftables</code> → Nginx → Unix socket / loopback tới service.</p>
-          <p class="small fw-600" style="color:var(--success);">→ Rẻ &amp; nhanh nhất; dễ thành Snowflake.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-success));">→ Rẻ &amp; nhanh nhất; dễ thành Snowflake.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-3);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-3));">
           <div class="flex-between"><h3>Docker Compose</h3><span class="badge mono">OverlayFS</span></div>
           <p class="small muted"><strong>Bridge network + NAT + <code>veth</code>:</strong> container cô lập tốt, chạy giống hệt nhau trên laptop và server.</p>
-          <p class="small fw-600" style="color:var(--warning);">→ Giới hạn trong 1 host; tự lo failover.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-warning));">→ Giới hạn trong 1 host; tự lo failover.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-4);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-4));">
           <div class="flex-between"><h3>Kubernetes</h3><span class="badge mono">CNI / eBPF</span></div>
           <p class="small muted"><strong>Ingress → Service VIP → <code>veth</code>/CNI → Pod:</strong> tự chữa lành, rollout zero-downtime, multi-AZ HA.</p>
-          <p class="small fw-600" style="color:var(--error);">→ Đắt Ops; debug mạng/OOM sâu hơn.</p>
+          <p class="small fw-600" style="color:hsl(var(--destructive));">→ Đắt Ops; debug mạng/OOM sâu hơn.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-1);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-1));">
           <div class="flex-between"><h3>Cloudflare Edge</h3><span class="badge mono">V8 Isolate</span></div>
           <p class="small muted"><strong>Anycast BGP đưa gói tin tới PoP gần nhất:</strong> isolate khởi động ~ms, không cần quản lý OS hay patch.</p>
-          <p class="small fw-600" style="color:var(--success);">→ Scale về 0; nhưng khóa chặt vendor.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-success));">→ Scale về 0; nhưng khóa chặt vendor.</p>
         </article>
       </div>
     </section>
@@ -348,54 +132,54 @@
           <svg viewBox="0 0 980 258" style="min-width:740px;" role="img" aria-label="So sánh Bare Metal, VM và Container">
             <!-- Bare Metal -->
             <g>
-              <rect x="14" y="16" width="298" height="226" rx="12" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
-              <text x="163" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--chart-2)">1. Bare Metal / VPS (Systemd)</text>
-              <rect x="34" y="56" width="122" height="58" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
-              <text x="95" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App A + Libs</text>
-              <text x="95" y="100" text-anchor="middle" font-size="11.5" fill="var(--muted)">Systemd unit</text>
-              <rect x="170" y="56" width="122" height="58" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
-              <text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App B + Libs</text>
-              <text x="231" y="100" text-anchor="middle" font-size="11.5" fill="var(--muted)">Dễ xung đột lib</text>
-              <rect x="34" y="126" width="258" height="44" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.4"/>
-              <text x="163" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Host Linux OS &amp; Kernel (Chung)</text>
-              <rect x="34" y="180" width="258" height="42" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
-              <text x="163" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Hardware (CPU · RAM · NVMe · NIC)</text>
+              <rect x="14" y="16" width="298" height="226" rx="12" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.8"/>
+              <text x="163" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="hsl(var(--chart-2))">1. Bare Metal / VPS (Systemd)</text>
+              <rect x="34" y="56" width="122" height="58" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" stroke-width="1.3"/>
+              <text x="95" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">App A + Libs</text>
+              <text x="95" y="100" text-anchor="middle" font-size="11.5" fill="hsl(var(--muted-foreground))">Systemd unit</text>
+              <rect x="170" y="56" width="122" height="58" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" stroke-width="1.3"/>
+              <text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">App B + Libs</text>
+              <text x="231" y="100" text-anchor="middle" font-size="11.5" fill="hsl(var(--muted-foreground))">Dễ xung đột lib</text>
+              <rect x="34" y="126" width="258" height="44" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--chart-2))" stroke-width="1.4"/>
+              <text x="163" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">Host Linux OS &amp; Kernel (Chung)</text>
+              <rect x="34" y="180" width="258" height="42" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" stroke-width="1.3"/>
+              <text x="163" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--muted-foreground))">Hardware (CPU · RAM · NVMe · NIC)</text>
             </g>
 
             <!-- VM -->
             <g>
-              <rect x="341" y="16" width="298" height="226" rx="12" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
-              <text x="490" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--error)">2. Virtual Machine (KVM / ESXi)</text>
-              <rect x="361" y="56" width="122" height="36" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
-              <text x="422" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App A + Libs</text>
-              <rect x="497" y="56" width="122" height="36" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
-              <text x="558" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App B + Libs</text>
-              <rect x="361" y="98" width="122" height="34" rx="6" fill="var(--card)" stroke="var(--error)" stroke-width="1.3"/>
-              <text x="422" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">Guest Kernel 1</text>
-              <rect x="497" y="98" width="122" height="34" rx="6" fill="var(--card)" stroke="var(--error)" stroke-width="1.3"/>
-              <text x="558" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">Guest Kernel 2</text>
-              <rect x="361" y="138" width="258" height="32" rx="6" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4"/>
-              <text x="490" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Hypervisor (KVM / Hyper-V / Nitro)</text>
-              <rect x="361" y="180" width="258" height="42" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
-              <text x="490" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Host OS / Hardware (Boot 20–60s)</text>
+              <rect x="341" y="16" width="298" height="226" rx="12" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.8"/>
+              <text x="490" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="hsl(var(--destructive))">2. Virtual Machine (KVM / ESXi)</text>
+              <rect x="361" y="56" width="122" height="36" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" stroke-width="1.2"/>
+              <text x="422" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">App A + Libs</text>
+              <rect x="497" y="56" width="122" height="36" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" stroke-width="1.2"/>
+              <text x="558" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">App B + Libs</text>
+              <rect x="361" y="98" width="122" height="34" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--destructive))" stroke-width="1.3"/>
+              <text x="422" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="hsl(var(--destructive))">Guest Kernel 1</text>
+              <rect x="497" y="98" width="122" height="34" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--destructive))" stroke-width="1.3"/>
+              <text x="558" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="hsl(var(--destructive))">Guest Kernel 2</text>
+              <rect x="361" y="138" width="258" height="32" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--status-warning))" stroke-width="1.4"/>
+              <text x="490" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">Hypervisor (KVM / Hyper-V / Nitro)</text>
+              <rect x="361" y="180" width="258" height="42" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" stroke-width="1.3"/>
+              <text x="490" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--muted-foreground))">Host OS / Hardware (Boot 20–60s)</text>
             </g>
 
             <!-- Container -->
             <g>
-              <rect x="668" y="16" width="298" height="226" rx="12" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
-              <text x="817" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--success)">3. Docker Container (OCI)</text>
-              <rect x="688" y="56" width="122" height="42" rx="6" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.3"/>
-              <text x="749" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App A + rootfs</text>
-              <text x="749" y="91" text-anchor="middle" font-size="11" fill="var(--muted)">PID/NET/MNT NS</text>
-              <rect x="824" y="56" width="122" height="42" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.3"/>
-              <text x="885" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App B + rootfs</text>
-              <text x="885" y="91" text-anchor="middle" font-size="11" fill="var(--muted)">cgroup v2 limit</text>
-              <rect x="688" y="106" width="258" height="28" rx="6" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3"/>
-              <text x="817" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">containerd + runc + OverlayFS</text>
-              <rect x="688" y="140" width="258" height="30" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.4"/>
-              <text x="817" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Host Linux Kernel (Dùng chung!)</text>
-              <rect x="688" y="180" width="258" height="42" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
-              <text x="817" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Hardware (Boot &lt; 1s · MB overhead)</text>
+              <rect x="668" y="16" width="298" height="226" rx="12" fill="hsl(var(--muted))" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+              <text x="817" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="hsl(var(--status-success))">3. Docker Container (OCI)</text>
+              <rect x="688" y="56" width="122" height="42" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--chart-3))" stroke-width="1.3"/>
+              <text x="749" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">App A + rootfs</text>
+              <text x="749" y="91" text-anchor="middle" font-size="11" fill="hsl(var(--muted-foreground))">PID/NET/MNT NS</text>
+              <rect x="824" y="56" width="122" height="42" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--chart-1))" stroke-width="1.3"/>
+              <text x="885" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">App B + rootfs</text>
+              <text x="885" y="91" text-anchor="middle" font-size="11" fill="hsl(var(--muted-foreground))">cgroup v2 limit</text>
+              <rect x="688" y="106" width="258" height="28" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--primary))" stroke-width="1.3"/>
+              <text x="817" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="hsl(var(--primary))">containerd + runc + OverlayFS</text>
+              <rect x="688" y="140" width="258" height="30" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--status-success))" stroke-width="1.4"/>
+              <text x="817" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">Host Linux Kernel (Dùng chung!)</text>
+              <rect x="688" y="180" width="258" height="42" rx="8" fill="hsl(var(--card))" stroke="hsl(var(--border))" stroke-width="1.3"/>
+              <text x="817" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--muted-foreground))">Hardware (Boot &lt; 1s · MB overhead)</text>
             </g>
           </svg>
         </div>
@@ -450,18 +234,18 @@
         </div>
 
         <div class="grid grid-2">
-          <div style="padding:12px 14px;border-radius:10px;background:var(--content);border:1px solid var(--border);" class="space-y-2">
+          <div style="padding:12px 14px;border-radius:10px;background:hsl(var(--muted));border:1px solid hsl(var(--border));" class="space-y-2">
             <div class="flex-between small">
               <span class="fw-700">Memory Limit (<code>memory.max</code>)</span>
-              <span id="mem-limit-val" class="mono fw-700" style="color:var(--primary);font-size:14px;">2 GB</span>
+              <span id="mem-limit-val" class="mono fw-700" style="color:hsl(var(--primary));font-size:14px;">2 GB</span>
             </div>
             <input id="mem-slider" type="range" min="0" max="5" value="4" style="width:100%;" aria-label="Memory limit slider" />
             <div class="flex-between small muted mono"><span>128 MB</span><span>256 MB</span><span>512 MB</span><span>1 GB</span><span>2 GB</span><span>4 GB</span></div>
           </div>
-          <div style="padding:12px 14px;border-radius:10px;background:var(--content);border:1px solid var(--border);" class="space-y-2">
+          <div style="padding:12px 14px;border-radius:10px;background:hsl(var(--muted));border:1px solid hsl(var(--border));" class="space-y-2">
             <div class="flex-between small">
               <span class="fw-700">CPU Quota (<code>limits.cpu</code> / 100 ms CFS)</span>
-              <span id="cpu-limit-val" class="mono fw-700" style="color:var(--chart-4);font-size:14px;">2.0 vCPU</span>
+              <span id="cpu-limit-val" class="mono fw-700" style="color:hsl(var(--chart-4));font-size:14px;">2.0 vCPU</span>
             </div>
             <input id="cpu-slider" type="range" min="0" max="4" value="3" style="width:100%;" aria-label="CPU limit slider" />
             <div class="flex-between small muted mono"><span>0.25</span><span>0.5</span><span>1.0</span><span>2.0</span><span>4.0 vCPU</span></div>
@@ -477,19 +261,19 @@
           <h3>VM: Hypervisor + Guest OS riêng (Cô lập phần cứng)</h3>
           <div class="svg-wrap">
             <svg viewBox="0 0 460 175" style="min-width:360px;" aria-label="Kiến trúc Hypervisor VM">
-              <rect x="14" y="14" width="136" height="60" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="1.6"/>
-              <text x="82" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App A + Guest OS</text>
-              <text x="82" y="58" text-anchor="middle" font-size="11.5" fill="var(--error)">Kernel riêng (~512MB)</text>
-              <rect x="162" y="14" width="136" height="60" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="1.6"/>
-              <text x="230" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App B + Guest OS</text>
-              <text x="230" y="58" text-anchor="middle" font-size="11.5" fill="var(--error)">Kernel riêng (~512MB)</text>
-              <rect x="310" y="14" width="136" height="60" rx="8" fill="var(--content)" stroke="var(--warning)" stroke-width="1.6"/>
-              <text x="378" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Blast Radius nhỏ</text>
-              <text x="378" y="58" text-anchor="middle" font-size="11.5" fill="var(--muted)">Panic VM ≠ chết host</text>
-              <rect x="14" y="88" width="432" height="36" rx="8" fill="var(--content)" stroke="var(--warning)" stroke-width="1.6"/>
-              <text x="230" y="111" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Hypervisor (KVM / Firecracker / Nitro)</text>
-              <rect x="14" y="134" width="432" height="30" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
-              <text x="230" y="153" text-anchor="middle" font-size="12" fill="var(--muted)">Host Server (Boot chậm hơn, đổi lại cách ly cực mạnh)</text>
+              <rect x="14" y="14" width="136" height="60" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.6"/>
+              <text x="82" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">App A + Guest OS</text>
+              <text x="82" y="58" text-anchor="middle" font-size="11.5" fill="hsl(var(--destructive))">Kernel riêng (~512MB)</text>
+              <rect x="162" y="14" width="136" height="60" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.6"/>
+              <text x="230" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">App B + Guest OS</text>
+              <text x="230" y="58" text-anchor="middle" font-size="11.5" fill="hsl(var(--destructive))">Kernel riêng (~512MB)</text>
+              <rect x="310" y="14" width="136" height="60" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--status-warning))" stroke-width="1.6"/>
+              <text x="378" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">Blast Radius nhỏ</text>
+              <text x="378" y="58" text-anchor="middle" font-size="11.5" fill="hsl(var(--muted-foreground))">Panic VM ≠ chết host</text>
+              <rect x="14" y="88" width="432" height="36" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--status-warning))" stroke-width="1.6"/>
+              <text x="230" y="111" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">Hypervisor (KVM / Firecracker / Nitro)</text>
+              <rect x="14" y="134" width="432" height="30" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" stroke-width="1.2"/>
+              <text x="230" y="153" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Host Server (Boot chậm hơn, đổi lại cách ly cực mạnh)</text>
             </svg>
           </div>
         </article>
@@ -497,18 +281,18 @@
           <h3>Container: Shared Host Kernel + Namespaces + cgroups v2</h3>
           <div class="svg-wrap">
             <svg viewBox="0 0 460 175" style="min-width:360px;" aria-label="Kiến trúc Shared Kernel Container">
-              <rect x="14" y="14" width="210" height="58" rx="8" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.6"/>
-              <text x="119" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Container A (PID 1 nội bộ)</text>
-              <text x="119" y="56" text-anchor="middle" font-size="11.5" fill="var(--muted)">NS (nhìn riêng) · cgroup (giới hạn)</text>
-              <rect x="236" y="14" width="210" height="58" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.6"/>
-              <text x="341" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Container B (PID 1 nội bộ)</text>
-              <text x="341" y="56" text-anchor="middle" font-size="11.5" fill="var(--muted)">NS (nhìn riêng) · cgroup (giới hạn)</text>
-              <line x1="119" y1="72" x2="119" y2="90" stroke="var(--success)" stroke-width="1.8"/>
-              <line x1="341" y1="72" x2="341" y2="90" stroke="var(--success)" stroke-width="1.8"/>
-              <rect x="14" y="90" width="432" height="36" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
-              <text x="230" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--success)">1 Host Linux Kernel chung (syscall trực tiếp!)</text>
-              <rect x="14" y="134" width="432" height="30" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
-              <text x="230" y="153" text-anchor="middle" font-size="12" fill="var(--muted)">Boot &lt; 1s · Lỗ hổng kernel ảnh hưởng chung mọi container!</text>
+              <rect x="14" y="14" width="210" height="58" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--chart-3))" stroke-width="1.6"/>
+              <text x="119" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">Container A (PID 1 nội bộ)</text>
+              <text x="119" y="56" text-anchor="middle" font-size="11.5" fill="hsl(var(--muted-foreground))">NS (nhìn riêng) · cgroup (giới hạn)</text>
+              <rect x="236" y="14" width="210" height="58" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--chart-1))" stroke-width="1.6"/>
+              <text x="341" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">Container B (PID 1 nội bộ)</text>
+              <text x="341" y="56" text-anchor="middle" font-size="11.5" fill="hsl(var(--muted-foreground))">NS (nhìn riêng) · cgroup (giới hạn)</text>
+              <line x1="119" y1="72" x2="119" y2="90" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+              <line x1="341" y1="72" x2="341" y2="90" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+              <rect x="14" y="90" width="432" height="36" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+              <text x="230" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--status-success))">1 Host Linux Kernel chung (syscall trực tiếp!)</text>
+              <rect x="14" y="134" width="432" height="30" rx="6" fill="hsl(var(--card))" stroke="hsl(var(--border))" stroke-width="1.2"/>
+              <text x="230" y="153" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Boot &lt; 1s · Lỗ hổng kernel ảnh hưởng chung mọi container!</text>
             </svg>
           </div>
         </article>
@@ -551,20 +335,20 @@
       </div>
 
       <div class="grid grid-3">
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--primary);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--primary));">
           <div class="flex-between"><h3>Startup Probe</h3><span class="badge badge-pri mono">Boot chậm</span></div>
           <p class="small muted">Tạm tắt Liveness/Readiness khi JVM/AI model đang load nóng 30–90s. Hết hạn mới bị restart.</p>
-          <p class="small fw-600" style="color:var(--success);">→ Cứu app boot lâu khỏi CrashLoopBackOff.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-success));">→ Cứu app boot lâu khỏi CrashLoopBackOff.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--success);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--status-success));">
           <div class="flex-between"><h3>Readiness Probe</h3><span class="badge badge-ok mono">Traffic</span></div>
           <p class="small muted">Hỏi <em>"đón khách được chưa?"</em>. Fail → rút Pod IP khỏi Service EndpointSlice, <strong>KHÔNG restart Pod</strong>.</p>
-          <p class="small fw-600" style="color:var(--success);">→ Đúng chỗ để kiểm tra phụ thuộc nhẹ / warmup.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-success));">→ Đúng chỗ để kiểm tra phụ thuộc nhẹ / warmup.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--error);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--destructive));">
           <div class="flex-between"><h3>Liveness Probe (BẪY!)</h3><span class="badge badge-err mono">Restart</span></div>
           <p class="small muted">Hỏi <em>"process còn sống hay deadlock rồi?"</em>. Fail → Kubelet <code>SIGKILL</code> restart container ngay!</p>
-          <p class="small fw-600" style="color:var(--error);">→ Cấm gọi DB/Redis trong Liveness — lỗi DB sẽ giết sạch cụm!</p>
+          <p class="small fw-600" style="color:hsl(var(--destructive));">→ Cấm gọi DB/Redis trong Liveness — lỗi DB sẽ giết sạch cụm!</p>
         </article>
       </div>
     </section>
@@ -585,7 +369,7 @@
         </div>
       </div>
       <div id="cost-bars" class="grid grid-3"></div>
-      <div id="cost-takeaway" class="card" style="border-left:4px solid var(--primary);font-size:13.5px;"></div>
+      <div id="cost-takeaway" class="card" style="border-left:4px solid hsl(var(--primary));font-size:13.5px;"></div>
     </section>
 
     <!-- TAB 6: UNIVERSAL INFRA MAP -->
@@ -593,28 +377,28 @@
       <div class="card space-y-3">
         <h2>Khung 6 câu hỏi giải phẫu MỌI hạ tầng Linux / Docker / K8s trong 5 phút</h2>
         <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--primary);">1. Ingress &amp; TLS?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--primary));">1. Ingress &amp; TLS?</p>
             <p class="small muted">DNS/Anycast → LB/Ingress → CNI/veth → port nào?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-2);">2. Isolation &amp; Limits?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-2));">2. Isolation &amp; Limits?</p>
             <p class="small muted">VM, Namespace hay Isolate? <code>memory.max</code> &amp; CPU?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-1);">3. Storage &amp; State?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-1));">3. Storage &amp; State?</p>
             <p class="small muted">OverlayFS tạm? Volume/CSI nào? Canh <code>df -i</code>?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-3);">4. Orchestration?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-3));">4. Orchestration?</p>
             <p class="small muted">Systemd, Compose hay K8s? Rolling/Blue-Green/Canary?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--warning);">5. IaC &amp; CI/CD?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--status-warning));">5. IaC &amp; CI/CD?</p>
             <p class="small muted">Terraform state ở đâu? Build Multi-stage? Secret tách?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--success);">6. Obs, Sec &amp; DR?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--status-success));">6. Obs, Sec &amp; DR?</p>
             <p class="small muted">Golden Signals, non-root, RPO/RTO &amp; restore thử?</p>
           </div>
         </div>
@@ -664,57 +448,57 @@
         </div>
         <div class="svg-wrap">
           <svg viewBox="0 0 980 236" style="min-width:740px;" role="img" aria-label="6 tầng Linux Cloud Stack">
-            <rect x="14" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
-            <rect x="14" y="16" width="144" height="7" rx="3" fill="var(--chart-1)"/>
-            <text x="86" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-1)">1. BIÊN MẠNG</text>
-            <text x="86" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">DNS / Anycast / TLS</text>
-            <text x="86" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">BGP PoP gần nhất</text>
-            <text x="86" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">TLS 1.3 · WAF · CDN</text>
-            <text x="86" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Cache Hit rẽ tại đây</text>
+            <rect x="14" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-1))" stroke-width="1.8"/>
+            <rect x="14" y="16" width="144" height="7" rx="3" fill="hsl(var(--chart-1))"/>
+            <text x="86" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="hsl(var(--chart-1))">1. BIÊN MẠNG</text>
+            <text x="86" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">DNS / Anycast / TLS</text>
+            <text x="86" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">BGP PoP gần nhất</text>
+            <text x="86" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">TLS 1.3 · WAF · CDN</text>
+            <text x="86" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Cache Hit rẽ tại đây</text>
 
-            <rect x="176" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8"/>
-            <rect x="176" y="16" width="144" height="7" rx="3" fill="var(--primary)"/>
-            <text x="248" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">2. ĐIỀU PHỐI L7</text>
-            <text x="248" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">LB / Ingress</text>
-            <text x="248" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Nginx · Envoy · ALB</text>
-            <text x="248" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Route host/path</text>
-            <text x="248" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Rate limit · Canary</text>
+            <rect x="176" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--primary))" stroke-width="1.8"/>
+            <rect x="176" y="16" width="144" height="7" rx="3" fill="hsl(var(--primary))"/>
+            <text x="248" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="hsl(var(--primary))">2. ĐIỀU PHỐI L7</text>
+            <text x="248" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">LB / Ingress</text>
+            <text x="248" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Nginx · Envoy · ALB</text>
+            <text x="248" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Route host/path</text>
+            <text x="248" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Rate limit · Canary</text>
 
-            <rect x="338" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
-            <rect x="338" y="16" width="144" height="7" rx="3" fill="var(--chart-2)"/>
-            <text x="410" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-2)">3. MẠNG HOST</text>
-            <text x="410" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">NIC / iptables / eBPF</text>
-            <text x="410" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">conntrack · NAT</text>
-            <text x="410" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">IPVS · veth pair</text>
-            <text x="410" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">CNI (Cilium/Calico)</text>
+            <rect x="338" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.8"/>
+            <rect x="338" y="16" width="144" height="7" rx="3" fill="hsl(var(--chart-2))"/>
+            <text x="410" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="hsl(var(--chart-2))">3. MẠNG HOST</text>
+            <text x="410" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">NIC / iptables / eBPF</text>
+            <text x="410" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">conntrack · NAT</text>
+            <text x="410" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">IPVS · veth pair</text>
+            <text x="410" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">CNI (Cilium/Calico)</text>
 
-            <rect x="500" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.8"/>
-            <rect x="500" y="16" width="144" height="7" rx="3" fill="var(--chart-3)"/>
-            <text x="572" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-3)">4. RUNTIME &amp; FS</text>
-            <text x="572" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Runtime / OverlayFS</text>
-            <text x="572" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">containerd · runc</text>
-            <text x="572" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">lowerdir + upperdir</text>
-            <text x="572" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Volume / tmpfs</text>
+            <rect x="500" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-3))" stroke-width="1.8"/>
+            <rect x="500" y="16" width="144" height="7" rx="3" fill="hsl(var(--chart-3))"/>
+            <text x="572" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="hsl(var(--chart-3))">4. RUNTIME &amp; FS</text>
+            <text x="572" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">Runtime / OverlayFS</text>
+            <text x="572" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">containerd · runc</text>
+            <text x="572" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">lowerdir + upperdir</text>
+            <text x="572" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Volume / tmpfs</text>
 
-            <rect x="662" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="1.8"/>
-            <rect x="662" y="16" width="144" height="7" rx="3" fill="var(--warning)"/>
-            <text x="734" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--warning)">5. CÔ LẬP</text>
-            <text x="734" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">cgroups / Namespaces</text>
-            <text x="734" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">PID · NET · MNT NS</text>
-            <text x="734" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">memory.max (OOM 137)</text>
-            <text x="734" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">cpu.max (CFS throttle)</text>
+            <rect x="662" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--status-warning))" stroke-width="1.8"/>
+            <rect x="662" y="16" width="144" height="7" rx="3" fill="hsl(var(--status-warning))"/>
+            <text x="734" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="hsl(var(--status-warning))">5. CÔ LẬP</text>
+            <text x="734" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">cgroups / Namespaces</text>
+            <text x="734" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">PID · NET · MNT NS</text>
+            <text x="734" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">memory.max (OOM 137)</text>
+            <text x="734" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">cpu.max (CFS throttle)</text>
 
-            <rect x="824" y="16" width="142" height="178" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
-            <rect x="824" y="16" width="142" height="7" rx="3" fill="var(--error)"/>
-            <text x="895" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">6. LÕI VẬT LÝ</text>
-            <text x="895" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Linux Kernel / HW</text>
-            <text x="895" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Page Cache · syscall</text>
-            <text x="895" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">inode · fd · NVMe</text>
-            <text x="895" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">CPU Core · RAM · NIC</text>
+            <rect x="824" y="16" width="142" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.8"/>
+            <rect x="824" y="16" width="142" height="7" rx="3" fill="hsl(var(--destructive))"/>
+            <text x="895" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="hsl(var(--destructive))">6. LÕI VẬT LÝ</text>
+            <text x="895" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">Linux Kernel / HW</text>
+            <text x="895" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Page Cache · syscall</text>
+            <text x="895" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">inode · fd · NVMe</text>
+            <text x="895" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">CPU Core · RAM · NIC</text>
 
-            <line x1="30" y1="214" x2="950" y2="214" stroke="var(--muted)" stroke-width="1.6"/>
-            <polygon points="956,214 946,209 946,219" fill="var(--muted)"/>
-            <text x="490" y="230" text-anchor="middle" font-size="12" fill="var(--muted)">Hành trình từ Edge toàn cầu xuyên xuống syscall của Linux Kernel — lỗi tầng dưới làm sập cả tầng trên!</text>
+            <line x1="30" y1="214" x2="950" y2="214" stroke="hsl(var(--muted-foreground))" stroke-width="1.6"/>
+            <polygon points="956,214 946,209 946,219" fill="hsl(var(--muted-foreground))"/>
+            <text x="490" y="230" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Hành trình từ Edge toàn cầu xuyên xuống syscall của Linux Kernel — lỗi tầng dưới làm sập cả tầng trên!</text>
           </svg>
         </div>
       </div>
@@ -746,13 +530,16 @@
     const root = document.documentElement;
     const themeBtn = document.getElementById('theme-toggle');
     function applyTheme(t) {
+      const isDark = t === 'dark';
+      root.classList.toggle('dark', isDark);
       root.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? 'Giao diện: Tối' : 'Giao diện: Sáng';
-      try { localStorage.setItem('infra-lab-theme', t); } catch (_) {}
+      themeBtn.textContent = isDark ? 'Giao diện: Tối' : 'Giao diện: Sáng';
+      try { localStorage.setItem('vueuse-color-scheme', t); } catch (_) {}
     }
-    const saved = (() => { try { return localStorage.getItem('infra-lab-theme'); } catch (_) { return null; } })();
-    applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-    themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+    const savedTheme = (() => { try { return localStorage.getItem('vueuse-color-scheme') || 'auto'; } catch (_) { return 'auto'; } })();
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark) ? 'dark' : 'light');
+    themeBtn.addEventListener('click', () => applyTheme(root.classList.contains('dark') ? 'light' : 'dark'));
 
     const state = {
       tab: 'flow',
@@ -783,14 +570,14 @@
         const t = el('text', {
           x, y: sy + i * lh, 'text-anchor': opts.anchor || 'middle',
           'font-size': opts.size || 12, 'font-weight': opts.weight || '400',
-          fill: opts.fill || 'var(--fg)',
+          fill: opts.fill || 'hsl(var(--foreground))',
         }, p);
         t.textContent = line;
       });
     }
     function addDefs(svg) {
       const defs = el('defs', {}, svg);
-      [['m-muted','var(--muted)'],['m-ok','var(--success)'],['m-warn','var(--warning)'],['m-err','var(--error)'],['m-pri','var(--primary)']].forEach(([id,c]) => {
+      [['m-muted','hsl(var(--muted-foreground))'],['m-ok','hsl(var(--status-success))'],['m-warn','hsl(var(--status-warning))'],['m-err','hsl(var(--destructive))'],['m-pri','hsl(var(--primary))']].forEach(([id,c]) => {
         const m = el('marker', { id, viewBox:'0 0 10 10', refX:'8.5', refY:'5', markerWidth:'6.5', markerHeight:'6.5', orient:'auto-start-reverse' }, defs);
         el('path', { d:'M 0 1 L 10 5 L 0 9 z', fill:c }, m);
       });
@@ -801,7 +588,7 @@
       vps: {
         title: 'Bare Metal / VPS: Nginx + Systemd (Gói tin trực tiếp trên 1 Host)',
         badge: 'NIC → nftables → Nginx → App',
-        c: 'var(--chart-2)',
+        c: 'hsl(var(--chart-2))',
         inLines: ['DNS → IP VPS', 'TLS 1.3 (443)'],
         inInfo: 'Trình duyệt phân giải A/AAAA record trỏ thẳng tới IP tĩnh VPS, mở TCP + TLS handshake tới cổng 443.',
         gateLines: ['Host NIC + Nginx', 'L7 Proxy / Systemd'],
@@ -818,7 +605,7 @@
       compose: {
         title: 'Docker Compose: Bridge Network + NAT + OverlayFS',
         badge: 'docker0 / veth → containerd',
-        c: 'var(--chart-3)',
+        c: 'hsl(var(--chart-3))',
         inLines: ['DNS → Host IP', 'Port Map :443'],
         inInfo: 'Packet tới card mạng host, đi qua chuỗi PREROUTING/DNAT của iptables/nftables để đổi cổng vào mạng bridge nội bộ.',
         gateLines: ['Reverse Proxy', 'Bridge + veth pair'],
@@ -835,7 +622,7 @@
       k8s: {
         title: 'Kubernetes: Ingress → Service VIP → Pod veth / CNI (eBPF)',
         badge: 'API Server · CNI · Kubelet',
-        c: 'var(--chart-4)',
+        c: 'hsl(var(--chart-4))',
         inLines: ['Cloud L4/L7 LB', 'Ingress / Gateway'],
         inInfo: 'Cloud LB nhận traffic từ Internet rồi đẩy vào Ingress Controller (Nginx/Envoy) hoặc Gateway API route theo host/path.',
         gateLines: ['Service ClusterIP', 'IPVS / eBPF / CNI'],
@@ -852,7 +639,7 @@
       edge: {
         title: 'Cloudflare Edge / Workers: Anycast BGP + V8 Isolate',
         badge: 'Anycast → PoP → Isolate',
-        c: 'var(--chart-1)',
+        c: 'hsl(var(--chart-1))',
         inLines: ['Anycast BGP IP', 'PoP gần user nhất'],
         inInfo: 'Hàng trăm trung tâm dữ liệu toàn cầu cùng quảng bá 1 IP Anycast — mạng tự dẫn user tới PoP cách vài ms RTT.',
         gateLines: ['TLS 1.3 + WAF', 'Router tại Edge'],
@@ -878,30 +665,30 @@
       const mode = state.fm;
 
       const nodes = [
-        { id:'in', x:16, y:170, w:138, h:72, tag:'INGRESS', c:'var(--primary)', lines:m.inLines, modes:['hit','pod','cold'], info:m.inInfo },
+        { id:'in', x:16, y:170, w:138, h:72, tag:'INGRESS', c:'hsl(var(--primary))', lines:m.inLines, modes:['hit','pod','cold'], info:m.inInfo },
         { id:'g', x:200, y:158, w:168, h:96, tag:'ROUTER / HOST', c:m.c, lines:m.gateLines, modes:['hit','pod','cold'], info:m.gateInfo },
-        { id:'hit', x:428, y:34, w:224, h:82, tag:'NHÁNH 1 · CACHE HIT', c:'var(--success)', lines:m.hitLines, modes:['hit'], info:m.hitInfo },
-        { id:'pod', x:428, y:166, w:224, h:84, tag:'NHÁNH 2 · WORKLOAD', c:'var(--primary)', lines:m.podLines, modes:['pod'], info:m.podInfo },
-        { id:'cold', x:428, y:300, w:224, h:86, tag:'NHÁNH 3 · COLD / LỖI', c:'var(--error)', lines:m.coldLines, modes:['cold'], info:m.coldInfo },
+        { id:'hit', x:428, y:34, w:224, h:82, tag:'NHÁNH 1 · CACHE HIT', c:'hsl(var(--status-success))', lines:m.hitLines, modes:['hit'], info:m.hitInfo },
+        { id:'pod', x:428, y:166, w:224, h:84, tag:'NHÁNH 2 · WORKLOAD', c:'hsl(var(--primary))', lines:m.podLines, modes:['pod'], info:m.podInfo },
+        { id:'cold', x:428, y:300, w:224, h:86, tag:'NHÁNH 3 · COLD / LỖI', c:'hsl(var(--destructive))', lines:m.coldLines, modes:['cold'], info:m.coldInfo },
         { id:'out', x:712, y:152, w:146, h:108, tag:'EGRESS & OBS', c:m.c, lines:m.outLines, modes:['hit','pod','cold'], info:m.outInfo },
-        { id:'cli', x:890, y:174, w:76, h:64, tag:'CLIENT', c:'var(--success)', lines:['200 / 304','/ 502-503'], modes:['hit','pod','cold'],
+        { id:'cli', x:890, y:174, w:76, h:64, tag:'CLIENT', c:'hsl(var(--status-success))', lines:['200 / 304','/ 502-503'], modes:['hit','pod','cold'],
           info:'Gói tin đi ngược qua TCP Send Buffer / QUIC về trình duyệt. Thời gian cảm nhận phụ thuộc P95/P99 cả hành trình.' },
       ];
       const edges = [
-        ['in','g','Packet vào',['hit','pod','cold'],'var(--primary)','m-pri'],
-        ['g','hit','Cache HIT',['hit'],'var(--success)','m-ok'],
-        ['g','pod','Forward app',['pod'],'var(--primary)','m-pri'],
-        ['g','cold','Spike / Crash',['cold'],'var(--error)','m-err'],
-        ['hit','out','Fast return',['hit'],'var(--success)','m-ok'],
-        ['pod','out','App response',['pod'],'var(--primary)','m-pri'],
-        ['cold','out','Retry / 50x',['cold'],'var(--error)','m-err'],
-        ['out','cli','Flush',['hit','pod','cold'],'var(--success)','m-ok'],
+        ['in','g','Packet vào',['hit','pod','cold'],'hsl(var(--primary))','m-pri'],
+        ['g','hit','Cache HIT',['hit'],'hsl(var(--status-success))','m-ok'],
+        ['g','pod','Forward app',['pod'],'hsl(var(--primary))','m-pri'],
+        ['g','cold','Spike / Crash',['cold'],'hsl(var(--destructive))','m-err'],
+        ['hit','out','Fast return',['hit'],'hsl(var(--status-success))','m-ok'],
+        ['pod','out','App response',['pod'],'hsl(var(--primary))','m-pri'],
+        ['cold','out','Retry / 50x',['cold'],'hsl(var(--destructive))','m-err'],
+        ['out','cli','Flush',['hit','pod','cold'],'hsl(var(--status-success))','m-ok'],
       ];
       const map = Object.fromEntries(nodes.map(n => [n.id, n]));
 
       [[16,138,'1. BIÊN'],[200,168,'2. MẠNG / RUNTIME'],[428,224,'3. RẼ NHÁNH HẠ TẦNG'],[712,146,'4. PHẢN HỒI'],[890,76,'5. USER']]
         .forEach(([x,w,l]) => {
-          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'var(--muted)' }, svg);
+          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'hsl(var(--muted-foreground))' }, svg);
           t.textContent = l;
         });
 
@@ -910,18 +697,18 @@
         const x1=f.x+f.w, y1=f.y+f.h/2, x2=t.x, y2=t.y+t.h/2, mx=(x1+x2)/2;
         const on = mode==='all' || ms.includes(mode);
         el('path', { d:`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, fill:'none',
-          stroke:on?c:'var(--border)', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
+          stroke:on?c:'hsl(var(--border))', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
           'marker-end':`url(#${on?mk:'m-muted'})`, class:on&&mode!=='all'?'flow-dash':'' }, svg);
         const pw = Math.min(126, Math.max(66, lbl.length*6.5+14)), ly=(y1+y2)/2-8;
-        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'var(--card)', stroke:on?'var(--border)':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
-        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':11.5, fill:on?'var(--fg)':'var(--muted)', opacity:on?1:0.35 }, svg);
+        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'hsl(var(--card))', stroke:on?'hsl(var(--border))':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
+        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':11.5, fill:on?'hsl(var(--foreground))':'hsl(var(--muted-foreground))', opacity:on?1:0.35 }, svg);
         tx.textContent = lbl;
       });
 
       nodes.forEach(n => {
         const on = mode==='all' || n.modes.includes(mode);
         const g = el('g', { class:'svg-node', opacity:on?1:0.34, tabindex:'0', role:'button' }, svg);
-        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'var(--content)', stroke:on?n.c:'var(--border)', 'stroke-width':on?1.8:1.2 }, g);
+        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'hsl(var(--muted))', stroke:on?n.c:'hsl(var(--border))', 'stroke-width':on?1.8:1.2 }, g);
         el('rect', { x:n.x, y:n.y, width:n.w, height:6, rx:3, fill:n.c, opacity:on?0.9:0.3 }, g);
         const tg = el('text', { x:n.x+10, y:n.y+22, 'font-size':11.5, 'font-weight':'700', fill:n.c }, g);
         tg.textContent = n.tag;
@@ -942,12 +729,12 @@
         sizeCls: 'badge-ok',
         risk: 'User app (non-root)',
         riskCls: 'badge-ok',
-        metrics: [['Image Size', '~25 MB', 'var(--success)'], ['Pull & Cold Start', '~0.8 s', 'var(--success)'], ['CVE Surface', 'Thấp', 'var(--success)']],
+        metrics: [['Image Size', '~25 MB', 'hsl(var(--status-success))'], ['Pull & Cold Start', '~0.8 s', 'hsl(var(--status-success))'], ['CVE Surface', 'Thấp', 'hsl(var(--status-success))']],
         layers: [
-          ['upperdir (RW tạm)', 'Tầng ghi tạm của container đang chạy', '0 MB (clean)', 'var(--primary)', 'CoW'],
-          ['L3 · App Binary (lowerdir)', 'COPY --from=builder /out/server /app', '17 MB', 'var(--success)', 'Cache miss OK'],
-          ['L2 · CA certs + tzdata', 'Runtime libs tối thiểu + user app (uid 10001)', '3 MB', 'var(--chart-1)', 'Cache HIT'],
-          ['L1 · alpine:3.20 (lowerdir)', 'OS base siêu gọn (musl + busybox)', '5 MB', 'var(--chart-4)', 'Shared'],
+          ['upperdir (RW tạm)', 'Tầng ghi tạm của container đang chạy', '0 MB (clean)', 'hsl(var(--primary))', 'CoW'],
+          ['L3 · App Binary (lowerdir)', 'COPY --from=builder /out/server /app', '17 MB', 'hsl(var(--status-success))', 'Cache miss OK'],
+          ['L2 · CA certs + tzdata', 'Runtime libs tối thiểu + user app (uid 10001)', '3 MB', 'hsl(var(--chart-1))', 'Cache HIT'],
+          ['L1 · alpine:3.20 (lowerdir)', 'OS base siêu gọn (musl + busybox)', '5 MB', 'hsl(var(--chart-4))', 'Shared'],
         ],
         code: `# Stage 1: build (sẽ bị vứt bỏ!)
 FROM golang:1.23-alpine AS builder
@@ -971,13 +758,13 @@ ENTRYPOINT ["/app/server"]`,
         sizeCls: 'badge-err',
         risk: 'Chạy bằng ROOT!',
         riskCls: 'badge-err',
-        metrics: [['Image Size', '1.2 GB (48×!)', 'var(--error)'], ['Pull & Cold Start', '18–40 s', 'var(--error)'], ['CVE Surface', 'Rất cao', 'var(--error)']],
+        metrics: [['Image Size', '1.2 GB (48×!)', 'hsl(var(--destructive))'], ['Pull & Cold Start', '18–40 s', 'hsl(var(--destructive))'], ['CVE Surface', 'Rất cao', 'hsl(var(--destructive))']],
         layers: [
-          ['upperdir (RW tràn rác)', 'App ghi log & temp trực tiếp vào OverlayFS!', '300+ MB', 'var(--error)', 'Đầy đĩa node'],
-          ['L4 · rm apt ở layer RIÊNG', 'Vô ích! File vẫn nằm nguyên ở L2 bên dưới', '+0 MB (ảo!)', 'var(--warning)', 'Bẫy kinh điển'],
-          ['L3 · COPY . . rồi mới cài', 'Sửa 1 dòng README → build lại toàn bộ deps!', '220 MB', 'var(--error)', 'Cache bust'],
-          ['L2 · apt-get install full', 'gcc, curl, git, dev headers còn nguyên trong Prod', '580 MB', 'var(--warning)', 'CVE đầy rẫy'],
-          ['L1 · ubuntu:24.04 / full SDK', 'Base khổng lồ mang đủ compiler lên production', '400 MB', 'var(--error)', 'Nặng kéo chậm'],
+          ['upperdir (RW tràn rác)', 'App ghi log & temp trực tiếp vào OverlayFS!', '300+ MB', 'hsl(var(--destructive))', 'Đầy đĩa node'],
+          ['L4 · rm apt ở layer RIÊNG', 'Vô ích! File vẫn nằm nguyên ở L2 bên dưới', '+0 MB (ảo!)', 'hsl(var(--status-warning))', 'Bẫy kinh điển'],
+          ['L3 · COPY . . rồi mới cài', 'Sửa 1 dòng README → build lại toàn bộ deps!', '220 MB', 'hsl(var(--destructive))', 'Cache bust'],
+          ['L2 · apt-get install full', 'gcc, curl, git, dev headers còn nguyên trong Prod', '580 MB', 'hsl(var(--status-warning))', 'CVE đầy rẫy'],
+          ['L1 · ubuntu:24.04 / full SDK', 'Base khổng lồ mang đủ compiler lên production', '400 MB', 'hsl(var(--destructive))', 'Nặng kéo chậm'],
         ],
         code: `FROM golang:1.23              # Base ~850MB kèm gcc/git!
 WORKDIR /app
@@ -995,12 +782,12 @@ CMD ["./server"]`,
         sizeCls: 'badge-ok',
         risk: 'No shell · ReadOnly FS',
         riskCls: 'badge-pri',
-        metrics: [['Image Size', '~18 MB', 'var(--success)'], ['Shell / Attack', 'Không có sh!', 'var(--success)'], ['Ghi đĩa rootfs', 'Bị khóa (RO)', 'var(--primary)']],
+        metrics: [['Image Size', '~18 MB', 'hsl(var(--status-success))'], ['Shell / Attack', 'Không có sh!', 'hsl(var(--status-success))'], ['Ghi đĩa rootfs', 'Bị khóa (RO)', 'hsl(var(--primary))']],
         layers: [
-          ['tmpfs (/tmp, 64 MB)', 'Ghi file tạm trên RAM (chặn phình OverlayFS)', 'RAM capped', 'var(--chart-1)', 'Volatile'],
-          ['upperdir (KHÓA READ-ONLY)', 'readOnlyRootFilesystem: true (chặn ghi mã độc)', '0 MB', 'var(--success)', 'Immutable'],
-          ['L2 · Static binary (nonroot)', 'COPY --from=builder /out/server /server', '16 MB', 'var(--success)', 'Signed SHA'],
-          ['L1 · distroless/static:nonroot', 'Không apt, không bash/sh, không curl!', '2 MB', 'var(--chart-4)', 'Minimal'],
+          ['tmpfs (/tmp, 64 MB)', 'Ghi file tạm trên RAM (chặn phình OverlayFS)', 'RAM capped', 'hsl(var(--chart-1))', 'Volatile'],
+          ['upperdir (KHÓA READ-ONLY)', 'readOnlyRootFilesystem: true (chặn ghi mã độc)', '0 MB', 'hsl(var(--status-success))', 'Immutable'],
+          ['L2 · Static binary (nonroot)', 'COPY --from=builder /out/server /server', '16 MB', 'hsl(var(--status-success))', 'Signed SHA'],
+          ['L1 · distroless/static:nonroot', 'Không apt, không bash/sh, không curl!', '2 MB', 'hsl(var(--chart-4))', 'Minimal'],
         ],
         code: `FROM golang:1.23-alpine AS builder
 WORKDIR /src
@@ -1040,7 +827,7 @@ ENTRYPOINT ["/server"]
           </div>
         </div>`).join('');
       document.getElementById('dk-metrics').innerHTML = d.metrics.map(([lbl, val, c]) => `
-        <div style="padding:9px 10px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+        <div style="padding:9px 10px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
           <p class="small muted">${lbl}</p>
           <p class="mono fw-700" style="font-size:15px;color:${c};">${val}</p>
         </div>`).join('');
@@ -1070,19 +857,19 @@ ENTRYPOINT ["/server"]
       const isThrottled = throttlePct > 0;
 
       const sb = document.getElementById('kern-status');
-      let cls = 'status-ok', badge = 'badge-ok', statusTxt = 'HEALTHY — Chạy êm', color = 'var(--success)',
+      let cls = 'status-ok', badge = 'badge-ok', statusTxt = 'HEALTHY — Chạy êm', color = 'hsl(var(--status-success))',
           desc = `Pod còn dư headroom RAM (${fmtMB(memLim - APP_WORKING)}) và đủ CPU quota cho burst ${APP_BURST_CPU} core mà không bị CFS dừng.`;
       if (isOOM) {
-        cls = 'status-err'; badge = 'badge-err'; statusTxt = 'OOMKilled — Exit Code 137 (SIGKILL)'; color = 'var(--error)';
+        cls = 'status-err'; badge = 'badge-err'; statusTxt = 'OOMKilled — Exit Code 137 (SIGKILL)'; color = 'hsl(var(--destructive))';
         desc = `RSS thực tế (${APP_RSS} MB + overhead) vượt trần cgroup memory.max = ${fmtMB(memLim)}! Kernel gửi SIGKILL (128+9=137) tức thì → không kịp Graceful Shutdown, dễ dính CrashLoopBackOff.`;
       } else if (isThrottled && memTight) {
-        cls = 'status-warn'; badge = 'badge-warn'; statusTxt = `BỊ BÓP KÉP — RAM sát trần & CFS Throttle ${throttlePct}%`; color = 'var(--warning)';
+        cls = 'status-warn'; badge = 'badge-warn'; statusTxt = `BỊ BÓP KÉP — RAM sát trần & CFS Throttle ${throttlePct}%`; color = 'hsl(var(--status-warning))';
         desc = `Page Cache bị thu hồi liên tục làm tăng disk I/O, đồng thời CPU hết quota mỗi 100 ms → P99 tăng vọt dù nhìn avg CPU tưởng rảnh!`;
       } else if (isThrottled) {
-        cls = 'status-warn'; badge = 'badge-warn'; statusTxt = `CPU CFS THROTTLING — Bị đóng băng ~${throttlePct}% chu kỳ`; color = 'var(--warning)';
+        cls = 'status-warn'; badge = 'badge-warn'; statusTxt = `CPU CFS THROTTLING — Bị đóng băng ~${throttlePct}% chu kỳ`; color = 'hsl(var(--status-warning))';
         desc = `App burst cần ${APP_BURST_CPU} core nhưng limits.cpu = ${cpuLim} → dùng hết ${Math.round(cpuLim*100)} ms quota là kernel bắt ngủ tới chu kỳ 100 ms sau! P99 giật lag dù Host còn rảnh.`;
       } else if (memTight) {
-        cls = 'status-warn'; badge = 'badge-warn'; statusTxt = 'CẢNH BÁO — Page Cache Thrashing (Sát ngưỡng OOM)'; color = 'var(--warning)';
+        cls = 'status-warn'; badge = 'badge-warn'; statusTxt = 'CẢNH BÁO — Page Cache Thrashing (Sát ngưỡng OOM)'; color = 'hsl(var(--status-warning))';
         desc = `Chưa bị OOMKilled nhưng cgroup ép xả ${APP_CACHE} MB Page Cache liên tục → đọc đĩa tăng mạnh; chỉ cần 1 spike nhỏ là ăn Exit 137.`;
       }
       sb.className = `status-banner ${cls}`;
@@ -1102,18 +889,18 @@ ENTRYPOINT ["/server"]
 
       document.getElementById('kern-bars').innerHTML = `
         <article class="card card-tight space-y-2">
-          <div class="flex-between small"><span class="fw-700">RAM vs memory.max</span><span class="mono fw-700" style="color:${isOOM?'var(--error)':memTight?'var(--warning)':'var(--success)'};">${APP_RSS}+${APP_CACHE} / ${memLim} MB</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${memPct}%;background:${isOOM?'var(--error)':memTight?'var(--warning)':'var(--success)'};"></div></div>
+          <div class="flex-between small"><span class="fw-700">RAM vs memory.max</span><span class="mono fw-700" style="color:${isOOM?'hsl(var(--destructive))':memTight?'hsl(var(--status-warning))':'hsl(var(--status-success))'};">${APP_RSS}+${APP_CACHE} / ${memLim} MB</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${memPct}%;background:${isOOM?'hsl(var(--destructive))':memTight?'hsl(var(--status-warning))':'hsl(var(--status-success))'};"></div></div>
           <p class="small muted">RSS cố định chiếm <strong>${rssPct}%</strong> trần; phần còn lại là Page Cache (có thể reclaim).</p>
         </article>
         <article class="card card-tight space-y-2">
-          <div class="flex-between small"><span class="fw-700">CPU Quota vs Burst / 100ms</span><span class="mono fw-700" style="color:${isThrottled?'var(--warning)':'var(--success)'};">cấp ${Math.round(cpuLim*100)} ms / cần ${Math.round(APP_BURST_CPU*100)} ms</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${cpuPct}%;background:${isThrottled?'var(--warning)':'var(--chart-4)'};"></div></div>
+          <div class="flex-between small"><span class="fw-700">CPU Quota vs Burst / 100ms</span><span class="mono fw-700" style="color:${isThrottled?'hsl(var(--status-warning))':'hsl(var(--status-success))'};">cấp ${Math.round(cpuLim*100)} ms / cần ${Math.round(APP_BURST_CPU*100)} ms</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${cpuPct}%;background:${isThrottled?'hsl(var(--status-warning))':'hsl(var(--chart-4))'};"></div></div>
           <p class="small muted">${isThrottled ? `Chờ bị đóng băng ~<strong>${Math.round(100 - cpuLim*100)} ms</strong> mỗi nhịp CFS 100 ms!` : 'Dư quota — chạy mượt suốt nhịp 100 ms.'}</p>
         </article>
         <article class="card card-tight space-y-2">
-          <div class="flex-between small"><span class="fw-700">Hệ quả lên P99 API</span><span class="mono fw-700" style="color:${isOOM?'var(--error)':(isThrottled||memTight)?'var(--warning)':'var(--success)'};">${p99Est}</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${isOOM?100:Math.min(100, 18 + throttlePct + (memTight?20:0))}%;background:${isOOM?'var(--error)':(isThrottled||memTight)?'var(--warning)':'var(--success)'};"></div></div>
+          <div class="flex-between small"><span class="fw-700">Hệ quả lên P99 API</span><span class="mono fw-700" style="color:${isOOM?'hsl(var(--destructive))':(isThrottled||memTight)?'hsl(var(--status-warning))':'hsl(var(--status-success))'};">${p99Est}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${isOOM?100:Math.min(100, 18 + throttlePct + (memTight?20:0))}%;background:${isOOM?'hsl(var(--destructive))':(isThrottled||memTight)?'hsl(var(--status-warning))':'hsl(var(--status-success))'};"></div></div>
           <p class="small muted">Mẹo: luôn đặt <code>requests.cpu</code>, cân nhắc bỏ <code>limits.cpu</code> cho app độ trễ nhạy cảm.</p>
         </article>`;
     }
@@ -1124,23 +911,23 @@ ENTRYPOINT ["/server"]
       svg.innerHTML = '';
       addDefs(svg);
       const steps = [
-        { id:'cli', x:14, w:130, tag:'1. DESIRED', c:'var(--primary)', l:['kubectl apply','/ ArgoCD GitOps'],
+        { id:'cli', x:14, w:130, tag:'1. DESIRED', c:'hsl(var(--primary))', l:['kubectl apply','/ ArgoCD GitOps'],
           info:'Dev hoặc GitOps gửi manifest YAML (Deployment, replicas=3, image SHA). Không ra lệnh imperative!' },
-        { id:'api', x:176, w:136, tag:'2. GATEKEEPER', c:'var(--chart-4)', l:['kube-apiserver','Auth · Validate'],
+        { id:'api', x:176, w:136, tag:'2. GATEKEEPER', c:'hsl(var(--chart-4))', l:['kube-apiserver','Auth · Validate'],
           info:'Điểm giao tiếp DUY NHẤT tới etcd. Kiểm tra RBAC, schema, admission webhook rồi trả ACK sau khi etcd lưu xong.' },
-        { id:'etcd', x:344, w:126, tag:'3. SOURCE TRUTH', c:'var(--chart-2)', l:['etcd (Raft)','KV Watch Stream'],
+        { id:'etcd', x:344, w:126, tag:'3. SOURCE TRUTH', c:'hsl(var(--chart-2))', l:['etcd (Raft)','KV Watch Stream'],
           info:'Lưu toàn bộ trạng thái cụm bằng Raft consensus. Cực nhạy độ trễ fsync NVMe — bắt buộc backup định kỳ!' },
-        { id:'sch', x:502, w:136, tag:'4. XẾP PHÒNG', c:'var(--chart-3)', l:['kube-scheduler','Lọc & chấm Node'],
+        { id:'sch', x:502, w:136, tag:'4. XẾP PHÒNG', c:'hsl(var(--chart-3))', l:['kube-scheduler','Lọc & chấm Node'],
           info:'Nhìn thấy Pod chưa có nodeName → lọc theo requests CPU/RAM, taint/toleration, affinity rồi gán vào Node tốt nhất.' },
-        { id:'kbl', x:670, w:136, tag:'5. QUẢN GIA', c:'var(--success)', l:['kubelet (Node)','Sync + Probes'],
+        { id:'kbl', x:670, w:136, tag:'5. QUẢN GIA', c:'hsl(var(--status-success))', l:['kubelet (Node)','Sync + Probes'],
           info:'Chạy trên mỗi Node: nhận lệnh tạo Pod qua watch API, mount volume, chạy Startup/Readiness/Liveness probe.' },
-        { id:'cri', x:838, w:128, tag:'6. RUNTIME', c:'var(--chart-1)', l:['containerd','runc · OverlayFS'],
+        { id:'cri', x:838, w:128, tag:'6. RUNTIME', c:'hsl(var(--chart-1))', l:['containerd','runc · OverlayFS'],
           info:'Kéo image OCI, dựng layer OverlayFS, gọi runc tạo Namespace + cgroup v2 + CNI veth pair cho Pod.' },
       ];
       steps.forEach((s, i) => {
         const y = 42, h = 104;
         const g = el('g', { class:'svg-node', tabindex:'0', role:'button' }, svg);
-        el('rect', { class:'node-box', x:s.x, y, width:s.w, height:h, rx:10, fill:'var(--content)', stroke:s.c, 'stroke-width':1.8 }, g);
+        el('rect', { class:'node-box', x:s.x, y, width:s.w, height:h, rx:10, fill:'hsl(var(--muted))', stroke:s.c, 'stroke-width':1.8 }, g);
         el('rect', { x:s.x, y, width:s.w, height:6, rx:3, fill:s.c }, g);
         const tg = el('text', { x:s.x+10, y:y+24, 'font-size':11, 'font-weight':'700', fill:s.c }, g);
         tg.textContent = s.tag;
@@ -1154,45 +941,45 @@ ENTRYPOINT ["/server"]
         g.addEventListener('keydown', ev => { if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show();} });
       });
       // Reconcile feedback arc
-      el('path', { d:'M 902 148 L 902 184 L 244 184 L 244 148', fill:'none', stroke:'var(--success)', 'stroke-width':1.8, class:'flow-dash', 'marker-end':'url(#m-ok)' }, svg);
-      el('rect', { x:410, y:172, width:316, height:22, rx:4, fill:'var(--card)', stroke:'var(--border)', 'stroke-width':0.9 }, svg);
-      const ft = el('text', { x:568, y:187, 'text-anchor':'middle', 'font-size':11.5, 'font-weight':'600', fill:'var(--success)' }, svg);
+      el('path', { d:'M 902 148 L 902 184 L 244 184 L 244 148', fill:'none', stroke:'hsl(var(--status-success))', 'stroke-width':1.8, class:'flow-dash', 'marker-end':'url(#m-ok)' }, svg);
+      el('rect', { x:410, y:172, width:316, height:22, rx:4, fill:'hsl(var(--card))', stroke:'hsl(var(--border))', 'stroke-width':0.9 }, svg);
+      const ft = el('text', { x:568, y:187, 'text-anchor':'middle', 'font-size':11.5, 'font-weight':'600', fill:'hsl(var(--status-success))' }, svg);
       ft.textContent = 'Actual State báo ngược về API Server (Watch & Reconcile liên tục!)';
       document.getElementById('k8s-loop-inspector').innerHTML = `<strong>Gợi ý:</strong> <span class="muted">Bấm vào từng thành phần Control Plane để xem ai nói chuyện với etcd và khi nào Pod bị kẹt Pending.</span>`;
     }
 
     const DEPLOY_DATA = {
       rolling: {
-        c: 'var(--primary)',
+        c: 'hsl(var(--primary))',
         note: 'Rolling Update (mặc định của K8s Deployment): thay dần từng Pod (maxUnavailable / maxSurge). Tiết kiệm tài nguyên nhưng trong lúc chuyển giao, v1 và v2 cùng chạy song song → BẮT BUỘC DB migration tương thích ngược (Expand-and-Contract)!',
         boxes: [
-          ['Service / LB', 'Chia đều traffic\ntới Pod Ready', 'var(--primary)', 'BƯỚC 1'],
-          ['Pod v1 (2/3)', 'Đang phục vụ;\nrút dần SIGTERM', 'var(--muted)', 'ĐANG TẮT'],
-          ['Pod v2 (1/3)', 'Chờ Readiness OK\nmới nhận traffic', 'var(--success)', 'MỚI LÊN'],
-          ['Thay tiếp v1→v2', 'Lặp tới khi 3/3\nchạy bản v2', 'var(--primary)', 'LẶP LẠI'],
-          ['Rollback', 'Undo về v1 theo\nthứ tự (vài chục s)', 'var(--warning)', 'KHI LỖI'],
+          ['Service / LB', 'Chia đều traffic\ntới Pod Ready', 'hsl(var(--primary))', 'BƯỚC 1'],
+          ['Pod v1 (2/3)', 'Đang phục vụ;\nrút dần SIGTERM', 'hsl(var(--muted-foreground))', 'ĐANG TẮT'],
+          ['Pod v2 (1/3)', 'Chờ Readiness OK\nmới nhận traffic', 'hsl(var(--status-success))', 'MỚI LÊN'],
+          ['Thay tiếp v1→v2', 'Lặp tới khi 3/3\nchạy bản v2', 'hsl(var(--primary))', 'LẶP LẠI'],
+          ['Rollback', 'Undo về v1 theo\nthứ tự (vài chục s)', 'hsl(var(--status-warning))', 'KHI LỖI'],
         ],
       },
       bluegreen: {
-        c: 'var(--chart-4)',
+        c: 'hsl(var(--chart-4))',
         note: 'Blue-Green: dựng song song 100% cụm Green (v2) rồi kiểm thử kỹ trước khi gạt Service selector từ Blue → Green trong 1 giây! Rollback tức thì, đổi lại TỐN GẤP ĐÔI RAM/CPU lúc deploy.',
         boxes: [
-          ['Service Switch', 'Selector trỏ 100%\nvào Blue hoặc Green', 'var(--chart-4)', 'ROUTER'],
-          ['Blue (v1 · 100%)', 'Giữ nguyên dự phòng\nđể quay xe ngay', 'var(--chart-4)', 'LIVE CŨ'],
-          ['Green (v2 · 0%)', 'Smoke test nội bộ\n& warm cache xong', 'var(--success)', 'SẴN SÀNG'],
-          ['Gạt 100% → Green', 'Chuyển selector;\n1s đổi phiên bản', 'var(--success)', 'CUTOVER'],
-          ['Rollback tức thì', 'Lỗi là gạt ngược\nvề Blue trong 1s!', 'var(--warning)', 'AN TOÀN'],
+          ['Service Switch', 'Selector trỏ 100%\nvào Blue hoặc Green', 'hsl(var(--chart-4))', 'ROUTER'],
+          ['Blue (v1 · 100%)', 'Giữ nguyên dự phòng\nđể quay xe ngay', 'hsl(var(--chart-4))', 'LIVE CŨ'],
+          ['Green (v2 · 0%)', 'Smoke test nội bộ\n& warm cache xong', 'hsl(var(--status-success))', 'SẴN SÀNG'],
+          ['Gạt 100% → Green', 'Chuyển selector;\n1s đổi phiên bản', 'hsl(var(--status-success))', 'CUTOVER'],
+          ['Rollback tức thì', 'Lỗi là gạt ngược\nvề Blue trong 1s!', 'hsl(var(--status-warning))', 'AN TOÀN'],
         ],
       },
       canary: {
-        c: 'var(--chart-1)',
+        c: 'hsl(var(--chart-1))',
         note: 'Canary (Argo Rollouts / Envoy / Gateway API): thả 5% traffic thật vào v2 để theo dõi Error Rate & P99. Ổn mới tăng 25% → 50% → 100%. Bán kính ảnh hưởng lỗi nhỏ nhất, cần hệ thống metrics/alert chín!',
         boxes: [
-          ['Ingress / Mesh', 'Split theo weight\nheader / % traffic', 'var(--chart-1)', 'GATEWAY'],
-          ['Stable v1 (95%)', 'Giữ trải nghiệm an\ntoàn cho số đông', 'var(--primary)', 'ỔN ĐỊNH'],
-          ['Canary v2 (5%)', 'Hứng traffic thật\nđo 4 Golden Signals', 'var(--warning)', 'THỬ NGHIỆM'],
-          ['Analysis Gate', 'Error% & P99 đạt?\nTăng 25%→100%', 'var(--success)', 'TỰ ĐỘNG'],
-          ['Auto-Abort', 'Lệch KPI → cắt 0%\nquay về v1 ngay!', 'var(--error)', 'KHI LỖI'],
+          ['Ingress / Mesh', 'Split theo weight\nheader / % traffic', 'hsl(var(--chart-1))', 'GATEWAY'],
+          ['Stable v1 (95%)', 'Giữ trải nghiệm an\ntoàn cho số đông', 'hsl(var(--primary))', 'ỔN ĐỊNH'],
+          ['Canary v2 (5%)', 'Hứng traffic thật\nđo 4 Golden Signals', 'hsl(var(--status-warning))', 'THỬ NGHIỆM'],
+          ['Analysis Gate', 'Error% & P99 đạt?\nTăng 25%→100%', 'hsl(var(--status-success))', 'TỰ ĐỘNG'],
+          ['Auto-Abort', 'Lệch KPI → cắt 0%\nquay về v1 ngay!', 'hsl(var(--destructive))', 'KHI LỖI'],
         ],
       },
     };
@@ -1205,13 +992,13 @@ ENTRYPOINT ["/server"]
       const boxW=166, boxH=132, gap=30, startX=16, y=58;
       m.boxes.forEach((st, i) => {
         const x = startX + i * (boxW + gap), c = st[2];
-        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'var(--content)', stroke:c, 'stroke-width':1.8 }, svg);
+        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'hsl(var(--muted))', stroke:c, 'stroke-width':1.8 }, svg);
         el('rect', { x, y, width:boxW, height:6, rx:3, fill:c }, svg);
         const sb = el('text', { x:x+12, y:y+26, 'font-size':11.5, 'font-weight':'700', fill:c }, svg);
         sb.textContent = st[3];
-        const tt = el('text', { x:x+boxW/2, y:y+56, 'text-anchor':'middle', 'font-size':12.5, 'font-weight':'700', fill:'var(--fg)' }, svg);
+        const tt = el('text', { x:x+boxW/2, y:y+56, 'text-anchor':'middle', 'font-size':12.5, 'font-weight':'700', fill:'hsl(var(--foreground))' }, svg);
         tt.textContent = st[0];
-        addTextLines(svg, x+boxW/2, y+94, st[1].split('\n'), { fill:'var(--muted)', lh:17 });
+        addTextLines(svg, x+boxW/2, y+94, st[1].split('\n'), { fill:'hsl(var(--muted-foreground))', lh:17 });
         if (i < m.boxes.length - 1) {
           const ax = x + boxW + gap - 2, ay = y + boxH / 2;
           el('line', { x1:x+boxW, y1:ay, x2:ax, y2:ay, stroke:m.c, 'stroke-width':2.2, 'marker-end':'url(#m-pri)' }, svg);
@@ -1274,10 +1061,10 @@ ENTRYPOINT ["/server"]
       },
     };
     const OPT_LIST = [
-      ['vps','VPS + Compose','var(--chart-2)'],
-      ['eks','Managed K8s','var(--chart-4)'],
-      ['k3s','Self-host k3s','var(--chart-3)'],
-      ['wkr','Serverless/Workers','var(--chart-1)'],
+      ['vps','VPS + Compose','hsl(var(--chart-2))'],
+      ['eks','Managed K8s','hsl(var(--chart-4))'],
+      ['k3s','Self-host k3s','hsl(var(--chart-3))'],
+      ['wkr','Serverless/Workers','hsl(var(--chart-1))'],
     ];
     function renderCost() {
       const d = COST_DATA[state.cs];

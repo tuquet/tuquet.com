@@ -20,227 +20,7 @@
   <meta name="twitter:description" content="Bản đồ tương tác 7 tab giải thích cơ chế Cache, Pages trên Disk, Read SIMD, Write/Compaction, Cost 5 trục, 18 Database (C++/Rust vs JVM/Go) và 24 thuật ngữ kiểu giáo viên." />
   <meta name="twitter:image" content="https://tuquet.com/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"DB Engine Lab","headline":"DB Engine Lab — Bản đồ tương tác 7 tab giải phẫu mọi loại Database · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab giải thích cơ chế Cache, Pages trên Disk, Read SIMD, Write/Compaction, Cost 5 trục, 18 Database (C++/Rust vs JVM/Go) và 24 thuật ngữ kiểu giáo viên.","url":"https://tuquet.com/posts/ban-do-giai-phau-database-engine/lab.html","inLanguage":"vi","datePublished":"2026-12-24","dateModified":"2026-12-24","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-database-engine"}}</script>
-  <style>
-    :root {
-      --bg: #fafafa;
-      --card: #ffffff;
-      --content: #f4f4f5;
-      --border: #e4e4e7;
-      --fg: #18181b;
-      --muted: #71717a;
-      --primary: #18181b;
-      --primary-fg: #fafafa;
-      --accent: #f4f4f5;
-      --success: #047857;
-      --warning: #9a5b00;
-      --error: #b91c1c;
-      --chart-1: #0f766e;
-      --chart-2: #c2410c;
-      --chart-3: #6d28d9;
-      --chart-4: #1d4ed8;
-      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
-    }
-    [data-theme="dark"] {
-      --bg: #09090b;
-      --card: #111113;
-      --content: #18181b;
-      --border: #27272a;
-      --fg: #fafafa;
-      --muted: #a1a1aa;
-      --primary: #fafafa;
-      --primary-fg: #09090b;
-      --accent: #27272a;
-      --success: #4ade80;
-      --warning: #eab308;
-      --error: #f87171;
-      --chart-1: #4db6ac;
-      --chart-2: #d98a52;
-      --chart-3: #9b87d4;
-      --chart-4: #6897d4;
-      --shadow: none;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      font-size: 14px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    code, pre, .mono {
-      font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-    }
-    code {
-      background: var(--content);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-size: 12px;
-    }
-
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
-    @media (min-width: 640px) { .container { padding: 28px 24px 48px; } }
-
-    .header {
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border);
-    }
-    .header-left { max-width: 720px; }
-    .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-    @media (min-width: 640px) { h1 { font-size: 26px; } }
-    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-    h2 { margin: 0; font-size: 15px; font-weight: 650; }
-    h3 { margin: 0; font-size: 14px; font-weight: 650; }
-    p { margin: 0; }
-
-    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .legend-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
-      font-size: 12px; color: var(--muted);
-    }
-    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .theme-btn {
-      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--primary); }
-
-    /* Tabs */
-    .tab-nav { overflow-x: auto; padding-bottom: 4px; }
-    .tab-strip { display: inline-flex; gap: 8px; white-space: nowrap; }
-    .tab-btn {
-      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer;
-      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
-    }
-    .tab-btn:hover { border-color: var(--primary); }
-    .tab-btn[aria-selected="true"] {
-      background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
-    }
-
-    /* Layout helpers */
-    .panel { display: flex; flex-direction: column; gap: 16px; }
-    .hidden { display: none !important; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; box-shadow: var(--shadow);
-    }
-    .card-tight { padding: 13px 14px; }
-    .controls {
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    @media (min-width: 900px) {
-      .controls-row { flex-direction: row; align-items: center; justify-content: space-between; }
-    }
-    .ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .seg-btn {
-      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--content); color: var(--fg); font-size: 12px; cursor: pointer; font-weight: 500;
-    }
-    .seg-btn:hover { border-color: var(--primary); }
-    .seg-btn[aria-pressed="true"] {
-      background: var(--accent); border-color: var(--primary); font-weight: 700;
-    }
-
-    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
-    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 960px) {
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (min-width: 640px) and (max-width: 959px) {
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .svg-wrap { overflow-x: auto; padding-bottom: 4px; }
-    .svg-wrap svg { display: block; width: 100%; height: auto; }
-    .svg-node { cursor: pointer; transition: opacity 150ms ease; }
-    .svg-node:hover rect.node-box { stroke-width: 2.3; }
-    .flow-dash { stroke-dasharray: 6 4; animation: flowMove 1.4s linear infinite; }
-    @keyframes flowMove { to { stroke-dashoffset: -20; } }
-    @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
-
-    .inspector {
-      border: 1px solid var(--border); background: var(--content); border-radius: 8px;
-      padding: 11px 13px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
-      font-size: 12px; border: 1px solid var(--border); background: var(--content); color: var(--muted); white-space: nowrap;
-    }
-    .badge-native { color: var(--success); border-color: var(--success); background: transparent; font-weight: 600; }
-    .badge-gc { color: var(--warning); border-color: var(--warning); background: transparent; font-weight: 600; }
-    .badge-hybrid { color: var(--primary); border-color: var(--primary); background: transparent; font-weight: 600; }
-
-    .bar-track {
-      width: 100%; height: 10px; border-radius: 999px; background: var(--content);
-      border: 1px solid var(--border); overflow: hidden;
-    }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 280ms ease; }
-
-    .search-input {
-      width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px;
-    }
-    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--content); white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-    .table-wrap { overflow-x: auto; }
-
-    .term-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
-    }
-    .term-row { font-size: 12.5px; line-height: 1.5; }
-    .term-row strong { color: var(--fg); }
-    .term-row.analogy {
-      background: var(--content); border-left: 3px solid var(--primary);
-      padding: 7px 10px; border-radius: 0 6px 6px 0;
-    }
-    .term-row.pitfall { color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
-
-    .stack-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
-    .muted { color: var(--muted); }
-    .small { font-size: 12px; }
-    .fw-600 { font-weight: 600; }
-    .fw-700 { font-weight: 700; }
-    .space-y-2 > * + * { margin-top: 8px; }
-    .space-y-3 > * + * { margin-top: 12px; }
-    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .page-row { display: flex; align-items: center; gap: 6px; }
-    .page-cells { display: flex; flex: 1; gap: 4px; height: 32px; }
-    .page-cell {
-      border-radius: 5px; display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 600; padding: 0 4px; border: 1px solid var(--border);
-      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-    }
-    .block-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px;
-    }
-    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
-  
-    .lab-back {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
-    }
-    .lab-back a {
-      color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
-      transition: color 140ms ease, border-color 140ms ease;
-    }
-    .lab-back a:hover { color: var(--fg); border-bottom-color: var(--border); }
-    .lab-back a.back-primary { color: var(--fg); font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="/posts/lab.css" />
 </head>
 <body>
   <div class="container">
@@ -262,10 +42,10 @@
         </p>
       </div>
       <div class="header-right">
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-1);"></span>Doris</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-2);"></span>MySQL</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-3);"></span>ES</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-4);"></span>ClickHouse</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-1));"></span>Doris</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-2));"></span>MySQL</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-3));"></span>ES</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-4));"></span>ClickHouse</span>
         <button id="theme-toggle" class="theme-btn" type="button">Giao diện: Sáng</button>
       </div>
     </header>
@@ -318,25 +98,25 @@
       </div>
 
       <div class="grid grid-4">
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-1);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-1));">
           <div class="flex-between"><h3>Apache Doris</h3><span class="badge mono">Java + C++</span></div>
           <p class="small muted"><strong>Tách 2 cache ở BE (C++):</strong> Index PageCache &amp; Data PageCache + OS PageCache cho file nén. FE (Java) chỉ giữ metadata nhẹ.</p>
-          <p class="small fw-600" style="color:var(--success);">→ Scan bảng to không đuổi Index nóng.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-success));">→ Scan bảng to không đuổi Index nóng.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-2);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-2));">
           <div class="flex-between"><h3>MySQL InnoDB</h3><span class="badge mono">C / C++</span></div>
           <p class="small muted"><strong>1 Buffer Pool chung:</strong> giữ cả B+Tree Index lẫn Data Page 16KB chưa nén (LRU midpoint).</p>
-          <p class="small fw-600" style="color:var(--warning);">→ Full-scan dễ làm bẩn RAM nóng.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-warning));">→ Full-scan dễ làm bẩn RAM nóng.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-3);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-3));">
           <div class="flex-between"><h3>Elasticsearch</h3><span class="badge mono">Java (JVM)</span></div>
           <p class="small muted"><strong>JVM Heap + OS PageCache:</strong> Heap giữ filter/request cache; OS giữ FST, Posting List, <code>Doc Values</code>, <code>_source</code>.</p>
-          <p class="small fw-600" style="color:var(--error);">→ Agg nặng dễ dính JVM GC pause.</p>
+          <p class="small fw-600" style="color:hsl(var(--destructive));">→ Agg nặng dễ dính JVM GC pause.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-4);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-4));">
           <div class="flex-between"><h3>ClickHouse</h3><span class="badge mono">C++</span></div>
           <p class="small muted"><strong>Mark Cache + OS PageCache:</strong> ưu tiên nhét file <code>.bin</code> nén vào OS RAM thay vì Uncompressed Cache tốn chỗ.</p>
-          <p class="small fw-600" style="color:var(--success);">→ Nhét gấp 5–10× dòng trong cùng 1 GB.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-success));">→ Nhét gấp 5–10× dòng trong cùng 1 GB.</p>
         </article>
       </div>
     </section>
@@ -368,7 +148,7 @@
           <label class="small muted" style="display:flex;align-items:center;gap:10px;">
             <span>Bước</span>
             <input id="read-step-slider" type="range" min="1" max="5" value="5" style="width:150px;" />
-            <span id="read-step-label" class="mono fw-700" style="color:var(--fg);width:42px;text-align:right;">5 / 5</span>
+            <span id="read-step-label" class="mono fw-700" style="color:hsl(var(--foreground));width:42px;text-align:right;">5 / 5</span>
           </label>
         </div>
         <div id="read-funnel" class="space-y-2"></div>
@@ -378,48 +158,48 @@
         <article class="card space-y-3">
           <div class="flex-between">
             <h3>Volcano: <code>next()</code> từng dòng (MySQL)</h3>
-            <span class="badge" style="color:var(--warning);">CPU hay chờ RAM</span>
+            <span class="badge" style="color:hsl(var(--status-warning));">CPU hay chờ RAM</span>
           </div>
           <div class="svg-wrap">
             <svg viewBox="0 0 460 155" style="min-width:360px;" aria-label="Volcano">
-              <rect x="8" y="16" width="120" height="46" rx="8" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.6"/>
-              <text x="68" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">next() #1</text>
-              <text x="68" y="52" text-anchor="middle" font-size="12" fill="var(--muted)">if status == ...</text>
-              <line x1="128" y1="39" x2="160" y2="39" stroke="var(--chart-2)" stroke-width="1.8"/>
-              <polygon points="164,39 156,34 156,44" fill="var(--chart-2)"/>
-              <rect x="166" y="16" width="120" height="46" rx="8" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.6"/>
-              <text x="226" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">next() #2</text>
-              <text x="226" y="52" text-anchor="middle" font-size="12" fill="var(--muted)">virtual call</text>
-              <line x1="286" y1="39" x2="318" y2="39" stroke="var(--chart-2)" stroke-width="1.8"/>
-              <polygon points="322,39 314,34 314,44" fill="var(--chart-2)"/>
-              <rect x="324" y="16" width="128" height="46" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="1.6"/>
-              <text x="388" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">L1/L2 miss</text>
-              <text x="388" y="52" text-anchor="middle" font-size="12" fill="var(--muted)">branch mispredict</text>
-              <rect x="8" y="82" width="444" height="58" rx="8" fill="var(--content)" stroke="var(--border)"/>
-              <text x="20" y="106" font-size="12" font-weight="700" fill="var(--fg)">100 triệu dòng:</text>
-              <text x="20" y="126" font-size="12" fill="var(--muted)">100 triệu lần gọi hàm ảo + nhảy qua lại nhiều địa chỉ RAM.</text>
+              <rect x="8" y="16" width="120" height="46" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.6"/>
+              <text x="68" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">next() #1</text>
+              <text x="68" y="52" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">if status == ...</text>
+              <line x1="128" y1="39" x2="160" y2="39" stroke="hsl(var(--chart-2))" stroke-width="1.8"/>
+              <polygon points="164,39 156,34 156,44" fill="hsl(var(--chart-2))"/>
+              <rect x="166" y="16" width="120" height="46" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.6"/>
+              <text x="226" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">next() #2</text>
+              <text x="226" y="52" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">virtual call</text>
+              <line x1="286" y1="39" x2="318" y2="39" stroke="hsl(var(--chart-2))" stroke-width="1.8"/>
+              <polygon points="322,39 314,34 314,44" fill="hsl(var(--chart-2))"/>
+              <rect x="324" y="16" width="128" height="46" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.6"/>
+              <text x="388" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">L1/L2 miss</text>
+              <text x="388" y="52" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">branch mispredict</text>
+              <rect x="8" y="82" width="444" height="58" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--border))"/>
+              <text x="20" y="106" font-size="12" font-weight="700" fill="hsl(var(--foreground))">100 triệu dòng:</text>
+              <text x="20" y="126" font-size="12" fill="hsl(var(--muted-foreground))">100 triệu lần gọi hàm ảo + nhảy qua lại nhiều địa chỉ RAM.</text>
             </svg>
           </div>
         </article>
         <article class="card space-y-3">
           <div class="flex-between">
             <h3>Vectorized SIMD: lô 4.096 (Doris / ClickHouse)</h3>
-            <span class="badge" style="color:var(--success);">Khít L1/L2 Cache</span>
+            <span class="badge" style="color:hsl(var(--status-success));">Khít L1/L2 Cache</span>
           </div>
           <div class="svg-wrap">
             <svg viewBox="0 0 460 155" style="min-width:360px;" aria-label="Vectorized SIMD">
-              <rect x="8" y="14" width="248" height="24" rx="5" fill="var(--chart-1)" fill-opacity="0.22" stroke="var(--chart-1)" stroke-width="1.6"/>
-              <text x="132" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">amt[0..4095] liền mạch (16 KB)</text>
-              <rect x="8" y="42" width="248" height="24" rx="5" fill="var(--chart-4)" fill-opacity="0.22" stroke="var(--chart-4)" stroke-width="1.6"/>
-              <text x="132" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">sel[0..4095] bit lọc (512 B)</text>
-              <line x1="258" y1="40" x2="290" y2="40" stroke="var(--success)" stroke-width="2" class="flow-dash"/>
-              <polygon points="296,40 288,35 288,45" fill="var(--success)"/>
-              <rect x="300" y="14" width="152" height="52" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
-              <text x="376" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">SIMD AVX2/512</text>
-              <text x="376" y="53" text-anchor="middle" font-size="12" fill="var(--muted)">8–16 phần tử / chu kỳ</text>
-              <rect x="8" y="82" width="444" height="58" rx="8" fill="var(--content)" stroke="var(--border)"/>
-              <text x="20" y="106" font-size="12" font-weight="700" fill="var(--fg)">100 triệu dòng:</text>
-              <text x="20" y="126" font-size="12" fill="var(--muted)">Chỉ ~24.400 lần gọi toán tử (giảm ~4.000×), không copy dòng rác.</text>
+              <rect x="8" y="14" width="248" height="24" rx="5" fill="hsl(var(--chart-1))" fill-opacity="0.22" stroke="hsl(var(--chart-1))" stroke-width="1.6"/>
+              <text x="132" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">amt[0..4095] liền mạch (16 KB)</text>
+              <rect x="8" y="42" width="248" height="24" rx="5" fill="hsl(var(--chart-4))" fill-opacity="0.22" stroke="hsl(var(--chart-4))" stroke-width="1.6"/>
+              <text x="132" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">sel[0..4095] bit lọc (512 B)</text>
+              <line x1="258" y1="40" x2="290" y2="40" stroke="hsl(var(--status-success))" stroke-width="2" class="flow-dash"/>
+              <polygon points="296,40 288,35 288,45" fill="hsl(var(--status-success))"/>
+              <rect x="300" y="14" width="152" height="52" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+              <text x="376" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">SIMD AVX2/512</text>
+              <text x="376" y="53" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">8–16 phần tử / chu kỳ</text>
+              <rect x="8" y="82" width="444" height="58" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--border))"/>
+              <text x="20" y="106" font-size="12" font-weight="700" fill="hsl(var(--foreground))">100 triệu dòng:</text>
+              <text x="20" y="126" font-size="12" fill="hsl(var(--muted-foreground))">Chỉ ~24.400 lần gọi toán tử (giảm ~4.000×), không copy dòng rác.</text>
             </svg>
           </div>
         </article>
@@ -457,19 +237,19 @@
           <label class="small muted" style="display:flex;align-items:center;gap:10px;">
             <span>Batch size</span>
             <input id="batch-slider" type="range" min="0" max="4" value="1" style="width:150px;" />
-            <span id="batch-val" class="mono fw-700" style="color:var(--fg);width:105px;text-align:right;">10 dòng/lần</span>
+            <span id="batch-val" class="mono fw-700" style="color:hsl(var(--foreground));width:105px;text-align:right;">10 dòng/lần</span>
           </label>
         </div>
         <div class="grid grid-3">
-          <div style="padding:12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+          <div style="padding:12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
             <p class="small muted">Số Version / Rowset sinh ra</p>
             <p id="sim-versions" class="mono fw-700" style="font-size:20px;margin-top:4px;"></p>
           </div>
-          <div style="padding:12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+          <div style="padding:12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
             <p class="small muted">Áp lực Compaction nền</p>
             <p id="sim-compaction" class="fw-700" style="font-size:20px;margin-top:4px;"></p>
           </div>
-          <div style="padding:12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+          <div style="padding:12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
             <p class="small muted">Hệ quả vận hành</p>
             <p id="sim-status" class="small fw-600" style="margin-top:6px;"></p>
           </div>
@@ -493,14 +273,14 @@
         </div>
       </div>
       <div id="cost-bars" class="grid grid-3"></div>
-      <div id="cost-takeaway" class="card" style="border-left:4px solid var(--primary);font-size:13.5px;"></div>
+      <div id="cost-takeaway" class="card" style="border-left:4px solid hsl(var(--primary));font-size:13.5px;"></div>
     </section>
 
     <!-- TAB 6: LANGUAGES & UNIVERSAL DB MAP -->
     <section id="panel-langs" class="panel hidden">
       <!-- Memory Runtime Split Visual -->
       <div class="grid grid-3">
-        <article class="card space-y-2" style="border-top:3px solid var(--success);">
+        <article class="card space-y-2" style="border-top:3px solid hsl(var(--status-success));">
           <div class="flex-between">
             <h3>Native (Không có GC)</h3>
             <span class="badge badge-native mono">C · C++ · Rust</span>
@@ -508,7 +288,7 @@
           <p class="small muted">Tự quản lý bộ nhớ (<code>malloc</code>, <code>jemalloc</code>, arena, Rust borrow checker). Latency P99 rất đều, chạy SIMD tối đa, không bao giờ khựng do thu gom rác.</p>
           <p class="small"><strong>Điển hình:</strong> MySQL, Postgres, Redis, SQLite, ClickHouse, DuckDB, RocksDB, ScyllaDB, Qdrant, Quickwit.</p>
         </article>
-        <article class="card space-y-2" style="border-top:3px solid var(--warning);">
+        <article class="card space-y-2" style="border-top:3px solid hsl(var(--status-warning));">
           <div class="flex-between">
             <h3>Managed GC Runtime</h3>
             <span class="badge badge-gc mono">Java/Scala · Go</span>
@@ -516,7 +296,7 @@
           <p class="small muted">Phát triển logic phân tán, parser, plugin cực nhanh &amp; an toàn. Nhược điểm: nhét hàng triệu object dữ liệu lên Heap sẽ dính <strong>GC Pause</strong> (đứng hình).</p>
           <p class="small"><strong>Cách né:</strong> Kafka dùng <code>sendfile</code> + OS PageCache; ES dùng OS PageCache cho index nhưng vẫn đau GC khi <code>GROUP BY</code> nặng.</p>
         </article>
-        <article class="card space-y-2" style="border-top:3px solid var(--primary);">
+        <article class="card space-y-2" style="border-top:3px solid hsl(var(--primary));">
           <div class="flex-between">
             <h3>Kiến trúc Lai (Tách 2 Plane)</h3>
             <span class="badge badge-hybrid mono">Java/Go + C++/Rust</span>
@@ -530,24 +310,24 @@
       <div class="card space-y-3">
         <h2>Khung 5 câu hỏi để giải phẫu BẤT KỲ Database mới nào trong 5 phút</h2>
         <div class="grid grid-4" style="grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));">
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--primary);">1. Pages trên Disk?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--primary));">1. Pages trên Disk?</p>
             <p class="small muted">Row · Column · Inverted · Vector HNSW · Graph con trỏ?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-2);">2. Cơ chế Write?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-2));">2. Cơ chế Write?</p>
             <p class="small muted">In-place B+Tree + WAL hay Append-only LSM + Compaction?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-1);">3. Cache ở đâu?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-1));">3. Cache ở đâu?</p>
             <p class="small muted">1 Pool chung, tách Index/Data, JVM Heap hay OS PageCache?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-3);">4. Read &amp; CPU?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-3));">4. Read &amp; CPU?</p>
             <p class="small muted">Lọc bằng index gì? Volcano 1 dòng hay SIMD batch?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--success);">5. Ngôn ngữ &amp; GC?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--status-success));">5. Ngôn ngữ &amp; GC?</p>
             <p class="small muted">Native (C/C++/Rust) hay GC (Java/Go) trên đường dữ liệu?</p>
           </div>
         </div>
@@ -600,65 +380,65 @@
         </div>
         <div class="svg-wrap">
           <svg viewBox="0 0 980 250" style="min-width:740px;" role="img" aria-label="6 tầng bộ nhớ từ CPU xuống Disk">
-            <rect x="14" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
-            <rect x="14" y="18" width="144" height="7" rx="3" fill="var(--success)"/>
-            <text x="86" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">TẦNG 1 · CHIP CPU</text>
-            <text x="86" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">L1 / L2 / L3 Cache</text>
-            <text x="86" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~1 – 20 ns</text>
-            <text x="86" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">KB → vài chục MB</text>
-            <text x="86" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Lô 4.096 SIMD</text>
-            <text x="86" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">nằm vừa khít ở đây</text>
+            <rect x="14" y="18" width="144" height="190" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+            <rect x="14" y="18" width="144" height="7" rx="3" fill="hsl(var(--status-success))"/>
+            <text x="86" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--status-success))">TẦNG 1 · CHIP CPU</text>
+            <text x="86" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">L1 / L2 / L3 Cache</text>
+            <text x="86" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">~1 – 20 ns</text>
+            <text x="86" y="122" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">KB → vài chục MB</text>
+            <text x="86" y="150" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Lô 4.096 SIMD</text>
+            <text x="86" y="168" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">nằm vừa khít ở đây</text>
 
-            <rect x="176" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
-            <rect x="176" y="18" width="144" height="7" rx="3" fill="var(--chart-1)"/>
-            <text x="248" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">TẦNG 2 · RAM (APP)</text>
-            <text x="248" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">C++ Pool / Off-Heap</text>
-            <text x="248" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Buffer Pool</text>
-            <text x="248" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~80 – 100 ns</text>
-            <text x="248" y="132" text-anchor="middle" font-size="12" fill="var(--muted)">Không dính GC Pause</text>
-            <text x="248" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Doris BE · MySQL</text>
-            <text x="248" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">Redis · ClickHouse</text>
+            <rect x="176" y="18" width="144" height="190" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-1))" stroke-width="1.8"/>
+            <rect x="176" y="18" width="144" height="7" rx="3" fill="hsl(var(--chart-1))"/>
+            <text x="248" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-1))">TẦNG 2 · RAM (APP)</text>
+            <text x="248" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">C++ Pool / Off-Heap</text>
+            <text x="248" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--foreground))">Buffer Pool</text>
+            <text x="248" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">~80 – 100 ns</text>
+            <text x="248" y="132" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Không dính GC Pause</text>
+            <text x="248" y="150" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Doris BE · MySQL</text>
+            <text x="248" y="168" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Redis · ClickHouse</text>
 
-            <rect x="338" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="1.8"/>
-            <rect x="338" y="18" width="144" height="7" rx="3" fill="var(--warning)"/>
-            <text x="410" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">TẦNG 2B · RAM (GC)</text>
-            <text x="410" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">JVM Heap / Go Heap</text>
-            <text x="410" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~100 ns (+GC!)</text>
-            <text x="410" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">ES đặt ≤ 31–32 GB</text>
-            <text x="410" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Tiện dev nhưng có</text>
-            <text x="410" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">rủi ro khựng GC</text>
+            <rect x="338" y="18" width="144" height="190" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--status-warning))" stroke-width="1.8"/>
+            <rect x="338" y="18" width="144" height="7" rx="3" fill="hsl(var(--status-warning))"/>
+            <text x="410" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--status-warning))">TẦNG 2B · RAM (GC)</text>
+            <text x="410" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">JVM Heap / Go Heap</text>
+            <text x="410" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">~100 ns (+GC!)</text>
+            <text x="410" y="122" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">ES đặt ≤ 31–32 GB</text>
+            <text x="410" y="150" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Tiện dev nhưng có</text>
+            <text x="410" y="168" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">rủi ro khựng GC</text>
 
-            <rect x="500" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8"/>
-            <rect x="500" y="18" width="144" height="7" rx="3" fill="var(--primary)"/>
-            <text x="572" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">TẦNG 3 · RAM (OS)</text>
-            <text x="572" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">OS PageCache</text>
-            <text x="572" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~100 ns – 1 µs</text>
-            <text x="572" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">Linux tự giữ file nén</text>
-            <text x="572" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Kafka · ClickHouse</text>
-            <text x="572" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">ES (mmap) · Postgres</text>
+            <rect x="500" y="18" width="144" height="190" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--primary))" stroke-width="1.8"/>
+            <rect x="500" y="18" width="144" height="7" rx="3" fill="hsl(var(--primary))"/>
+            <text x="572" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--primary))">TẦNG 3 · RAM (OS)</text>
+            <text x="572" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">OS PageCache</text>
+            <text x="572" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">~100 ns – 1 µs</text>
+            <text x="572" y="122" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Linux tự giữ file nén</text>
+            <text x="572" y="150" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Kafka · ClickHouse</text>
+            <text x="572" y="168" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">ES (mmap) · Postgres</text>
 
-            <rect x="662" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
-            <rect x="662" y="18" width="144" height="7" rx="3" fill="var(--chart-2)"/>
-            <text x="734" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">TẦNG 4 · SSD</text>
-            <text x="734" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">NVMe SSD</text>
-            <text x="734" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~50 – 150 µs</text>
-            <text x="734" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">Chậm ~1.000× RAM</text>
-            <text x="734" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">COLD MISS đọc ở đây</text>
-            <text x="734" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">Cột nén giảm mạnh</text>
+            <rect x="662" y="18" width="144" height="190" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.8"/>
+            <rect x="662" y="18" width="144" height="7" rx="3" fill="hsl(var(--chart-2))"/>
+            <text x="734" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-2))">TẦNG 4 · SSD</text>
+            <text x="734" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">NVMe SSD</text>
+            <text x="734" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">~50 – 150 µs</text>
+            <text x="734" y="122" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Chậm ~1.000× RAM</text>
+            <text x="734" y="150" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">COLD MISS đọc ở đây</text>
+            <text x="734" y="168" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Cột nén giảm mạnh</text>
 
-            <rect x="824" y="18" width="142" height="190" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
-            <rect x="824" y="18" width="142" height="7" rx="3" fill="var(--error)"/>
-            <text x="895" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">TẦNG 5 · COLD</text>
-            <text x="895" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">HDD / Object S3</text>
-            <text x="895" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">5 ms – 150 ms</text>
-            <text x="895" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">Chậm ~100K–1M× RAM</text>
-            <text x="895" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Chỉ hợp lưu lịch sử</text>
-            <text x="895" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">&amp; đọc batch lớn</text>
+            <rect x="824" y="18" width="142" height="190" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.8"/>
+            <rect x="824" y="18" width="142" height="7" rx="3" fill="hsl(var(--destructive))"/>
+            <text x="895" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--destructive))">TẦNG 5 · COLD</text>
+            <text x="895" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">HDD / Object S3</text>
+            <text x="895" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="hsl(var(--foreground))">5 ms – 150 ms</text>
+            <text x="895" y="122" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Chậm ~100K–1M× RAM</text>
+            <text x="895" y="150" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Chỉ hợp lưu lịch sử</text>
+            <text x="895" y="168" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">&amp; đọc batch lớn</text>
 
             <!-- Bottom arrow -->
-            <line x1="30" y1="230" x2="950" y2="230" stroke="var(--muted)" stroke-width="1.6"/>
-            <polygon points="956,230 946,225 946,235" fill="var(--muted)"/>
-            <text x="490" y="246" text-anchor="middle" font-size="12" fill="var(--muted)">Đắt &amp; siêu nhanh (nhỏ) ───────────────────────────────────────────► Rẻ &amp; chậm (khổng lồ)</text>
+            <line x1="30" y1="230" x2="950" y2="230" stroke="hsl(var(--muted-foreground))" stroke-width="1.6"/>
+            <polygon points="956,230 946,225 946,235" fill="hsl(var(--muted-foreground))"/>
+            <text x="490" y="246" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Đắt &amp; siêu nhanh (nhỏ) ───────────────────────────────────────────► Rẻ &amp; chậm (khổng lồ)</text>
           </svg>
         </div>
       </div>
@@ -694,14 +474,16 @@
     const root = document.documentElement;
     const themeBtn = document.getElementById('theme-toggle');
     function applyTheme(t) {
+      const isDark = t === 'dark';
+      root.classList.toggle('dark', isDark);
       root.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? 'Giao diện: Tối' : 'Giao diện: Sáng';
-      try { localStorage.setItem('db-lab-theme', t); } catch (_) {}
+      themeBtn.textContent = isDark ? 'Giao diện: Tối' : 'Giao diện: Sáng';
+      try { localStorage.setItem('vueuse-color-scheme', t); } catch (_) {}
     }
-    const savedTheme = (() => { try { return localStorage.getItem('db-lab-theme'); } catch (_) { return null; } })();
+    const savedTheme = (() => { try { return localStorage.getItem('vueuse-color-scheme') || 'auto'; } catch (_) { return 'auto'; } })();
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
-    themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+    applyTheme(savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark) ? 'dark' : 'light');
+    themeBtn.addEventListener('click', () => applyTheme(root.classList.contains('dark') ? 'light' : 'dark'));
 
     // =========================================================================
     // STATE & SVG HELPERS
@@ -722,10 +504,10 @@
     };
 
     const COLORS = {
-      doris: 'var(--chart-1)',
-      mysql: 'var(--chart-2)',
-      es: 'var(--chart-3)',
-      ch: 'var(--chart-4)',
+      doris: 'hsl(var(--chart-1))',
+      mysql: 'hsl(var(--chart-2))',
+      es: 'hsl(var(--chart-3))',
+      ch: 'hsl(var(--chart-4))',
     };
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -738,7 +520,7 @@
     function addWrappedText(parent, x, y, lines, attrs = {}) {
       const base = {
         'font-size': attrs.fontSize || 12,
-        fill: attrs.fill || 'var(--fg)',
+        fill: attrs.fill || 'hsl(var(--foreground))',
         'text-anchor': attrs.anchor || 'middle',
         'font-weight': attrs.weight || '400',
       };
@@ -752,11 +534,11 @@
     function addDefs(svg) {
       const defs = el('defs', {}, svg);
       [
-        ['arrow-muted', 'var(--muted)'],
-        ['arrow-hit', 'var(--success)'],
-        ['arrow-warm', 'var(--warning)'],
-        ['arrow-cold', 'var(--error)'],
-        ['arrow-primary', 'var(--primary)'],
+        ['arrow-muted', 'hsl(var(--muted-foreground))'],
+        ['arrow-hit', 'hsl(var(--status-success))'],
+        ['arrow-warm', 'hsl(var(--status-warning))'],
+        ['arrow-cold', 'hsl(var(--destructive))'],
+        ['arrow-primary', 'hsl(var(--primary))'],
       ].forEach(([id, color]) => {
         const m = el('marker', {
           id, viewBox: '0 0 10 10', refX: '8.5', refY: '5',
@@ -774,120 +556,120 @@
         title: 'Apache Doris (Java FE + C++ BE): Tách 2 PageCache → Rẽ 3 nhánh sạch',
         badge: 'Tách Index / Data Cache',
         nodes: [
-          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'FE · JAVA', color: 'var(--primary)', lines: ['SQL Query', 'FE cắt Tablet'], modes: ['hot','warm','cold'],
+          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'FE · JAVA', color: 'hsl(var(--primary))', lines: ['SQL Query', 'FE cắt Tablet'], modes: ['hot','warm','cold'],
             info: 'FE (Java) giữ metadata nhẹ và tối ưu SQL (CBO). Cắt thẳng Tablet theo Partition & Bucket trước khi gửi BE (C++).' },
-          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'BE · C++ RAM', color: 'var(--chart-1)', lines: ['Index PageCache', '(tách riêng!)'], modes: ['hot','warm','cold'],
+          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'BE · C++ RAM', color: 'hsl(var(--chart-1))', lines: ['Index PageCache', '(tách riêng!)'], modes: ['hot','warm','cold'],
             info: 'Chứa ZoneMap (min/max), Short Key (1.024 dòng), Inverted Index, Bloom Filter, Delete Bitmap. Scan lớn KHÔNG đuổi được index nóng khỏi RAM.' },
-          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'var(--success)', lines: ['Data PageCache HIT', 'Trang đã giải nén sẵn'], modes: ['hot'],
+          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'hsl(var(--status-success))', lines: ['Data PageCache HIT', 'Trang đã giải nén sẵn'], modes: ['hot'],
             info: 'Không Disk I/O, không giải nén lại LZ4/ZSTD. Dictionary int32 lọc thẳng trên RAM (< 1–5 ms).' },
-          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · INDEX HIT', color: 'var(--warning)', lines: ['OS PageCache HIT', 'Lọc trước → Late Mat.'], modes: ['warm'],
+          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · INDEX HIT', color: 'hsl(var(--status-warning))', lines: ['OS PageCache HIT', 'Lọc trước → Late Mat.'], modes: ['warm'],
             info: 'Index loại bỏ 90–99% Data Page. Chỉ kéo cột sống sót từ OS PageCache (nén gọn), giải nén rồi đưa vào Data PageCache.' },
-          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · COLD MISS', color: 'var(--error)', lines: ['NVMe / Disk / S3', 'Coalescing pread()'], modes: ['cold'],
+          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · COLD MISS', color: 'hsl(var(--destructive))', lines: ['NVMe / Disk / S3', 'Coalescing pread()'], modes: ['cold'],
             info: 'Đọc đúng Data Page ~64KB đã qua lọc index (gộp range, prefetch async). Cột không dùng không bao giờ chạm đĩa.' },
-          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'BE · SIMD', color: 'var(--chart-1)', lines: ['Vectorized C++', 'Lô 4.096 dòng', 'Không JVM GC'], modes: ['hot','warm','cold'],
+          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'BE · SIMD', color: 'hsl(var(--chart-1))', lines: ['Vectorized C++', 'Lô 4.096 dòng', 'Không JVM GC'], modes: ['hot','warm','cold'],
             info: 'Batch 4.096 phần tử nằm vừa L1/L2 cache CPU. Áp Delete Bitmap (MoW) che dòng đã update, chạy AVX2/512 song song.' },
-          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'var(--success)', lines: ['Kết quả', '(vài KB)'], modes: ['hot','warm','cold'],
+          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'hsl(var(--status-success))', lines: ['Kết quả', '(vài KB)'], modes: ['hot','warm','cold'],
             info: 'Pre-aggregation cục bộ trên mỗi BE trước khi gửi qua mạng về bước gộp cuối.' },
         ],
         edges: [
-          { from: 'q', to: 'gate', label: 'Tablet đích', modes: ['hot','warm','cold'], color: 'var(--primary)', marker: 'arrow-primary' },
-          { from: 'gate', to: 'hit', label: 'HIT cả hai', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
-          { from: 'gate', to: 'warm', label: 'OS còn nén', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
-          { from: 'gate', to: 'cold', label: 'MISS RAM & OS', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
-          { from: 'hit', to: 'cpu', label: 'Batch trực tiếp', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
-          { from: 'warm', to: 'cpu', label: 'Giải nén cột cần', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
-          { from: 'cold', to: 'cpu', label: 'Nạp cache → SIMD', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
-          { from: 'cpu', to: 'out', label: 'Merge', modes: ['hot','warm','cold'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'q', to: 'gate', label: 'Tablet đích', modes: ['hot','warm','cold'], color: 'hsl(var(--primary))', marker: 'arrow-primary' },
+          { from: 'gate', to: 'hit', label: 'HIT cả hai', modes: ['hot'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
+          { from: 'gate', to: 'warm', label: 'OS còn nén', modes: ['warm'], color: 'hsl(var(--status-warning))', marker: 'arrow-warm' },
+          { from: 'gate', to: 'cold', label: 'MISS RAM & OS', modes: ['cold'], color: 'hsl(var(--destructive))', marker: 'arrow-cold' },
+          { from: 'hit', to: 'cpu', label: 'Batch trực tiếp', modes: ['hot'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
+          { from: 'warm', to: 'cpu', label: 'Giải nén cột cần', modes: ['warm'], color: 'hsl(var(--status-warning))', marker: 'arrow-warm' },
+          { from: 'cold', to: 'cpu', label: 'Nạp cache → SIMD', modes: ['cold'], color: 'hsl(var(--destructive))', marker: 'arrow-cold' },
+          { from: 'cpu', to: 'out', label: 'Merge', modes: ['hot','warm','cold'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
         ],
       },
       mysql: {
         title: 'MySQL InnoDB (C/C++): 1 Buffer Pool chung → Dễ bị full-scan làm bẩn RAM',
         badge: 'Buffer Pool 16KB / page',
         nodes: [
-          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'START', color: 'var(--primary)', lines: ['SQL Query', 'Chọn B+Tree'], modes: ['hot','warm','cold'],
+          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'START', color: 'hsl(var(--primary))', lines: ['SQL Query', 'Chọn B+Tree'], modes: ['hot','warm','cold'],
             info: 'Optimizer chọn Primary Clustered Index, Secondary Index hay Full Table Scan.' },
-          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'C/C++ RAM', color: 'var(--chart-2)', lines: ['InnoDB Buffer Pool', '1 pool CHUNG (16KB)'], modes: ['hot','warm','cold'],
+          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'C/C++ RAM', color: 'hsl(var(--chart-2))', lines: ['InnoDB Buffer Pool', '1 pool CHUNG (16KB)'], modes: ['hot','warm','cold'],
             info: 'Giữ chung cả B+Tree lẫn Data Page 16KB chưa nén (LRU midpoint). Full scan 20 GB dễ đá bay trang nóng.' },
-          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'var(--success)', lines: ['Buffer Pool HIT', 'Trọn cả 80 cột/dòng'], modes: ['hot'],
+          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'hsl(var(--status-success))', lines: ['Buffer Pool HIT', 'Trọn cả 80 cột/dòng'], modes: ['hot'],
             info: 'Cực nhanh (< 0.5 ms) cho Point Lookup theo PK vì đủ hết cột nằm liền trong 1 trang 16KB.' },
-          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · SEC. IDX', color: 'var(--warning)', lines: ['Bookmark Lookup', 'Nhảy về PK Cluster'], modes: ['warm'],
+          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · SEC. IDX', color: 'hsl(var(--status-warning))', lines: ['Bookmark Lookup', 'Nhảy về PK Cluster'], modes: ['warm'],
             info: 'Secondary Index thiếu cột (không covering) → phải nhảy ngược về Clustered B+Tree lấy đủ dòng (random I/O).' },
-          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · MISS', color: 'var(--error)', lines: ['Disk Read 16KB', 'Kéo cả cột thừa'], modes: ['cold'],
+          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · MISS', color: 'hsl(var(--destructive))', lines: ['Disk Read 16KB', 'Kéo cả cột thừa'], modes: ['cold'],
             info: 'Đọc nguyên page 16KB chứa cả note/json không cần dùng.' },
-          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'VOLCANO', color: 'var(--chart-2)', lines: ['next() 1 dòng', 'Dễ L1/L2 miss', 'Không SIMD'], modes: ['hot','warm','cold'],
+          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'VOLCANO', color: 'hsl(var(--chart-2))', lines: ['next() 1 dòng', 'Dễ L1/L2 miss', 'Không SIMD'], modes: ['hot','warm','cold'],
             info: 'Tốt khi trả 1–50 dòng; rất chậm khi cộng dồn 100 triệu dòng.' },
-          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'var(--success)', lines: ['Kết quả', 'Client'], modes: ['hot','warm','cold'],
+          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'hsl(var(--status-success))', lines: ['Kết quả', 'Client'], modes: ['hot','warm','cold'],
             info: 'Trả trực tiếp từ 1 node MySQL / replica.' },
         ],
         edges: [
-          { from: 'q', to: 'gate', label: 'Tra B+Tree', modes: ['hot','warm','cold'], color: 'var(--primary)', marker: 'arrow-primary' },
-          { from: 'gate', to: 'hit', label: 'Page ở RAM', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
-          { from: 'gate', to: 'warm', label: 'Thiếu cột → tra PK', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
-          { from: 'gate', to: 'cold', label: 'MISS Buffer Pool', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
-          { from: 'hit', to: 'cpu', label: '1 row trọn', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
-          { from: 'warm', to: 'cpu', label: 'Random lookup', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
-          { from: 'cold', to: 'cpu', label: 'Nạp 16KB RAM', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
-          { from: 'cpu', to: 'out', label: 'Trả dần', modes: ['hot','warm','cold'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'q', to: 'gate', label: 'Tra B+Tree', modes: ['hot','warm','cold'], color: 'hsl(var(--primary))', marker: 'arrow-primary' },
+          { from: 'gate', to: 'hit', label: 'Page ở RAM', modes: ['hot'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
+          { from: 'gate', to: 'warm', label: 'Thiếu cột → tra PK', modes: ['warm'], color: 'hsl(var(--status-warning))', marker: 'arrow-warm' },
+          { from: 'gate', to: 'cold', label: 'MISS Buffer Pool', modes: ['cold'], color: 'hsl(var(--destructive))', marker: 'arrow-cold' },
+          { from: 'hit', to: 'cpu', label: '1 row trọn', modes: ['hot'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
+          { from: 'warm', to: 'cpu', label: 'Random lookup', modes: ['warm'], color: 'hsl(var(--status-warning))', marker: 'arrow-warm' },
+          { from: 'cold', to: 'cpu', label: 'Nạp 16KB RAM', modes: ['cold'], color: 'hsl(var(--destructive))', marker: 'arrow-cold' },
+          { from: 'cpu', to: 'out', label: 'Trả dần', modes: ['hot','warm','cold'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
         ],
       },
       es: {
         title: 'Elasticsearch (Java/JVM + Lucene): JVM Heap → OS PageCache → Rẽ 2 cấu trúc',
         badge: 'JVM Heap (≤32GB) + OS Cache',
         nodes: [
-          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'START', color: 'var(--primary)', lines: ['DSL Query', 'Tới các Shard'], modes: ['hot','warm','cold'],
+          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'START', color: 'hsl(var(--primary))', lines: ['DSL Query', 'Tới các Shard'], modes: ['hot','warm','cold'],
             info: 'Coordinating node phát tán query tới Primary/Replica Shard khớp index thời gian.' },
-          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'JVM HEAP', color: 'var(--chart-3)', lines: ['Query & Request', 'Cache trên Heap'], modes: ['hot','warm','cold'],
+          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'JVM HEAP', color: 'hsl(var(--chart-3))', lines: ['Query & Request', 'Cache trên Heap'], modes: ['hot','warm','cold'],
             info: 'Heap giữ bitset filter & request agg nhỏ. Không đặt Heap quá 32 GB kẻo mất Compressed OOPs, GC pause dài và cướp mất RAM của OS PageCache!' },
-          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'var(--success)', lines: ['Shard/Query Cache', 'Trả bitset / agg'], modes: ['hot'],
+          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'hsl(var(--status-success))', lines: ['Shard/Query Cache', 'Trả bitset / agg'], modes: ['hot'],
             info: 'Nếu segment chưa refresh và trùng query → trả tức thì từ JVM Heap.' },
-          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · OS CACHE', color: 'var(--warning)', lines: ['FST → Posting List', '→ Doc Values (cột)'], modes: ['warm'],
+          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · OS CACHE', color: 'hsl(var(--status-warning))', lines: ['FST → Posting List', '→ Doc Values (cột)'], modes: ['warm'],
             info: 'mmap đọc thẳng từ OS PageCache: tra từ khóa qua Inverted Index → lấy docID → tính agg trên Doc Values (bản cột phụ).' },
-          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · DISK', color: 'var(--error)', lines: ['_source row chunk', 'Giải nén lấy JSON'], modes: ['cold'],
+          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · DISK', color: 'hsl(var(--destructive))', lines: ['_source row chunk', 'Giải nén lấy JSON'], modes: ['cold'],
             info: 'Cần trả JSON gốc thì seek tới chunk nén _source. Fetch 10.000 doc tốn I/O giải nén rất nặng.' },
-          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'JVM EXEC', color: 'var(--chart-3)', lines: ['Lucene Java', 'BM25 / Buckets', 'Canh GC Pause!'], modes: ['hot','warm','cold'],
+          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'JVM EXEC', color: 'hsl(var(--chart-3))', lines: ['Lucene Java', 'BM25 / Buckets', 'Canh GC Pause!'], modes: ['hot','warm','cold'],
             info: 'Đỉnh cao ở search BM25 & analyzer. Yếu hơn C++ khi GROUP BY cardinality cao (dễ OOM/GC pause).' },
-          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'var(--success)', lines: ['Top-K', 'JSON'], modes: ['hot','warm','cold'],
+          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'hsl(var(--status-success))', lines: ['Top-K', 'JSON'], modes: ['hot','warm','cold'],
             info: 'Coordinator merge Top-K từ các shard (phase 2 mới fetch _source).' },
         ],
         edges: [
-          { from: 'q', to: 'gate', label: 'Fan-out shard', modes: ['hot','warm','cold'], color: 'var(--primary)', marker: 'arrow-primary' },
-          { from: 'gate', to: 'hit', label: 'HIT bitset/agg', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
-          { from: 'gate', to: 'warm', label: 'Đọc OS mmap', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
-          { from: 'gate', to: 'cold', label: 'Fetch _source', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
-          { from: 'hit', to: 'cpu', label: 'Gộp kết quả', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
-          { from: 'warm', to: 'cpu', label: 'BM25 + DocVal', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
-          { from: 'cold', to: 'cpu', label: 'Giải nén chunk', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
-          { from: 'cpu', to: 'out', label: 'Top-K', modes: ['hot','warm','cold'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'q', to: 'gate', label: 'Fan-out shard', modes: ['hot','warm','cold'], color: 'hsl(var(--primary))', marker: 'arrow-primary' },
+          { from: 'gate', to: 'hit', label: 'HIT bitset/agg', modes: ['hot'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
+          { from: 'gate', to: 'warm', label: 'Đọc OS mmap', modes: ['warm'], color: 'hsl(var(--status-warning))', marker: 'arrow-warm' },
+          { from: 'gate', to: 'cold', label: 'Fetch _source', modes: ['cold'], color: 'hsl(var(--destructive))', marker: 'arrow-cold' },
+          { from: 'hit', to: 'cpu', label: 'Gộp kết quả', modes: ['hot'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
+          { from: 'warm', to: 'cpu', label: 'BM25 + DocVal', modes: ['warm'], color: 'hsl(var(--status-warning))', marker: 'arrow-warm' },
+          { from: 'cold', to: 'cpu', label: 'Giải nén chunk', modes: ['cold'], color: 'hsl(var(--destructive))', marker: 'arrow-cold' },
+          { from: 'cpu', to: 'out', label: 'Top-K', modes: ['hot','warm','cold'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
         ],
       },
       ch: {
         title: 'ClickHouse (C++ MergeTree): Mark Cache → OS PageCache nén cực gắt',
         badge: 'Mark Cache (8.192 dòng)',
         nodes: [
-          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'START', color: 'var(--primary)', lines: ['SQL Query', 'Cắt Granule'], modes: ['hot','warm','cold'],
+          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'START', color: 'hsl(var(--primary))', lines: ['SQL Query', 'Cắt Granule'], modes: ['hot','warm','cold'],
             info: 'Đọc primary.idx trên RAM để tìm đúng dải granule (mặc định 8.192 dòng/granule).' },
-          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'C++ RAM', color: 'var(--chart-4)', lines: ['Mark Cache (.mrk)', 'Offset từng cột'], modes: ['hot','warm','cold'],
+          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'C++ RAM', color: 'hsl(var(--chart-4))', lines: ['Mark Cache (.mrk)', 'Offset từng cột'], modes: ['hot','warm','cold'],
             info: 'Lưu byte offset của mỗi granule trong từng file .bin. Uncompressed Cache thường tắt để nhường RAM cho file nén trong OS PageCache.' },
-          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'var(--success)', lines: ['Uncompressed Cache', '(thường tắt)'], modes: ['hot'],
+          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'hsl(var(--status-success))', lines: ['Uncompressed Cache', '(thường tắt)'], modes: ['hot'],
             info: 'Bật rộng làm tốn RAM gấp 5–10× so với giữ file nén ở OS PageCache.' },
-          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · OS CACHE', color: 'var(--warning)', lines: ['OS PageCache (.bin)', 'File nén → RAM'], modes: ['warm'],
+          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · OS CACHE', color: 'hsl(var(--status-warning))', lines: ['OS PageCache (.bin)', 'File nén → RAM'], modes: ['warm'],
             info: 'Nhánh phổ biến nhất: CPU C++ giải nén LZ4 cực nhanh, giữ bản nén giúp cache nóng được nhiều ngày dữ liệu.' },
-          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · DISK', color: 'var(--error)', lines: ['NVMe / S3', 'Đọc tuần tự .bin'], modes: ['cold'],
+          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · DISK', color: 'hsl(var(--destructive))', lines: ['NVMe / S3', 'Đọc tuần tự .bin'], modes: ['cold'],
             info: 'Đọc tuần tự range byte lấy từ .mrk; Skip Index (minmax/bloom) bỏ qua granule không khớp.' },
-          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'C++ SIMD', color: 'var(--chart-4)', lines: ['Vectorized C++', 'Không JVM GC', 'FINAL nếu update'], modes: ['hot','warm','cold'],
+          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'C++ SIMD', color: 'hsl(var(--chart-4))', lines: ['Vectorized C++', 'Không JVM GC', 'FINAL nếu update'], modes: ['hot','warm','cold'],
             info: 'Scan bảng đơn append-only cực nhanh; bảng ReplacingMergeTree cần FINAL/dedup nếu chưa merge xong.' },
-          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'var(--success)', lines: ['Kết quả', 'Client'], modes: ['hot','warm','cold'],
+          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'hsl(var(--status-success))', lines: ['Kết quả', 'Client'], modes: ['hot','warm','cold'],
             info: 'Vua của log, metrics, observability append-only.' },
         ],
         edges: [
-          { from: 'q', to: 'gate', label: 'Tra primary.idx', modes: ['hot','warm','cold'], color: 'var(--primary)', marker: 'arrow-primary' },
-          { from: 'gate', to: 'hit', label: 'Nếu bật & HIT', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
-          { from: 'gate', to: 'warm', label: 'OS giữ .bin nén', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
-          { from: 'gate', to: 'cold', label: 'MISS OS Cache', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
-          { from: 'hit', to: 'cpu', label: 'Không giải nén', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
-          { from: 'warm', to: 'cpu', label: 'Giải nén LZ4', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
-          { from: 'cold', to: 'cpu', label: 'Range tuần tự', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
-          { from: 'cpu', to: 'out', label: 'Agg', modes: ['hot','warm','cold'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'q', to: 'gate', label: 'Tra primary.idx', modes: ['hot','warm','cold'], color: 'hsl(var(--primary))', marker: 'arrow-primary' },
+          { from: 'gate', to: 'hit', label: 'Nếu bật & HIT', modes: ['hot'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
+          { from: 'gate', to: 'warm', label: 'OS giữ .bin nén', modes: ['warm'], color: 'hsl(var(--status-warning))', marker: 'arrow-warm' },
+          { from: 'gate', to: 'cold', label: 'MISS OS Cache', modes: ['cold'], color: 'hsl(var(--destructive))', marker: 'arrow-cold' },
+          { from: 'hit', to: 'cpu', label: 'Không giải nén', modes: ['hot'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
+          { from: 'warm', to: 'cpu', label: 'Giải nén LZ4', modes: ['warm'], color: 'hsl(var(--status-warning))', marker: 'arrow-warm' },
+          { from: 'cold', to: 'cpu', label: 'Range tuần tự', modes: ['cold'], color: 'hsl(var(--destructive))', marker: 'arrow-cold' },
+          { from: 'cpu', to: 'out', label: 'Agg', modes: ['hot','warm','cold'], color: 'hsl(var(--status-success))', marker: 'arrow-hit' },
         ],
       },
     };
@@ -904,7 +686,7 @@
 
       [[16,132,'1. QUERY'],[196,158,'2. CACHE GATE'],[422,222,'3. RẼ NHÁNH HIT / MISS'],[706,142,'4. CPU ENGINE'],[882,86,'5. TRẢ VỀ']]
         .forEach(([x,w,lbl]) => {
-          const t = el('text', { x: x + w/2, y: 18, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': '700', fill: 'var(--muted)' }, svg);
+          const t = el('text', { x: x + w/2, y: 18, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': '700', fill: 'hsl(var(--muted-foreground))' }, svg);
           t.textContent = lbl;
         });
 
@@ -915,7 +697,7 @@
         const active = mode === 'all' || e.modes.includes(mode);
         el('path', {
           d: `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`,
-          fill: 'none', stroke: active ? e.color : 'var(--border)',
+          fill: 'none', stroke: active ? e.color : 'hsl(var(--border))',
           'stroke-width': active ? (mode === 'all' ? 2 : 3) : 1.25,
           opacity: active ? 1 : 0.28,
           'marker-end': `url(#${active ? e.marker : 'arrow-muted'})`,
@@ -925,12 +707,12 @@
         const ly = (y1 + y2) / 2 - 8;
         el('rect', {
           x: mx - pillW/2, y: ly - 12, width: pillW, height: 18, rx: 4,
-          fill: 'var(--card)', stroke: active ? 'var(--border)' : 'none',
+          fill: 'hsl(var(--card))', stroke: active ? 'hsl(var(--border))' : 'none',
           'stroke-width': 0.8, opacity: active ? 0.96 : 0.25,
         }, svg);
         const lbl = el('text', {
           x: mx, y: ly + 1, 'text-anchor': 'middle', 'font-size': 12,
-          fill: active ? 'var(--fg)' : 'var(--muted)', opacity: active ? 1 : 0.35,
+          fill: active ? 'hsl(var(--foreground))' : 'hsl(var(--muted-foreground))', opacity: active ? 1 : 0.35,
         }, svg);
         lbl.textContent = e.label;
       });
@@ -940,7 +722,7 @@
         const g = el('g', { class: 'svg-node', opacity: active ? 1 : 0.34, tabindex: '0', role: 'button' }, svg);
         el('rect', {
           class: 'node-box', x: n.x, y: n.y, width: n.w, height: n.h, rx: 10,
-          fill: 'var(--content)', stroke: active ? n.color : 'var(--border)', 'stroke-width': active ? 1.8 : 1.2,
+          fill: 'hsl(var(--muted))', stroke: active ? n.color : 'hsl(var(--border))', 'stroke-width': active ? 1.8 : 1.2,
         }, g);
         el('rect', { x: n.x, y: n.y, width: n.w, height: 6, rx: 3, fill: n.color, opacity: active ? 0.9 : 0.3 }, g);
         const tag = el('text', { x: n.x + 10, y: n.y + 22, 'font-size': 12, 'font-weight': '700', fill: n.color }, g);
@@ -971,56 +753,56 @@
       const dbs = [
         {
           name: 'MySQL InnoDB · Page 16KB (Row · C/C++)', accent: COLORS.mysql,
-          v: q === 'olap' ? ['Đọc 100% page để lấy ~4% byte hữu ích.', 'var(--error)']
-           : q === 'point' ? ['THẮNG: 1 cú đọc page lấy trọn cả 80 cột.', 'var(--success)']
-           : ['LIKE "%timeout%" không dùng được B+Tree → full scan.', 'var(--error)'],
+          v: q === 'olap' ? ['Đọc 100% page để lấy ~4% byte hữu ích.', 'hsl(var(--destructive))']
+           : q === 'point' ? ['THẮNG: 1 cú đọc page lấy trọn cả 80 cột.', 'hsl(var(--status-success))']
+           : ['LIKE "%timeout%" không dùng được B+Tree → full scan.', 'hsl(var(--destructive))'],
           html: () => {
-            const cols = [['id','10%','id','var(--muted)'],['status','14%','status','var(--chart-1)'],['amt','14%','amt','var(--chart-4)'],['76 cột + note (nặng)','62%','note','var(--chart-2)']];
+            const cols = [['id','10%','id','hsl(var(--muted-foreground))'],['status','14%','status','hsl(var(--chart-1))'],['amt','14%','amt','hsl(var(--chart-4))'],['76 cột + note (nặng)','62%','note','hsl(var(--chart-2))']];
             return [1,2,3,4].map(r => {
               const rowOn = q === 'point' ? r === 2 : true;
               return `<div class="page-row"><span class="mono small muted" style="width:28px;">R${r}</span><div class="page-cells">` +
                 cols.map(([lbl,w,k,c]) => {
                   const hit = (q==='olap'&&(k==='status'||k==='amt'))||(q==='point'&&r===2)||(q==='text'&&k==='note');
-                  return `<div class="page-cell" style="width:${w};border-color:${rowOn?c:'var(--border)'};background:${hit?c:'var(--content)'};color:${hit?'var(--primary-fg)':'var(--muted)'};opacity:${rowOn?(hit?1:0.65):0.25};">${lbl}</div>`;
+                  return `<div class="page-cell" style="width:${w};border-color:${rowOn?c:'hsl(var(--border))'};background:${hit?c:'hsl(var(--muted))'};color:${hit?'hsl(var(--primary-foreground))':'hsl(var(--muted-foreground))'};opacity:${rowOn?(hit?1:0.65):0.25};">${lbl}</div>`;
                 }).join('') + `</div></div>`;
             }).join('') + `<p class="small muted">Cùng nằm trong 1 page 16KB nên disk buộc phải kéo cả vùng mờ lên RAM.</p>`;
           },
         },
         {
           name: 'Apache Doris · Segment V2 (Columnar · C++ BE)', accent: COLORS.doris,
-          v: q === 'olap' ? ['THẮNG: chỉ đọc 2 cột nén [status] + [amt].', 'var(--success)']
-           : q === 'point' ? ['YẾU: 1 dòng bị xé sang 80 vị trí (cần bật Row Store phụ).', 'var(--warning)']
-           : ['MẠNH: Inverted Index lọc row_id ngay, bỏ qua full note!', 'var(--success)'],
+          v: q === 'olap' ? ['THẮNG: chỉ đọc 2 cột nén [status] + [amt].', 'hsl(var(--status-success))']
+           : q === 'point' ? ['YẾU: 1 dòng bị xé sang 80 vị trí (cần bật Row Store phụ).', 'hsl(var(--status-warning))']
+           : ['MẠNH: Inverted Index lọc row_id ngay, bỏ qua full note!', 'hsl(var(--status-success))'],
           html: () => [
-            ['Header/Idx: ZoneMap · ShortKey · Inverted · DelBitmap', true, 'var(--chart-1)', 'Đọc trước'],
-            ['Cột [status] · Page 64KB (Dict Int)', q==='olap'||q==='point', 'var(--chart-1)', q==='olap'?'ĐỌC FULL':q==='point'?'1 seek':'SKIP'],
-            ['Cột [amt] · Page 64KB (LZ4/Bitshuffle)', q==='olap'||q==='point', 'var(--chart-4)', q==='olap'?'ĐỌC FULL':q==='point'?'1 seek':'SKIP'],
-            ['77 cột khác + [note] · Page 64KB', q==='point', 'var(--chart-2)', q==='point'?'77 seeks!':'SKIP 100%'],
-          ].map(([l,on,c,n]) => `<div class="block-item" style="border-color:${on?c:'var(--border)'};background:${on?'var(--content)':'transparent'};opacity:${on?1:0.3};"><span>${l}</span><span class="mono fw-700" style="color:${on?c:'var(--muted)'};white-space:nowrap;">${n}</span></div>`).join('') +
+            ['Header/Idx: ZoneMap · ShortKey · Inverted · DelBitmap', true, 'hsl(var(--chart-1))', 'Đọc trước'],
+            ['Cột [status] · Page 64KB (Dict Int)', q==='olap'||q==='point', 'hsl(var(--chart-1))', q==='olap'?'ĐỌC FULL':q==='point'?'1 seek':'SKIP'],
+            ['Cột [amt] · Page 64KB (LZ4/Bitshuffle)', q==='olap'||q==='point', 'hsl(var(--chart-4))', q==='olap'?'ĐỌC FULL':q==='point'?'1 seek':'SKIP'],
+            ['77 cột khác + [note] · Page 64KB', q==='point', 'hsl(var(--chart-2))', q==='point'?'77 seeks!':'SKIP 100%'],
+          ].map(([l,on,c,n]) => `<div class="block-item" style="border-color:${on?c:'hsl(var(--border))'};background:${on?'hsl(var(--muted))':'transparent'};opacity:${on?1:0.3};"><span>${l}</span><span class="mono fw-700" style="color:${on?c:'hsl(var(--muted-foreground))'};white-space:nowrap;">${n}</span></div>`).join('') +
           `<p class="small muted">Cột tách biệt hoàn toàn — bỏ qua cả vùng file của cột không gọi.</p>`,
         },
         {
           name: 'Elasticsearch · Lucene Segment (Lưu kép · Java)', accent: COLORS.es,
-          v: q === 'olap' ? ['Agg ổn qua Doc Values nhưng lưu kép tốn đĩa & GC.', 'var(--warning)']
-           : q === 'point' ? ['1 dòng OK từ _source; trả 10K dòng chậm do giải nén chunk.', 'var(--warning)']
-           : ['THẮNG: Posting List + BM25 relevance ranking chuẩn nhất.', 'var(--success)'],
+          v: q === 'olap' ? ['Agg ổn qua Doc Values nhưng lưu kép tốn đĩa & GC.', 'hsl(var(--status-warning))']
+           : q === 'point' ? ['1 dòng OK từ _source; trả 10K dòng chậm do giải nén chunk.', 'hsl(var(--status-warning))']
+           : ['THẮNG: Posting List + BM25 relevance ranking chuẩn nhất.', 'hsl(var(--status-success))'],
           html: () => [
-            ['FST Term Dict → Posting List (Inverted)', q==='text', 'var(--chart-3)', q==='text'?'LỌC + BM25':'SKIP'],
-            ['Doc Values (bản cột phụ trên OS Cache)', q==='olap', 'var(--chart-4)', q==='olap'?'AGGREGATE':'SKIP'],
-            ['_source (row JSON nén chunk)', q==='point'||q==='text', 'var(--chart-2)', q==='point'?'Giải nén':q==='text'?'Fetch Top-K':'SKIP'],
-          ].map(([l,on,c,n]) => `<div class="block-item" style="border-color:${on?c:'var(--border)'};background:var(--content);opacity:${on?1:0.3};"><span>${l}</span><span class="mono fw-700" style="color:${on?c:'var(--muted)'};white-space:nowrap;">${n}</span></div>`).join('') +
+            ['FST Term Dict → Posting List (Inverted)', q==='text', 'hsl(var(--chart-3))', q==='text'?'LỌC + BM25':'SKIP'],
+            ['Doc Values (bản cột phụ trên OS Cache)', q==='olap', 'hsl(var(--chart-4))', q==='olap'?'AGGREGATE':'SKIP'],
+            ['_source (row JSON nén chunk)', q==='point'||q==='text', 'hsl(var(--chart-2))', q==='point'?'Giải nén':q==='text'?'Fetch Top-K':'SKIP'],
+          ].map(([l,on,c,n]) => `<div class="block-item" style="border-color:${on?c:'hsl(var(--border))'};background:hsl(var(--muted));opacity:${on?1:0.3};"><span>${l}</span><span class="mono fw-700" style="color:${on?c:'hsl(var(--muted-foreground))'};white-space:nowrap;">${n}</span></div>`).join('') +
           `<p class="small muted">Chấp nhận tốn thêm dung lượng đĩa để vừa search text vừa aggregate nhanh.</p>`,
         },
         {
           name: 'ClickHouse · MergeTree Part (Columnar · C++)', accent: COLORS.ch,
-          v: q === 'olap' ? ['CỰC MẠNH: nén sâu nhất, scan tuần tự .bin tốc độ tối đa.', 'var(--success)']
-           : q === 'point' ? ['YẾU: granule 8.192 dòng → đọc tối thiểu 1 granule mỗi cột.', 'var(--warning)']
-           : ['Tốt dần nhờ inverted/ngram, không thay BM25 kiểu ES.', 'var(--warning)'],
+          v: q === 'olap' ? ['CỰC MẠNH: nén sâu nhất, scan tuần tự .bin tốc độ tối đa.', 'hsl(var(--status-success))']
+           : q === 'point' ? ['YẾU: granule 8.192 dòng → đọc tối thiểu 1 granule mỗi cột.', 'hsl(var(--status-warning))']
+           : ['Tốt dần nhờ inverted/ngram, không thay BM25 kiểu ES.', 'hsl(var(--status-warning))'],
           html: () => [
-            ['primary.idx + .mrk (8.192 dòng/granule)', true, 'var(--chart-4)', 'Trên RAM'],
-            ['status.bin + amt.bin (LZ4/ZSTD)', q==='olap'||q==='point', 'var(--chart-1)', q==='olap'?'TUẦN TỰ':q==='point'?'8.192 rows':'SKIP'],
-            ['note.bin + 77 cột .bin còn lại', q==='point'||q==='text', 'var(--chart-2)', q==='text'?'Quét nặng':q==='point'?'77× granule':'SKIP 100%'],
-          ].map(([l,on,c,n]) => `<div class="block-item" style="border-color:${on?c:'var(--border)'};background:var(--content);opacity:${on?1:0.3};"><span>${l}</span><span class="mono fw-700" style="color:${on?c:'var(--muted)'};white-space:nowrap;">${n}</span></div>`).join('') +
+            ['primary.idx + .mrk (8.192 dòng/granule)', true, 'hsl(var(--chart-4))', 'Trên RAM'],
+            ['status.bin + amt.bin (LZ4/ZSTD)', q==='olap'||q==='point', 'hsl(var(--chart-1))', q==='olap'?'TUẦN TỰ':q==='point'?'8.192 rows':'SKIP'],
+            ['note.bin + 77 cột .bin còn lại', q==='point'||q==='text', 'hsl(var(--chart-2))', q==='text'?'Quét nặng':q==='point'?'77× granule':'SKIP 100%'],
+          ].map(([l,on,c,n]) => `<div class="block-item" style="border-color:${on?c:'hsl(var(--border))'};background:hsl(var(--muted));opacity:${on?1:0.3};"><span>${l}</span><span class="mono fw-700" style="color:${on?c:'hsl(var(--muted-foreground))'};white-space:nowrap;">${n}</span></div>`).join('') +
           `<p class="small muted">Granule to tối ưu nén log/metrics, nặng hơn khi point lookup lẻ.</p>`,
         },
       ];
@@ -1028,7 +810,7 @@
         <article class="card space-y-2" style="border-top:3px solid ${d.accent};">
           <h3>${d.name}</h3>
           <div class="space-y-2">${d.html()}</div>
-          <p class="small fw-600" style="color:${d.v[1]};padding-top:8px;border-top:1px solid var(--border);">${d.v[0]}</p>
+          <p class="small fw-600" style="color:${d.v[1]};padding-top:8px;border-top:1px solid hsl(var(--border));">${d.v[0]}</p>
         </article>`).join('');
     }
 
@@ -1036,17 +818,17 @@
     // TAB 3: READ FUNNEL
     // =========================================================================
     const READ_STEPS = [
-      [1, '1. Partition & Bucket Pruning (FE Java)', '2.000.000 dòng', 100, 'var(--chart-1)', 'Chưa chạm disk: loại thẳng 98% Tablet không khớp ngày/tenant trong WHERE.'],
-      [2, '2. ZoneMap + Short Key + Inverted + Delete Bitmap', '50.000 dòng', 42, 'var(--chart-4)', 'Chạy ngay trên Index PageCache. Bỏ qua nguyên Data Page & che bit dòng đã update (MoW).'],
-      [3, '3. Column Projection + Dictionary Int', '2 / 80 cột (~6 MB)', 18, 'var(--primary)', 'Chỉ đọc cột cần dạng nén LZ4/Dict; lọc trên int32 thay vì so chuỗi.'],
-      [4, '4. Late Materialization + Runtime Filter (JOIN)', '50.000 → ~400 dòng', 8, 'var(--warning)', 'Chỉ lấy cột text/payload nặng cho đúng row_id sống sót sau bước lọc.'],
-      [5, '5. Vectorized SIMD (4.096) + Pre-Agg trên BE (C++)', '12 dòng (~1 KB)', 3, 'var(--success)', 'Mỗi BE tự GROUP BY cục bộ xong mới gửi kết quả thu gọn qua mạng.'],
+      [1, '1. Partition & Bucket Pruning (FE Java)', '2.000.000 dòng', 100, 'hsl(var(--chart-1))', 'Chưa chạm disk: loại thẳng 98% Tablet không khớp ngày/tenant trong WHERE.'],
+      [2, '2. ZoneMap + Short Key + Inverted + Delete Bitmap', '50.000 dòng', 42, 'hsl(var(--chart-4))', 'Chạy ngay trên Index PageCache. Bỏ qua nguyên Data Page & che bit dòng đã update (MoW).'],
+      [3, '3. Column Projection + Dictionary Int', '2 / 80 cột (~6 MB)', 18, 'hsl(var(--primary))', 'Chỉ đọc cột cần dạng nén LZ4/Dict; lọc trên int32 thay vì so chuỗi.'],
+      [4, '4. Late Materialization + Runtime Filter (JOIN)', '50.000 → ~400 dòng', 8, 'hsl(var(--status-warning))', 'Chỉ lấy cột text/payload nặng cho đúng row_id sống sót sau bước lọc.'],
+      [5, '5. Vectorized SIMD (4.096) + Pre-Agg trên BE (C++)', '12 dòng (~1 KB)', 3, 'hsl(var(--status-success))', 'Mỗi BE tự GROUP BY cục bộ xong mới gửi kết quả thu gọn qua mạng.'],
     ];
     function renderRead() {
       document.getElementById('read-step-label').textContent = `${state.readStep} / 5`;
       document.getElementById('read-funnel').innerHTML = READ_STEPS.map(([n,title,remain,pct,c,det]) => {
         const on = n <= state.readStep;
-        return `<div style="padding:11px 13px;border-radius:8px;border:1px solid ${on?c:'var(--border)'};background:var(--content);opacity:${on?1:0.32};">
+        return `<div style="padding:11px 13px;border-radius:8px;border:1px solid ${on?c:'hsl(var(--border))'};background:hsl(var(--muted));opacity:${on?1:0.32};">
           <div class="flex-between small" style="margin-bottom:6px;"><span class="fw-700">${title}</span><span class="mono fw-700" style="color:${c};">${remain}</span></div>
           <div class="bar-track" style="margin-bottom:6px;"><div class="bar-fill" style="width:${on?pct:0}%;background:${c};"></div></div>
           <p class="small muted">${det}</p>
@@ -1086,14 +868,14 @@
       const boxW = 166, boxH = 128, gap = 30, startX = 16, y = 60;
       m.steps.forEach((st, i) => {
         const x = startX + i * (boxW + gap), last = i === m.steps.length - 1;
-        const c = last ? 'var(--warning)' : m.color;
-        el('rect', { x, y, width: boxW, height: boxH, rx: 10, fill: 'var(--content)', stroke: c, 'stroke-width': 1.8 }, svg);
+        const c = last ? 'hsl(var(--status-warning))' : m.color;
+        el('rect', { x, y, width: boxW, height: boxH, rx: 10, fill: 'hsl(var(--muted))', stroke: c, 'stroke-width': 1.8 }, svg);
         el('rect', { x, y, width: boxW, height: 6, rx: 3, fill: c }, svg);
         const sb = el('text', { x: x + 12, y: y + 26, 'font-size': 12, 'font-weight': '700', fill: c }, svg);
         sb.textContent = `BƯỚC ${i + 1}`;
-        const tt = el('text', { x: x + boxW/2, y: y + 54, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': '700', fill: 'var(--fg)' }, svg);
+        const tt = el('text', { x: x + boxW/2, y: y + 54, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': '700', fill: 'hsl(var(--foreground))' }, svg);
         tt.textContent = st[0];
-        addWrappedText(svg, x + boxW/2, y + 90, st[1].split('\n'), { fontSize: 12, fill: 'var(--muted)', lineHeight: 17 });
+        addWrappedText(svg, x + boxW/2, y + 90, st[1].split('\n'), { fontSize: 12, fill: 'hsl(var(--muted-foreground))', lineHeight: 17 });
         if (!last) {
           const ax = x + boxW + gap - 2, ay = y + boxH/2;
           el('line', { x1: x + boxW, y1: ay, x2: ax, y2: ay, stroke: m.color, 'stroke-width': 2.2 }, svg);
@@ -1103,11 +885,11 @@
       document.getElementById('write-note').textContent = m.note;
     }
     const BATCH_LEVELS = [
-      ['1 dòng/lần','100.000','Sập ngay','Lỗi "too many versions" — bão file nhỏ & fsync liên tục.','var(--error)'],
-      ['10 dòng/lần','10.000','Quá tải nặng','Compaction không kịp gộp → query chậm rồi chặn ghi.','var(--error)'],
-      ['500 dòng/lần','200','Hơi căng','Chạy được tải thấp nhưng nén & I/O chưa tối ưu.','var(--warning)'],
-      ['10.000 dòng/lần','10','Ổn định','Điểm ngọt tốt cho micro-batch Stream Load / Kafka.','var(--success)'],
-      ['50.000 dòng/lần','2','Rất nhẹ','Tối ưu nén RLE/Dict/LZ4, cực ít overhead metadata.','var(--success)'],
+      ['1 dòng/lần','100.000','Sập ngay','Lỗi "too many versions" — bão file nhỏ & fsync liên tục.','hsl(var(--destructive))'],
+      ['10 dòng/lần','10.000','Quá tải nặng','Compaction không kịp gộp → query chậm rồi chặn ghi.','hsl(var(--destructive))'],
+      ['500 dòng/lần','200','Hơi căng','Chạy được tải thấp nhưng nén & I/O chưa tối ưu.','hsl(var(--status-warning))'],
+      ['10.000 dòng/lần','10','Ổn định','Điểm ngọt tốt cho micro-batch Stream Load / Kafka.','hsl(var(--status-success))'],
+      ['50.000 dòng/lần','2','Rất nhẹ','Tối ưu nén RLE/Dict/LZ4, cực ít overhead metadata.','hsl(var(--status-success))'],
     ];
     function renderBatch() {
       const [lbl,ver,comp,st,c] = BATCH_LEVELS[state.batchIdx];

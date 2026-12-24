@@ -20,210 +20,7 @@
   <meta name="twitter:description" content="Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode &amp; KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI." />
   <meta name="twitter:image" content="https://tuquet.com/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"AI Harness Lab","headline":"AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG & MCP · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode & KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI.","url":"https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/lab.html","inLanguage":"vi","datePublished":"2026-12-20","dateModified":"2026-12-20","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness"}}</script>
-  <style>
-    :root {
-      --bg: #fafafa;
-      --card: #ffffff;
-      --content: #f4f4f5;
-      --border: #e4e4e7;
-      --fg: #18181b;
-      --muted: #71717a;
-      --primary: #18181b;
-      --primary-fg: #fafafa;
-      --accent: #f4f4f5;
-      --success: #047857;
-      --warning: #9a5b00;
-      --error: #b91c1c;
-      --chart-1: #0f766e;
-      --chart-2: #c2410c;
-      --chart-3: #6d28d9;
-      --chart-4: #1d4ed8;
-      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
-    }
-    [data-theme="dark"] {
-      --bg: #09090b;
-      --card: #111113;
-      --content: #18181b;
-      --border: #27272a;
-      --fg: #fafafa;
-      --muted: #a1a1aa;
-      --primary: #fafafa;
-      --primary-fg: #09090b;
-      --accent: #27272a;
-      --success: #4ade80;
-      --warning: #eab308;
-      --error: #f87171;
-      --chart-1: #4db6ac;
-      --chart-2: #d98a52;
-      --chart-3: #9b87d4;
-      --chart-4: #6897d4;
-      --shadow: none;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    code, .mono { font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
-    code {
-      background: var(--content); border: 1px solid var(--border); border-radius: 4px;
-      padding: 1px 5px; font-size: 12px;
-    }
-
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
-    @media (min-width: 640px) { .container { padding: 28px 24px 48px; } }
-
-    .header {
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border);
-    }
-    .header-left { max-width: 720px; }
-    .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-    @media (min-width: 640px) { h1 { font-size: 26px; } }
-    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-    h2 { margin: 0; font-size: 15px; font-weight: 650; }
-    h3 { margin: 0; font-size: 14px; font-weight: 650; }
-    p { margin: 0; }
-
-    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .legend-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
-      font-size: 12px; color: var(--muted);
-    }
-    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .theme-btn {
-      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--primary); }
-
-    .tab-nav { overflow-x: auto; padding-bottom: 4px; }
-    .tab-strip { display: inline-flex; gap: 8px; white-space: nowrap; }
-    .tab-btn {
-      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer;
-    }
-    .tab-btn:hover { border-color: var(--primary); }
-    .tab-btn[aria-selected="true"] {
-      background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
-    }
-
-    .panel { display: flex; flex-direction: column; gap: 16px; }
-    .hidden { display: none !important; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; box-shadow: var(--shadow);
-    }
-    .card-tight { padding: 13px 14px; }
-    .controls { display: flex; flex-direction: column; gap: 12px; }
-    @media (min-width: 900px) { .controls-row { flex-direction: row; align-items: center; justify-content: space-between; } }
-    .ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .seg-btn {
-      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--content); color: var(--fg); font-size: 12px; cursor: pointer; font-weight: 500;
-    }
-    .seg-btn:hover { border-color: var(--primary); }
-    .seg-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--primary); font-weight: 700; }
-
-    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
-    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 960px) {
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (min-width: 640px) and (max-width: 959px) {
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .svg-wrap { overflow-x: auto; padding-bottom: 4px; }
-    .svg-wrap svg { display: block; width: 100%; height: auto; }
-    .svg-node { cursor: pointer; transition: opacity 150ms ease; }
-    .svg-node:hover rect.node-box { stroke-width: 2.3; }
-    .flow-dash { stroke-dasharray: 6 4; animation: flowMove 1.4s linear infinite; }
-    @keyframes flowMove { to { stroke-dashoffset: -20; } }
-    @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
-
-    .inspector {
-      border: 1px solid var(--border); background: var(--content); border-radius: 8px;
-      padding: 11px 13px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
-      font-size: 12px; border: 1px solid var(--border); background: var(--content); color: var(--muted); white-space: nowrap;
-    }
-    .badge-native { color: var(--success); border-color: var(--success); background: transparent; font-weight: 600; }
-    .badge-gc { color: var(--warning); border-color: var(--warning); background: transparent; font-weight: 600; }
-    .badge-hybrid { color: var(--primary); border-color: var(--primary); background: transparent; font-weight: 600; }
-
-    .bar-track {
-      width: 100%; height: 11px; border-radius: 999px; background: var(--content);
-      border: 1px solid var(--border); overflow: hidden;
-    }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 280ms ease; }
-    .stacked-track {
-      display: flex; width: 100%; height: 22px; border-radius: 8px; overflow: hidden;
-      border: 1px solid var(--border); background: var(--content);
-    }
-    .stacked-seg { height: 100%; transition: width 280ms ease; }
-
-    .search-input {
-      width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px;
-    }
-    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--content); white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-    .table-wrap { overflow-x: auto; }
-
-    .term-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
-    }
-    .term-row { font-size: 12.5px; line-height: 1.5; }
-    .term-row.analogy {
-      background: var(--content); border-left: 3px solid var(--primary);
-      padding: 7px 10px; border-radius: 0 6px 6px 0;
-    }
-    .term-row.pitfall { color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
-
-    .guard-item {
-      display: flex; align-items: flex-start; gap: 9px; cursor: pointer;
-      padding: 11px; border-radius: 8px; background: var(--content); border: 1px solid var(--border);
-    }
-    .guard-item:hover { border-color: var(--primary); }
-    .guard-item input { margin-top: 2px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
-
-    .slider-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .muted { color: var(--muted); }
-    .small { font-size: 12px; }
-    .fw-600 { font-weight: 600; }
-    .fw-700 { font-weight: 700; }
-    .space-y-2 > * + * { margin-top: 8px; }
-    .space-y-3 > * + * { margin-top: 12px; }
-    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
-  
-    .lab-back {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
-    }
-    .lab-back a {
-      color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
-      transition: color 140ms ease, border-color 140ms ease;
-    }
-    .lab-back a:hover { color: var(--fg); border-bottom-color: var(--border); }
-    .lab-back a.back-primary { color: var(--fg); font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="/posts/lab.css" />
 </head>
 <body>
   <div class="container">
@@ -245,10 +42,10 @@
         </p>
       </div>
       <div class="header-right">
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-4);"></span>RAG</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-2);"></span>Coding Agent</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-3);"></span>MCP Orchestrator</span>
-        <span class="legend-pill"><span class="dot" style="background:var(--chart-1);"></span>Workflow DAG</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-4));"></span>RAG</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-2));"></span>Coding Agent</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-3));"></span>MCP Orchestrator</span>
+        <span class="legend-pill"><span class="dot" style="background:hsl(var(--chart-1));"></span>Workflow DAG</span>
         <button id="theme-toggle" class="theme-btn" type="button">Giao diện: Sáng</button>
       </div>
     </header>
@@ -301,25 +98,25 @@
       </div>
 
       <div class="grid grid-4">
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-4);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-4));">
           <div class="flex-between"><h3>Chatbot RAG</h3><span class="badge mono">1–2 Turn</span></div>
           <p class="small muted"><strong>Truy xuất Hybrid → Ghép context → Sinh kèm citation.</strong> Kiểm soát chi phí &amp; độ trễ dễ nhất cho Q&amp;A tài liệu.</p>
-          <p class="small fw-600" style="color:var(--primary);">→ Bắt buộc ACL filter trước khi đưa vào prompt.</p>
+          <p class="small fw-600" style="color:hsl(var(--primary));">→ Bắt buộc ACL filter trước khi đưa vào prompt.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-2);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-2));">
           <div class="flex-between"><h3>Coding Agent</h3><span class="badge mono">Shell / Sandbox</span></div>
           <p class="small muted"><strong>Vòng lặp đọc/sửa/chạy test</strong> qua container/MicroVM cô lập. Output test dài dễ làm phình history.</p>
-          <p class="small fw-600" style="color:var(--warning);">→ Cần Sandbox, Max-Turn Cap &amp; Compaction.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-warning));">→ Cần Sandbox, Max-Turn Cap &amp; Compaction.</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-3);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-3));">
           <div class="flex-between"><h3>MCP Orchestrator</h3><span class="badge mono">JSON-RPC Tools</span></div>
           <p class="small muted"><strong>Kết nối chuẩn hóa nhiều dịch vụ ngoài</strong> (DB, Git, Mail, Ticket) qua giao thức MCP.</p>
-          <p class="small fw-600" style="color:var(--error);">→ Dump 50 tool schema sẽ làm nổ context!</p>
+          <p class="small fw-600" style="color:hsl(var(--destructive));">→ Dump 50 tool schema sẽ làm nổ context!</p>
         </article>
-        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-1);">
+        <article class="card card-tight space-y-2" style="border-top:3px solid hsl(var(--chart-1));">
           <div class="flex-between"><h3>Workflow DAG</h3><span class="badge mono">Code-Driven</span></div>
           <p class="small muted"><strong>Code giữ vô lăng chuyển nhánh</strong>, LLM chỉ làm node nhỏ (classify/extract/draft) có JSON schema chặt.</p>
-          <p class="small fw-600" style="color:var(--success);">→ Ổn định, rẻ &amp; dễ viết evals nhất ở prod.</p>
+          <p class="small fw-600" style="color:hsl(var(--status-success));">→ Ổn định, rẻ &amp; dễ viết evals nhất ở prod.</p>
         </article>
       </div>
     </section>
@@ -388,7 +185,7 @@
 
         <div id="kv-metrics" class="grid grid-4"></div>
 
-        <div class="card card-tight space-y-2" style="background:var(--content);">
+        <div class="card card-tight space-y-2" style="background:hsl(var(--muted));">
           <div class="flex-between small">
             <span class="fw-700">Tỷ trọng công việc tương đối trong 1 lượt (Prefill vs Decode sau Cache HIT)</span>
             <span id="kv-split-label" class="mono fw-700"></span>
@@ -403,23 +200,23 @@
           <h3>Pha 1: Prefill (Compute-bound · Song song · TTFT)</h3>
           <div class="svg-wrap">
             <svg viewBox="0 0 460 158" style="min-width:360px;" aria-label="Prefill compute-bound parallel">
-              <rect x="10" y="18" width="118" height="120" rx="8" fill="var(--content)" stroke="var(--primary)" stroke-width="1.6"/>
-              <text x="69" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Input Tokens</text>
-              <text x="69" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">1K → 128K</text>
-              <text x="69" y="92" text-anchor="middle" font-size="12" fill="var(--muted)">(bỏ phần</text>
-              <text x="69" y="110" text-anchor="middle" font-size="12" fill="var(--success)">Cache HIT)</text>
-              <line x1="130" y1="78" x2="174" y2="78" stroke="var(--primary)" stroke-width="2" class="flow-dash"/>
-              <polygon points="180,78 171,73 171,83" fill="var(--primary)"/>
-              <rect x="184" y="28" width="128" height="100" rx="8" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
-              <text x="248" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--chart-2)">GPU Tensor Core</text>
-              <text x="248" y="80" text-anchor="middle" font-size="12" fill="var(--muted)">MatMul song song</text>
-              <text x="248" y="100" text-anchor="middle" font-size="12" fill="var(--muted)">O(n + α·n²)</text>
-              <line x1="314" y1="78" x2="348" y2="78" stroke="var(--success)" stroke-width="2"/>
-              <polygon points="354,78 345,73 345,83" fill="var(--success)"/>
-              <rect x="358" y="34" width="92" height="88" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.6"/>
-              <text x="404" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Ghi KV</text>
-              <text x="404" y="84" text-anchor="middle" font-size="12" fill="var(--muted)">ra HBM</text>
-              <text x="404" y="104" text-anchor="middle" font-size="12" fill="var(--success)">→ TTFT</text>
+              <rect x="10" y="18" width="118" height="120" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--primary))" stroke-width="1.6"/>
+              <text x="69" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--primary))">Input Tokens</text>
+              <text x="69" y="70" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">1K → 128K</text>
+              <text x="69" y="92" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">(bỏ phần</text>
+              <text x="69" y="110" text-anchor="middle" font-size="12" fill="hsl(var(--status-success))">Cache HIT)</text>
+              <line x1="130" y1="78" x2="174" y2="78" stroke="hsl(var(--primary))" stroke-width="2" class="flow-dash"/>
+              <polygon points="180,78 171,73 171,83" fill="hsl(var(--primary))"/>
+              <rect x="184" y="28" width="128" height="100" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.8"/>
+              <text x="248" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--chart-2))">GPU Tensor Core</text>
+              <text x="248" y="80" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">MatMul song song</text>
+              <text x="248" y="100" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">O(n + α·n²)</text>
+              <line x1="314" y1="78" x2="348" y2="78" stroke="hsl(var(--status-success))" stroke-width="2"/>
+              <polygon points="354,78 345,73 345,83" fill="hsl(var(--status-success))"/>
+              <rect x="358" y="34" width="92" height="88" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--status-success))" stroke-width="1.6"/>
+              <text x="404" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">Ghi KV</text>
+              <text x="404" y="84" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">ra HBM</text>
+              <text x="404" y="104" text-anchor="middle" font-size="12" fill="hsl(var(--status-success))">→ TTFT</text>
             </svg>
           </div>
         </article>
@@ -427,23 +224,23 @@
           <h3>Pha 2: Decode (Memory-bandwidth-bound · Tuần tự · TPOT)</h3>
           <div class="svg-wrap">
             <svg viewBox="0 0 460 158" style="min-width:360px;" aria-label="Decode memory-bandwidth-bound sequential">
-              <rect x="10" y="20" width="132" height="116" rx="8" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.6"/>
-              <text x="76" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3)">HBM GPU VRAM</text>
-              <text x="76" y="72" text-anchor="middle" font-size="12" fill="var(--muted)">Model Weights</text>
-              <text x="76" y="92" text-anchor="middle" font-size="12" fill="var(--muted)">+ Toàn bộ KV</text>
-              <text x="76" y="112" text-anchor="middle" font-size="12" fill="var(--warning)">(tăng theo N)</text>
-              <line x1="144" y1="78" x2="188" y2="78" stroke="var(--chart-3)" stroke-width="2" class="flow-dash"/>
-              <polygon points="194,78 185,73 185,83" fill="var(--chart-3)"/>
-              <rect x="198" y="34" width="124" height="88" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
-              <text x="260" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--error)">1 token / bước</text>
-              <text x="260" y="84" text-anchor="middle" font-size="12" fill="var(--muted)">Nạp lại VRAM</text>
-              <text x="260" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">ở MỖI chữ mới!</text>
-              <line x1="324" y1="78" x2="352" y2="78" stroke="var(--chart-1)" stroke-width="2"/>
-              <polygon points="358,78 349,73 349,83" fill="var(--chart-1)"/>
-              <rect x="362" y="34" width="88" height="88" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.6"/>
-              <text x="406" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">TPOT</text>
-              <text x="406" y="84" text-anchor="middle" font-size="12" fill="var(--muted)">&amp; TPS</text>
-              <text x="406" y="104" text-anchor="middle" font-size="12" fill="var(--chart-1)">→ Stream</text>
+              <rect x="10" y="20" width="132" height="116" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--chart-3))" stroke-width="1.6"/>
+              <text x="76" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-3))">HBM GPU VRAM</text>
+              <text x="76" y="72" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Model Weights</text>
+              <text x="76" y="92" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">+ Toàn bộ KV</text>
+              <text x="76" y="112" text-anchor="middle" font-size="12" fill="hsl(var(--status-warning))">(tăng theo N)</text>
+              <line x1="144" y1="78" x2="188" y2="78" stroke="hsl(var(--chart-3))" stroke-width="2" class="flow-dash"/>
+              <polygon points="194,78 185,73 185,83" fill="hsl(var(--chart-3))"/>
+              <rect x="198" y="34" width="124" height="88" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.8"/>
+              <text x="260" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="hsl(var(--destructive))">1 token / bước</text>
+              <text x="260" y="84" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Nạp lại VRAM</text>
+              <text x="260" y="104" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">ở MỖI chữ mới!</text>
+              <line x1="324" y1="78" x2="352" y2="78" stroke="hsl(var(--chart-1))" stroke-width="2"/>
+              <polygon points="358,78 349,73 349,83" fill="hsl(var(--chart-1))"/>
+              <rect x="362" y="34" width="88" height="88" rx="8" fill="hsl(var(--muted))" stroke="hsl(var(--chart-1))" stroke-width="1.6"/>
+              <text x="406" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--foreground))">TPOT</text>
+              <text x="406" y="84" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">&amp; TPS</text>
+              <text x="406" y="104" text-anchor="middle" font-size="12" fill="hsl(var(--chart-1))">→ Stream</text>
             </svg>
           </div>
         </article>
@@ -481,26 +278,26 @@
         </div>
         <div class="svg-wrap">
           <svg viewBox="0 0 980 96" style="min-width:700px;" aria-label="Vòng lặp Agent Harness Observe Think Act Verify">
-            <rect x="16" y="18" width="196" height="58" rx="9" fill="var(--content)" stroke="var(--chart-4)" stroke-width="1.8"/>
-            <text x="114" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--chart-4)">1. OBSERVE</text>
-            <text x="114" y="61" text-anchor="middle" font-size="12" fill="var(--muted)">Prompt + State + Tool Output</text>
-            <line x1="214" y1="47" x2="260" y2="47" stroke="var(--muted)" stroke-width="2"/>
-            <polygon points="266,47 257,42 257,52" fill="var(--muted)"/>
-            <rect x="270" y="18" width="196" height="58" rx="9" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.8"/>
-            <text x="368" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--chart-3)">2. THINK</text>
-            <text x="368" y="61" text-anchor="middle" font-size="12" fill="var(--muted)">Lập kế hoạch &amp; chọn schema tool</text>
-            <line x1="468" y1="47" x2="514" y2="47" stroke="var(--muted)" stroke-width="2"/>
-            <polygon points="520,47 511,42 511,52" fill="var(--muted)"/>
-            <rect x="524" y="18" width="196" height="58" rx="9" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
-            <text x="622" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--chart-2)">3. ACT (Sandbox)</text>
-            <text x="622" y="61" text-anchor="middle" font-size="12" fill="var(--muted)">Gọi tool idempotent + kiểm quyền</text>
-            <line x1="722" y1="47" x2="768" y2="47" stroke="var(--muted)" stroke-width="2"/>
-            <polygon points="774,47 765,42 765,52" fill="var(--muted)"/>
-            <rect x="778" y="18" width="186" height="58" rx="9" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
-            <text x="871" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--success)">4. VERIFY</text>
-            <text x="871" y="61" text-anchor="middle" font-size="12" fill="var(--muted)">Test / Schema / Budget / HITL</text>
-            <path d="M 871 78 L 871 90 L 114 90 L 114 82" fill="none" stroke="var(--warning)" stroke-width="1.6" stroke-dasharray="5 4"/>
-            <polygon points="114,76 109,84 119,84" fill="var(--warning)"/>
+            <rect x="16" y="18" width="196" height="58" rx="9" fill="hsl(var(--muted))" stroke="hsl(var(--chart-4))" stroke-width="1.8"/>
+            <text x="114" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--chart-4))">1. OBSERVE</text>
+            <text x="114" y="61" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Prompt + State + Tool Output</text>
+            <line x1="214" y1="47" x2="260" y2="47" stroke="hsl(var(--muted-foreground))" stroke-width="2"/>
+            <polygon points="266,47 257,42 257,52" fill="hsl(var(--muted-foreground))"/>
+            <rect x="270" y="18" width="196" height="58" rx="9" fill="hsl(var(--muted))" stroke="hsl(var(--chart-3))" stroke-width="1.8"/>
+            <text x="368" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--chart-3))">2. THINK</text>
+            <text x="368" y="61" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Lập kế hoạch &amp; chọn schema tool</text>
+            <line x1="468" y1="47" x2="514" y2="47" stroke="hsl(var(--muted-foreground))" stroke-width="2"/>
+            <polygon points="520,47 511,42 511,52" fill="hsl(var(--muted-foreground))"/>
+            <rect x="524" y="18" width="196" height="58" rx="9" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.8"/>
+            <text x="622" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--chart-2))">3. ACT (Sandbox)</text>
+            <text x="622" y="61" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Gọi tool idempotent + kiểm quyền</text>
+            <line x1="722" y1="47" x2="768" y2="47" stroke="hsl(var(--muted-foreground))" stroke-width="2"/>
+            <polygon points="774,47 765,42 765,52" fill="hsl(var(--muted-foreground))"/>
+            <rect x="778" y="18" width="186" height="58" rx="9" fill="hsl(var(--muted))" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+            <text x="871" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--status-success))">4. VERIFY</text>
+            <text x="871" y="61" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Test / Schema / Budget / HITL</text>
+            <path d="M 871 78 L 871 90 L 114 90 L 114 82" fill="none" stroke="hsl(var(--status-warning))" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <polygon points="114,76 109,84 119,84" fill="hsl(var(--status-warning))"/>
           </svg>
         </div>
         <div id="guard-list" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));"></div>
@@ -523,7 +320,7 @@
         </div>
       </div>
       <div id="cost-bars" class="grid grid-3"></div>
-      <div id="cost-takeaway" class="card" style="border-left:4px solid var(--primary);font-size:13.5px;"></div>
+      <div id="cost-takeaway" class="card" style="border-left:4px solid hsl(var(--primary));font-size:13.5px;"></div>
     </section>
 
     <!-- TAB 6: UNIVERSAL AI HARNESS MAP -->
@@ -531,28 +328,28 @@
       <div class="card space-y-3">
         <h2>Khung 6 câu hỏi giải phẫu MỌI hệ thống AI Agent / LLM trong 5 phút</h2>
         <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--primary);">1. Context Budget?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--primary));">1. Context Budget?</p>
             <p class="small muted">System, Rules, Tools, RAG, History ăn bao nhiêu % cửa sổ?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-2);">2. Inference Physics?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-2));">2. Inference Physics?</p>
             <p class="small muted">Nghẽn TTFT (Prefill) hay TPS (Decode)? Cache HIT bao nhiêu %?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-1);">3. Memory &amp; RAG?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-1));">3. Memory &amp; RAG?</p>
             <p class="small muted">Hybrid BM25+Vector, ACL, Compaction hay tách Subagent?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--chart-3);">4. Tools &amp; Sandbox?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--chart-3));">4. Tools &amp; Sandbox?</p>
             <p class="small muted">MCP nào bật? Có MicroVM/Container và tool idempotent?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--error);">5. Control Loop?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--destructive));">5. Control Loop?</p>
             <p class="small muted">DAG cố định hay Agent loop? Max-turn &amp; HITL nằm đâu?</p>
           </div>
-          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
-            <p class="small fw-700" style="color:var(--success);">6. Evals &amp; Obs?</p>
+          <div style="padding:10px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
+            <p class="small fw-700" style="color:hsl(var(--status-success));">6. Evals &amp; Obs?</p>
             <p class="small muted">Golden Set, Judge, trace token/cost và chống injection?</p>
           </div>
         </div>
@@ -602,57 +399,57 @@
         </div>
         <div class="svg-wrap">
           <svg viewBox="0 0 980 236" style="min-width:740px;" role="img" aria-label="6 tầng AI Inference và Agent Stack">
-            <rect x="14" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
-            <rect x="14" y="16" width="144" height="7" rx="3" fill="var(--chart-2)"/>
-            <text x="86" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">1. HARNESS APP</text>
-            <text x="86" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">User / Harness</text>
-            <text x="86" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Loop / DAG / HITL</text>
-            <text x="86" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Budget &amp; Sandbox</text>
-            <text x="86" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Evals / OTel Trace</text>
+            <rect x="14" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-2))" stroke-width="1.8"/>
+            <rect x="14" y="16" width="144" height="7" rx="3" fill="hsl(var(--chart-2))"/>
+            <text x="86" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-2))">1. HARNESS APP</text>
+            <text x="86" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">User / Harness</text>
+            <text x="86" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Loop / DAG / HITL</text>
+            <text x="86" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Budget &amp; Sandbox</text>
+            <text x="86" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Evals / OTel Trace</text>
 
-            <rect x="176" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.8"/>
-            <rect x="176" y="16" width="144" height="7" rx="3" fill="var(--chart-3)"/>
-            <text x="248" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3)">2. NGỮ CẢNH</text>
-            <text x="248" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Prompt &amp; Tools</text>
-            <text x="248" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">System + Rules</text>
-            <text x="248" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">MCP Schema + RAG</text>
-            <text x="248" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">History (stateless!)</text>
+            <rect x="176" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-3))" stroke-width="1.8"/>
+            <rect x="176" y="16" width="144" height="7" rx="3" fill="hsl(var(--chart-3))"/>
+            <text x="248" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-3))">2. NGỮ CẢNH</text>
+            <text x="248" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">Prompt &amp; Tools</text>
+            <text x="248" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">System + Rules</text>
+            <text x="248" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">MCP Schema + RAG</text>
+            <text x="248" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">History (stateless!)</text>
 
-            <rect x="338" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8"/>
-            <rect x="338" y="16" width="144" height="7" rx="3" fill="var(--primary)"/>
-            <text x="410" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">3. MÃ HÓA</text>
-            <text x="410" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Token &amp; Embed</text>
-            <text x="410" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">BPE Tokenizer</text>
-            <text x="410" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Token ID → Vector</text>
-            <text x="410" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Vị trí (RoPE)</text>
+            <rect x="338" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--primary))" stroke-width="1.8"/>
+            <rect x="338" y="16" width="144" height="7" rx="3" fill="hsl(var(--primary))"/>
+            <text x="410" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--primary))">3. MÃ HÓA</text>
+            <text x="410" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">Token &amp; Embed</text>
+            <text x="410" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">BPE Tokenizer</text>
+            <text x="410" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Token ID → Vector</text>
+            <text x="410" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Vị trí (RoPE)</text>
 
-            <rect x="500" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
-            <rect x="500" y="16" width="144" height="7" rx="3" fill="var(--success)"/>
-            <text x="572" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">4. TÍNH TOÁN</text>
-            <text x="572" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Attention / GPU</text>
-            <text x="572" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Prefill (TTFT)</text>
-            <text x="572" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Decode (TPOT/TPS)</text>
-            <text x="572" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Constrained FSM</text>
+            <rect x="500" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--status-success))" stroke-width="1.8"/>
+            <rect x="500" y="16" width="144" height="7" rx="3" fill="hsl(var(--status-success))"/>
+            <text x="572" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--status-success))">4. TÍNH TOÁN</text>
+            <text x="572" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">Attention / GPU</text>
+            <text x="572" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Prefill (TTFT)</text>
+            <text x="572" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Decode (TPOT/TPS)</text>
+            <text x="572" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Constrained FSM</text>
 
-            <rect x="662" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
-            <rect x="662" y="16" width="144" height="7" rx="3" fill="var(--error)"/>
-            <text x="734" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">5. BỘ NHỚ NÓNG</text>
-            <text x="734" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">KV Cache / HBM</text>
-            <text x="734" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">PagedAttention</text>
-            <text x="734" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Prefix Cache HIT</text>
-            <text x="734" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Nút thắt băng thông</text>
+            <rect x="662" y="16" width="144" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--destructive))" stroke-width="1.8"/>
+            <rect x="662" y="16" width="144" height="7" rx="3" fill="hsl(var(--destructive))"/>
+            <text x="734" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--destructive))">5. BỘ NHỚ NÓNG</text>
+            <text x="734" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">KV Cache / HBM</text>
+            <text x="734" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">PagedAttention</text>
+            <text x="734" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Prefix Cache HIT</text>
+            <text x="734" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Nút thắt băng thông</text>
 
-            <rect x="824" y="16" width="142" height="178" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
-            <rect x="824" y="16" width="142" height="7" rx="3" fill="var(--chart-1)"/>
-            <text x="895" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">6. LƯU TRỮ</text>
-            <text x="895" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Weights / Disk</text>
-            <text x="895" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Safetensors / GGUF</text>
-            <text x="895" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">FP16 / FP8 / INT4</text>
-            <text x="895" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">LoRA Adapter</text>
+            <rect x="824" y="16" width="142" height="178" rx="10" fill="hsl(var(--muted))" stroke="hsl(var(--chart-1))" stroke-width="1.8"/>
+            <rect x="824" y="16" width="142" height="7" rx="3" fill="hsl(var(--chart-1))"/>
+            <text x="895" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="hsl(var(--chart-1))">6. LƯU TRỮ</text>
+            <text x="895" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="hsl(var(--foreground))">Weights / Disk</text>
+            <text x="895" y="96" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Safetensors / GGUF</text>
+            <text x="895" y="124" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">FP16 / FP8 / INT4</text>
+            <text x="895" y="144" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">LoRA Adapter</text>
 
-            <line x1="30" y1="214" x2="950" y2="214" stroke="var(--muted)" stroke-width="1.6"/>
-            <polygon points="956,214 946,209 946,219" fill="var(--muted)"/>
-            <text x="490" y="230" text-anchor="middle" font-size="12" fill="var(--muted)">Mỗi token Decode ở tầng 4 đều kéo weights + KV Cache từ tầng 5 (Prefix HIT né tính lại tầng 4 cho phần đầu!)</text>
+            <line x1="30" y1="214" x2="950" y2="214" stroke="hsl(var(--muted-foreground))" stroke-width="1.6"/>
+            <polygon points="956,214 946,209 946,219" fill="hsl(var(--muted-foreground))"/>
+            <text x="490" y="230" text-anchor="middle" font-size="12" fill="hsl(var(--muted-foreground))">Mỗi token Decode ở tầng 4 đều kéo weights + KV Cache từ tầng 5 (Prefix HIT né tính lại tầng 4 cho phần đầu!)</text>
           </svg>
         </div>
       </div>
@@ -684,13 +481,16 @@
     const root = document.documentElement;
     const themeBtn = document.getElementById('theme-toggle');
     function applyTheme(t) {
+      const isDark = t === 'dark';
+      root.classList.toggle('dark', isDark);
       root.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? 'Giao diện: Tối' : 'Giao diện: Sáng';
-      try { localStorage.setItem('ai-lab-theme', t); } catch (_) {}
+      themeBtn.textContent = isDark ? 'Giao diện: Tối' : 'Giao diện: Sáng';
+      try { localStorage.setItem('vueuse-color-scheme', t); } catch (_) {}
     }
-    const saved = (() => { try { return localStorage.getItem('ai-lab-theme'); } catch (_) { return null; } })();
-    applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-    themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+    const savedTheme = (() => { try { return localStorage.getItem('vueuse-color-scheme') || 'auto'; } catch (_) { return 'auto'; } })();
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark) ? 'dark' : 'light');
+    themeBtn.addEventListener('click', () => applyTheme(root.classList.contains('dark') ? 'light' : 'dark'));
 
     const state = {
       tab: 'flow',
@@ -723,14 +523,14 @@
         const t = el('text', {
           x, y: sy + i * lh, 'text-anchor': opts.anchor || 'middle',
           'font-size': opts.size || 12, 'font-weight': opts.weight || '400',
-          fill: opts.fill || 'var(--fg)',
+          fill: opts.fill || 'hsl(var(--foreground))',
         }, p);
         t.textContent = line;
       });
     }
     function addDefs(svg) {
       const defs = el('defs', {}, svg);
-      [['m-muted','var(--muted)'],['m-ok','var(--success)'],['m-warn','var(--warning)'],['m-err','var(--error)'],['m-pri','var(--primary)']].forEach(([id,c]) => {
+      [['m-muted','hsl(var(--muted-foreground))'],['m-ok','hsl(var(--status-success))'],['m-warn','hsl(var(--status-warning))'],['m-err','hsl(var(--destructive))'],['m-pri','hsl(var(--primary))']].forEach(([id,c]) => {
         const m = el('marker', { id, viewBox:'0 0 10 10', refX:'8.5', refY:'5', markerWidth:'6.5', markerHeight:'6.5', orient:'auto-start-reverse' }, defs);
         el('path', { d:'M 0 1 L 10 5 L 0 9 z', fill:c }, m);
       });
@@ -738,16 +538,16 @@
 
     // TAB 1: PROMPT -> AGENT BRANCHING
     const FLOW_META = {
-      rag: ['Chatbot RAG: Truy xuất Hybrid trước khi gọi LLM', '1–2 Turn · Grounded + ACL', 'var(--chart-4)',
+      rag: ['Chatbot RAG: Truy xuất Hybrid trước khi gọi LLM', '1–2 Turn · Grounded + ACL', 'hsl(var(--chart-4))',
         ['RAG Harness', 'ACL + Hybrid + Pack'],
         'Lắp prefix cố định (System + Policy) tách riêng phần RAG động phía sau để tận dụng Prefix Cache. Lọc quyền ACL trước khi đưa chunk vào context — không để model tự lọc bí mật!'],
-      coding: ['Coding Agent: Harness + Shell/File Tools trong Sandbox', 'Multi-Turn Loop · Sandbox', 'var(--chart-2)',
+      coding: ['Coding Agent: Harness + Shell/File Tools trong Sandbox', 'Multi-Turn Loop · Sandbox', 'hsl(var(--chart-2))',
         ['Agent Harness Loop', 'Shell / LSP / Test'],
         'Mỗi lượt chạy pytest/build sinh hàng nghìn dòng log — phải cắt ngắn (truncate) + nén context định kỳ. Mọi lệnh shell/network phải nằm sau container/MicroVM sandbox + permission gate.'],
-      mcp: ['MCP Tool Orchestrator: Điều phối công cụ chuẩn JSON-RPC', 'Streamable HTTP / stdio', 'var(--chart-3)',
+      mcp: ['MCP Tool Orchestrator: Điều phối công cụ chuẩn JSON-RPC', 'Streamable HTTP / stdio', 'hsl(var(--chart-3))',
         ['MCP Client Hub', 'Tool Filter + Schema'],
         'Không nạp mù toàn bộ 50 tool MCP vào prompt (context bloat!). Dùng lazy tool discovery hoặc nhóm tool theo vai trò để giảm token và tăng độ chính xác khi chọn hàm.'],
-      dag: ['Deterministic Workflow: Graph / DAG do Code kiểm soát', 'Predictable · Schema Gate', 'var(--chart-1)',
+      dag: ['Deterministic Workflow: Graph / DAG do Code kiểm soát', 'Predictable · Schema Gate', 'hsl(var(--chart-1))',
         ['State Graph (DAG)', 'Code Route + LLM Node'],
         'Code kiểm soát chuyển trạng thái và retry; LLM chỉ xử lý từng bước hẹp (classify, extract, summarize) kèm JSON schema. Latency và token budget ổn định nhất ở production.'],
     };
@@ -762,35 +562,35 @@
       const mode = state.fm;
 
       const nodes = [
-        { id:'u', x:16, y:170, w:132, h:72, tag:'INPUT', c:'var(--primary)', lines:['User Prompt','+ Session State'], modes:['fast','loop','block'],
+        { id:'u', x:16, y:170, w:132, h:72, tag:'INPUT', c:'hsl(var(--primary))', lines:['User Prompt','+ Session State'], modes:['fast','loop','block'],
           info:'Đầu vào phải đi qua kiểm tra quota token, lọc secret/PII, gắn trace_id và kiểm tra Prompt Injection cơ bản trước khi ghép vào prompt hệ thống.' },
         { id:'h', x:196, y:160, w:162, h:92, tag:'HARNESS', c:color, lines:gateLines, modes:['fast','loop','block'], info:gateInfo },
-        { id:'fast', x:424, y:34, w:222, h:80, tag:'NHÁNH 1 · FAST', c:'var(--success)', lines:['Prompt/KV Cache HIT','Prefill gần 0 · trả nhanh'], modes:['fast'],
+        { id:'fast', x:424, y:34, w:222, h:80, tag:'NHÁNH 1 · FAST', c:'hsl(var(--status-success))', lines:['Prompt/KV Cache HIT','Prefill gần 0 · trả nhanh'], modes:['fast'],
           info:'Giữ nguyên System Prompt + Rules + Tool Schemas ổn định ở đầu prompt (không chèn timestamp động!). Khi cache prefix HIT, TTFT giảm mạnh và tiết kiệm compute Prefill.' },
-        { id:'loop', x:424, y:166, w:222, h:84, tag:'NHÁNH 2 · LOOP', c:'var(--warning)', lines:['Tool / RAG Retrieval Loop','Observe → Act → Verify'], modes:['loop'],
+        { id:'loop', x:424, y:166, w:222, h:84, tag:'NHÁNH 2 · LOOP', c:'hsl(var(--status-warning))', lines:['Tool / RAG Retrieval Loop','Observe → Act → Verify'], modes:['loop'],
           info:'Chạy truy xuất Hybrid RAG hoặc gọi tool/shell trong sandbox có giới hạn timeout + max-turn cap. Cắt gọn stdout dài để chống context bloat và vòng lặp đốt token!' },
-        { id:'block', x:424, y:300, w:222, h:86, tag:'NHÁNH 3 · GATE', c:'var(--error)', lines:['Fallback / HITL / Block','Guardrail & Approval'], modes:['block'],
+        { id:'block', x:424, y:300, w:222, h:86, tag:'NHÁNH 3 · GATE', c:'hsl(var(--destructive))', lines:['Fallback / HITL / Block','Guardrail & Approval'], modes:['block'],
           info:'Kích hoạt khi phát hiện Prompt Injection, chạm budget/max-turn, schema fail sau retry, hoặc hành động phá hủy (DROP DB, gửi mail thật, push code) cần người duyệt (HITL).' },
         { id:'ver', x:708, y:148, w:140, h:116, tag:'VERIFY', c:color, lines:['Schema / Test','Citation Check','OTel Token Log'], modes:['fast','loop','block'],
           info:'Kiểm tra cứng JSON Schema / unit test / citation tồn tại thật. Ghi log token input, cached, output, tool latency và lý do dừng vòng lặp.' },
-        { id:'out', x:882, y:174, w:86, h:64, tag:'OUT', c:'var(--success)', lines:['Stream','SSE / UI'], modes:['fast','loop','block'],
+        { id:'out', x:882, y:174, w:86, h:64, tag:'OUT', c:'hsl(var(--status-success))', lines:['Stream','SSE / UI'], modes:['fast','loop','block'],
           info:'Stream từng token (TPOT) qua SSE về giao diện để người dùng cảm nhận phản hồi tức thì thay vì đợi trắng màn hình.' },
       ];
       const edges = [
-        ['u','h','Assemble',['fast','loop','block'],'var(--primary)','m-pri'],
-        ['h','fast','Prefix HIT',['fast'],'var(--success)','m-ok'],
-        ['h','loop','Call tool / RAG',['loop'],'var(--warning)','m-warn'],
-        ['h','block','Risk / Limit',['block'],'var(--error)','m-err'],
-        ['fast','ver','Low TTFT',['fast'],'var(--success)','m-ok'],
-        ['loop','ver','Tool output',['loop'],'var(--warning)','m-warn'],
-        ['block','ver','Deny / Ask',['block'],'var(--error)','m-err'],
-        ['ver','out','Approved',['fast','loop','block'],'var(--success)','m-ok'],
+        ['u','h','Assemble',['fast','loop','block'],'hsl(var(--primary))','m-pri'],
+        ['h','fast','Prefix HIT',['fast'],'hsl(var(--status-success))','m-ok'],
+        ['h','loop','Call tool / RAG',['loop'],'hsl(var(--status-warning))','m-warn'],
+        ['h','block','Risk / Limit',['block'],'hsl(var(--destructive))','m-err'],
+        ['fast','ver','Low TTFT',['fast'],'hsl(var(--status-success))','m-ok'],
+        ['loop','ver','Tool output',['loop'],'hsl(var(--status-warning))','m-warn'],
+        ['block','ver','Deny / Ask',['block'],'hsl(var(--destructive))','m-err'],
+        ['ver','out','Approved',['fast','loop','block'],'hsl(var(--status-success))','m-ok'],
       ];
       const map = Object.fromEntries(nodes.map(n => [n.id, n]));
 
       [[16,132,'1. REQUEST'],[196,162,'2. HARNESS'],[424,222,'3. RẼ NHÁNH XỬ LÝ'],[708,140,'4. VERIFY'],[882,86,'5. CLIENT']]
         .forEach(([x,w,l]) => {
-          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'var(--muted)' }, svg);
+          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'hsl(var(--muted-foreground))' }, svg);
           t.textContent = l;
         });
 
@@ -799,18 +599,18 @@
         const x1=f.x+f.w, y1=f.y+f.h/2, x2=t.x, y2=t.y+t.h/2, mx=(x1+x2)/2;
         const on = mode==='all' || ms.includes(mode);
         el('path', { d:`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, fill:'none',
-          stroke:on?c:'var(--border)', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
+          stroke:on?c:'hsl(var(--border))', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
           'marker-end':`url(#${on?mk:'m-muted'})`, class:on&&mode!=='all'?'flow-dash':'' }, svg);
         const pw = Math.min(130, Math.max(66, lbl.length*6.5+14)), ly=(y1+y2)/2-8;
-        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'var(--card)', stroke:on?'var(--border)':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
-        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':12, fill:on?'var(--fg)':'var(--muted)', opacity:on?1:0.35 }, svg);
+        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'hsl(var(--card))', stroke:on?'hsl(var(--border))':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
+        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':12, fill:on?'hsl(var(--foreground))':'hsl(var(--muted-foreground))', opacity:on?1:0.35 }, svg);
         tx.textContent = lbl;
       });
 
       nodes.forEach(n => {
         const on = mode==='all' || n.modes.includes(mode);
         const g = el('g', { class:'svg-node', opacity:on?1:0.34, tabindex:'0', role:'button' }, svg);
-        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'var(--content)', stroke:on?n.c:'var(--border)', 'stroke-width':on?1.8:1.2 }, g);
+        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'hsl(var(--muted))', stroke:on?n.c:'hsl(var(--border))', 'stroke-width':on?1.8:1.2 }, g);
         el('rect', { x:n.x, y:n.y, width:n.w, height:6, rx:3, fill:n.c, opacity:on?0.9:0.3 }, g);
         const tg = el('text', { x:n.x+10, y:n.y+22, 'font-size':12, 'font-weight':'700', fill:n.c }, g);
         tg.textContent = n.tag;
@@ -830,48 +630,48 @@
         title: 'Gọn sạch (Best Practice): Chỉ nạp đúng 5–8 tool & chunk đã rerank',
         note: 'Giữ mức dùng ~25% cửa sổ giúp TTFT rất nhanh, Prefix Cache giữ được phần System+Rules+Tools (12K), còn dư 150K cho suy luận hoặc mở rộng có chọn lọc.',
         parts: [
-          ['System Prompt (vai trò & mục tiêu)', 3, 'var(--primary)'],
-          ['Rules / Policy / Repo conventions', 4, 'var(--chart-4)'],
-          ['Tool Schemas (5–8 tool cần thiết)', 5, 'var(--chart-3)'],
-          ['Retrieved RAG / File (top đã rerank)', 14, 'var(--chart-1)'],
-          ['Conversation History (trượt ngắn)', 16, 'var(--chart-2)'],
-          ['Thinking / Reasoning + Output Budget', 8, 'var(--success)'],
+          ['System Prompt (vai trò & mục tiêu)', 3, 'hsl(var(--primary))'],
+          ['Rules / Policy / Repo conventions', 4, 'hsl(var(--chart-4))'],
+          ['Tool Schemas (5–8 tool cần thiết)', 5, 'hsl(var(--chart-3))'],
+          ['Retrieved RAG / File (top đã rerank)', 14, 'hsl(var(--chart-1))'],
+          ['Conversation History (trượt ngắn)', 16, 'hsl(var(--chart-2))'],
+          ['Thinking / Reasoning + Output Budget', 8, 'hsl(var(--status-success))'],
         ],
       },
       bloat: {
         title: 'MCP/Tool Bloat (50 tools dump!): Chưa hỏi gì đã bay 68K token schema',
         note: 'Cắm cả tá MCP server (Jira, Slack, GitHub, Browser, DB…) khiến mỗi turn đều gánh 68K token mô tả tham số! Model dễ chọn nhầm tool và tăng chi phí Prefill gấp 4–5×.',
         parts: [
-          ['System Prompt (cồng kềnh, lặp luật)', 9, 'var(--primary)'],
-          ['Rules / Policy (chồng chéo nhiều file)', 14, 'var(--chart-4)'],
-          ['Tool Schemas (50+ MCP tools dump!)', 68, 'var(--error)'],
-          ['Retrieved RAG / File (ít lọc)', 22, 'var(--chart-1)'],
-          ['Conversation History', 26, 'var(--chart-2)'],
-          ['Thinking / Reasoning + Output Budget', 14, 'var(--success)'],
+          ['System Prompt (cồng kềnh, lặp luật)', 9, 'hsl(var(--primary))'],
+          ['Rules / Policy (chồng chéo nhiều file)', 14, 'hsl(var(--chart-4))'],
+          ['Tool Schemas (50+ MCP tools dump!)', 68, 'hsl(var(--destructive))'],
+          ['Retrieved RAG / File (ít lọc)', 22, 'hsl(var(--chart-1))'],
+          ['Conversation History', 26, 'hsl(var(--chart-2))'],
+          ['Thinking / Reasoning + Output Budget', 14, 'hsl(var(--status-success))'],
         ],
       },
       history: {
         title: 'Unbounded History (Lost in the Middle): Đổ log & chat không cắt',
         note: 'Khi history + raw tool output phình tới 118K token, các ràng buộc quan trọng ở đầu/giữa bị chìm lấp (Lost in the Middle), KV Cache ăn VRAM khổng lồ và TPOT chậm rõ rệt!',
         parts: [
-          ['System Prompt', 4, 'var(--primary)'],
-          ['Rules / Policy', 6, 'var(--chart-4)'],
-          ['Tool Schemas (12 tools)', 10, 'var(--chart-3)'],
-          ['Retrieved RAG / File (raw dump)', 34, 'var(--chart-1)'],
-          ['Conversation History + Log thô (không nén!)', 118, 'var(--error)'],
-          ['Thinking / Reasoning + Output Budget', 18, 'var(--success)'],
+          ['System Prompt', 4, 'hsl(var(--primary))'],
+          ['Rules / Policy', 6, 'hsl(var(--chart-4))'],
+          ['Tool Schemas (12 tools)', 10, 'hsl(var(--chart-3))'],
+          ['Retrieved RAG / File (raw dump)', 34, 'hsl(var(--chart-1))'],
+          ['Conversation History + Log thô (không nén!)', 118, 'hsl(var(--destructive))'],
+          ['Thinking / Reasoning + Output Budget', 18, 'hsl(var(--status-success))'],
         ],
       },
       compact: {
         title: 'Compacted Memory + Subagent: Tách việc ồn ào sang context con',
         note: 'Subagent gánh việc grep repo / đọc log 80K rồi chỉ trả về 1 bản tóm tắt 6K sạch sẽ cho agent chính. Cửa sổ chính luôn gọn ~42K dù tác vụ kéo dài hàng giờ!',
         parts: [
-          ['System Prompt (tinh gọn)', 3, 'var(--primary)'],
-          ['Rules / Constraints (giữ nguyên bản cứng)', 4, 'var(--chart-4)'],
-          ['Tool Schemas (lazy-load cốt lõi)', 6, 'var(--chart-3)'],
-          ['Kết quả sạch từ Subagent / RAG', 8, 'var(--chart-1)'],
-          ['Compacted Summary + 3 turn gần nhất', 11, 'var(--chart-2)'],
-          ['Thinking / Reasoning + Output Budget', 10, 'var(--success)'],
+          ['System Prompt (tinh gọn)', 3, 'hsl(var(--primary))'],
+          ['Rules / Constraints (giữ nguyên bản cứng)', 4, 'hsl(var(--chart-4))'],
+          ['Tool Schemas (lazy-load cốt lõi)', 6, 'hsl(var(--chart-3))'],
+          ['Kết quả sạch từ Subagent / RAG', 8, 'hsl(var(--chart-1))'],
+          ['Compacted Summary + 3 turn gần nhất', 11, 'hsl(var(--chart-2))'],
+          ['Thinking / Reasoning + Output Budget', 10, 'hsl(var(--status-success))'],
         ],
       },
     };
@@ -883,9 +683,9 @@
       document.getElementById('ctx-title').textContent = d.title;
       const totBadge = document.getElementById('ctx-total');
       totBadge.textContent = `${used}K / 200K token (${pctUsed}%)`;
-      totBadge.style.color = pctUsed >= 85 ? 'var(--error)' : pctUsed >= 65 ? 'var(--warning)' : 'var(--success)';
+      totBadge.style.color = pctUsed >= 85 ? 'hsl(var(--destructive))' : pctUsed >= 65 ? 'hsl(var(--status-warning))' : 'hsl(var(--status-success))';
 
-      const allSegs = [...d.parts, ['Còn trống (Headroom)', free, 'var(--border)']];
+      const allSegs = [...d.parts, ['Còn trống (Headroom)', free, 'hsl(var(--border))']];
       document.getElementById('ctx-stacked').innerHTML = allSegs.map(([name, val, c]) =>
         `<div class="stacked-seg" title="${name}: ${val}K token" style="width:${(val/CTX_CAP)*100}%;background:${c};opacity:${name.startsWith('Còn')?0.38:0.92};"></div>`
       ).join('');
@@ -894,8 +694,8 @@
       ).join('');
       document.getElementById('ctx-bars').innerHTML = allSegs.map(([name, val, c]) => {
         const pct = (val / CTX_CAP) * 100;
-        const barCol = name.startsWith('Còn') ? 'var(--muted)' : c;
-        return `<div style="padding:9px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+        const barCol = name.startsWith('Còn') ? 'hsl(var(--muted-foreground))' : c;
+        return `<div style="padding:9px 12px;border-radius:8px;background:hsl(var(--muted));border:1px solid hsl(var(--border));">
           <div class="flex-between small" style="margin-bottom:5px;">
             <span class="fw-600">${name}</span>
             <span class="mono fw-700" style="color:${barCol};">${val}K (${pct.toFixed(1)}%)</span>
@@ -939,24 +739,24 @@
       const decShare = 100 - preShare;
 
       document.getElementById('kv-metrics').innerHTML = [
-        { title:'Prefill / TTFT Index', sub:'Compute-bound · sau Cache HIT', c:'var(--chart-2)',
+        { title:'Prefill / TTFT Index', sub:'Compute-bound · sau Cache HIT', c:'hsl(var(--chart-2))',
           val:`${prefillWarm.toFixed(1)}×`, foot:`Tiết kiệm ~${prefillSavedPct}% so với Cold (${prefillCold.toFixed(1)}×)` },
-        { title:'Decode / TPOT Index', sub:'Memory-BW-bound · mỗi token', c:'var(--chart-3)',
+        { title:'Decode / TPOT Index', sub:'Memory-BW-bound · mỗi token', c:'hsl(var(--chart-3))',
           val:`${tpotRatio.toFixed(2)}×`, foot:`So với prompt 1K (đọc KV lớn dần theo N)` },
-        { title:'KV Cache VRAM Index', sub:'Dung lượng giữ trong HBM', c:'var(--error)',
+        { title:'KV Cache VRAM Index', sub:'Dung lượng giữ trong HBM', c:'hsl(var(--destructive))',
           val:`${kvMemIndex.toFixed(1)}×`, foot:`Tăng tuyến tính theo (Input + Output)` },
-        { title:'Tổng chi phí suy luận*', sub:'Chỉ số tương đối 1 lượt', c:'var(--primary)',
+        { title:'Tổng chi phí suy luận*', sub:'Chỉ số tương đối 1 lượt', c:'hsl(var(--primary))',
           val:`${totalWork.toFixed(1)} đv`, foot:`*Không phải giá USD — xem % Prefill/Decode` },
       ].map(m => `<article class="card card-tight space-y-2" style="border-top:3px solid ${m.c};">
         <div><h3>${m.title}</h3><p class="small muted">${m.sub}</p></div>
         <p class="mono fw-700" style="font-size:22px;color:${m.c};">${m.val}</p>
-        <p class="small muted" style="padding-top:6px;border-top:1px solid var(--border);">${m.foot}</p>
+        <p class="small muted" style="padding-top:6px;border-top:1px solid hsl(var(--border));">${m.foot}</p>
       </article>`).join('');
 
       document.getElementById('kv-split-label').textContent = `Prefill ${preShare}% · Decode ${decShare}%`;
       document.getElementById('kv-split-bar').innerHTML =
-        `<div class="stacked-seg" style="width:${preShare}%;background:var(--chart-2);" title="Prefill: ${preShare}%"></div>` +
-        `<div class="stacked-seg" style="width:${decShare}%;background:var(--chart-3);" title="Decode: ${decShare}%"></div>`;
+        `<div class="stacked-seg" style="width:${preShare}%;background:hsl(var(--chart-2));" title="Prefill: ${preShare}%"></div>` +
+        `<div class="stacked-seg" style="width:${decShare}%;background:hsl(var(--chart-3));" title="Decode: ${decShare}%"></div>`;
 
       const msg = preShare >= 60
         ? `Nút thắt chính đang là **Prefill (Compute / TTFT)** vì prompt ${inK}K token lớn và/hoặc Cache HIT chưa đủ cao. Cắt tool schema bloat + ổn định prefix để giảm ngay TTFT.`
@@ -968,13 +768,13 @@
 
     // TAB 4: RAG VS LONG CONTEXT VS FINE-TUNE + 7 GUARDRAILS
     const RAG_MODELS = {
-      rag: { c:'var(--chart-4)',
+      rag: { c:'hsl(var(--chart-4))',
         note:'Hybrid RAG (BM25 + Dense Vector + Reranker): tối ưu nhất cho tri thức nội bộ đổi liên tục, cần phân quyền ACL và trích dẫn nguồn rõ ràng. BẪY: chỉ dùng Vector search sẽ hụt mã lỗi/SKU chính xác!',
         steps:[['Ingest & Chunk','Cắt theo tiêu đề\n+ gắn ACL metadata'],['BM25 + Vector','Tìm song song từ\nkhóa & ngữ nghĩa'],['RRF Fusion','Gộp thứ hạng\ntop 30–50 ứng viên'],['Reranker','Cross-Encoder chấm\nlại top 5–8 chunk'],['LLM + Citation','Trả lời bám nguồn\n+ ghi citation']] },
-      long: { c:'var(--chart-1)',
+      long: { c:'hsl(var(--chart-1))',
         note:'Long Context + Prefix Cache: cực mạnh khi cần đọc nguyên văn cả 1 bộ tài liệu cố định nhỏ–vừa (hợp đồng, spec, module code) và hỏi lặp lại nhiều câu trên cùng prefix đã cache. BẪY: đắt khi kho tài liệu lớn hàng GB hoặc trộn nhiều user khác quyền!',
         steps:[['Chọn bộ tài liệu','Gom đúng file liên\nquan (tránh rác)'],['Sắp xếp ổn định','Prefix cố định ở đầu\n(không timestamp)'],['Prefix / KV Cache','Prefill 1 lần rồi tái\nsử dụng nhiều turn'],['Hỏi nhiều câu','Chỉ trả Prefill phần\ncâu hỏi mới ở cuối'],['Theo dõi Recall','Đặt ràng buộc ở đầu\n/ cuối tránh quên']] },
-      ft: { c:'var(--chart-2)',
+      ft: { c:'hsl(var(--chart-2))',
         note:'Fine-tuning (LoRA / SFT): dùng để dạy model hành vi, giọng văn, format khắt khe hoặc ép model nhỏ chạy rẻ việc hẹp ở lưu lượng cực lớn. BẪY: KHÔNG thay thế RAG cho kiến thức cập nhật hàng ngày vì không xóa/sửa tức thì được!',
         steps:[['Golden Dataset','Làm sạch 1K–50K\ncặp input → output'],['Chọn Base nhỏ','7B–14B phù hợp bài\ntoán & budget GPU'],['Train LoRA / SFT','Cập nhật adapter\nnhẹ (hoặc DPO)'],['Chạy Evals','So chất lượng với\nmodel lớn + prompt'],['Serve Quantized','vLLM/FP8: rẻ & rất\nnhanh ở QPS cao']] },
     };
@@ -985,13 +785,13 @@
       const boxW=166, boxH=128, gap=30, startX=16, y=60;
       m.steps.forEach((st,i) => {
         const x=startX+i*(boxW+gap), last=i===4;
-        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'var(--content)', stroke:m.c, 'stroke-width':1.8 }, svg);
+        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'hsl(var(--muted))', stroke:m.c, 'stroke-width':1.8 }, svg);
         el('rect', { x, y, width:boxW, height:6, rx:3, fill:m.c }, svg);
         const sb = el('text', { x:x+12, y:y+26, 'font-size':12, 'font-weight':'700', fill:m.c }, svg);
         sb.textContent = `BƯỚC ${i+1}`;
-        const tt = el('text', { x:x+boxW/2, y:y+54, 'text-anchor':'middle', 'font-size':13, 'font-weight':'700', fill:'var(--fg)' }, svg);
+        const tt = el('text', { x:x+boxW/2, y:y+54, 'text-anchor':'middle', 'font-size':13, 'font-weight':'700', fill:'hsl(var(--foreground))' }, svg);
         tt.textContent = st[0];
-        addTextLines(svg, x+boxW/2, y+90, st[1].split('\n'), { fill:'var(--muted)', lh:17 });
+        addTextLines(svg, x+boxW/2, y+90, st[1].split('\n'), { fill:'hsl(var(--muted-foreground))', lh:17 });
         if (!last) {
           const ax=x+boxW+gap-2, ay=y+boxH/2;
           el('line', { x1:x+boxW, y1:ay, x2:ax, y2:ay, stroke:m.c, 'stroke-width':2.2 }, svg);
@@ -1002,13 +802,13 @@
     }
 
     const GUARDRAILS = [
-      ['1. Structured Output / Schema', 'var(--primary)', 'Ép JSON Schema / constrained decoding + validate nghiệp vụ ở code.'],
-      ['2. Sandbox Isolation', 'var(--chart-2)', 'Chạy shell, code, browser trong container / MicroVM quyền tối thiểu.'],
-      ['3. Budget / Max-Turn Cap', 'var(--error)', 'Đặt trần token, số vòng lặp và phát hiện gọi lặp lệnh hỏng.'],
-      ['4. Idempotent Tools', 'var(--success)', 'Gắn idempotency key cho thao tác ghi (email, ticket, đơn hàng).'],
-      ['5. Context Compaction', 'var(--chart-1)', 'Cắt output tool dài, nén lịch sử cũ & giữ nguyên constraint cứng.'],
-      ['6. Evals Regression Suite', 'var(--chart-3)', 'Chạy lại Golden Set mỗi lần đổi prompt, model, tool hay chunking.'],
-      ['7. Human Approval Gate', 'var(--warning)', 'Bắt buộc người duyệt (HITL) trước hành động không thể hoàn tác.'],
+      ['1. Structured Output / Schema', 'hsl(var(--primary))', 'Ép JSON Schema / constrained decoding + validate nghiệp vụ ở code.'],
+      ['2. Sandbox Isolation', 'hsl(var(--chart-2))', 'Chạy shell, code, browser trong container / MicroVM quyền tối thiểu.'],
+      ['3. Budget / Max-Turn Cap', 'hsl(var(--destructive))', 'Đặt trần token, số vòng lặp và phát hiện gọi lặp lệnh hỏng.'],
+      ['4. Idempotent Tools', 'hsl(var(--status-success))', 'Gắn idempotency key cho thao tác ghi (email, ticket, đơn hàng).'],
+      ['5. Context Compaction', 'hsl(var(--chart-1))', 'Cắt output tool dài, nén lịch sử cũ & giữ nguyên constraint cứng.'],
+      ['6. Evals Regression Suite', 'hsl(var(--chart-3))', 'Chạy lại Golden Set mỗi lần đổi prompt, model, tool hay chunking.'],
+      ['7. Human Approval Gate', 'hsl(var(--status-warning))', 'Bắt buộc người duyệt (HITL) trước hành động không thể hoàn tác.'],
     ];
     function renderGuards() {
       document.getElementById('guard-progress').textContent = `${state.guards.size}/${GUARDRAILS.length} sẵn sàng prod`;
@@ -1043,7 +843,7 @@
       domain: { t:'Tri thức chuyên ngành ít đổi (thuật ngữ chuẩn, quy tắc định dạng, giọng văn cố định): Fine-tuned Small Model hoặc Prompt + Prefix Cache đều xuất sắc — cân nhắc chi phí tạo Golden Set trước khi train.',
         m:[['Token / GPU Cost',{prompt:32,rag:42,agent:78,ft:18}],['TTFT & Latency',{prompt:28,rag:40,agent:80,ft:14}],['Rủi ro Hallucination',{prompt:40,rag:26,agent:32,ft:24}],['Độ phức tạp Harness',{prompt:14,rag:44,agent:72,ft:66}],['Rủi ro Bảo mật / Dữ liệu cũ',{prompt:26,rag:20,agent:48,ft:42}]] },
     };
-    const APPL = [['prompt','Simple Prompt + Cache','var(--chart-4)'],['rag','Hybrid RAG','var(--chart-1)'],['agent','Agentic Loop (Tools/MCP)','var(--chart-2)'],['ft','Fine-tuned Small Model','var(--chart-3)']];
+    const APPL = [['prompt','Simple Prompt + Cache','hsl(var(--chart-4))'],['rag','Hybrid RAG','hsl(var(--chart-1))'],['agent','Agentic Loop (Tools/MCP)','hsl(var(--chart-2))'],['ft','Fine-tuned Small Model','hsl(var(--chart-3))']];
     function renderCost() {
       const d = COST_DATA[state.cs];
       document.getElementById('cost-bars').innerHTML = d.m.map(([n,vs]) => `
