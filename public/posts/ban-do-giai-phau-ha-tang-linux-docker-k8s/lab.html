@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups &amp; Kubernetes · Nguyen Dinh Tu</title>
+  <meta name="description" content="Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 &amp; CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/lab.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="tuquet.com" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups &amp; Kubernetes · Nguyen Dinh Tu" />
+  <meta property="og:description" content="Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 &amp; CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ." />
+  <meta property="og:url" content="https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/lab.html" />
+  <meta property="og:image" content="https://tuquet.com/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups &amp; Kubernetes · Nguyen Dinh Tu" />
+  <meta name="twitter:description" content="Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 &amp; CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ." />
+  <meta name="twitter:image" content="https://tuquet.com/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Infra Lab","headline":"Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups & Kubernetes · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 & CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ.","url":"https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/lab.html","inLanguage":"vi","datePublished":"2026-12-21","dateModified":"2026-12-21","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s"}}</script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --content: #f4f4f5;
+      --border: #e4e4e7;
+      --fg: #18181b;
+      --muted: #71717a;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+      --accent: #f4f4f5;
+      --success: #047857;
+      --warning: #9a5b00;
+      --error: #b91c1c;
+      --chart-1: #0f766e;
+      --chart-2: #c2410c;
+      --chart-3: #6d28d9;
+      --chart-4: #1d4ed8;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --card: #111113;
+      --content: #18181b;
+      --border: #27272a;
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --primary: #fafafa;
+      --primary-fg: #09090b;
+      --accent: #27272a;
+      --success: #4ade80;
+      --warning: #eab308;
+      --error: #f87171;
+      --chart-1: #4db6ac;
+      --chart-2: #d98a52;
+      --chart-3: #9b87d4;
+      --chart-4: #6897d4;
+      --shadow: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, .mono { font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+    code {
+      background: var(--content); border: 1px solid var(--border); border-radius: 4px;
+      padding: 1px 5px; font-size: 12px;
+    }
+    pre {
+      margin: 0; padding: 12px 14px; border-radius: 8px;
+      background: var(--content); border: 1px solid var(--border);
+      font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 12px; line-height: 1.55; overflow-x: auto; color: var(--fg);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+    @media (min-width: 640px) { .container { padding: 28px 24px 48px; } }
+
+    .header {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .header-left { max-width: 720px; }
+    .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 26px; } }
+    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+    h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    h3 { margin: 0; font-size: 14px; font-weight: 650; }
+    p { margin: 0; }
+
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .legend-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .theme-btn {
+      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .tab-nav { overflow-x: auto; padding-bottom: 4px; }
+    .tab-strip { display: inline-flex; gap: 8px; white-space: nowrap; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
+    }
+
+    .panel { display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .card-tight { padding: 13px 14px; }
+    .controls { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 900px) { .controls-row { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--content); color: var(--fg); font-size: 12px; cursor: pointer; font-weight: 500;
+    }
+    .seg-btn:hover { border-color: var(--primary); }
+    .seg-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--primary); font-weight: 700; }
+
+    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) and (max-width: 959px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .svg-wrap { overflow-x: auto; padding-bottom: 4px; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+    .svg-node { cursor: pointer; transition: opacity 150ms ease; }
+    .svg-node:hover rect.node-box { stroke-width: 2.3; }
+    .flow-dash { stroke-dasharray: 6 4; animation: flowMove 1.4s linear infinite; }
+    @keyframes flowMove { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
+
+    .inspector {
+      border: 1px solid var(--border); background: var(--content); border-radius: 8px;
+      padding: 11px 13px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; border: 1px solid var(--border); background: var(--content); color: var(--muted); white-space: nowrap;
+    }
+    .badge-ok { color: var(--success); border-color: var(--success); background: transparent; font-weight: 600; }
+    .badge-warn { color: var(--warning); border-color: var(--warning); background: transparent; font-weight: 600; }
+    .badge-err { color: var(--error); border-color: var(--error); background: transparent; font-weight: 600; }
+    .badge-pri { color: var(--primary); border-color: var(--primary); background: transparent; font-weight: 600; }
+
+    .bar-track {
+      width: 100%; height: 11px; border-radius: 999px; background: var(--content);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 280ms ease; }
+
+    .layer-stack { display: flex; flex-direction: column; gap: 6px; }
+    .layer-box {
+      border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 8px; padding: 9px 12px; background: var(--content);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .layer-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .layer-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .status-banner {
+      border-radius: 10px; padding: 13px 15px; border: 1.5px solid var(--border);
+      background: var(--content); display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .status-ok { border-color: var(--success); }
+    .status-warn { border-color: var(--warning); }
+    .status-err { border-color: var(--error); }
+
+    .search-input {
+      width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px;
+    }
+    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--content); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+
+    .term-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+    }
+    .term-row { font-size: 12.5px; line-height: 1.5; }
+    .term-row.analogy {
+      background: var(--content); border-left: 3px solid var(--primary);
+      padding: 7px 10px; border-radius: 0 6px 6px 0;
+    }
+    .term-row.pitfall { color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .slider-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+  
+    .lab-back {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
+    }
+    .lab-back a {
+      color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .lab-back a:hover { color: var(--fg); border-bottom-color: var(--border); }
+    .lab-back a.back-primary { color: var(--fg); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <nav class="lab-back" aria-label="Điều hướng bài viết">
+          <a class="back-primary" href="/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s">← Quay lại bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/posts">Tất cả bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/">tuquet.com</a>
+        </nav>
+        <p class="eyebrow">Infra Lab · Bản đồ tương tác 7 tab</p>
+        <h1>Hiểu bản chất mọi hạ tầng: Linux · Docker · Kubernetes · Edge</h1>
+        <p class="subtitle">
+          Từ gói tin qua NIC/eBPF/OverlayFS → Namespace &amp; cgroup v2 → K8s Control Loop, chi phí 5 trục, 18 mảnh ghép stack và từ điển 24 thuật ngữ kiểu giáo viên.
+        </p>
+      </div>
+      <div class="header-right">
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-2);"></span>Bare Metal / VPS</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-3);"></span>Docker Compose</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-4);"></span>Kubernetes</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-1);"></span>Edge / Workers</span>
+        <button id="theme-toggle" class="theme-btn" type="button">Giao diện: Sáng</button>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tab-nav" aria-label="Các chuyên đề Infra">
+      <div class="tab-strip">
+        <button class="tab-btn" data-tab="flow" aria-selected="true">1. Packet → Rẽ nhánh Hạ tầng</button>
+        <button class="tab-btn" data-tab="container" aria-selected="false">2. Anatomy Container (Docker Layer)</button>
+        <button class="tab-btn" data-tab="kernel" aria-selected="false">3. Linux Kernel: Namespace, cgroup &amp; OOM</button>
+        <button class="tab-btn" data-tab="k8s" aria-selected="false">4. K8s Control Loop &amp; Deploy</button>
+        <button class="tab-btn" data-tab="cost" aria-selected="false">5. Cost (Đánh đổi 5 trục)</button>
+        <button class="tab-btn" data-tab="map" aria-selected="false">6. Bản đồ &amp; Stack Infra</button>
+        <button class="tab-btn" data-tab="glossary" aria-selected="false">7. Thuật ngữ (Giáo viên)</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: PACKET -> BRANCHING INFRA -->
+    <section id="panel-flow" class="panel">
+      <div class="card controls controls-row">
+        <div class="ctrl-group">
+          <span class="ctrl-label">Chọn mô hình hạ tầng nhận gói tin</span>
+          <div class="btn-row" id="flow-env-btns">
+            <button class="seg-btn" data-env="vps" aria-pressed="true">Bare Metal / VPS (Nginx + Systemd)</button>
+            <button class="seg-btn" data-env="compose" aria-pressed="false">Docker Compose (Bridge + OverlayFS)</button>
+            <button class="seg-btn" data-env="k8s" aria-pressed="false">Kubernetes (Ingress → Pod CNI)</button>
+            <button class="seg-btn" data-env="edge" aria-pressed="false">Cloudflare Edge / Workers (Anycast)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Nhánh rẽ xử lý</span>
+          <div class="btn-row" id="flow-mode-btns">
+            <button class="seg-btn" data-fm="all" aria-pressed="true">Cả 3 nhánh</button>
+            <button class="seg-btn" data-fm="hit" aria-pressed="false">Edge/Static Cache HIT</button>
+            <button class="seg-btn" data-fm="pod" aria-pressed="false">Internal Pod/Container HIT</button>
+            <button class="seg-btn" data-fm="cold" aria-pressed="false">Cold Scale-out / CrashLoop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <h2 id="flow-title"></h2>
+          <span id="flow-badge" class="badge mono"></span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="flow-svg" viewBox="0 0 980 420" style="min-width:760px;" role="img" aria-label="Sơ đồ rẽ nhánh gói tin qua 4 mô hình hạ tầng"></svg>
+        </div>
+        <div id="flow-inspector" class="inspector"></div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-2);">
+          <div class="flex-between"><h3>Bare Metal / VPS</h3><span class="badge mono">Systemd</span></div>
+          <p class="small muted"><strong>1 OS host trực tiếp:</strong> gói tin đi từ NIC → <code>nftables</code> → Nginx → Unix socket / loopback tới service.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Rẻ &amp; nhanh nhất; dễ thành Snowflake.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-3);">
+          <div class="flex-between"><h3>Docker Compose</h3><span class="badge mono">OverlayFS</span></div>
+          <p class="small muted"><strong>Bridge network + NAT + <code>veth</code>:</strong> container cô lập tốt, chạy giống hệt nhau trên laptop và server.</p>
+          <p class="small fw-600" style="color:var(--warning);">→ Giới hạn trong 1 host; tự lo failover.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-4);">
+          <div class="flex-between"><h3>Kubernetes</h3><span class="badge mono">CNI / eBPF</span></div>
+          <p class="small muted"><strong>Ingress → Service VIP → <code>veth</code>/CNI → Pod:</strong> tự chữa lành, rollout zero-downtime, multi-AZ HA.</p>
+          <p class="small fw-600" style="color:var(--error);">→ Đắt Ops; debug mạng/OOM sâu hơn.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-1);">
+          <div class="flex-between"><h3>Cloudflare Edge</h3><span class="badge mono">V8 Isolate</span></div>
+          <p class="small muted"><strong>Anycast BGP đưa gói tin tới PoP gần nhất:</strong> isolate khởi động ~ms, không cần quản lý OS hay patch.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Scale về 0; nhưng khóa chặt vendor.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANATOMY CONTAINER (DOCKER LAYER) -->
+    <section id="panel-container" class="panel hidden">
+      <div class="card space-y-3">
+        <div>
+          <h2>So sánh kiến trúc: Bare Metal vs Virtual Machine vs Docker Container</h2>
+          <p class="small muted">Container <strong>không phải máy ảo nhẹ</strong> — nó chỉ là 1 tiến trình Linux bình thường được đeo kính mờ (<code>Namespaces</code>) và gắn công tơ (<code>cgroups v2</code>).</p>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 258" style="min-width:740px;" role="img" aria-label="So sánh Bare Metal, VM và Container">
+            <!-- Bare Metal -->
+            <g>
+              <rect x="14" y="16" width="298" height="226" rx="12" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <text x="163" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--chart-2)">1. Bare Metal / VPS (Systemd)</text>
+              <rect x="34" y="56" width="122" height="58" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
+              <text x="95" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App A + Libs</text>
+              <text x="95" y="100" text-anchor="middle" font-size="11.5" fill="var(--muted)">Systemd unit</text>
+              <rect x="170" y="56" width="122" height="58" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
+              <text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App B + Libs</text>
+              <text x="231" y="100" text-anchor="middle" font-size="11.5" fill="var(--muted)">Dễ xung đột lib</text>
+              <rect x="34" y="126" width="258" height="44" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.4"/>
+              <text x="163" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Host Linux OS &amp; Kernel (Chung)</text>
+              <rect x="34" y="180" width="258" height="42" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
+              <text x="163" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Hardware (CPU · RAM · NVMe · NIC)</text>
+            </g>
+
+            <!-- VM -->
+            <g>
+              <rect x="341" y="16" width="298" height="226" rx="12" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
+              <text x="490" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--error)">2. Virtual Machine (KVM / ESXi)</text>
+              <rect x="361" y="56" width="122" height="36" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+              <text x="422" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App A + Libs</text>
+              <rect x="497" y="56" width="122" height="36" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+              <text x="558" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App B + Libs</text>
+              <rect x="361" y="98" width="122" height="34" rx="6" fill="var(--card)" stroke="var(--error)" stroke-width="1.3"/>
+              <text x="422" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">Guest Kernel 1</text>
+              <rect x="497" y="98" width="122" height="34" rx="6" fill="var(--card)" stroke="var(--error)" stroke-width="1.3"/>
+              <text x="558" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">Guest Kernel 2</text>
+              <rect x="361" y="138" width="258" height="32" rx="6" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4"/>
+              <text x="490" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Hypervisor (KVM / Hyper-V / Nitro)</text>
+              <rect x="361" y="180" width="258" height="42" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
+              <text x="490" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Host OS / Hardware (Boot 20–60s)</text>
+            </g>
+
+            <!-- Container -->
+            <g>
+              <rect x="668" y="16" width="298" height="226" rx="12" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
+              <text x="817" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--success)">3. Docker Container (OCI)</text>
+              <rect x="688" y="56" width="122" height="42" rx="6" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.3"/>
+              <text x="749" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App A + rootfs</text>
+              <text x="749" y="91" text-anchor="middle" font-size="11" fill="var(--muted)">PID/NET/MNT NS</text>
+              <rect x="824" y="56" width="122" height="42" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.3"/>
+              <text x="885" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App B + rootfs</text>
+              <text x="885" y="91" text-anchor="middle" font-size="11" fill="var(--muted)">cgroup v2 limit</text>
+              <rect x="688" y="106" width="258" height="28" rx="6" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3"/>
+              <text x="817" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">containerd + runc + OverlayFS</text>
+              <rect x="688" y="140" width="258" height="30" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.4"/>
+              <text x="817" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Host Linux Kernel (Dùng chung!)</text>
+              <rect x="688" y="180" width="258" height="42" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
+              <text x="817" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">Hardware (Boot &lt; 1s · MB overhead)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card controls controls-row">
+        <div>
+          <h2>Giải phẫu OverlayFS Image Layers &amp; Dockerfile</h2>
+          <p class="small muted">Đổi chế độ build để thấy tại sao cùng 1 app mà image phình gấp <strong>50×</strong> và dính lỗ hổng root!</p>
+        </div>
+        <div class="btn-row" id="docker-btns">
+          <button class="seg-btn" data-dk="good" aria-pressed="true">Good Multi-stage (~25 MB)</button>
+          <button class="seg-btn" data-dk="bad" aria-pressed="false">Bad Dockerfile (~1.2 GB)</button>
+          <button class="seg-btn" data-dk="distroless" aria-pressed="false">Stateless Read-Only Distroless (~18 MB)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card space-y-3">
+          <div class="flex-between">
+            <h3 id="dk-title"></h3>
+            <span id="dk-size-badge" class="badge mono fw-700"></span>
+          </div>
+          <p class="small muted">Thứ tự OverlayFS từ trên xuống: <code>upperdir</code> (ghi tạm, mất khi xóa container) nằm trên chồng <code>lowerdir</code> (read-only, cache giữa các container).</p>
+          <div id="dk-layers" class="layer-stack"></div>
+          <div id="dk-metrics" class="grid grid-3" style="gap:8px;"></div>
+        </article>
+        <article class="card space-y-3">
+          <div class="flex-between">
+            <h3>Dockerfile minh họa</h3>
+            <span id="dk-risk-badge" class="badge"></span>
+          </div>
+          <pre id="dk-code"></pre>
+          <div id="dk-note" class="inspector"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: LINUX KERNEL: NAMESPACE, CGROUP & OOM -->
+    <section id="panel-kernel" class="panel hidden">
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Mô phỏng <code>cgroup v2</code>: Memory Limit (OOMKilled 137) &amp; CPU CFS Throttling</h2>
+            <p class="small muted">Kéo giới hạn RAM và CPU quota cho 1 Pod đang ngốn <strong>~780 MB RAM (620 MB RSS + 160 MB Page Cache)</strong> và bùng CPU burst ngắn <strong>~0.9 core</strong>.</p>
+          </div>
+          <div class="btn-row" id="kern-presets">
+            <button class="seg-btn" data-kp="healthy" aria-pressed="true">Healthy (2 GB / 2 vCPU)</button>
+            <button class="seg-btn" data-kp="oom" aria-pressed="false">OOMKilled (512 MB)</button>
+            <button class="seg-btn" data-kp="throttle" aria-pressed="false">CFS Throttled (0.25 vCPU)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div style="padding:12px 14px;border-radius:10px;background:var(--content);border:1px solid var(--border);" class="space-y-2">
+            <div class="flex-between small">
+              <span class="fw-700">Memory Limit (<code>memory.max</code>)</span>
+              <span id="mem-limit-val" class="mono fw-700" style="color:var(--primary);font-size:14px;">2 GB</span>
+            </div>
+            <input id="mem-slider" type="range" min="0" max="5" value="4" style="width:100%;" aria-label="Memory limit slider" />
+            <div class="flex-between small muted mono"><span>128 MB</span><span>256 MB</span><span>512 MB</span><span>1 GB</span><span>2 GB</span><span>4 GB</span></div>
+          </div>
+          <div style="padding:12px 14px;border-radius:10px;background:var(--content);border:1px solid var(--border);" class="space-y-2">
+            <div class="flex-between small">
+              <span class="fw-700">CPU Quota (<code>limits.cpu</code> / 100 ms CFS)</span>
+              <span id="cpu-limit-val" class="mono fw-700" style="color:var(--chart-4);font-size:14px;">2.0 vCPU</span>
+            </div>
+            <input id="cpu-slider" type="range" min="0" max="4" value="3" style="width:100%;" aria-label="CPU limit slider" />
+            <div class="flex-between small muted mono"><span>0.25</span><span>0.5</span><span>1.0</span><span>2.0</span><span>4.0 vCPU</span></div>
+          </div>
+        </div>
+
+        <div id="kern-status" class="status-banner"></div>
+        <div id="kern-bars" class="grid grid-3"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card space-y-3">
+          <h3>VM: Hypervisor + Guest OS riêng (Cô lập phần cứng)</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 175" style="min-width:360px;" aria-label="Kiến trúc Hypervisor VM">
+              <rect x="14" y="14" width="136" height="60" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="1.6"/>
+              <text x="82" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App A + Guest OS</text>
+              <text x="82" y="58" text-anchor="middle" font-size="11.5" fill="var(--error)">Kernel riêng (~512MB)</text>
+              <rect x="162" y="14" width="136" height="60" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="1.6"/>
+              <text x="230" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">App B + Guest OS</text>
+              <text x="230" y="58" text-anchor="middle" font-size="11.5" fill="var(--error)">Kernel riêng (~512MB)</text>
+              <rect x="310" y="14" width="136" height="60" rx="8" fill="var(--content)" stroke="var(--warning)" stroke-width="1.6"/>
+              <text x="378" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Blast Radius nhỏ</text>
+              <text x="378" y="58" text-anchor="middle" font-size="11.5" fill="var(--muted)">Panic VM ≠ chết host</text>
+              <rect x="14" y="88" width="432" height="36" rx="8" fill="var(--content)" stroke="var(--warning)" stroke-width="1.6"/>
+              <text x="230" y="111" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Hypervisor (KVM / Firecracker / Nitro)</text>
+              <rect x="14" y="134" width="432" height="30" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+              <text x="230" y="153" text-anchor="middle" font-size="12" fill="var(--muted)">Host Server (Boot chậm hơn, đổi lại cách ly cực mạnh)</text>
+            </svg>
+          </div>
+        </article>
+        <article class="card space-y-3">
+          <h3>Container: Shared Host Kernel + Namespaces + cgroups v2</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 175" style="min-width:360px;" aria-label="Kiến trúc Shared Kernel Container">
+              <rect x="14" y="14" width="210" height="58" rx="8" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.6"/>
+              <text x="119" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Container A (PID 1 nội bộ)</text>
+              <text x="119" y="56" text-anchor="middle" font-size="11.5" fill="var(--muted)">NS (nhìn riêng) · cgroup (giới hạn)</text>
+              <rect x="236" y="14" width="210" height="58" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.6"/>
+              <text x="341" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Container B (PID 1 nội bộ)</text>
+              <text x="341" y="56" text-anchor="middle" font-size="11.5" fill="var(--muted)">NS (nhìn riêng) · cgroup (giới hạn)</text>
+              <line x1="119" y1="72" x2="119" y2="90" stroke="var(--success)" stroke-width="1.8"/>
+              <line x1="341" y1="72" x2="341" y2="90" stroke="var(--success)" stroke-width="1.8"/>
+              <rect x="14" y="90" width="432" height="36" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
+              <text x="230" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--success)">1 Host Linux Kernel chung (syscall trực tiếp!)</text>
+              <rect x="14" y="134" width="432" height="30" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+              <text x="230" y="153" text-anchor="middle" font-size="12" fill="var(--muted)">Boot &lt; 1s · Lỗ hổng kernel ảnh hưởng chung mọi container!</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: K8S CONTROL LOOP & DEPLOY -->
+    <section id="panel-k8s" class="panel hidden">
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Vòng lặp điều phối Kubernetes (Control Plane Reconcile Loop)</h2>
+            <p class="small muted">K8s không "chạy lệnh tạo Pod 1 lần" — nó liên tục so sánh <code>Desired State</code> (trong <code>etcd</code>) với thực tế rồi tự kéo lại cho khớp! Bấm từng ô để soi chi tiết.</p>
+          </div>
+          <span class="badge badge-pri mono">Declarative · Reconcile</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="k8s-loop-svg" viewBox="0 0 980 210" style="min-width:760px;" role="img" aria-label="K8s Control Plane loop"></svg>
+        </div>
+        <div id="k8s-loop-inspector" class="inspector"></div>
+      </div>
+
+      <div class="card controls controls-row">
+        <div>
+          <h2>Chiến lược Deploy zero-downtime</h2>
+          <p class="small muted">Đổi chiến lược để xem luồng traffic chuyển từ <strong>v1 → v2</strong> và rủi ro khi bản mới bị lỗi.</p>
+        </div>
+        <div class="btn-row" id="deploy-btns">
+          <button class="seg-btn" data-dp="rolling" aria-pressed="true">Rolling Update (Mặc định)</button>
+          <button class="seg-btn" data-dp="bluegreen" aria-pressed="false">Blue-Green (Đổi 100%)</button>
+          <button class="seg-btn" data-dp="canary" aria-pressed="false">Canary (5% → 25% → 100%)</button>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="svg-wrap">
+          <svg id="deploy-svg" viewBox="0 0 980 250" style="min-width:740px;" role="img" aria-label="So sánh Rolling, Blue-Green, Canary"></svg>
+        </div>
+        <div id="deploy-note" class="inspector"></div>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--primary);">
+          <div class="flex-between"><h3>Startup Probe</h3><span class="badge badge-pri mono">Boot chậm</span></div>
+          <p class="small muted">Tạm tắt Liveness/Readiness khi JVM/AI model đang load nóng 30–90s. Hết hạn mới bị restart.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Cứu app boot lâu khỏi CrashLoopBackOff.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--success);">
+          <div class="flex-between"><h3>Readiness Probe</h3><span class="badge badge-ok mono">Traffic</span></div>
+          <p class="small muted">Hỏi <em>"đón khách được chưa?"</em>. Fail → rút Pod IP khỏi Service EndpointSlice, <strong>KHÔNG restart Pod</strong>.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Đúng chỗ để kiểm tra phụ thuộc nhẹ / warmup.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--error);">
+          <div class="flex-between"><h3>Liveness Probe (BẪY!)</h3><span class="badge badge-err mono">Restart</span></div>
+          <p class="small muted">Hỏi <em>"process còn sống hay deadlock rồi?"</em>. Fail → Kubelet <code>SIGKILL</code> restart container ngay!</p>
+          <p class="small fw-600" style="color:var(--error);">→ Cấm gọi DB/Redis trong Liveness — lỗi DB sẽ giết sạch cụm!</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 5: COST (5 AXES) -->
+    <section id="panel-cost" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Chi phí &amp; Đánh đổi 5 trục (thanh NGẮN hơn = rẻ hơn / ít ma sát / lợi thế hơn)</h2>
+          <p class="small muted">So sánh tương đối theo bản chất vận hành — giúp chọn đúng hạ tầng theo giai đoạn sản phẩm.</p>
+        </div>
+        <div class="btn-row" id="cost-btns">
+          <button class="seg-btn" data-cs="side" aria-pressed="true">Side Project / 1 VPS</button>
+          <button class="seg-btn" data-cs="saas" aria-pressed="false">SaaS nhỏ 5K user</button>
+          <button class="seg-btn" data-cs="ha" aria-pressed="false">Microservice lớn HA</button>
+          <button class="seg-btn" data-cs="edge" aria-pressed="false">Traffic đột biến / Edge</button>
+          <button class="seg-btn" data-cs="gpu" aria-pressed="false">On-Premise / GPU AI</button>
+        </div>
+      </div>
+      <div id="cost-bars" class="grid grid-3"></div>
+      <div id="cost-takeaway" class="card" style="border-left:4px solid var(--primary);font-size:13.5px;"></div>
+    </section>
+
+    <!-- TAB 6: UNIVERSAL INFRA MAP -->
+    <section id="panel-map" class="panel hidden">
+      <div class="card space-y-3">
+        <h2>Khung 6 câu hỏi giải phẫu MỌI hạ tầng Linux / Docker / K8s trong 5 phút</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--primary);">1. Ingress &amp; TLS?</p>
+            <p class="small muted">DNS/Anycast → LB/Ingress → CNI/veth → port nào?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-2);">2. Isolation &amp; Limits?</p>
+            <p class="small muted">VM, Namespace hay Isolate? <code>memory.max</code> &amp; CPU?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-1);">3. Storage &amp; State?</p>
+            <p class="small muted">OverlayFS tạm? Volume/CSI nào? Canh <code>df -i</code>?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-3);">4. Orchestration?</p>
+            <p class="small muted">Systemd, Compose hay K8s? Rolling/Blue-Green/Canary?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--warning);">5. IaC &amp; CI/CD?</p>
+            <p class="small muted">Terraform state ở đâu? Build Multi-stage? Secret tách?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--success);">6. Obs, Sec &amp; DR?</p>
+            <p class="small muted">Golden Signals, non-root, RPO/RTO &amp; restore thử?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Bảng tra cứu 18 mảnh ghép cốt lõi của Infra hiện đại</h2>
+            <p class="small muted">Ngôn ngữ cài đặt thật (C/Go/Rust/YAML/Python), cơ chế chính, khi nào dùng và cái bẫy chí mạng.</p>
+          </div>
+          <input id="stack-search" class="search-input" type="search" placeholder="Tìm Nginx, Cilium, cgroup, Terraform, k3s..." />
+        </div>
+        <div class="btn-row" id="stack-filter-btns">
+          <button class="seg-btn" data-cat="all" aria-pressed="true">Tất cả (18)</button>
+          <button class="seg-btn" data-cat="Linux / OS" aria-pressed="false">Linux / OS</button>
+          <button class="seg-btn" data-cat="Container" aria-pressed="false">Container</button>
+          <button class="seg-btn" data-cat="Orchestration" aria-pressed="false">Orchestration</button>
+          <button class="seg-btn" data-cat="Networking / TLS" aria-pressed="false">Networking / TLS</button>
+          <button class="seg-btn" data-cat="IaC / CI-CD" aria-pressed="false">IaC / CI-CD</button>
+          <button class="seg-btn" data-cat="Obs / Security" aria-pressed="false">Obs / Security</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thành phần</th>
+                <th>Lớp</th>
+                <th>Ngôn ngữ / Chuẩn</th>
+                <th>Cơ chế chính</th>
+                <th>Dùng khi nào</th>
+                <th>Bẫy hay gặp</th>
+              </tr>
+            </thead>
+            <tbody id="stack-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: GLOSSARY + 6-LAYER LINUX/CLOUD STACK -->
+    <section id="panel-glossary" class="panel hidden">
+      <div class="card space-y-3">
+        <div>
+          <h2>Bản đồ 6 tầng Linux / Cloud Stack (Từ Internet xuống Silicon)</h2>
+          <p class="small muted">Nắm trọn đường đi xuyên 6 tầng này là gỡ lỗi được mọi sự cố DNS, TLS, NAT, MTU, OverlayFS, OOM và CPU throttling.</p>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 236" style="min-width:740px;" role="img" aria-label="6 tầng Linux Cloud Stack">
+            <rect x="14" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
+            <rect x="14" y="16" width="144" height="7" rx="3" fill="var(--chart-1)"/>
+            <text x="86" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-1)">1. BIÊN MẠNG</text>
+            <text x="86" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">DNS / Anycast / TLS</text>
+            <text x="86" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">BGP PoP gần nhất</text>
+            <text x="86" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">TLS 1.3 · WAF · CDN</text>
+            <text x="86" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Cache Hit rẽ tại đây</text>
+
+            <rect x="176" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8"/>
+            <rect x="176" y="16" width="144" height="7" rx="3" fill="var(--primary)"/>
+            <text x="248" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">2. ĐIỀU PHỐI L7</text>
+            <text x="248" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">LB / Ingress</text>
+            <text x="248" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Nginx · Envoy · ALB</text>
+            <text x="248" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Route host/path</text>
+            <text x="248" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Rate limit · Canary</text>
+
+            <rect x="338" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
+            <rect x="338" y="16" width="144" height="7" rx="3" fill="var(--chart-2)"/>
+            <text x="410" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-2)">3. MẠNG HOST</text>
+            <text x="410" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">NIC / iptables / eBPF</text>
+            <text x="410" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">conntrack · NAT</text>
+            <text x="410" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">IPVS · veth pair</text>
+            <text x="410" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">CNI (Cilium/Calico)</text>
+
+            <rect x="500" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.8"/>
+            <rect x="500" y="16" width="144" height="7" rx="3" fill="var(--chart-3)"/>
+            <text x="572" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-3)">4. RUNTIME &amp; FS</text>
+            <text x="572" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Runtime / OverlayFS</text>
+            <text x="572" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">containerd · runc</text>
+            <text x="572" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">lowerdir + upperdir</text>
+            <text x="572" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Volume / tmpfs</text>
+
+            <rect x="662" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="1.8"/>
+            <rect x="662" y="16" width="144" height="7" rx="3" fill="var(--warning)"/>
+            <text x="734" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--warning)">5. CÔ LẬP</text>
+            <text x="734" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">cgroups / Namespaces</text>
+            <text x="734" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">PID · NET · MNT NS</text>
+            <text x="734" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">memory.max (OOM 137)</text>
+            <text x="734" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">cpu.max (CFS throttle)</text>
+
+            <rect x="824" y="16" width="142" height="178" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
+            <rect x="824" y="16" width="142" height="7" rx="3" fill="var(--error)"/>
+            <text x="895" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">6. LÕI VẬT LÝ</text>
+            <text x="895" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Linux Kernel / HW</text>
+            <text x="895" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Page Cache · syscall</text>
+            <text x="895" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">inode · fd · NVMe</text>
+            <text x="895" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">CPU Core · RAM · NIC</text>
+
+            <line x1="30" y1="214" x2="950" y2="214" stroke="var(--muted)" stroke-width="1.6"/>
+            <polygon points="956,214 946,209 946,219" fill="var(--muted)"/>
+            <text x="490" y="230" text-anchor="middle" font-size="12" fill="var(--muted)">Hành trình từ Edge toàn cầu xuyên xuống syscall của Linux Kernel — lỗi tầng dưới làm sập cả tầng trên!</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Từ điển Infra (Giáo viên giải thích dễ hiểu)</h2>
+            <p class="small muted">4 ý ngắn mỗi thẻ: Hiểu nôm na → Bản chất → Gặp ở đâu → Mẹo / Lỗi hay gặp.</p>
+          </div>
+          <input id="gloss-search" class="search-input" type="search" placeholder="Tìm OOM, OverlayFS, eBPF, etcd, Canary..." />
+        </div>
+        <div class="btn-row" id="gloss-filter-btns">
+          <button class="seg-btn" data-gcat="all" aria-pressed="true">Tất cả (24)</button>
+          <button class="seg-btn" data-gcat="Linux & Kernel" aria-pressed="false">Linux &amp; Kernel</button>
+          <button class="seg-btn" data-gcat="Container & Storage" aria-pressed="false">Container &amp; Storage</button>
+          <button class="seg-btn" data-gcat="Network & K8s" aria-pressed="false">Network &amp; K8s</button>
+          <button class="seg-btn" data-gcat="CI/CD & Obs/DR" aria-pressed="false">CI/CD &amp; Obs/DR</button>
+        </div>
+      </div>
+
+      <div id="gloss-grid" class="grid grid-2"></div>
+    </section>
+
+  </div>
+
+  <script>
+    // Theme toggle (infra-lab-theme)
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? 'Giao diện: Tối' : 'Giao diện: Sáng';
+      try { localStorage.setItem('infra-lab-theme', t); } catch (_) {}
+    }
+    const saved = (() => { try { return localStorage.getItem('infra-lab-theme'); } catch (_) { return null; } })();
+    applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    const state = {
+      tab: 'flow',
+      env: 'vps',
+      fm: 'all',
+      dk: 'good',
+      memIdx: 4,
+      cpuIdx: 3,
+      dp: 'rolling',
+      cs: 'side',
+      stackCat: 'all',
+      stackSearch: '',
+      glossCat: 'all',
+      glossSearch: '',
+    };
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}, parent = null) {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    function addTextLines(p, x, y, lines, opts = {}) {
+      const lh = opts.lh || 16;
+      const sy = y - ((lines.length - 1) * lh) / 2;
+      lines.forEach((line, i) => {
+        const t = el('text', {
+          x, y: sy + i * lh, 'text-anchor': opts.anchor || 'middle',
+          'font-size': opts.size || 12, 'font-weight': opts.weight || '400',
+          fill: opts.fill || 'var(--fg)',
+        }, p);
+        t.textContent = line;
+      });
+    }
+    function addDefs(svg) {
+      const defs = el('defs', {}, svg);
+      [['m-muted','var(--muted)'],['m-ok','var(--success)'],['m-warn','var(--warning)'],['m-err','var(--error)'],['m-pri','var(--primary)']].forEach(([id,c]) => {
+        const m = el('marker', { id, viewBox:'0 0 10 10', refX:'8.5', refY:'5', markerWidth:'6.5', markerHeight:'6.5', orient:'auto-start-reverse' }, defs);
+        el('path', { d:'M 0 1 L 10 5 L 0 9 z', fill:c }, m);
+      });
+    }
+
+    // TAB 1: PACKET -> BRANCHING INFRA
+    const FLOW_META = {
+      vps: {
+        title: 'Bare Metal / VPS: Nginx + Systemd (Gói tin trực tiếp trên 1 Host)',
+        badge: 'NIC → nftables → Nginx → App',
+        c: 'var(--chart-2)',
+        inLines: ['DNS → IP VPS', 'TLS 1.3 (443)'],
+        inInfo: 'Trình duyệt phân giải A/AAAA record trỏ thẳng tới IP tĩnh VPS, mở TCP + TLS handshake tới cổng 443.',
+        gateLines: ['Host NIC + Nginx', 'L7 Proxy / Systemd'],
+        gateInfo: 'Không có CNI hay NAT container: Nginx (epoll) đọc socket trực tiếp từ kernel host, chuyển qua Unix socket hoặc 127.0.0.1.',
+        hitLines: ['Static / proxy_cache', 'Trả thẳng < 1–3 ms'],
+        hitInfo: 'File tĩnh hoặc microcache Nginx nằm ngay trong OS Page Cache → sendfile() đẩy thẳng ra card mạng, không chạm app.',
+        podLines: ['Systemd Service', '127.0.0.1 / .sock'],
+        podInfo: 'Tiến trình app chạy dưới user hạn quyền do systemd giám sát (Restart=on-failure, MemoryMax cgroup v2).',
+        coldLines: ['Quá tải / OOM 137', '502 Bad Gateway'],
+        coldInfo: '1 máy duy nhất bị tràn RAM hoặc CPU → systemd restart nhưng không tự chuyển tải sang máy khác (SPOF).',
+        outLines: ['HTTP Keep-Alive', 'journald log'],
+        outInfo: 'Response ghi về socket Send Buffer, log gom qua journald/rsyslog hoặc rotate log cẩn thận tránh đầy inode.',
+      },
+      compose: {
+        title: 'Docker Compose: Bridge Network + NAT + OverlayFS',
+        badge: 'docker0 / veth → containerd',
+        c: 'var(--chart-3)',
+        inLines: ['DNS → Host IP', 'Port Map :443'],
+        inInfo: 'Packet tới card mạng host, đi qua chuỗi PREROUTING/DNAT của iptables/nftables để đổi cổng vào mạng bridge nội bộ.',
+        gateLines: ['Reverse Proxy', 'Bridge + veth pair'],
+        gateInfo: 'Container Nginx/Caddy nằm cùng user-defined bridge, phân giải tên service bằng Docker embedded DNS (127.0.0.11).',
+        hitLines: ['CDN / Proxy Cache', 'Trả nhanh < 3 ms'],
+        hitInfo: 'File tĩnh mount read-only từ host hoặc cache trong container proxy, bỏ qua upstream app.',
+        podLines: ['App Container HIT', 'OverlayFS + Volume'],
+        podInfo: 'Gói tin chui qua veth pair vào network namespace của container. Code nằm ở lowerdir, dữ liệu bền gắn Volume riêng.',
+        coldLines: ['Scale thủ công /', 'Restart container'],
+        coldInfo: 'docker compose up --scale tốn vài giây trên cùng 1 host. Host chết hoặc đầy upperdir là rớt toàn bộ dịch vụ.',
+        outLines: ['NAT Masquerade', 'stdout → JSON log'],
+        outInfo: 'Nhớ đặt max-size/max-file cho json-file log driver kẻo log docker âm thầm nuốt sạch ổ NVMe của host!',
+      },
+      k8s: {
+        title: 'Kubernetes: Ingress → Service VIP → Pod veth / CNI (eBPF)',
+        badge: 'API Server · CNI · Kubelet',
+        c: 'var(--chart-4)',
+        inLines: ['Cloud L4/L7 LB', 'Ingress / Gateway'],
+        inInfo: 'Cloud LB nhận traffic từ Internet rồi đẩy vào Ingress Controller (Nginx/Envoy) hoặc Gateway API route theo host/path.',
+        gateLines: ['Service ClusterIP', 'IPVS / eBPF / CNI'],
+        gateInfo: 'Service là IP ảo ổn định. kube-proxy (IPVS/iptables) hoặc Cilium (eBPF) chọn 1 Pod Ready trong EndpointSlice để forward.',
+        hitLines: ['CDN / Ingress Cache', 'Trả biên < 5 ms'],
+        hitInfo: 'Static asset và GET cacheable kết thúc ngay ở CDN/WAF hoặc Ingress cache mà không đánh thức Pod backend.',
+        podLines: ['Pod veth → App', 'Readiness: OK'],
+        podInfo: 'Gói tin đi qua tunnel CNI (VXLAN/Geneve/BGP) xuyên node → veth pair → container app. Nhớ canh MTU tránh treo gói lớn!',
+        coldLines: ['HPA Scale-out /', 'CrashLoopBackOff'],
+        coldInfo: 'Tải cao → HPA tạo Pod mới (Pending nếu thiếu Node!). Liveness sai hoặc OOMKilled 137 → Pod kẹt CrashLoopBackOff!',
+        outLines: ['OTel + Endpoint', 'Prometheus / Loki'],
+        outInfo: 'SIGTERM rút Pod khỏi EndpointSlice trước khi tắt (preStop + Graceful Shutdown) để deploy zero-downtime.',
+      },
+      edge: {
+        title: 'Cloudflare Edge / Workers: Anycast BGP + V8 Isolate',
+        badge: 'Anycast → PoP → Isolate',
+        c: 'var(--chart-1)',
+        inLines: ['Anycast BGP IP', 'PoP gần user nhất'],
+        inInfo: 'Hàng trăm trung tâm dữ liệu toàn cầu cùng quảng bá 1 IP Anycast — mạng tự dẫn user tới PoP cách vài ms RTT.',
+        gateLines: ['TLS 1.3 + WAF', 'Router tại Edge'],
+        gateInfo: 'TLS termination, DDoS mitigation, Bot check và rate limit xử lý ngay ở biên trước khi chạm bất kỳ compute nào.',
+        hitLines: ['Edge Cache / KV', 'HIT < 5–15 ms'],
+        hitInfo: 'Cache HIT ở PoP khu vực trả thẳng HTML/JSON/asset tĩnh mà không tốn tiền cold start hay chạm origin.',
+        podLines: ['V8 Isolate HIT', 'D1 / R2 / Hyperdrive'],
+        podInfo: 'Isolate siêu nhẹ chạy chung process, khởi động ~vài ms, gọi KV/R2/D1 hoặc proxy về origin backend.',
+        coldLines: ['Cold Isolate /', 'CPU Limit / Timeout'],
+        coldInfo: 'Scale từ 0 lên hàng nghìn RPS tức thì nhưng bị trần CPU ms, memory nhỏ (128 MB), và không mở raw TCP socket tự do.',
+        outLines: ['HTTP/3 QUIC', 'Edge Logpush'],
+        outInfo: 'Tối ưu nhất cho API biên, Auth middleware, static/SSG và spike đột biến khó dự đoán.',
+      },
+    };
+
+    function renderFlow() {
+      const m = FLOW_META[state.env];
+      document.getElementById('flow-title').textContent = m.title;
+      document.getElementById('flow-badge').textContent = m.badge;
+      const svg = document.getElementById('flow-svg');
+      svg.innerHTML = '';
+      addDefs(svg);
+      const mode = state.fm;
+
+      const nodes = [
+        { id:'in', x:16, y:170, w:138, h:72, tag:'INGRESS', c:'var(--primary)', lines:m.inLines, modes:['hit','pod','cold'], info:m.inInfo },
+        { id:'g', x:200, y:158, w:168, h:96, tag:'ROUTER / HOST', c:m.c, lines:m.gateLines, modes:['hit','pod','cold'], info:m.gateInfo },
+        { id:'hit', x:428, y:34, w:224, h:82, tag:'NHÁNH 1 · CACHE HIT', c:'var(--success)', lines:m.hitLines, modes:['hit'], info:m.hitInfo },
+        { id:'pod', x:428, y:166, w:224, h:84, tag:'NHÁNH 2 · WORKLOAD', c:'var(--primary)', lines:m.podLines, modes:['pod'], info:m.podInfo },
+        { id:'cold', x:428, y:300, w:224, h:86, tag:'NHÁNH 3 · COLD / LỖI', c:'var(--error)', lines:m.coldLines, modes:['cold'], info:m.coldInfo },
+        { id:'out', x:712, y:152, w:146, h:108, tag:'EGRESS & OBS', c:m.c, lines:m.outLines, modes:['hit','pod','cold'], info:m.outInfo },
+        { id:'cli', x:890, y:174, w:76, h:64, tag:'CLIENT', c:'var(--success)', lines:['200 / 304','/ 502-503'], modes:['hit','pod','cold'],
+          info:'Gói tin đi ngược qua TCP Send Buffer / QUIC về trình duyệt. Thời gian cảm nhận phụ thuộc P95/P99 cả hành trình.' },
+      ];
+      const edges = [
+        ['in','g','Packet vào',['hit','pod','cold'],'var(--primary)','m-pri'],
+        ['g','hit','Cache HIT',['hit'],'var(--success)','m-ok'],
+        ['g','pod','Forward app',['pod'],'var(--primary)','m-pri'],
+        ['g','cold','Spike / Crash',['cold'],'var(--error)','m-err'],
+        ['hit','out','Fast return',['hit'],'var(--success)','m-ok'],
+        ['pod','out','App response',['pod'],'var(--primary)','m-pri'],
+        ['cold','out','Retry / 50x',['cold'],'var(--error)','m-err'],
+        ['out','cli','Flush',['hit','pod','cold'],'var(--success)','m-ok'],
+      ];
+      const map = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+      [[16,138,'1. BIÊN'],[200,168,'2. MẠNG / RUNTIME'],[428,224,'3. RẼ NHÁNH HẠ TẦNG'],[712,146,'4. PHẢN HỒI'],[890,76,'5. USER']]
+        .forEach(([x,w,l]) => {
+          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'var(--muted)' }, svg);
+          t.textContent = l;
+        });
+
+      edges.forEach(([fId,tId,lbl,ms,c,mk]) => {
+        const f = map[fId], t = map[tId];
+        const x1=f.x+f.w, y1=f.y+f.h/2, x2=t.x, y2=t.y+t.h/2, mx=(x1+x2)/2;
+        const on = mode==='all' || ms.includes(mode);
+        el('path', { d:`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, fill:'none',
+          stroke:on?c:'var(--border)', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
+          'marker-end':`url(#${on?mk:'m-muted'})`, class:on&&mode!=='all'?'flow-dash':'' }, svg);
+        const pw = Math.min(126, Math.max(66, lbl.length*6.5+14)), ly=(y1+y2)/2-8;
+        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'var(--card)', stroke:on?'var(--border)':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
+        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':11.5, fill:on?'var(--fg)':'var(--muted)', opacity:on?1:0.35 }, svg);
+        tx.textContent = lbl;
+      });
+
+      nodes.forEach(n => {
+        const on = mode==='all' || n.modes.includes(mode);
+        const g = el('g', { class:'svg-node', opacity:on?1:0.34, tabindex:'0', role:'button' }, svg);
+        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'var(--content)', stroke:on?n.c:'var(--border)', 'stroke-width':on?1.8:1.2 }, g);
+        el('rect', { x:n.x, y:n.y, width:n.w, height:6, rx:3, fill:n.c, opacity:on?0.9:0.3 }, g);
+        const tg = el('text', { x:n.x+10, y:n.y+22, 'font-size':11.5, 'font-weight':'700', fill:n.c }, g);
+        tg.textContent = n.tag;
+        addTextLines(g, n.x+n.w/2, n.y+n.h/2+10, n.lines, { weight:'600' });
+        const show = () => { document.getElementById('flow-inspector').innerHTML = `<strong style="color:${n.c};">${n.lines[0]}:</strong> <span>${n.info}</span>`; };
+        g.addEventListener('click', show);
+        g.addEventListener('keydown', ev => { if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show();} });
+      });
+
+      document.getElementById('flow-inspector').innerHTML = `<strong>Gợi ý:</strong> <span class="muted">Bấm vào từng ô trên sơ đồ để soi cơ chế bên dưới (iptables/eBPF, veth, OverlayFS, OOM 137, Anycast).</span>`;
+    }
+
+    // TAB 2: DOCKER LAYER ANATOMY
+    const DOCKER_MODES = {
+      good: {
+        title: 'Good Multi-stage Dockerfile (Tách builder & runtime)',
+        size: '~25 MB',
+        sizeCls: 'badge-ok',
+        risk: 'User app (non-root)',
+        riskCls: 'badge-ok',
+        metrics: [['Image Size', '~25 MB', 'var(--success)'], ['Pull & Cold Start', '~0.8 s', 'var(--success)'], ['CVE Surface', 'Thấp', 'var(--success)']],
+        layers: [
+          ['upperdir (RW tạm)', 'Tầng ghi tạm của container đang chạy', '0 MB (clean)', 'var(--primary)', 'CoW'],
+          ['L3 · App Binary (lowerdir)', 'COPY --from=builder /out/server /app', '17 MB', 'var(--success)', 'Cache miss OK'],
+          ['L2 · CA certs + tzdata', 'Runtime libs tối thiểu + user app (uid 10001)', '3 MB', 'var(--chart-1)', 'Cache HIT'],
+          ['L1 · alpine:3.20 (lowerdir)', 'OS base siêu gọn (musl + busybox)', '5 MB', 'var(--chart-4)', 'Shared'],
+        ],
+        code: `# Stage 1: build (sẽ bị vứt bỏ!)
+FROM golang:1.23-alpine AS builder
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o /out/server .
+
+# Stage 2: runtime sạch
+FROM alpine:3.20
+RUN apk add --no-cache ca-certificates && adduser -D -u 10001 app
+COPY --from=builder /out/server /app/server
+USER 10001
+ENTRYPOINT ["/app/server"]`,
+        note: 'Thứ tự vàng: copy file dependency trước mã nguồn để tận dụng BuildKit layer cache; Stage 1 nặng 800 MB bị bỏ lại hoàn toàn — container cuối chỉ ~25 MB!',
+      },
+      bad: {
+        title: 'Bad Dockerfile (Cache bust + apt leftover + root + compiler)',
+        size: '~1.2 GB',
+        sizeCls: 'badge-err',
+        risk: 'Chạy bằng ROOT!',
+        riskCls: 'badge-err',
+        metrics: [['Image Size', '1.2 GB (48×!)', 'var(--error)'], ['Pull & Cold Start', '18–40 s', 'var(--error)'], ['CVE Surface', 'Rất cao', 'var(--error)']],
+        layers: [
+          ['upperdir (RW tràn rác)', 'App ghi log & temp trực tiếp vào OverlayFS!', '300+ MB', 'var(--error)', 'Đầy đĩa node'],
+          ['L4 · rm apt ở layer RIÊNG', 'Vô ích! File vẫn nằm nguyên ở L2 bên dưới', '+0 MB (ảo!)', 'var(--warning)', 'Bẫy kinh điển'],
+          ['L3 · COPY . . rồi mới cài', 'Sửa 1 dòng README → build lại toàn bộ deps!', '220 MB', 'var(--error)', 'Cache bust'],
+          ['L2 · apt-get install full', 'gcc, curl, git, dev headers còn nguyên trong Prod', '580 MB', 'var(--warning)', 'CVE đầy rẫy'],
+          ['L1 · ubuntu:24.04 / full SDK', 'Base khổng lồ mang đủ compiler lên production', '400 MB', 'var(--error)', 'Nặng kéo chậm'],
+        ],
+        code: `FROM golang:1.23              # Base ~850MB kèm gcc/git!
+WORKDIR /app
+COPY . .                      # Sửa 1 file → vỡ cache toàn bộ!
+RUN apt-get update && apt-get install -y curl vim build-essential
+RUN rm -rf /var/lib/apt/lists/*  # Layer riêng = KHÔNG giảm byte!
+RUN go mod download && go build -o server .
+# Quên USER → chạy quyền root!
+CMD ["./server"]`,
+        note: '3 lỗi chết người cùng lúc: (1) xóa apt cache ở RUN tách biệt không làm nhỏ image vì OverlayFS immutable; (2) COPY . . quá sớm phá cache; (3) giữ shell/curl/root biến 1 lỗi RCE thành mất cả host!',
+      },
+      distroless: {
+        title: 'Stateless Read-Only Distroless (Chuẩn Hardening Production)',
+        size: '~18 MB',
+        sizeCls: 'badge-ok',
+        risk: 'No shell · ReadOnly FS',
+        riskCls: 'badge-pri',
+        metrics: [['Image Size', '~18 MB', 'var(--success)'], ['Shell / Attack', 'Không có sh!', 'var(--success)'], ['Ghi đĩa rootfs', 'Bị khóa (RO)', 'var(--primary)']],
+        layers: [
+          ['tmpfs (/tmp, 64 MB)', 'Ghi file tạm trên RAM (chặn phình OverlayFS)', 'RAM capped', 'var(--chart-1)', 'Volatile'],
+          ['upperdir (KHÓA READ-ONLY)', 'readOnlyRootFilesystem: true (chặn ghi mã độc)', '0 MB', 'var(--success)', 'Immutable'],
+          ['L2 · Static binary (nonroot)', 'COPY --from=builder /out/server /server', '16 MB', 'var(--success)', 'Signed SHA'],
+          ['L1 · distroless/static:nonroot', 'Không apt, không bash/sh, không curl!', '2 MB', 'var(--chart-4)', 'Minimal'],
+        ],
+        code: `FROM golang:1.23-alpine AS builder
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/server .
+
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --from=builder /out/server /server
+USER nonroot:nonroot
+ENTRYPOINT ["/server"]
+# K8s securityContext:
+# readOnlyRootFilesystem: true
+# allowPrivilegeEscalation: false
+# capabilities: { drop: ["ALL"] }`,
+        note: 'Tối thiểu bề mặt tấn công: không có shell hay curl trong container để kẻ tấn công tải malware, rootfs khóa read-only. Khi cần debug khẩn cấp trên K8s hãy dùng kubectl debug (ephemeral container).',
+      },
+    };
+
+    function renderDocker() {
+      const d = DOCKER_MODES[state.dk];
+      document.getElementById('dk-title').textContent = d.title;
+      const sb = document.getElementById('dk-size-badge');
+      sb.textContent = d.size; sb.className = `badge mono fw-700 ${d.sizeCls}`;
+      const rb = document.getElementById('dk-risk-badge');
+      rb.textContent = d.risk; rb.className = `badge ${d.riskCls}`;
+      document.getElementById('dk-layers').innerHTML = d.layers.map(([name, desc, sz, c, tag]) => `
+        <div class="layer-box" style="border-left-color:${c};">
+          <div class="layer-meta">
+            <span class="small fw-700">${name}</span>
+            <span class="small muted">${desc}</span>
+          </div>
+          <div class="layer-right">
+            <span class="badge">${tag}</span>
+            <span class="mono small fw-700" style="color:${c};">${sz}</span>
+          </div>
+        </div>`).join('');
+      document.getElementById('dk-metrics').innerHTML = d.metrics.map(([lbl, val, c]) => `
+        <div style="padding:9px 10px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+          <p class="small muted">${lbl}</p>
+          <p class="mono fw-700" style="font-size:15px;color:${c};">${val}</p>
+        </div>`).join('');
+      document.getElementById('dk-code').textContent = d.code;
+      document.getElementById('dk-note').innerHTML = `<strong>Chốt thực chiến:</strong> ${d.note}`;
+    }
+
+    // TAB 3: LINUX KERNEL CGROUP V2 SIMULATOR
+    const MEM_STEPS = [128, 256, 512, 1024, 2048, 4096]; // MB
+    const CPU_STEPS = [0.25, 0.5, 1.0, 2.0, 4.0]; // vCPU
+    const APP_RSS = 620;
+    const APP_CACHE = 160;
+    const APP_WORKING = APP_RSS; // anon + active file; total = 780 MB
+    const APP_BURST_CPU = 0.9; // cores during burst
+
+    function fmtMB(mb) { return mb >= 1024 ? `${(mb/1024).toFixed(mb%1024===0?0:1)} GB` : `${mb} MB`; }
+
+    function renderKernel() {
+      const memLim = MEM_STEPS[state.memIdx];
+      const cpuLim = CPU_STEPS[state.cpuIdx];
+      document.getElementById('mem-limit-val').textContent = fmtMB(memLim);
+      document.getElementById('cpu-limit-val').textContent = `${cpuLim.toFixed(cpuLim<1?2:1)} vCPU`;
+
+      const isOOM = memLim < APP_RSS + 32; // Pod anon RSS ~620MB + overhead
+      const memTight = !isOOM && memLim < APP_RSS + APP_CACHE + 300; // <1080MB: thin headroom, cache thrashing risk
+      const throttlePct = cpuLim < APP_BURST_CPU ? Math.round((1 - cpuLim / APP_BURST_CPU) * 100) : 0;
+      const isThrottled = throttlePct > 0;
+
+      const sb = document.getElementById('kern-status');
+      let cls = 'status-ok', badge = 'badge-ok', statusTxt = 'HEALTHY — Chạy êm', color = 'var(--success)',
+          desc = `Pod còn dư headroom RAM (${fmtMB(memLim - APP_WORKING)}) và đủ CPU quota cho burst ${APP_BURST_CPU} core mà không bị CFS dừng.`;
+      if (isOOM) {
+        cls = 'status-err'; badge = 'badge-err'; statusTxt = 'OOMKilled — Exit Code 137 (SIGKILL)'; color = 'var(--error)';
+        desc = `RSS thực tế (${APP_RSS} MB + overhead) vượt trần cgroup memory.max = ${fmtMB(memLim)}! Kernel gửi SIGKILL (128+9=137) tức thì → không kịp Graceful Shutdown, dễ dính CrashLoopBackOff.`;
+      } else if (isThrottled && memTight) {
+        cls = 'status-warn'; badge = 'badge-warn'; statusTxt = `BỊ BÓP KÉP — RAM sát trần & CFS Throttle ${throttlePct}%`; color = 'var(--warning)';
+        desc = `Page Cache bị thu hồi liên tục làm tăng disk I/O, đồng thời CPU hết quota mỗi 100 ms → P99 tăng vọt dù nhìn avg CPU tưởng rảnh!`;
+      } else if (isThrottled) {
+        cls = 'status-warn'; badge = 'badge-warn'; statusTxt = `CPU CFS THROTTLING — Bị đóng băng ~${throttlePct}% chu kỳ`; color = 'var(--warning)';
+        desc = `App burst cần ${APP_BURST_CPU} core nhưng limits.cpu = ${cpuLim} → dùng hết ${Math.round(cpuLim*100)} ms quota là kernel bắt ngủ tới chu kỳ 100 ms sau! P99 giật lag dù Host còn rảnh.`;
+      } else if (memTight) {
+        cls = 'status-warn'; badge = 'badge-warn'; statusTxt = 'CẢNH BÁO — Page Cache Thrashing (Sát ngưỡng OOM)'; color = 'var(--warning)';
+        desc = `Chưa bị OOMKilled nhưng cgroup ép xả ${APP_CACHE} MB Page Cache liên tục → đọc đĩa tăng mạnh; chỉ cần 1 spike nhỏ là ăn Exit 137.`;
+      }
+      sb.className = `status-banner ${cls}`;
+      sb.innerHTML = `<div class="space-y-2" style="max-width:780px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <span class="badge ${badge} mono">${statusTxt}</span>
+          <span class="small mono muted">cgroup v2: memory.max=${memLim}M · cpu.max=${Math.round(cpuLim*100000)} 100000</span>
+        </div>
+        <p class="small">${desc}</p>
+      </div>
+      <div class="mono fw-700" style="font-size:20px;color:${color};">${isOOM ? 'Exit 137' : isThrottled ? `+${Math.round(throttlePct*2.4)} ms P99` : 'OK'}</div>`;
+
+      const memPct = Math.min(100, Math.round(((APP_RSS + APP_CACHE) / memLim) * 100));
+      const rssPct = Math.min(100, Math.round((APP_RSS / memLim) * 100));
+      const cpuPct = Math.min(100, Math.round((APP_BURST_CPU / cpuLim) * 100));
+      const p99Est = isOOM ? 'TIMEOUT / 502' : `${Math.round(28 + throttlePct * 3.1 + (memTight ? 45 : 0))} ms`;
+
+      document.getElementById('kern-bars').innerHTML = `
+        <article class="card card-tight space-y-2">
+          <div class="flex-between small"><span class="fw-700">RAM vs memory.max</span><span class="mono fw-700" style="color:${isOOM?'var(--error)':memTight?'var(--warning)':'var(--success)'};">${APP_RSS}+${APP_CACHE} / ${memLim} MB</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${memPct}%;background:${isOOM?'var(--error)':memTight?'var(--warning)':'var(--success)'};"></div></div>
+          <p class="small muted">RSS cố định chiếm <strong>${rssPct}%</strong> trần; phần còn lại là Page Cache (có thể reclaim).</p>
+        </article>
+        <article class="card card-tight space-y-2">
+          <div class="flex-between small"><span class="fw-700">CPU Quota vs Burst / 100ms</span><span class="mono fw-700" style="color:${isThrottled?'var(--warning)':'var(--success)'};">cấp ${Math.round(cpuLim*100)} ms / cần ${Math.round(APP_BURST_CPU*100)} ms</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${cpuPct}%;background:${isThrottled?'var(--warning)':'var(--chart-4)'};"></div></div>
+          <p class="small muted">${isThrottled ? `Chờ bị đóng băng ~<strong>${Math.round(100 - cpuLim*100)} ms</strong> mỗi nhịp CFS 100 ms!` : 'Dư quota — chạy mượt suốt nhịp 100 ms.'}</p>
+        </article>
+        <article class="card card-tight space-y-2">
+          <div class="flex-between small"><span class="fw-700">Hệ quả lên P99 API</span><span class="mono fw-700" style="color:${isOOM?'var(--error)':(isThrottled||memTight)?'var(--warning)':'var(--success)'};">${p99Est}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${isOOM?100:Math.min(100, 18 + throttlePct + (memTight?20:0))}%;background:${isOOM?'var(--error)':(isThrottled||memTight)?'var(--warning)':'var(--success)'};"></div></div>
+          <p class="small muted">Mẹo: luôn đặt <code>requests.cpu</code>, cân nhắc bỏ <code>limits.cpu</code> cho app độ trễ nhạy cảm.</p>
+        </article>`;
+    }
+
+    // TAB 4: K8S CONTROL LOOP + DEPLOY STRATEGIES
+    function renderK8sLoop() {
+      const svg = document.getElementById('k8s-loop-svg');
+      svg.innerHTML = '';
+      addDefs(svg);
+      const steps = [
+        { id:'cli', x:14, w:130, tag:'1. DESIRED', c:'var(--primary)', l:['kubectl apply','/ ArgoCD GitOps'],
+          info:'Dev hoặc GitOps gửi manifest YAML (Deployment, replicas=3, image SHA). Không ra lệnh imperative!' },
+        { id:'api', x:176, w:136, tag:'2. GATEKEEPER', c:'var(--chart-4)', l:['kube-apiserver','Auth · Validate'],
+          info:'Điểm giao tiếp DUY NHẤT tới etcd. Kiểm tra RBAC, schema, admission webhook rồi trả ACK sau khi etcd lưu xong.' },
+        { id:'etcd', x:344, w:126, tag:'3. SOURCE TRUTH', c:'var(--chart-2)', l:['etcd (Raft)','KV Watch Stream'],
+          info:'Lưu toàn bộ trạng thái cụm bằng Raft consensus. Cực nhạy độ trễ fsync NVMe — bắt buộc backup định kỳ!' },
+        { id:'sch', x:502, w:136, tag:'4. XẾP PHÒNG', c:'var(--chart-3)', l:['kube-scheduler','Lọc & chấm Node'],
+          info:'Nhìn thấy Pod chưa có nodeName → lọc theo requests CPU/RAM, taint/toleration, affinity rồi gán vào Node tốt nhất.' },
+        { id:'kbl', x:670, w:136, tag:'5. QUẢN GIA', c:'var(--success)', l:['kubelet (Node)','Sync + Probes'],
+          info:'Chạy trên mỗi Node: nhận lệnh tạo Pod qua watch API, mount volume, chạy Startup/Readiness/Liveness probe.' },
+        { id:'cri', x:838, w:128, tag:'6. RUNTIME', c:'var(--chart-1)', l:['containerd','runc · OverlayFS'],
+          info:'Kéo image OCI, dựng layer OverlayFS, gọi runc tạo Namespace + cgroup v2 + CNI veth pair cho Pod.' },
+      ];
+      steps.forEach((s, i) => {
+        const y = 42, h = 104;
+        const g = el('g', { class:'svg-node', tabindex:'0', role:'button' }, svg);
+        el('rect', { class:'node-box', x:s.x, y, width:s.w, height:h, rx:10, fill:'var(--content)', stroke:s.c, 'stroke-width':1.8 }, g);
+        el('rect', { x:s.x, y, width:s.w, height:6, rx:3, fill:s.c }, g);
+        const tg = el('text', { x:s.x+10, y:y+24, 'font-size':11, 'font-weight':'700', fill:s.c }, g);
+        tg.textContent = s.tag;
+        addTextLines(g, s.x+s.w/2, y+h/2+10, s.l, { weight:'600' });
+        if (i < steps.length - 1) {
+          const nx = steps[i+1].x;
+          el('line', { x1:s.x+s.w, y1:y+h/2, x2:nx-2, y2:y+h/2, stroke:s.c, 'stroke-width':2, 'marker-end':'url(#m-pri)' }, svg);
+        }
+        const show = () => { document.getElementById('k8s-loop-inspector').innerHTML = `<strong style="color:${s.c};">${s.l[0]}:</strong> <span>${s.info}</span>`; };
+        g.addEventListener('click', show);
+        g.addEventListener('keydown', ev => { if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show();} });
+      });
+      // Reconcile feedback arc
+      el('path', { d:'M 902 148 L 902 184 L 244 184 L 244 148', fill:'none', stroke:'var(--success)', 'stroke-width':1.8, class:'flow-dash', 'marker-end':'url(#m-ok)' }, svg);
+      el('rect', { x:410, y:172, width:316, height:22, rx:4, fill:'var(--card)', stroke:'var(--border)', 'stroke-width':0.9 }, svg);
+      const ft = el('text', { x:568, y:187, 'text-anchor':'middle', 'font-size':11.5, 'font-weight':'600', fill:'var(--success)' }, svg);
+      ft.textContent = 'Actual State báo ngược về API Server (Watch & Reconcile liên tục!)';
+      document.getElementById('k8s-loop-inspector').innerHTML = `<strong>Gợi ý:</strong> <span class="muted">Bấm vào từng thành phần Control Plane để xem ai nói chuyện với etcd và khi nào Pod bị kẹt Pending.</span>`;
+    }
+
+    const DEPLOY_DATA = {
+      rolling: {
+        c: 'var(--primary)',
+        note: 'Rolling Update (mặc định của K8s Deployment): thay dần từng Pod (maxUnavailable / maxSurge). Tiết kiệm tài nguyên nhưng trong lúc chuyển giao, v1 và v2 cùng chạy song song → BẮT BUỘC DB migration tương thích ngược (Expand-and-Contract)!',
+        boxes: [
+          ['Service / LB', 'Chia đều traffic\ntới Pod Ready', 'var(--primary)', 'BƯỚC 1'],
+          ['Pod v1 (2/3)', 'Đang phục vụ;\nrút dần SIGTERM', 'var(--muted)', 'ĐANG TẮT'],
+          ['Pod v2 (1/3)', 'Chờ Readiness OK\nmới nhận traffic', 'var(--success)', 'MỚI LÊN'],
+          ['Thay tiếp v1→v2', 'Lặp tới khi 3/3\nchạy bản v2', 'var(--primary)', 'LẶP LẠI'],
+          ['Rollback', 'Undo về v1 theo\nthứ tự (vài chục s)', 'var(--warning)', 'KHI LỖI'],
+        ],
+      },
+      bluegreen: {
+        c: 'var(--chart-4)',
+        note: 'Blue-Green: dựng song song 100% cụm Green (v2) rồi kiểm thử kỹ trước khi gạt Service selector từ Blue → Green trong 1 giây! Rollback tức thì, đổi lại TỐN GẤP ĐÔI RAM/CPU lúc deploy.',
+        boxes: [
+          ['Service Switch', 'Selector trỏ 100%\nvào Blue hoặc Green', 'var(--chart-4)', 'ROUTER'],
+          ['Blue (v1 · 100%)', 'Giữ nguyên dự phòng\nđể quay xe ngay', 'var(--chart-4)', 'LIVE CŨ'],
+          ['Green (v2 · 0%)', 'Smoke test nội bộ\n& warm cache xong', 'var(--success)', 'SẴN SÀNG'],
+          ['Gạt 100% → Green', 'Chuyển selector;\n1s đổi phiên bản', 'var(--success)', 'CUTOVER'],
+          ['Rollback tức thì', 'Lỗi là gạt ngược\nvề Blue trong 1s!', 'var(--warning)', 'AN TOÀN'],
+        ],
+      },
+      canary: {
+        c: 'var(--chart-1)',
+        note: 'Canary (Argo Rollouts / Envoy / Gateway API): thả 5% traffic thật vào v2 để theo dõi Error Rate & P99. Ổn mới tăng 25% → 50% → 100%. Bán kính ảnh hưởng lỗi nhỏ nhất, cần hệ thống metrics/alert chín!',
+        boxes: [
+          ['Ingress / Mesh', 'Split theo weight\nheader / % traffic', 'var(--chart-1)', 'GATEWAY'],
+          ['Stable v1 (95%)', 'Giữ trải nghiệm an\ntoàn cho số đông', 'var(--primary)', 'ỔN ĐỊNH'],
+          ['Canary v2 (5%)', 'Hứng traffic thật\nđo 4 Golden Signals', 'var(--warning)', 'THỬ NGHIỆM'],
+          ['Analysis Gate', 'Error% & P99 đạt?\nTăng 25%→100%', 'var(--success)', 'TỰ ĐỘNG'],
+          ['Auto-Abort', 'Lệch KPI → cắt 0%\nquay về v1 ngay!', 'var(--error)', 'KHI LỖI'],
+        ],
+      },
+    };
+
+    function renderDeploy() {
+      const m = DEPLOY_DATA[state.dp];
+      const svg = document.getElementById('deploy-svg');
+      svg.innerHTML = '';
+      addDefs(svg);
+      const boxW=166, boxH=132, gap=30, startX=16, y=58;
+      m.boxes.forEach((st, i) => {
+        const x = startX + i * (boxW + gap), c = st[2];
+        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'var(--content)', stroke:c, 'stroke-width':1.8 }, svg);
+        el('rect', { x, y, width:boxW, height:6, rx:3, fill:c }, svg);
+        const sb = el('text', { x:x+12, y:y+26, 'font-size':11.5, 'font-weight':'700', fill:c }, svg);
+        sb.textContent = st[3];
+        const tt = el('text', { x:x+boxW/2, y:y+56, 'text-anchor':'middle', 'font-size':12.5, 'font-weight':'700', fill:'var(--fg)' }, svg);
+        tt.textContent = st[0];
+        addTextLines(svg, x+boxW/2, y+94, st[1].split('\n'), { fill:'var(--muted)', lh:17 });
+        if (i < m.boxes.length - 1) {
+          const ax = x + boxW + gap - 2, ay = y + boxH / 2;
+          el('line', { x1:x+boxW, y1:ay, x2:ax, y2:ay, stroke:m.c, 'stroke-width':2.2, 'marker-end':'url(#m-pri)' }, svg);
+        }
+      });
+      document.getElementById('deploy-note').innerHTML = `<strong>Chốt chiến lược:</strong> ${m.note}`;
+    }
+
+    // TAB 5: COST (5 AXES — lower bar = better / cheaper / lower friction)
+    const COST_DATA = {
+      side: {
+        t: 'Side Project / 1 VPS: Docker Compose + Caddy/Nginx thắng tuyệt đối! Đừng đốt 150$/tháng tiền control plane EKS hay 20 giờ/tuần canh YAML cho vài trăm người dùng.',
+        m: [
+          ['Tiền Cloud (thấp = rẻ)', { vps:14, eks:88, k3s:34, wkr:10 }],
+          ['Chi phí vận hành / Ops (thấp = nhẹ)', { vps:18, eks:76, k3s:68, wkr:10 }],
+          ['Tốc độ Deploy / Scale (thấp = nhanh)', { vps:28, eks:60, k3s:52, wkr:12 }],
+          ['Cách ly & HA (thấp = mạnh hơn)', { vps:78, eks:22, k3s:36, wkr:28 }],
+          ['Rủi ro Lock-in (thấp = tự do)', { vps:12, eks:56, k3s:20, wkr:82 }],
+        ],
+      },
+      saas: {
+        t: 'SaaS nhỏ 5K user (1–3 dev): VPS + Docker Compose (kèm backup 3-2-1) hoặc Workers cho API nhẹ vẫn dư sức gánh; chỉ nhảy lên k3s/EKS khi bắt đầu cần multi-node HA thật sự.',
+        m: [
+          ['Tiền Cloud (thấp = rẻ)', { vps:20, eks:78, k3s:36, wkr:26 }],
+          ['Chi phí vận hành / Ops (thấp = nhẹ)', { vps:24, eks:66, k3s:64, wkr:16 }],
+          ['Tốc độ Deploy / Scale (thấp = nhanh)', { vps:32, eks:48, k3s:44, wkr:14 }],
+          ['Cách ly & HA (thấp = mạnh hơn)', { vps:68, eks:20, k3s:34, wkr:26 }],
+          ['Rủi ro Lock-in (thấp = tự do)', { vps:14, eks:54, k3s:20, wkr:78 }],
+        ],
+      },
+      ha: {
+        t: 'Microservice lớn đa vùng HA (nhiều team deploy độc lập): Managed K8s (EKS/AKS/GKE) đáng tiền nhờ ecosystem RBAC/ArgoCD/HPA/SLA control plane. Self-hosted k3s tiết kiệm cloud nhưng cần SRE cứng.',
+        m: [
+          ['Tiền Cloud (thấp = rẻ)', { vps:48, eks:68, k3s:38, wkr:72 }],
+          ['Chi phí vận hành / Ops (thấp = nhẹ)', { vps:92, eks:44, k3s:74, wkr:38 }],
+          ['Tốc độ Deploy / Scale (thấp = nhanh)', { vps:82, eks:20, k3s:28, wkr:24 }],
+          ['Cách ly & HA (thấp = mạnh hơn)', { vps:84, eks:14, k3s:26, wkr:32 }],
+          ['Rủi ro Lock-in (thấp = tự do)', { vps:16, eks:48, k3s:18, wkr:86 }],
+        ],
+      },
+      edge: {
+        t: 'Traffic đột biến / Toàn cầu / API biên (0 → 50K RPS trong 30 giây): Serverless / Workers thắng sạch về cold start, Anycast và không lo pod Pending khi spike. Canh kỹ giới hạn CPU/egress và lock-in.',
+        m: [
+          ['Tiền Cloud (thấp = rẻ)', { vps:62, eks:76, k3s:58, wkr:22 }],
+          ['Chi phí vận hành / Ops (thấp = nhẹ)', { vps:58, eks:64, k3s:76, wkr:12 }],
+          ['Tốc độ Deploy / Scale (thấp = nhanh)', { vps:84, eks:46, k3s:52, wkr:10 }],
+          ['Cách ly & HA (thấp = mạnh hơn)', { vps:72, eks:22, k3s:38, wkr:16 }],
+          ['Rủi ro Lock-in (thấp = tự do)', { vps:15, eks:50, k3s:20, wkr:88 }],
+        ],
+      },
+      gpu: {
+        t: 'On-Premise / GPU AI (chi phí egress lớn, model nặng, chạy 24/7): Bare Metal/Compose hoặc k3s nội bộ rẻ hơn cloud nhiều lần! Workers gần như không hợp cho training hay giữ GPU VRAM bền.',
+        m: [
+          ['Tiền Cloud (thấp = rẻ)', { vps:18, eks:86, k3s:24, wkr:92 }],
+          ['Chi phí vận hành / Ops (thấp = nhẹ)', { vps:32, eks:58, k3s:62, wkr:26 }],
+          ['Tốc độ Deploy / Scale (thấp = nhanh)', { vps:40, eks:36, k3s:38, wkr:80 }],
+          ['Cách ly & HA (thấp = mạnh hơn)', { vps:56, eks:22, k3s:28, wkr:84 }],
+          ['Rủi ro Lock-in (thấp = tự do)', { vps:10, eks:54, k3s:16, wkr:90 }],
+        ],
+      },
+    };
+    const OPT_LIST = [
+      ['vps','VPS + Compose','var(--chart-2)'],
+      ['eks','Managed K8s','var(--chart-4)'],
+      ['k3s','Self-host k3s','var(--chart-3)'],
+      ['wkr','Serverless/Workers','var(--chart-1)'],
+    ];
+    function renderCost() {
+      const d = COST_DATA[state.cs];
+      document.getElementById('cost-bars').innerHTML = d.m.map(([n, vs]) => {
+        const isPos = n.includes('Cách ly') || n.includes('Tốc độ');
+        return `<article class="card space-y-2"><h3>${n}</h3>
+        ${OPT_LIST.map(([k, lbl, c]) => {
+          const v = vs[k];
+          const tag = isPos
+            ? (v<=25?'Rất tốt':v<=50?'Khá':v<=75?'Hạn chế':'Yếu')
+            : (v<=25?'Rất thấp':v<=50?'Trung bình':v<=75?'Cao':'Rất cao');
+          return `<div class="small"><div class="flex-between"><span class="fw-600">${lbl}</span><span class="mono muted">${tag}</span></div>
+            <div class="bar-track" style="margin-top:4px;"><div class="bar-fill" style="width:${v}%;background:${c};"></div></div></div>`;
+        }).join('')}</article>`;
+      }).join('');
+      document.getElementById('cost-takeaway').innerHTML = `<strong>Chốt thực tế:</strong> ${d.t}`;
+    }
+
+    // TAB 6: 18 INFRA BUILDING BLOCKS
+    const STACK = [
+      { name:'systemd / cgroup v2', cat:'Linux / OS', lang:'C', rt:'ok', mech:'Init process, Restart policy, MemoryMax & cpu.max', when:'Quản lý service trên VPS/host hoặc làm slice K8s', trap:'Quên LimitNOFILE mặc định thấp làm rớt socket' },
+      { name:'epoll / io_uring / sysctl', cat:'Linux / OS', lang:'C (Kernel)', rt:'ok', mech:'I/O multiplexing & kernel network/VM tuning', when:'Tải cao Nginx/proxy, tối ưu somaxconn/conntrack', trap:'Copy sysctl trên mạng không hiểu rõ gây drop gói' },
+      { name:'Namespaces / seccomp', cat:'Linux / OS', lang:'C (Kernel)', rt:'ok', mech:'Cô lập PID/NET/MNT/UTS và lọc syscall nguy hiểm', when:'Mọi container & sandbox bảo mật trên Linux', trap:'Chạy --privileged xóa sạch lớp bảo vệ namespace!' },
+      { name:'Dockerfile / BuildKit', cat:'Container', lang:'Go / OCI', rt:'pri', mech:'Build layer cache song song, multi-stage, secret mount', when:'Đóng gói app tái lập giữa dev/staging/prod', trap:'COPY . . trước bước cài deps gây cache bust' },
+      { name:'containerd / runc', cat:'Container', lang:'Go', rt:'pri', mech:'CRI runtime quản lý snapshot/image & gọi kernel tạo NS', when:'Bên dưới Docker Engine & mọi K8s node hiện đại', trap:'Gỡ lỗi bằng docker ps trên node chạy containerd' },
+      { name:'OverlayFS / Distroless', cat:'Container', lang:'C (FS) / OCI', rt:'ok', mech:'Union FS (lowerdir RO + upperdir RW) & rootfs không shell', when:'Giảm size image, chặn ghi file rác & RCE', trap:'Ghi log nặng vào upperdir gây copy-up & đầy đĩa' },
+      { name:'Kubernetes (API / etcd)', cat:'Orchestration', lang:'Go', rt:'warn', mech:'Reconcile loop declarative, Raft state, scheduler', when:'Nhiều team/service cần HA multi-AZ & autoscaling', trap:'etcd đặt trên ổ chậm hoặc không backup snapshot' },
+      { name:'k3s (Lightweight K8s)', cat:'Orchestration', lang:'Go', rt:'pri', mech:'Binary đơn gọn thay etcd bằng SQLite/dqlite tùy chọn', when:'Edge, on-prem, homelab, startup muốn học/dùng K8s nhẹ', trap:'Tự chịu trách nhiệm nâng cấp, CNI & HA node' },
+      { name:'Helm / Kustomize / ArgoCD', cat:'Orchestration', lang:'Go / YAML', rt:'pri', mech:'Template manifest & GitOps tự đồng bộ từ Git', when:'Quản lý hàng chục môi trường/release tránh sửa tay', trap:'Helm chart quá rối hoặc auto-prune xóa nhầm PVC!' },
+      { name:'Nginx / Caddy / HAProxy', cat:'Networking / TLS', lang:'C / Go', rt:'ok', mech:'Reverse proxy L4/L7, TLS termination, cache, rate limit', when:'Đầu vào chuẩn mọi VPS/Docker Compose/LB nội bộ', trap:'Quên X-Forwarded-For hoặc worker_connections thấp' },
+      { name:'Cilium (eBPF CNI)', cat:'Networking / TLS', lang:'Go / C (eBPF)', rt:'ok', mech:'Định tuyến Pod, NetworkPolicy & observability ở kernel', when:'K8s quy mô vừa–lớn thay thế iptables chậm chạp', trap:'Cần Linux kernel mới & đội ops quen debug Hubble' },
+      { name:'CoreDNS / Cloudflare Pingora', cat:'Networking / TLS', lang:'Go / Rust', rt:'ok', mech:'DNS service discovery nội bộ & proxy biên tốc độ cao', when:'Phân giải Service K8s, CDN/Anycast toàn cầu', trap:'ndots:5 trong K8s gây nhân 5× lượng truy vấn DNS!' },
+      { name:'Terraform / OpenTofu', cat:'IaC / CI-CD', lang:'Go / HCL', rt:'pri', mech:'Quản lý hạ tầng cloud qua state + plan/apply + drift', when:'VPC, LB, DNS, DB, bucket tái tạo 100% từ Git', trap:'Để tfstate local hoặc trong Git làm lộ secret' },
+      { name:'GitHub Actions / Buildx', cat:'IaC / CI-CD', lang:'YAML / C#', rt:'warn', mech:'Pipeline test → build multi-arch → push SHA tag', when:'Tự động hóa CI/CD gần mã nguồn, runner ephemeral', trap:'Deploy bằng tag :latest không rollback xác định được' },
+      { name:'Ansible / Packer', cat:'IaC / CI-CD', lang:'Python / Go', rt:'warn', mech:'Cấu hình host idempotent qua SSH & nướng golden VM image', when:'Bare Metal/VPS hàng loạt, cứng hóa SSH/firewall', trap:'Chạy playbook không check --diff gây đổi config sống' },
+      { name:'Prometheus / Grafana / Loki', cat:'Obs / Security', lang:'Go / TS', rt:'pri', mech:'TSDB metrics (Golden Signals), dashboard & gom log nhãn', when:'Theo dõi CPU throttle, OOM, P99, lỗi 5xx theo thời gian', trap:'Nhãn high-cardinality (user_id/path thô) nổ RAM!' },
+      { name:'OpenTelemetry Collector', cat:'Obs / Security', lang:'Go', rt:'pri', mech:'Thu thập & chuyển tiếp OTLP traces/metrics/logs chuẩn', when:'Độc lập vendor giám sát, nối trace xuyên Ingress→App→DB', trap:'Không sampling 100% trace tải lớn sẽ tốn núi tiền' },
+      { name:'Vault / External Secrets / Trivy', cat:'Obs / Security', lang:'Go', rt:'warn', mech:'Quản lý/rotate secret động & quét CVE image/IaC', when:'Cấm .env cứng, chặn image dính lỗ hổng lên Prod', trap:'Token Vault sống vĩnh viễn hoặc quên unseal khi restart' },
+    ];
+    function renderStack() {
+      const kw = state.stackSearch.trim().toLowerCase();
+      const rows = STACK.filter(d => (state.stackCat==='all'||d.cat===state.stackCat) &&
+        (!kw || `${d.name} ${d.cat} ${d.lang} ${d.mech} ${d.when} ${d.trap}`.toLowerCase().includes(kw)));
+      document.getElementById('stack-body').innerHTML = rows.map(d => {
+        const cls = d.rt==='ok'?'badge-ok':d.rt==='warn'?'badge-warn':'badge-pri';
+        return `<tr><td class="fw-700">${d.name}</td><td><span class="badge">${d.cat}</span></td>
+          <td><span class="badge ${cls} mono">${d.lang}</span></td><td>${d.mech}</td><td>${d.when}</td><td class="muted">${d.trap}</td></tr>`;
+      }).join('') || `<tr><td colspan="6" class="muted" style="text-align:center;padding:20px;">Không có mục nào khớp bộ lọc.</td></tr>`;
+    }
+
+    // TAB 7: 24 TEACHER GLOSSARY TERMS
+    const GLOSSARY = [
+      // Linux & Kernel (6)
+      { term:'Namespace (PID/NET/MNT/UTS)', cat:'Linux & Kernel',
+        analogy:'Vách ngăn trong 1 tòa nhà chung (Host Kernel): mỗi phòng chỉ thấy bàn ghế, danh bạ và số cửa của riêng mình.',
+        tech:'Cô lập góc nhìn tài nguyên kernel (process ID, mạng, mount, hostname, IPC, user) cho tiến trình.',
+        where:'Docker, containerd, Kubernetes Pod, sandbox unshare.',
+        pitfall:'Chỉ giấu góc nhìn chứ KHÔNG tự khóa trần CPU/RAM — thiếu cgroup 1 container ăn sập cả host.' },
+      { term:'cgroup v2 (Control Group)', cat:'Linux & Kernel',
+        analogy:'Công tơ điện và cầu dao gắn cho từng phòng để không ai kéo sập điện toàn tòa nhà.',
+        tech:'Giới hạn và đo lường CPU, RAM, I/O, số PID theo cây phân cấp hợp nhất (unified hierarchy).',
+        where:'Docker --memory/--cpus, K8s requests/limits, systemd slices.',
+        pitfall:'Runtime cũ (JVM/Go đời thấp) từng đọc nhầm RAM cả host thay vì trần cgroup.' },
+      { term:'OOMKilled (Exit Code 137)', cat:'Linux & Kernel',
+        analogy:'Bảo vệ ngắt cầu dao thẳng tay phòng dùng lố điện để cứu tòa nhà khỏi cháy.',
+        tech:'Kernel gửi SIGKILL (128+9=137) khi RAM vượt memory.max của cgroup hoặc host cạn RAM.',
+        where:'Docker inspect (OOMKilled: true), K8s describe pod, dmesg.',
+        pitfall:'SIGKILL không chạy Graceful Shutdown hay flush log — luôn theo dõi working_set và chừa headroom.' },
+      { term:'CPU CFS Throttling', cat:'Linux & Kernel',
+        analogy:'Được phép uống 0.5 cốc mỗi 100 ms; uống hết trong 10 ms đầu thì 90 ms sau phải ngồi im dù quán vắng.',
+        tech:'Completely Fair Scheduler tạm dừng container đến chu kỳ quota tiếp theo khi chạm cpu.max.',
+        where:'Pod K8s đặt limits.cpu quá thấp cho app đa luồng (JVM, Go, Node).',
+        pitfall:'Avg CPU nhìn thấp nhưng P99 nhảy vọt! Nhiều team bỏ limits.cpu và chỉ giữ requests.cpu.' },
+      { term:'Inode & File Descriptor (ulimit)', cat:'Linux & Kernel',
+        analogy:'Đĩa còn 50 GB nhưng hết phiếu ghi mục lục (inode) vẫn báo đầy; fd là số hồ sơ mở tối đa.',
+        tech:'Mỗi file chiếm 1 inode trên ext4/xfs; mỗi socket/pipe/file mở chiếm 1 fd trong kernel.',
+        where:'Nginx, cache triệu file nhỏ, df -i, ulimit -n, ss -s.',
+        pitfall:'Thấy báo "No space left on device" dù df -h trống → kiểm tra ngay df -i!' },
+      { term:'Page Cache & Copy-on-Write (CoW)', cat:'Linux & Kernel',
+        analogy:'Sách hay đọc để sẵn trên bàn (Page Cache); phát chung bản photo, ai sửa dòng nào mới chép trang đó (CoW).',
+        tech:'Kernel tận dụng RAM rảnh đệm đĩa nóng; CoW hoãn sao chép dữ liệu cho tới lúc ghi.',
+        where:'Linux VFS, Kafka sendfile, OverlayFS, fork(), ZFS/Btrfs.',
+        pitfall:'Đừng hoảng khi free -h báo used cao — đọc cột available vì Linux tự thu hồi cache.' },
+
+      // Container & Storage (6)
+      { term:'OCI Image & Container Layer', cat:'Container & Storage',
+        analogy:'Image như chồng giấy can in sẵn bất biến; container đặt thêm 1 tờ giấy nháp lên trên để ghi lúc chạy.',
+        tech:'Chuẩn đóng gói filesystem thành nhiều layer read-only định danh bằng sha256 để dùng chung.',
+        where:'Docker Hub, GHCR, ECR, BuildKit, containerd.',
+        pitfall:'Đặt COPY . . trước RUN cài dependency làm vỡ cache layer mỗi lần sửa 1 dòng code!' },
+      { term:'OverlayFS (lower/upper/merged)', cat:'Container & Storage',
+        analogy:'Nhìn xuyên qua chồng phim trong suốt: dưới chỉ đọc, sửa gì được vẽ đè lên tấm trên cùng (upperdir).',
+        tech:'Union FS ghép nhiều lowerdir read-only với 1 upperdir read-write thành cây thư mục merged.',
+        where:'Docker overlay2, containerd snapshotter, K8s container rootfs.',
+        pitfall:'Ghi log/file lớn trực tiếp vào upperdir gây copy-up chậm và làm đầy ổ đĩa host.' },
+      { term:'Multi-stage Build & Distroless', cat:'Container & Storage',
+        analogy:'Xây nhà xong dọn sạch giàn giáo; Distroless thậm chí tháo luôn cửa sổ thừa không cần dùng.',
+        tech:'Tách stage compiler khỏi stage runtime siêu nhỏ không shell/apt/curl để giảm size & CVE.',
+        where:'Dockerfile production cho Go, Rust, Java, Node.js.',
+        pitfall:'Xóa apt cache ở dòng RUN tách biệt không giảm byte nào vì layer trước vẫn giữ file!' },
+      { term:'Bind Mount vs Volume vs tmpfs', cat:'Container & Storage',
+        analogy:'Bind = móc thẳng thư mục host; Volume = kho do Docker/K8s quản lý; tmpfs = bàn nháp trên RAM.',
+        tech:'3 kiểu gắn dữ liệu bền/tạm ra ngoài vòng đời writable layer của OverlayFS.',
+        where:'Docker Compose, K8s PV/PVC, emptyDir memory.',
+        pitfall:'tmpfs vẫn bị tính vào hạn mức memory.max cgroup — ghi tràn là ăn OOMKilled 137!' },
+      { term:'containerd & runc (CRI)', cat:'Container & Storage',
+        analogy:'Docker là tổng thầu; containerd là tổ trưởng kéo vật tư; runc là thợ trực tiếp dựng phòng ở kernel.',
+        tech:'K8s giao tiếp qua chuẩn CRI tới containerd; containerd gọi OCI runtime runc tạo NS/cgroup.',
+        where:'Kubernetes node, Docker Engine, crictl, nerdctl.',
+        pitfall:'Trên node K8s hiện đại gõ docker ps sẽ rỗng — dùng crictl ps để debug container!' },
+      { term:'Stateless vs Stateful Workload', cat:'Container & Storage',
+        analogy:'Lễ tân (Stateless) đổi ca thoải mái; thủ kho (Stateful) phải nhớ chính xác vị trí từng thùng hàng.',
+        tech:'Stateless không lưu trạng thái bền cục bộ; Stateful cần DNS/PVC cố định và thứ tự khởi động.',
+        where:'K8s Deployment (API/Web) vs StatefulSet (DB, Kafka).',
+        pitfall:'Đừng vội nhét DB chính vào K8s nếu team chưa diễn tập backup/failover PVC thành thạo.' },
+
+      // Network & K8s (6)
+      { term:'Anycast DNS & TLS Termination', cat:'Network & K8s',
+        analogy:'Chuỗi cửa hàng dùng chung 1 tổng đài dẫn khách tới chi nhánh gần nhất và bóc niêm phong ngay quầy cửa.',
+        tech:'Nhiều PoP toàn cầu cùng quảng bá 1 IP qua BGP; proxy biên giải mã HTTPS một lần.',
+        where:'Cloudflare Edge, CloudFront, Nginx, ALB, Envoy.',
+        pitfall:'Bật TLS Flexible (Edge→Origin HTTP trần) lộ gói tin — luôn dùng Full (Strict) / mTLS.' },
+      { term:'veth pair, Bridge & CNI', cat:'Network & K8s',
+        analogy:'Sợi dây mạng ảo xuyên tường nối phòng container với ổ chia bridge host; CNI nối dây giữa các tòa nhà.',
+        tech:'Cặp interface ảo chuyển gói qua network namespace; CNI cấp Pod IP & định tuyến liên node.',
+        where:'docker0, br-*, Flannel, Calico, Cilium.',
+        pitfall:'Sai MTU do lớp encap VXLAN/Geneve gây hiện tượng ping thông nhưng tải payload lớn bị treo!' },
+      { term:'iptables / IPVS / eBPF', cat:'Network & K8s',
+        analogy:'iptables đọc danh sách từ trên xuống; IPVS tra bảng băm ngay; eBPF gắn cảm biến thẳng ở cổng kernel.',
+        tech:'3 cơ chế NAT, load balance và chính sách mạng trong Linux kernel (O(n) vs O(1) vs bytecode).',
+        where:'kube-proxy, nftables, Cilium, XDP DDoS mitigation.',
+        pitfall:'Nghìn Service trên iptables tốn CPU khi reload rule — nên lên IPVS hoặc Cilium eBPF.' },
+      { term:'K8s Control Plane & etcd', cat:'Network & K8s',
+        analogy:'API Server là lễ tân giữ chìa, etcd là sổ gốc, Scheduler xếp phòng, Kubelet là quản gia sai thợ.',
+        tech:'Kiến trúc reconcile loop: đọc Desired State từ etcd (Raft) và kéo Actual State khớp liên tục.',
+        where:'kube-apiserver, etcd, kube-scheduler, kubelet.',
+        pitfall:'etcd cực nhạy độ trễ fsync NVMe — đĩa chậm hoặc quên backup snapshot là mất cả cụm!' },
+      { term:'Pod, Deployment & Service', cat:'Network & K8s',
+        analogy:'Pod = căn hộ IP tạm; Deployment = cam kết luôn giữ đủ 3 căn sáng đèn; Service = số hotline cố định.',
+        tech:'Pod gom container chung NS; Deployment quản lý ReplicaSet; Service giữ ClusterIP & EndpointSlice.',
+        where:'Mọi manifest YAML trong Kubernetes.',
+        pitfall:'Tuyệt đối không hardcode Pod IP — Pod thay là đổi IP; luôn gọi DNS của Service!' },
+      { term:'Ingress vs Gateway API', cat:'Network & K8s',
+        analogy:'Ingress là biển chỉ đường đơn giản; Gateway API phân làn hiện đại tách rõ quyền Infra và App.',
+        tech:'Chuẩn hóa routing L7 (TLS/host/header/canary weight), thay thế rừng annotation riêng từng hãng.',
+        where:'Nginx Ingress, Traefik, Envoy Gateway, Cilium Gateway.',
+        pitfall:'Ingress cũ lệ thuộc annotation riêng vendor khó di chuyển — cụm mới ưu tiên Gateway API.' },
+
+      // CI/CD & Obs/DR (6)
+      { term:'Readiness / Liveness / Startup', cat:'CI/CD & Obs/DR',
+        analogy:'Startup = dậy xong chưa; Readiness = mở đón khách chưa; Liveness = còn tỉnh không để gọi cấp cứu.',
+        tech:'Startup tạm tắt probe kia khi boot chậm; Readiness rút khỏi LB; Liveness kích hoạt restart.',
+        where:'K8s Pod spec, Compose healthcheck, LB target group.',
+        pitfall:'Gắn check DB vào Liveness → DB lag 3 giây làm K8s restart sạch toàn bộ Pod!' },
+      { term:'HPA vs VPA vs Cluster Autoscaler', cat:'CI/CD & Obs/DR',
+        analogy:'HPA thuê thêm người; VPA nâng bàn ghế to hơn; Cluster Autoscaler mở rộng thêm mặt bằng tòa nhà.',
+        tech:'Tự co giãn ngang (replica), dọc (requests/limits) và thêm/bớt VM node khi Pod Pending.',
+        where:'EKS/GKE/AKS, Karpenter, KEDA (scale theo queue lag).',
+        pitfall:'Thiếu resources.requests thì HPA mù không tính được % CPU để scale!' },
+      { term:'Rolling / Blue-Green / Canary', cat:'CI/CD & Obs/DR',
+        analogy:'Rolling thay từng bàn; Blue-Green dựng quán mới rồi gạt cầu dao; Canary thử 5% khách trước.',
+        tech:'3 chiến lược deploy zero-downtime đánh đổi giữa chi phí RAM, tốc độ rollback và bán kính lỗi.',
+        where:'K8s Deployment, Argo Rollouts, Envoy traffic splitting.',
+        pitfall:'Bắt buộc DB migration tương thích ngược (Expand-and-Contract) để v1 & v2 chạy song song!' },
+      { term:'IaC & Drift Detection (State)', cat:'CI/CD & Obs/DR',
+        analogy:'IaC là bản vẽ trên Git; State là sổ hiện trạng; Drift là ai đó lén đập tường mà không sửa bản vẽ.',
+        tech:'So sánh code ↔ state ↔ cloud API để lên plan thay đổi tối thiểu trước khi apply.',
+        where:'Terraform, OpenTofu, Pulumi, CloudFormation.',
+        pitfall:'Cấm lưu tfstate local hoặc commit lên Git (lộ secret!) — dùng remote state có khóa lock.' },
+      { term:'4 Golden Signals (SRE)', cat:'CI/CD & Obs/DR',
+        analogy:'4 đồng hồ trên tap-lô: tốc độ chậm (Latency), lượng xe (Traffic), báo hỏng (Errors), nhiệt máy (Sat).',
+        tech:'Khung giám sát ưu tiên triệu chứng người dùng thấy thay vì cảnh báo rời rạc hàng trăm chart.',
+        where:'Prometheus, Grafana, Alertmanager, Datadog.',
+        pitfall:'Đừng alert vì CPU nháy 80% 10 giây; hãy alert theo Error rate, P99 và Saturation kéo dài!' },
+      { term:'RPO vs RTO & Immutable Backup', cat:'CI/CD & Obs/DR',
+        analogy:'RPO = chịu mất bao phút dữ liệu; RTO = bao lâu phải mở lại quán; Immutable = két khóa chống xóa.',
+        tech:'Mục tiêu khôi phục kết hợp chuẩn backup 3-2-1 (3 bản, 2 loại media, 1 offsite khóa WORM).',
+        where:'Disaster Recovery plan, S3/R2 Object Lock, Postgres/etcd backup.',
+        pitfall:'Backup chưa từng diễn tập restore thử thì thực tế coi như CHƯA CÓ BACKUP!' },
+    ];
+    function renderGlossary() {
+      const kw = state.glossSearch.trim().toLowerCase();
+      const items = GLOSSARY.filter(g => (state.glossCat==='all'||g.cat===state.glossCat) &&
+        (!kw || `${g.term} ${g.cat} ${g.analogy} ${g.tech} ${g.where} ${g.pitfall}`.toLowerCase().includes(kw)));
+      document.getElementById('gloss-grid').innerHTML = items.map(g => `
+        <article class="term-card">
+          <div class="flex-between"><h3 style="font-size:15px;">${g.term}</h3><span class="badge">${g.cat}</span></div>
+          <p class="term-row analogy"><strong>Hiểu nôm na:</strong> ${g.analogy}</p>
+          <p class="term-row"><strong>Bản chất:</strong> ${g.tech}</p>
+          <p class="term-row"><strong>Gặp ở đâu:</strong> ${g.where}</p>
+          <p class="term-row pitfall"><strong>Mẹo / Lỗi hay gặp:</strong> ${g.pitfall}</p>
+        </article>`).join('') || `<div class="card muted">Không có thuật ngữ khớp từ khóa.</div>`;
+    }
+
+    // Sync exact badge counts dynamically
+    document.querySelector('#stack-filter-btns [data-cat="all"]').textContent = `Tất cả (${STACK.length})`;
+    document.querySelector('#gloss-filter-btns [data-gcat="all"]').textContent = `Tất cả (${GLOSSARY.length})`;
+
+    // WIRING
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b===btn)));
+        ['flow','container','kernel','k8s','cost','map','glossary'].forEach(id => {
+          document.getElementById(`panel-${id}`).classList.toggle('hidden', id!==state.tab);
+        });
+      });
+    });
+    function bindSeg(id, key, fn) {
+      const box = document.getElementById(id);
+      box.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b===btn)));
+          fn(btn.dataset[key]);
+        });
+      });
+    }
+    bindSeg('flow-env-btns', 'env', v => { state.env=v; renderFlow(); });
+    bindSeg('flow-mode-btns', 'fm', v => { state.fm=v; renderFlow(); });
+    bindSeg('docker-btns', 'dk', v => { state.dk=v; renderDocker(); });
+    bindSeg('deploy-btns', 'dp', v => { state.dp=v; renderDeploy(); });
+    bindSeg('cost-btns', 'cs', v => { state.cs=v; renderCost(); });
+    bindSeg('stack-filter-btns', 'cat', v => { state.stackCat=v; renderStack(); });
+    bindSeg('gloss-filter-btns', 'gcat', v => { state.glossCat=v; renderGlossary(); });
+
+    const memSlider = document.getElementById('mem-slider');
+    const cpuSlider = document.getElementById('cpu-slider');
+    const kernPresets = document.getElementById('kern-presets');
+    function syncPresetBtns(active) {
+      kernPresets.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kp===active)));
+    }
+    memSlider.addEventListener('input', e => { state.memIdx=Number(e.target.value); syncPresetBtns(''); renderKernel(); });
+    cpuSlider.addEventListener('input', e => { state.cpuIdx=Number(e.target.value); syncPresetBtns(''); renderKernel(); });
+    bindSeg('kern-presets', 'kp', v => {
+      if (v==='healthy') { state.memIdx=4; state.cpuIdx=3; }
+      else if (v==='oom') { state.memIdx=2; state.cpuIdx=3; }
+      else if (v==='throttle') { state.memIdx=4; state.cpuIdx=0; }
+      memSlider.value = String(state.memIdx);
+      cpuSlider.value = String(state.cpuIdx);
+      renderKernel();
+    });
+
+    document.getElementById('stack-search').addEventListener('input', e => { state.stackSearch=e.target.value; renderStack(); });
+    document.getElementById('gloss-search').addEventListener('input', e => { state.glossSearch=e.target.value; renderGlossary(); });
+
+    renderFlow(); renderDocker(); renderKernel(); renderK8sLoop(); renderDeploy(); renderCost(); renderStack(); renderGlossary();
+  </script>
+</body>
+</html>

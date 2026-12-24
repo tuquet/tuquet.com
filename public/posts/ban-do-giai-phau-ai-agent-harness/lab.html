@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG &amp; MCP · Nguyen Dinh Tu</title>
+  <meta name="description" content="Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode &amp; KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/lab.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="tuquet.com" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG &amp; MCP · Nguyen Dinh Tu" />
+  <meta property="og:description" content="Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode &amp; KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI." />
+  <meta property="og:url" content="https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/lab.html" />
+  <meta property="og:image" content="https://tuquet.com/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG &amp; MCP · Nguyen Dinh Tu" />
+  <meta name="twitter:description" content="Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode &amp; KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI." />
+  <meta name="twitter:image" content="https://tuquet.com/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"AI Harness Lab","headline":"AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG & MCP · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode & KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI.","url":"https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/lab.html","inLanguage":"vi","datePublished":"2026-12-20","dateModified":"2026-12-20","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness"}}</script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --content: #f4f4f5;
+      --border: #e4e4e7;
+      --fg: #18181b;
+      --muted: #71717a;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+      --accent: #f4f4f5;
+      --success: #047857;
+      --warning: #9a5b00;
+      --error: #b91c1c;
+      --chart-1: #0f766e;
+      --chart-2: #c2410c;
+      --chart-3: #6d28d9;
+      --chart-4: #1d4ed8;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --card: #111113;
+      --content: #18181b;
+      --border: #27272a;
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --primary: #fafafa;
+      --primary-fg: #09090b;
+      --accent: #27272a;
+      --success: #4ade80;
+      --warning: #eab308;
+      --error: #f87171;
+      --chart-1: #4db6ac;
+      --chart-2: #d98a52;
+      --chart-3: #9b87d4;
+      --chart-4: #6897d4;
+      --shadow: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, .mono { font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+    code {
+      background: var(--content); border: 1px solid var(--border); border-radius: 4px;
+      padding: 1px 5px; font-size: 12px;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+    @media (min-width: 640px) { .container { padding: 28px 24px 48px; } }
+
+    .header {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .header-left { max-width: 720px; }
+    .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 26px; } }
+    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+    h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    h3 { margin: 0; font-size: 14px; font-weight: 650; }
+    p { margin: 0; }
+
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .legend-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .theme-btn {
+      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .tab-nav { overflow-x: auto; padding-bottom: 4px; }
+    .tab-strip { display: inline-flex; gap: 8px; white-space: nowrap; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
+    }
+
+    .panel { display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .card-tight { padding: 13px 14px; }
+    .controls { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 900px) { .controls-row { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--content); color: var(--fg); font-size: 12px; cursor: pointer; font-weight: 500;
+    }
+    .seg-btn:hover { border-color: var(--primary); }
+    .seg-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--primary); font-weight: 700; }
+
+    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) and (max-width: 959px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .svg-wrap { overflow-x: auto; padding-bottom: 4px; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+    .svg-node { cursor: pointer; transition: opacity 150ms ease; }
+    .svg-node:hover rect.node-box { stroke-width: 2.3; }
+    .flow-dash { stroke-dasharray: 6 4; animation: flowMove 1.4s linear infinite; }
+    @keyframes flowMove { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
+
+    .inspector {
+      border: 1px solid var(--border); background: var(--content); border-radius: 8px;
+      padding: 11px 13px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; border: 1px solid var(--border); background: var(--content); color: var(--muted); white-space: nowrap;
+    }
+    .badge-native { color: var(--success); border-color: var(--success); background: transparent; font-weight: 600; }
+    .badge-gc { color: var(--warning); border-color: var(--warning); background: transparent; font-weight: 600; }
+    .badge-hybrid { color: var(--primary); border-color: var(--primary); background: transparent; font-weight: 600; }
+
+    .bar-track {
+      width: 100%; height: 11px; border-radius: 999px; background: var(--content);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 280ms ease; }
+    .stacked-track {
+      display: flex; width: 100%; height: 22px; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--content);
+    }
+    .stacked-seg { height: 100%; transition: width 280ms ease; }
+
+    .search-input {
+      width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px;
+    }
+    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--content); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+
+    .term-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+    }
+    .term-row { font-size: 12.5px; line-height: 1.5; }
+    .term-row.analogy {
+      background: var(--content); border-left: 3px solid var(--primary);
+      padding: 7px 10px; border-radius: 0 6px 6px 0;
+    }
+    .term-row.pitfall { color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
+
+    .guard-item {
+      display: flex; align-items: flex-start; gap: 9px; cursor: pointer;
+      padding: 11px; border-radius: 8px; background: var(--content); border: 1px solid var(--border);
+    }
+    .guard-item:hover { border-color: var(--primary); }
+    .guard-item input { margin-top: 2px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+
+    .slider-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+  
+    .lab-back {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
+    }
+    .lab-back a {
+      color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .lab-back a:hover { color: var(--fg); border-bottom-color: var(--border); }
+    .lab-back a.back-primary { color: var(--fg); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <nav class="lab-back" aria-label="Điều hướng bài viết">
+          <a class="back-primary" href="/posts/ban-do-giai-phau-ai-agent-harness">← Quay lại bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/posts">Tất cả bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/">tuquet.com</a>
+        </nav>
+        <p class="eyebrow">AI Harness Lab · Bản đồ tương tác 7 tab</p>
+        <h1>Hiểu bản chất mọi hệ thống AI Agent / LLM: Context · Inference · Tools · Evals</h1>
+        <p class="subtitle">
+          Từ 1 user prompt → Harness &amp; Context Window → Prefill/Decode &amp; KV Cache → RAG/MCP/Sandbox → Guardrails &amp; 24 thuật ngữ kiểu giáo viên.
+        </p>
+      </div>
+      <div class="header-right">
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-4);"></span>RAG</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-2);"></span>Coding Agent</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-3);"></span>MCP Orchestrator</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-1);"></span>Workflow DAG</span>
+        <button id="theme-toggle" class="theme-btn" type="button">Giao diện: Sáng</button>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tab-nav" aria-label="Các chuyên đề AI Harness">
+      <div class="tab-strip">
+        <button class="tab-btn" data-tab="flow" aria-selected="true">1. Prompt → Rẽ nhánh Agent</button>
+        <button class="tab-btn" data-tab="context" aria-selected="false">2. Anatomy Context Window (Ngân sách Token)</button>
+        <button class="tab-btn" data-tab="kv" aria-selected="false">3. Prefill vs Decode &amp; KV Cache</button>
+        <button class="tab-btn" data-tab="rag" aria-selected="false">4. RAG vs Long Context vs Fine-tune</button>
+        <button class="tab-btn" data-tab="cost" aria-selected="false">5. Cost (Đánh đổi 5 trục)</button>
+        <button class="tab-btn" data-tab="map" aria-selected="false">6. Bản đồ &amp; Stack AI Harness</button>
+        <button class="tab-btn" data-tab="glossary" aria-selected="false">7. Thuật ngữ (Giáo viên)</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: PROMPT -> BRANCHING AGENT -->
+    <section id="panel-flow" class="panel">
+      <div class="card controls controls-row">
+        <div class="ctrl-group">
+          <span class="ctrl-label">Chọn kiến trúc Harness xử lý Prompt</span>
+          <div class="btn-row" id="flow-arch-btns">
+            <button class="seg-btn" data-arch="rag" aria-pressed="true">Chatbot RAG</button>
+            <button class="seg-btn" data-arch="coding" aria-pressed="false">Coding Agent (Harness + Shell/Tools)</button>
+            <button class="seg-btn" data-arch="mcp" aria-pressed="false">MCP Tool Orchestrator</button>
+            <button class="seg-btn" data-arch="dag" aria-pressed="false">Deterministic Workflow (Graph/DAG)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Nhánh rẽ xử lý</span>
+          <div class="btn-row" id="flow-mode-btns">
+            <button class="seg-btn" data-fm="all" aria-pressed="true">Cả 3 nhánh</button>
+            <button class="seg-btn" data-fm="fast" aria-pressed="false">KV Cache HIT (Fast)</button>
+            <button class="seg-btn" data-fm="loop" aria-pressed="false">Tool / RAG Loop</button>
+            <button class="seg-btn" data-fm="block" aria-pressed="false">Fallback / HITL / Block</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <h2 id="flow-title"></h2>
+          <span id="flow-badge" class="badge mono"></span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="flow-svg" viewBox="0 0 980 420" style="min-width:760px;" role="img" aria-label="Sơ đồ rẽ nhánh request trong AI Harness"></svg>
+        </div>
+        <div id="flow-inspector" class="inspector"></div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-4);">
+          <div class="flex-between"><h3>Chatbot RAG</h3><span class="badge mono">1–2 Turn</span></div>
+          <p class="small muted"><strong>Truy xuất Hybrid → Ghép context → Sinh kèm citation.</strong> Kiểm soát chi phí &amp; độ trễ dễ nhất cho Q&amp;A tài liệu.</p>
+          <p class="small fw-600" style="color:var(--primary);">→ Bắt buộc ACL filter trước khi đưa vào prompt.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-2);">
+          <div class="flex-between"><h3>Coding Agent</h3><span class="badge mono">Shell / Sandbox</span></div>
+          <p class="small muted"><strong>Vòng lặp đọc/sửa/chạy test</strong> qua container/MicroVM cô lập. Output test dài dễ làm phình history.</p>
+          <p class="small fw-600" style="color:var(--warning);">→ Cần Sandbox, Max-Turn Cap &amp; Compaction.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-3);">
+          <div class="flex-between"><h3>MCP Orchestrator</h3><span class="badge mono">JSON-RPC Tools</span></div>
+          <p class="small muted"><strong>Kết nối chuẩn hóa nhiều dịch vụ ngoài</strong> (DB, Git, Mail, Ticket) qua giao thức MCP.</p>
+          <p class="small fw-600" style="color:var(--error);">→ Dump 50 tool schema sẽ làm nổ context!</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-1);">
+          <div class="flex-between"><h3>Workflow DAG</h3><span class="badge mono">Code-Driven</span></div>
+          <p class="small muted"><strong>Code giữ vô lăng chuyển nhánh</strong>, LLM chỉ làm node nhỏ (classify/extract/draft) có JSON schema chặt.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Ổn định, rẻ &amp; dễ viết evals nhất ở prod.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANATOMY CONTEXT WINDOW -->
+    <section id="panel-context" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Ngân sách cửa sổ ngữ cảnh 200K Token (Context Window Budget)</h2>
+          <p class="small muted">Mỗi turn gọi LLM đều phải gánh lại toàn bộ các khối bên dưới — chọn kịch bản để thấy vì sao agent chậm, đắt và "quên giữa chừng".</p>
+        </div>
+        <div class="btn-row" id="ctx-btns">
+          <button class="seg-btn" data-cx="clean" aria-pressed="true">Gọn sạch (Best Practice)</button>
+          <button class="seg-btn" data-cx="bloat" aria-pressed="false">MCP/Tool Bloat (50 tools dump!)</button>
+          <button class="seg-btn" data-cx="history" aria-pressed="false">Unbounded History (Lost in the Middle)</button>
+          <button class="seg-btn" data-cx="compact" aria-pressed="false">Compacted Memory + Subagent</button>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <h3 id="ctx-title"></h3>
+          <span id="ctx-total" class="badge mono fw-700" style="font-size:13px;"></span>
+        </div>
+        <div class="space-y-2">
+          <div id="ctx-stacked" class="stacked-track" role="img" aria-label="Tỷ lệ chiếm dụng 200K token"></div>
+          <div id="ctx-legend" class="btn-row small muted"></div>
+        </div>
+        <div id="ctx-bars" class="space-y-2"></div>
+        <div id="ctx-note" class="inspector"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PREFILL VS DECODE & KV CACHE -->
+    <section id="panel-kv" class="panel hidden">
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Mô phỏng vật lý LLM Inference: Prefill vs Decode &amp; KV Cache</h2>
+            <p class="small muted">Chỉ số chuẩn hóa — <strong>mô hình trực quan theo độ phức tạp</strong> (không phải bảng giá hay benchmark cứng của nhà cung cấp).</p>
+          </div>
+          <span class="badge mono badge-hybrid">Normalized Complexity Index</span>
+        </div>
+
+        <div class="grid grid-3" style="align-items:end;">
+          <div class="ctrl-group">
+            <div class="flex-between small"><span class="ctrl-label">Độ dài Input Prompt</span><span id="kv-in-val" class="mono fw-700">16K token</span></div>
+            <input id="kv-in-slider" type="range" min="0" max="6" value="3" />
+            <div class="flex-between small muted"><span>1K</span><span>16K</span><span>128K</span></div>
+          </div>
+          <div class="ctrl-group">
+            <div class="flex-between small"><span class="ctrl-label">Độ dài Output sinh ra</span><span id="kv-out-val" class="mono fw-700">1.000 token</span></div>
+            <input id="kv-out-slider" type="range" min="0" max="4" value="2" />
+            <div class="flex-between small muted"><span>200</span><span>1.000</span><span>4.000</span></div>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">Tỷ lệ Prefix / KV Cache HIT</span>
+            <div class="btn-row" id="kv-cache-btns">
+              <button class="seg-btn" data-hit="0" aria-pressed="false">0% (Cold)</button>
+              <button class="seg-btn" data-hit="50" aria-pressed="false">50%</button>
+              <button class="seg-btn" data-hit="85" aria-pressed="true">85% (Warm)</button>
+              <button class="seg-btn" data-hit="95" aria-pressed="false">95%</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="kv-metrics" class="grid grid-4"></div>
+
+        <div class="card card-tight space-y-2" style="background:var(--content);">
+          <div class="flex-between small">
+            <span class="fw-700">Tỷ trọng công việc tương đối trong 1 lượt (Prefill vs Decode sau Cache HIT)</span>
+            <span id="kv-split-label" class="mono fw-700"></span>
+          </div>
+          <div id="kv-split-bar" class="stacked-track"></div>
+          <p id="kv-insight" class="small muted"></p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card space-y-3">
+          <h3>Pha 1: Prefill (Compute-bound · Song song · TTFT)</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 158" style="min-width:360px;" aria-label="Prefill compute-bound parallel">
+              <rect x="10" y="18" width="118" height="120" rx="8" fill="var(--content)" stroke="var(--primary)" stroke-width="1.6"/>
+              <text x="69" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Input Tokens</text>
+              <text x="69" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">1K → 128K</text>
+              <text x="69" y="92" text-anchor="middle" font-size="12" fill="var(--muted)">(bỏ phần</text>
+              <text x="69" y="110" text-anchor="middle" font-size="12" fill="var(--success)">Cache HIT)</text>
+              <line x1="130" y1="78" x2="174" y2="78" stroke="var(--primary)" stroke-width="2" class="flow-dash"/>
+              <polygon points="180,78 171,73 171,83" fill="var(--primary)"/>
+              <rect x="184" y="28" width="128" height="100" rx="8" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <text x="248" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--chart-2)">GPU Tensor Core</text>
+              <text x="248" y="80" text-anchor="middle" font-size="12" fill="var(--muted)">MatMul song song</text>
+              <text x="248" y="100" text-anchor="middle" font-size="12" fill="var(--muted)">O(n + α·n²)</text>
+              <line x1="314" y1="78" x2="348" y2="78" stroke="var(--success)" stroke-width="2"/>
+              <polygon points="354,78 345,73 345,83" fill="var(--success)"/>
+              <rect x="358" y="34" width="92" height="88" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.6"/>
+              <text x="404" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">Ghi KV</text>
+              <text x="404" y="84" text-anchor="middle" font-size="12" fill="var(--muted)">ra HBM</text>
+              <text x="404" y="104" text-anchor="middle" font-size="12" fill="var(--success)">→ TTFT</text>
+            </svg>
+          </div>
+        </article>
+        <article class="card space-y-3">
+          <h3>Pha 2: Decode (Memory-bandwidth-bound · Tuần tự · TPOT)</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 158" style="min-width:360px;" aria-label="Decode memory-bandwidth-bound sequential">
+              <rect x="10" y="20" width="132" height="116" rx="8" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.6"/>
+              <text x="76" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3)">HBM GPU VRAM</text>
+              <text x="76" y="72" text-anchor="middle" font-size="12" fill="var(--muted)">Model Weights</text>
+              <text x="76" y="92" text-anchor="middle" font-size="12" fill="var(--muted)">+ Toàn bộ KV</text>
+              <text x="76" y="112" text-anchor="middle" font-size="12" fill="var(--warning)">(tăng theo N)</text>
+              <line x1="144" y1="78" x2="188" y2="78" stroke="var(--chart-3)" stroke-width="2" class="flow-dash"/>
+              <polygon points="194,78 185,73 185,83" fill="var(--chart-3)"/>
+              <rect x="198" y="34" width="124" height="88" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
+              <text x="260" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--error)">1 token / bước</text>
+              <text x="260" y="84" text-anchor="middle" font-size="12" fill="var(--muted)">Nạp lại VRAM</text>
+              <text x="260" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">ở MỖI chữ mới!</text>
+              <line x1="324" y1="78" x2="352" y2="78" stroke="var(--chart-1)" stroke-width="2"/>
+              <polygon points="358,78 349,73 349,83" fill="var(--chart-1)"/>
+              <rect x="362" y="34" width="88" height="88" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.6"/>
+              <text x="406" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">TPOT</text>
+              <text x="406" y="84" text-anchor="middle" font-size="12" fill="var(--muted)">&amp; TPS</text>
+              <text x="406" y="104" text-anchor="middle" font-size="12" fill="var(--chart-1)">→ Stream</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: RAG VS LONG CONTEXT VS FINE-TUNE + HARNESS LOOP -->
+    <section id="panel-rag" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Hybrid RAG vs Long Context + Prefix Cache vs Fine-tuning</h2>
+          <p class="small muted">Chọn hướng tiếp cận để soi đường dữ liệu và ranh giới phù hợp — đừng dùng Fine-tuning cho dữ liệu đổi hằng ngày!</p>
+        </div>
+        <div class="btn-row" id="rag-btns">
+          <button class="seg-btn" data-rg="rag" aria-pressed="true">Hybrid RAG (BM25 + Vector + Rerank)</button>
+          <button class="seg-btn" data-rg="long" aria-pressed="false">Long Context + Prefix Cache</button>
+          <button class="seg-btn" data-rg="ft" aria-pressed="false">Fine-tuning (LoRA / SFT)</button>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="svg-wrap">
+          <svg id="rag-svg" viewBox="0 0 980 248" style="min-width:740px;" aria-label="So sánh Hybrid RAG, Long Context và Fine-tuning"></svg>
+        </div>
+        <div id="rag-note" class="inspector"></div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h3>Vòng lặp Agent Harness: <code>Observe → Think → Act → Verify</code></h3>
+            <p class="small muted">LLM chỉ là bộ não dự đoán xác suất; Harness mới là khung thép đảm bảo an toàn, ngân sách và chất lượng đầu ra.</p>
+          </div>
+          <span id="guard-progress" class="badge badge-native mono">0/7 sẵn sàng prod</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 96" style="min-width:700px;" aria-label="Vòng lặp Agent Harness Observe Think Act Verify">
+            <rect x="16" y="18" width="196" height="58" rx="9" fill="var(--content)" stroke="var(--chart-4)" stroke-width="1.8"/>
+            <text x="114" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--chart-4)">1. OBSERVE</text>
+            <text x="114" y="61" text-anchor="middle" font-size="12" fill="var(--muted)">Prompt + State + Tool Output</text>
+            <line x1="214" y1="47" x2="260" y2="47" stroke="var(--muted)" stroke-width="2"/>
+            <polygon points="266,47 257,42 257,52" fill="var(--muted)"/>
+            <rect x="270" y="18" width="196" height="58" rx="9" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.8"/>
+            <text x="368" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--chart-3)">2. THINK</text>
+            <text x="368" y="61" text-anchor="middle" font-size="12" fill="var(--muted)">Lập kế hoạch &amp; chọn schema tool</text>
+            <line x1="468" y1="47" x2="514" y2="47" stroke="var(--muted)" stroke-width="2"/>
+            <polygon points="520,47 511,42 511,52" fill="var(--muted)"/>
+            <rect x="524" y="18" width="196" height="58" rx="9" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
+            <text x="622" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--chart-2)">3. ACT (Sandbox)</text>
+            <text x="622" y="61" text-anchor="middle" font-size="12" fill="var(--muted)">Gọi tool idempotent + kiểm quyền</text>
+            <line x1="722" y1="47" x2="768" y2="47" stroke="var(--muted)" stroke-width="2"/>
+            <polygon points="774,47 765,42 765,52" fill="var(--muted)"/>
+            <rect x="778" y="18" width="186" height="58" rx="9" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
+            <text x="871" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--success)">4. VERIFY</text>
+            <text x="871" y="61" text-anchor="middle" font-size="12" fill="var(--muted)">Test / Schema / Budget / HITL</text>
+            <path d="M 871 78 L 871 90 L 114 90 L 114 82" fill="none" stroke="var(--warning)" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <polygon points="114,76 109,84 119,84" fill="var(--warning)"/>
+          </svg>
+        </div>
+        <div id="guard-list" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: COST (5 AXES) -->
+    <section id="panel-cost" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Chi phí &amp; Đánh đổi 5 trục (thấp hơn = rẻ hơn / lợi thế hơn)</h2>
+          <p class="small muted">So sánh tương đối theo bản chất kiến trúc — không phải benchmark cứng cho mọi mô hình.</p>
+        </div>
+        <div class="btn-row" id="cost-btns">
+          <button class="seg-btn" data-cs="qa" aria-pressed="true">Q&amp;A tài liệu nội bộ</button>
+          <button class="seg-btn" data-cs="coding" aria-pressed="false">Coding Agent đa file</button>
+          <button class="seg-btn" data-cs="support" aria-pressed="false">Support CSKH độ tin cậy cao</button>
+          <button class="seg-btn" data-cs="extract" aria-pressed="false">Trích xuất dữ liệu lớn</button>
+          <button class="seg-btn" data-cs="domain" aria-pressed="false">Tri thức chuyên ngành ít đổi</button>
+        </div>
+      </div>
+      <div id="cost-bars" class="grid grid-3"></div>
+      <div id="cost-takeaway" class="card" style="border-left:4px solid var(--primary);font-size:13.5px;"></div>
+    </section>
+
+    <!-- TAB 6: UNIVERSAL AI HARNESS MAP -->
+    <section id="panel-map" class="panel hidden">
+      <div class="card space-y-3">
+        <h2>Khung 6 câu hỏi giải phẫu MỌI hệ thống AI Agent / LLM trong 5 phút</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--primary);">1. Context Budget?</p>
+            <p class="small muted">System, Rules, Tools, RAG, History ăn bao nhiêu % cửa sổ?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-2);">2. Inference Physics?</p>
+            <p class="small muted">Nghẽn TTFT (Prefill) hay TPS (Decode)? Cache HIT bao nhiêu %?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-1);">3. Memory &amp; RAG?</p>
+            <p class="small muted">Hybrid BM25+Vector, ACL, Compaction hay tách Subagent?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-3);">4. Tools &amp; Sandbox?</p>
+            <p class="small muted">MCP nào bật? Có MicroVM/Container và tool idempotent?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--error);">5. Control Loop?</p>
+            <p class="small muted">DAG cố định hay Agent loop? Max-turn &amp; HITL nằm đâu?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--success);">6. Evals &amp; Obs?</p>
+            <p class="small muted">Golden Set, Judge, trace token/cost và chống injection?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Bảng tra cứu 18 mảnh ghép cốt lõi của AI Harness hiện đại</h2>
+            <p class="small muted">Rõ ngôn ngữ/runtime, cơ chế chính, khi nào dùng và cái bẫy chí mạng của từng lớp.</p>
+          </div>
+          <input id="stack-search" class="search-input" type="search" placeholder="Tìm vLLM, MCP, pgvector, Firecracker, Langfuse..." />
+        </div>
+        <div class="btn-row" id="stack-filter-btns">
+          <button class="seg-btn" data-cat="all" aria-pressed="true">Tất cả (18)</button>
+          <button class="seg-btn" data-cat="Inference Engine" aria-pressed="false">Inference Engine</button>
+          <button class="seg-btn" data-cat="Vector / Hybrid Search" aria-pressed="false">Vector / Hybrid Search</button>
+          <button class="seg-btn" data-cat="Orchestration" aria-pressed="false">Orchestration</button>
+          <button class="seg-btn" data-cat="Protocol / MCP" aria-pressed="false">Protocol / MCP</button>
+          <button class="seg-btn" data-cat="Sandbox / Tools" aria-pressed="false">Sandbox / Tools</button>
+          <button class="seg-btn" data-cat="Evals / Obs" aria-pressed="false">Evals / Obs</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thành phần</th>
+                <th>Lớp</th>
+                <th>Ngôn ngữ / Runtime</th>
+                <th>Cơ chế chính</th>
+                <th>Dùng khi nào</th>
+                <th>Bẫy hay gặp</th>
+              </tr>
+            </thead>
+            <tbody id="stack-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: GLOSSARY + 6-LAYER AI STACK -->
+    <section id="panel-glossary" class="panel hidden">
+      <div class="card space-y-3">
+        <div>
+          <h2>Bản đồ 6 tầng AI Inference &amp; Agent Stack (từ App xuống Weights)</h2>
+          <p class="small muted">Hiểu đường đi từ Prompt → Context → Token → Attention → VRAM → Disk để tối ưu đúng tầng gây chậm hoặc tốn tiền.</p>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 236" style="min-width:740px;" role="img" aria-label="6 tầng AI Inference và Agent Stack">
+            <rect x="14" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
+            <rect x="14" y="16" width="144" height="7" rx="3" fill="var(--chart-2)"/>
+            <text x="86" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">1. HARNESS APP</text>
+            <text x="86" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">User / Harness</text>
+            <text x="86" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Loop / DAG / HITL</text>
+            <text x="86" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Budget &amp; Sandbox</text>
+            <text x="86" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Evals / OTel Trace</text>
+
+            <rect x="176" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.8"/>
+            <rect x="176" y="16" width="144" height="7" rx="3" fill="var(--chart-3)"/>
+            <text x="248" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3)">2. NGỮ CẢNH</text>
+            <text x="248" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Prompt &amp; Tools</text>
+            <text x="248" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">System + Rules</text>
+            <text x="248" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">MCP Schema + RAG</text>
+            <text x="248" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">History (stateless!)</text>
+
+            <rect x="338" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8"/>
+            <rect x="338" y="16" width="144" height="7" rx="3" fill="var(--primary)"/>
+            <text x="410" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">3. MÃ HÓA</text>
+            <text x="410" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Token &amp; Embed</text>
+            <text x="410" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">BPE Tokenizer</text>
+            <text x="410" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Token ID → Vector</text>
+            <text x="410" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Vị trí (RoPE)</text>
+
+            <rect x="500" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
+            <rect x="500" y="16" width="144" height="7" rx="3" fill="var(--success)"/>
+            <text x="572" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">4. TÍNH TOÁN</text>
+            <text x="572" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Attention / GPU</text>
+            <text x="572" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Prefill (TTFT)</text>
+            <text x="572" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Decode (TPOT/TPS)</text>
+            <text x="572" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Constrained FSM</text>
+
+            <rect x="662" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
+            <rect x="662" y="16" width="144" height="7" rx="3" fill="var(--error)"/>
+            <text x="734" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">5. BỘ NHỚ NÓNG</text>
+            <text x="734" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">KV Cache / HBM</text>
+            <text x="734" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">PagedAttention</text>
+            <text x="734" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Prefix Cache HIT</text>
+            <text x="734" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Nút thắt băng thông</text>
+
+            <rect x="824" y="16" width="142" height="178" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
+            <rect x="824" y="16" width="142" height="7" rx="3" fill="var(--chart-1)"/>
+            <text x="895" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">6. LƯU TRỮ</text>
+            <text x="895" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Weights / Disk</text>
+            <text x="895" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Safetensors / GGUF</text>
+            <text x="895" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">FP16 / FP8 / INT4</text>
+            <text x="895" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">LoRA Adapter</text>
+
+            <line x1="30" y1="214" x2="950" y2="214" stroke="var(--muted)" stroke-width="1.6"/>
+            <polygon points="956,214 946,209 946,219" fill="var(--muted)"/>
+            <text x="490" y="230" text-anchor="middle" font-size="12" fill="var(--muted)">Mỗi token Decode ở tầng 4 đều kéo weights + KV Cache từ tầng 5 (Prefix HIT né tính lại tầng 4 cho phần đầu!)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Từ điển AI Harness &amp; LLM (Giáo viên giải thích dễ hiểu)</h2>
+            <p class="small muted">4 ý ngắn mỗi thẻ: Hiểu nôm na → Bản chất → Gặp ở đâu → Mẹo / Lỗi hay gặp.</p>
+          </div>
+          <input id="gloss-search" class="search-input" type="search" placeholder="Tìm KV Cache, MCP, Reranker, LoRA, Evals..." />
+        </div>
+        <div class="btn-row" id="gloss-filter-btns">
+          <button class="seg-btn" data-gcat="all" aria-pressed="true">Tất cả (24)</button>
+          <button class="seg-btn" data-gcat="Inference & Token" aria-pressed="false">Inference &amp; Token</button>
+          <button class="seg-btn" data-gcat="Prompt & Context" aria-pressed="false">Prompt &amp; Context</button>
+          <button class="seg-btn" data-gcat="RAG & Knowledge" aria-pressed="false">RAG &amp; Knowledge</button>
+          <button class="seg-btn" data-gcat="Agent, MCP & Evals" aria-pressed="false">Agent, MCP &amp; Evals</button>
+        </div>
+      </div>
+
+      <div id="gloss-grid" class="grid grid-2"></div>
+    </section>
+
+  </div>
+
+  <script>
+    // Theme toggle (localStorage key: ai-lab-theme)
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? 'Giao diện: Tối' : 'Giao diện: Sáng';
+      try { localStorage.setItem('ai-lab-theme', t); } catch (_) {}
+    }
+    const saved = (() => { try { return localStorage.getItem('ai-lab-theme'); } catch (_) { return null; } })();
+    applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    const state = {
+      tab: 'flow',
+      arch: 'rag',
+      fm: 'all',
+      cx: 'clean',
+      kvInIdx: 3,
+      kvOutIdx: 2,
+      kvHit: 85,
+      rg: 'rag',
+      guards: new Set(),
+      cs: 'qa',
+      stackCat: 'all',
+      stackSearch: '',
+      glossCat: 'all',
+      glossSearch: '',
+    };
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}, parent = null) {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    function addTextLines(p, x, y, lines, opts = {}) {
+      const lh = opts.lh || 16;
+      const sy = y - ((lines.length - 1) * lh) / 2;
+      lines.forEach((line, i) => {
+        const t = el('text', {
+          x, y: sy + i * lh, 'text-anchor': opts.anchor || 'middle',
+          'font-size': opts.size || 12, 'font-weight': opts.weight || '400',
+          fill: opts.fill || 'var(--fg)',
+        }, p);
+        t.textContent = line;
+      });
+    }
+    function addDefs(svg) {
+      const defs = el('defs', {}, svg);
+      [['m-muted','var(--muted)'],['m-ok','var(--success)'],['m-warn','var(--warning)'],['m-err','var(--error)'],['m-pri','var(--primary)']].forEach(([id,c]) => {
+        const m = el('marker', { id, viewBox:'0 0 10 10', refX:'8.5', refY:'5', markerWidth:'6.5', markerHeight:'6.5', orient:'auto-start-reverse' }, defs);
+        el('path', { d:'M 0 1 L 10 5 L 0 9 z', fill:c }, m);
+      });
+    }
+
+    // TAB 1: PROMPT -> AGENT BRANCHING
+    const FLOW_META = {
+      rag: ['Chatbot RAG: Truy xuất Hybrid trước khi gọi LLM', '1–2 Turn · Grounded + ACL', 'var(--chart-4)',
+        ['RAG Harness', 'ACL + Hybrid + Pack'],
+        'Lắp prefix cố định (System + Policy) tách riêng phần RAG động phía sau để tận dụng Prefix Cache. Lọc quyền ACL trước khi đưa chunk vào context — không để model tự lọc bí mật!'],
+      coding: ['Coding Agent: Harness + Shell/File Tools trong Sandbox', 'Multi-Turn Loop · Sandbox', 'var(--chart-2)',
+        ['Agent Harness Loop', 'Shell / LSP / Test'],
+        'Mỗi lượt chạy pytest/build sinh hàng nghìn dòng log — phải cắt ngắn (truncate) + nén context định kỳ. Mọi lệnh shell/network phải nằm sau container/MicroVM sandbox + permission gate.'],
+      mcp: ['MCP Tool Orchestrator: Điều phối công cụ chuẩn JSON-RPC', 'Streamable HTTP / stdio', 'var(--chart-3)',
+        ['MCP Client Hub', 'Tool Filter + Schema'],
+        'Không nạp mù toàn bộ 50 tool MCP vào prompt (context bloat!). Dùng lazy tool discovery hoặc nhóm tool theo vai trò để giảm token và tăng độ chính xác khi chọn hàm.'],
+      dag: ['Deterministic Workflow: Graph / DAG do Code kiểm soát', 'Predictable · Schema Gate', 'var(--chart-1)',
+        ['State Graph (DAG)', 'Code Route + LLM Node'],
+        'Code kiểm soát chuyển trạng thái và retry; LLM chỉ xử lý từng bước hẹp (classify, extract, summarize) kèm JSON schema. Latency và token budget ổn định nhất ở production.'],
+    };
+
+    function renderFlow() {
+      const [title, badge, color, gateLines, gateInfo] = FLOW_META[state.arch];
+      document.getElementById('flow-title').textContent = title;
+      document.getElementById('flow-badge').textContent = badge;
+      const svg = document.getElementById('flow-svg');
+      svg.innerHTML = '';
+      addDefs(svg);
+      const mode = state.fm;
+
+      const nodes = [
+        { id:'u', x:16, y:170, w:132, h:72, tag:'INPUT', c:'var(--primary)', lines:['User Prompt','+ Session State'], modes:['fast','loop','block'],
+          info:'Đầu vào phải đi qua kiểm tra quota token, lọc secret/PII, gắn trace_id và kiểm tra Prompt Injection cơ bản trước khi ghép vào prompt hệ thống.' },
+        { id:'h', x:196, y:160, w:162, h:92, tag:'HARNESS', c:color, lines:gateLines, modes:['fast','loop','block'], info:gateInfo },
+        { id:'fast', x:424, y:34, w:222, h:80, tag:'NHÁNH 1 · FAST', c:'var(--success)', lines:['Prompt/KV Cache HIT','Prefill gần 0 · trả nhanh'], modes:['fast'],
+          info:'Giữ nguyên System Prompt + Rules + Tool Schemas ổn định ở đầu prompt (không chèn timestamp động!). Khi cache prefix HIT, TTFT giảm mạnh và tiết kiệm compute Prefill.' },
+        { id:'loop', x:424, y:166, w:222, h:84, tag:'NHÁNH 2 · LOOP', c:'var(--warning)', lines:['Tool / RAG Retrieval Loop','Observe → Act → Verify'], modes:['loop'],
+          info:'Chạy truy xuất Hybrid RAG hoặc gọi tool/shell trong sandbox có giới hạn timeout + max-turn cap. Cắt gọn stdout dài để chống context bloat và vòng lặp đốt token!' },
+        { id:'block', x:424, y:300, w:222, h:86, tag:'NHÁNH 3 · GATE', c:'var(--error)', lines:['Fallback / HITL / Block','Guardrail & Approval'], modes:['block'],
+          info:'Kích hoạt khi phát hiện Prompt Injection, chạm budget/max-turn, schema fail sau retry, hoặc hành động phá hủy (DROP DB, gửi mail thật, push code) cần người duyệt (HITL).' },
+        { id:'ver', x:708, y:148, w:140, h:116, tag:'VERIFY', c:color, lines:['Schema / Test','Citation Check','OTel Token Log'], modes:['fast','loop','block'],
+          info:'Kiểm tra cứng JSON Schema / unit test / citation tồn tại thật. Ghi log token input, cached, output, tool latency và lý do dừng vòng lặp.' },
+        { id:'out', x:882, y:174, w:86, h:64, tag:'OUT', c:'var(--success)', lines:['Stream','SSE / UI'], modes:['fast','loop','block'],
+          info:'Stream từng token (TPOT) qua SSE về giao diện để người dùng cảm nhận phản hồi tức thì thay vì đợi trắng màn hình.' },
+      ];
+      const edges = [
+        ['u','h','Assemble',['fast','loop','block'],'var(--primary)','m-pri'],
+        ['h','fast','Prefix HIT',['fast'],'var(--success)','m-ok'],
+        ['h','loop','Call tool / RAG',['loop'],'var(--warning)','m-warn'],
+        ['h','block','Risk / Limit',['block'],'var(--error)','m-err'],
+        ['fast','ver','Low TTFT',['fast'],'var(--success)','m-ok'],
+        ['loop','ver','Tool output',['loop'],'var(--warning)','m-warn'],
+        ['block','ver','Deny / Ask',['block'],'var(--error)','m-err'],
+        ['ver','out','Approved',['fast','loop','block'],'var(--success)','m-ok'],
+      ];
+      const map = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+      [[16,132,'1. REQUEST'],[196,162,'2. HARNESS'],[424,222,'3. RẼ NHÁNH XỬ LÝ'],[708,140,'4. VERIFY'],[882,86,'5. CLIENT']]
+        .forEach(([x,w,l]) => {
+          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'var(--muted)' }, svg);
+          t.textContent = l;
+        });
+
+      edges.forEach(([fId,tId,lbl,ms,c,mk]) => {
+        const f = map[fId], t = map[tId];
+        const x1=f.x+f.w, y1=f.y+f.h/2, x2=t.x, y2=t.y+t.h/2, mx=(x1+x2)/2;
+        const on = mode==='all' || ms.includes(mode);
+        el('path', { d:`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, fill:'none',
+          stroke:on?c:'var(--border)', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
+          'marker-end':`url(#${on?mk:'m-muted'})`, class:on&&mode!=='all'?'flow-dash':'' }, svg);
+        const pw = Math.min(130, Math.max(66, lbl.length*6.5+14)), ly=(y1+y2)/2-8;
+        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'var(--card)', stroke:on?'var(--border)':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
+        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':12, fill:on?'var(--fg)':'var(--muted)', opacity:on?1:0.35 }, svg);
+        tx.textContent = lbl;
+      });
+
+      nodes.forEach(n => {
+        const on = mode==='all' || n.modes.includes(mode);
+        const g = el('g', { class:'svg-node', opacity:on?1:0.34, tabindex:'0', role:'button' }, svg);
+        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'var(--content)', stroke:on?n.c:'var(--border)', 'stroke-width':on?1.8:1.2 }, g);
+        el('rect', { x:n.x, y:n.y, width:n.w, height:6, rx:3, fill:n.c, opacity:on?0.9:0.3 }, g);
+        const tg = el('text', { x:n.x+10, y:n.y+22, 'font-size':12, 'font-weight':'700', fill:n.c }, g);
+        tg.textContent = n.tag;
+        addTextLines(g, n.x+n.w/2, n.y+n.h/2+10, n.lines, { weight:'600' });
+        const show = () => { document.getElementById('flow-inspector').innerHTML = `<strong style="color:${n.c};">${n.lines[0]}:</strong> <span>${n.info}</span>`; };
+        g.addEventListener('click', show);
+        g.addEventListener('keydown', ev => { if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show();} });
+      });
+
+      document.getElementById('flow-inspector').innerHTML = `<strong>Gợi ý:</strong> <span class="muted">Bấm vào từng ô trên sơ đồ để soi context bloat, sandboxing, permission gate và latency.</span>`;
+    }
+
+    // TAB 2: ANATOMY CONTEXT WINDOW (200K TOKENS)
+    const CTX_CAP = 200; // in K tokens
+    const CTX_PATTERNS = {
+      clean: {
+        title: 'Gọn sạch (Best Practice): Chỉ nạp đúng 5–8 tool & chunk đã rerank',
+        note: 'Giữ mức dùng ~25% cửa sổ giúp TTFT rất nhanh, Prefix Cache giữ được phần System+Rules+Tools (12K), còn dư 150K cho suy luận hoặc mở rộng có chọn lọc.',
+        parts: [
+          ['System Prompt (vai trò & mục tiêu)', 3, 'var(--primary)'],
+          ['Rules / Policy / Repo conventions', 4, 'var(--chart-4)'],
+          ['Tool Schemas (5–8 tool cần thiết)', 5, 'var(--chart-3)'],
+          ['Retrieved RAG / File (top đã rerank)', 14, 'var(--chart-1)'],
+          ['Conversation History (trượt ngắn)', 16, 'var(--chart-2)'],
+          ['Thinking / Reasoning + Output Budget', 8, 'var(--success)'],
+        ],
+      },
+      bloat: {
+        title: 'MCP/Tool Bloat (50 tools dump!): Chưa hỏi gì đã bay 68K token schema',
+        note: 'Cắm cả tá MCP server (Jira, Slack, GitHub, Browser, DB…) khiến mỗi turn đều gánh 68K token mô tả tham số! Model dễ chọn nhầm tool và tăng chi phí Prefill gấp 4–5×.',
+        parts: [
+          ['System Prompt (cồng kềnh, lặp luật)', 9, 'var(--primary)'],
+          ['Rules / Policy (chồng chéo nhiều file)', 14, 'var(--chart-4)'],
+          ['Tool Schemas (50+ MCP tools dump!)', 68, 'var(--error)'],
+          ['Retrieved RAG / File (ít lọc)', 22, 'var(--chart-1)'],
+          ['Conversation History', 26, 'var(--chart-2)'],
+          ['Thinking / Reasoning + Output Budget', 14, 'var(--success)'],
+        ],
+      },
+      history: {
+        title: 'Unbounded History (Lost in the Middle): Đổ log & chat không cắt',
+        note: 'Khi history + raw tool output phình tới 118K token, các ràng buộc quan trọng ở đầu/giữa bị chìm lấp (Lost in the Middle), KV Cache ăn VRAM khổng lồ và TPOT chậm rõ rệt!',
+        parts: [
+          ['System Prompt', 4, 'var(--primary)'],
+          ['Rules / Policy', 6, 'var(--chart-4)'],
+          ['Tool Schemas (12 tools)', 10, 'var(--chart-3)'],
+          ['Retrieved RAG / File (raw dump)', 34, 'var(--chart-1)'],
+          ['Conversation History + Log thô (không nén!)', 118, 'var(--error)'],
+          ['Thinking / Reasoning + Output Budget', 18, 'var(--success)'],
+        ],
+      },
+      compact: {
+        title: 'Compacted Memory + Subagent: Tách việc ồn ào sang context con',
+        note: 'Subagent gánh việc grep repo / đọc log 80K rồi chỉ trả về 1 bản tóm tắt 6K sạch sẽ cho agent chính. Cửa sổ chính luôn gọn ~42K dù tác vụ kéo dài hàng giờ!',
+        parts: [
+          ['System Prompt (tinh gọn)', 3, 'var(--primary)'],
+          ['Rules / Constraints (giữ nguyên bản cứng)', 4, 'var(--chart-4)'],
+          ['Tool Schemas (lazy-load cốt lõi)', 6, 'var(--chart-3)'],
+          ['Kết quả sạch từ Subagent / RAG', 8, 'var(--chart-1)'],
+          ['Compacted Summary + 3 turn gần nhất', 11, 'var(--chart-2)'],
+          ['Thinking / Reasoning + Output Budget', 10, 'var(--success)'],
+        ],
+      },
+    };
+    function renderContext() {
+      const d = CTX_PATTERNS[state.cx];
+      const used = d.parts.reduce((s, p) => s + p[1], 0);
+      const free = Math.max(0, CTX_CAP - used);
+      const pctUsed = Math.round((used / CTX_CAP) * 100);
+      document.getElementById('ctx-title').textContent = d.title;
+      const totBadge = document.getElementById('ctx-total');
+      totBadge.textContent = `${used}K / 200K token (${pctUsed}%)`;
+      totBadge.style.color = pctUsed >= 85 ? 'var(--error)' : pctUsed >= 65 ? 'var(--warning)' : 'var(--success)';
+
+      const allSegs = [...d.parts, ['Còn trống (Headroom)', free, 'var(--border)']];
+      document.getElementById('ctx-stacked').innerHTML = allSegs.map(([name, val, c]) =>
+        `<div class="stacked-seg" title="${name}: ${val}K token" style="width:${(val/CTX_CAP)*100}%;background:${c};opacity:${name.startsWith('Còn')?0.38:0.92};"></div>`
+      ).join('');
+      document.getElementById('ctx-legend').innerHTML = d.parts.map(([name, val, c]) =>
+        `<span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="background:${c};"></span>${name.split(' (')[0]} (${val}K)</span>`
+      ).join('');
+      document.getElementById('ctx-bars').innerHTML = allSegs.map(([name, val, c]) => {
+        const pct = (val / CTX_CAP) * 100;
+        const barCol = name.startsWith('Còn') ? 'var(--muted)' : c;
+        return `<div style="padding:9px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+          <div class="flex-between small" style="margin-bottom:5px;">
+            <span class="fw-600">${name}</span>
+            <span class="mono fw-700" style="color:${barCol};">${val}K (${pct.toFixed(1)}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(1, pct)}%;background:${barCol};opacity:${name.startsWith('Còn')?0.35:1};"></div></div>
+        </div>`;
+      }).join('');
+      document.getElementById('ctx-note').innerHTML = `<strong>Bài học cốt lõi:</strong> ${d.note}`;
+    }
+
+    // TAB 3: PREFILL VS DECODE & KV CACHE (RELATIVE COMPLEXITY MODEL)
+    const KV_INS = [1, 2, 8, 16, 32, 64, 128]; // K tokens
+    const KV_OUTS = [200, 500, 1000, 2000, 4000]; // tokens
+    function renderKV() {
+      const inK = KV_INS[state.kvInIdx];
+      const outTok = KV_OUTS[state.kvOutIdx];
+      const hitFrac = state.kvHit / 100;
+
+      document.getElementById('kv-in-val').textContent = `${inK}K token`;
+      document.getElementById('kv-out-val').textContent = `${outTok.toLocaleString('vi-VN')} token`;
+
+      // Relative complexity model (normalized around 1K prompt / 200 output cold baseline):
+      // Prefill compute grows linearly with FFN + quadratically with Attention on long context.
+      // Cache HIT skips recomputing prefix KV, leaving uncached suffix tokens attending over full prefix.
+      const uncachedK = Math.max(0.2, inK * (1 - hitFrac));
+      const prefillCold = inK * (1 + 0.018 * inK);
+      const prefillWarm = uncachedK * (1 + 0.018 * (inK + uncachedK) * 0.5);
+      const prefillSavedPct = Math.round((1 - prefillWarm / prefillCold) * 100);
+
+      // Decode step cost is memory-bandwidth bound: constant model weights term (base=18) + reading KV cache (~0.32 * totalK).
+      const kvMemIndex = inK + outTok / 1000;
+      const stepBwCold = 18 + 0.32 * inK;
+      const stepBwAvg = 18 + 0.32 * (inK + outTok / 2000);
+      const tpotRatio = stepBwAvg / (18 + 0.32 * 1); // vs 1K baseline
+
+      // Total relative work scaled into intuitive TTFT-units vs Decode-units
+      const prefillWork = prefillWarm * 0.65;
+      const decodeWork = (outTok / 200) * stepBwAvg * 0.42;
+      const totalWork = prefillWork + decodeWork;
+      const preShare = Math.round((prefillWork / totalWork) * 100);
+      const decShare = 100 - preShare;
+
+      document.getElementById('kv-metrics').innerHTML = [
+        { title:'Prefill / TTFT Index', sub:'Compute-bound · sau Cache HIT', c:'var(--chart-2)',
+          val:`${prefillWarm.toFixed(1)}×`, foot:`Tiết kiệm ~${prefillSavedPct}% so với Cold (${prefillCold.toFixed(1)}×)` },
+        { title:'Decode / TPOT Index', sub:'Memory-BW-bound · mỗi token', c:'var(--chart-3)',
+          val:`${tpotRatio.toFixed(2)}×`, foot:`So với prompt 1K (đọc KV lớn dần theo N)` },
+        { title:'KV Cache VRAM Index', sub:'Dung lượng giữ trong HBM', c:'var(--error)',
+          val:`${kvMemIndex.toFixed(1)}×`, foot:`Tăng tuyến tính theo (Input + Output)` },
+        { title:'Tổng chi phí suy luận*', sub:'Chỉ số tương đối 1 lượt', c:'var(--primary)',
+          val:`${totalWork.toFixed(1)} đv`, foot:`*Không phải giá USD — xem % Prefill/Decode` },
+      ].map(m => `<article class="card card-tight space-y-2" style="border-top:3px solid ${m.c};">
+        <div><h3>${m.title}</h3><p class="small muted">${m.sub}</p></div>
+        <p class="mono fw-700" style="font-size:22px;color:${m.c};">${m.val}</p>
+        <p class="small muted" style="padding-top:6px;border-top:1px solid var(--border);">${m.foot}</p>
+      </article>`).join('');
+
+      document.getElementById('kv-split-label').textContent = `Prefill ${preShare}% · Decode ${decShare}%`;
+      document.getElementById('kv-split-bar').innerHTML =
+        `<div class="stacked-seg" style="width:${preShare}%;background:var(--chart-2);" title="Prefill: ${preShare}%"></div>` +
+        `<div class="stacked-seg" style="width:${decShare}%;background:var(--chart-3);" title="Decode: ${decShare}%"></div>`;
+
+      const msg = preShare >= 60
+        ? `Nút thắt chính đang là **Prefill (Compute / TTFT)** vì prompt ${inK}K token lớn và/hoặc Cache HIT chưa đủ cao. Cắt tool schema bloat + ổn định prefix để giảm ngay TTFT.`
+        : decShare >= 65
+        ? `Nút thắt chính đang là **Decode (Băng thông HBM / TPOT)** vì output ${outTok.toLocaleString('vi-VN')} token dài (hoặc Prefix Cache đã gánh hầu hết Prefill). Giảm verbosity/thinking token thừa sẽ tăng tốc rõ nhất.`
+        : `Hai pha đang cân bằng (${preShare}% Prefill / ${decShare}% Decode). Giữ prefix ổn định cho Cache HIT và kiểm soát độ dài output + KV cache VRAM.`;
+      document.getElementById('kv-insight').innerHTML = msg.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    // TAB 4: RAG VS LONG CONTEXT VS FINE-TUNE + 7 GUARDRAILS
+    const RAG_MODELS = {
+      rag: { c:'var(--chart-4)',
+        note:'Hybrid RAG (BM25 + Dense Vector + Reranker): tối ưu nhất cho tri thức nội bộ đổi liên tục, cần phân quyền ACL và trích dẫn nguồn rõ ràng. BẪY: chỉ dùng Vector search sẽ hụt mã lỗi/SKU chính xác!',
+        steps:[['Ingest & Chunk','Cắt theo tiêu đề\n+ gắn ACL metadata'],['BM25 + Vector','Tìm song song từ\nkhóa & ngữ nghĩa'],['RRF Fusion','Gộp thứ hạng\ntop 30–50 ứng viên'],['Reranker','Cross-Encoder chấm\nlại top 5–8 chunk'],['LLM + Citation','Trả lời bám nguồn\n+ ghi citation']] },
+      long: { c:'var(--chart-1)',
+        note:'Long Context + Prefix Cache: cực mạnh khi cần đọc nguyên văn cả 1 bộ tài liệu cố định nhỏ–vừa (hợp đồng, spec, module code) và hỏi lặp lại nhiều câu trên cùng prefix đã cache. BẪY: đắt khi kho tài liệu lớn hàng GB hoặc trộn nhiều user khác quyền!',
+        steps:[['Chọn bộ tài liệu','Gom đúng file liên\nquan (tránh rác)'],['Sắp xếp ổn định','Prefix cố định ở đầu\n(không timestamp)'],['Prefix / KV Cache','Prefill 1 lần rồi tái\nsử dụng nhiều turn'],['Hỏi nhiều câu','Chỉ trả Prefill phần\ncâu hỏi mới ở cuối'],['Theo dõi Recall','Đặt ràng buộc ở đầu\n/ cuối tránh quên']] },
+      ft: { c:'var(--chart-2)',
+        note:'Fine-tuning (LoRA / SFT): dùng để dạy model hành vi, giọng văn, format khắt khe hoặc ép model nhỏ chạy rẻ việc hẹp ở lưu lượng cực lớn. BẪY: KHÔNG thay thế RAG cho kiến thức cập nhật hàng ngày vì không xóa/sửa tức thì được!',
+        steps:[['Golden Dataset','Làm sạch 1K–50K\ncặp input → output'],['Chọn Base nhỏ','7B–14B phù hợp bài\ntoán & budget GPU'],['Train LoRA / SFT','Cập nhật adapter\nnhẹ (hoặc DPO)'],['Chạy Evals','So chất lượng với\nmodel lớn + prompt'],['Serve Quantized','vLLM/FP8: rẻ & rất\nnhanh ở QPS cao']] },
+    };
+    function renderRag() {
+      const m = RAG_MODELS[state.rg];
+      const svg = document.getElementById('rag-svg');
+      svg.innerHTML = '';
+      const boxW=166, boxH=128, gap=30, startX=16, y=60;
+      m.steps.forEach((st,i) => {
+        const x=startX+i*(boxW+gap), last=i===4;
+        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'var(--content)', stroke:m.c, 'stroke-width':1.8 }, svg);
+        el('rect', { x, y, width:boxW, height:6, rx:3, fill:m.c }, svg);
+        const sb = el('text', { x:x+12, y:y+26, 'font-size':12, 'font-weight':'700', fill:m.c }, svg);
+        sb.textContent = `BƯỚC ${i+1}`;
+        const tt = el('text', { x:x+boxW/2, y:y+54, 'text-anchor':'middle', 'font-size':13, 'font-weight':'700', fill:'var(--fg)' }, svg);
+        tt.textContent = st[0];
+        addTextLines(svg, x+boxW/2, y+90, st[1].split('\n'), { fill:'var(--muted)', lh:17 });
+        if (!last) {
+          const ax=x+boxW+gap-2, ay=y+boxH/2;
+          el('line', { x1:x+boxW, y1:ay, x2:ax, y2:ay, stroke:m.c, 'stroke-width':2.2 }, svg);
+          el('polygon', { points:`${ax+2},${ay} ${ax-7},${ay-5} ${ax-7},${ay+5}`, fill:m.c }, svg);
+        }
+      });
+      document.getElementById('rag-note').textContent = m.note;
+    }
+
+    const GUARDRAILS = [
+      ['1. Structured Output / Schema', 'var(--primary)', 'Ép JSON Schema / constrained decoding + validate nghiệp vụ ở code.'],
+      ['2. Sandbox Isolation', 'var(--chart-2)', 'Chạy shell, code, browser trong container / MicroVM quyền tối thiểu.'],
+      ['3. Budget / Max-Turn Cap', 'var(--error)', 'Đặt trần token, số vòng lặp và phát hiện gọi lặp lệnh hỏng.'],
+      ['4. Idempotent Tools', 'var(--success)', 'Gắn idempotency key cho thao tác ghi (email, ticket, đơn hàng).'],
+      ['5. Context Compaction', 'var(--chart-1)', 'Cắt output tool dài, nén lịch sử cũ & giữ nguyên constraint cứng.'],
+      ['6. Evals Regression Suite', 'var(--chart-3)', 'Chạy lại Golden Set mỗi lần đổi prompt, model, tool hay chunking.'],
+      ['7. Human Approval Gate', 'var(--warning)', 'Bắt buộc người duyệt (HITL) trước hành động không thể hoàn tác.'],
+    ];
+    function renderGuards() {
+      document.getElementById('guard-progress').textContent = `${state.guards.size}/${GUARDRAILS.length} sẵn sàng prod`;
+      document.getElementById('guard-list').innerHTML = GUARDRAILS.map(([title, c, desc], idx) =>
+        `<label class="guard-item">
+          <input type="checkbox" data-gidx="${idx}" ${state.guards.has(idx)?'checked':''} />
+          <div>
+            <p class="small fw-700" style="color:${c};">${title}</p>
+            <p class="small muted">${desc}</p>
+          </div>
+        </label>`
+      ).join('');
+      document.querySelectorAll('#guard-list input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = Number(cb.dataset.gidx);
+          if (cb.checked) state.guards.add(id); else state.guards.delete(id);
+          document.getElementById('guard-progress').textContent = `${state.guards.size}/${GUARDRAILS.length} sẵn sàng prod`;
+        });
+      });
+    }
+
+    // TAB 5: COST (5 AXES)
+    const COST_DATA = {
+      qa: { t:'Q&A tài liệu nội bộ (wiki, hợp đồng, SOP đổi thường xuyên): Hybrid RAG là lựa chọn cân bằng nhất — dữ liệu tươi, có ACL & citation. Simple Prompt chỉ hợp khi tài liệu cực ít.',
+        m:[['Token / GPU Cost',{prompt:20,rag:34,agent:68,ft:42}],['TTFT & Latency',{prompt:18,rag:36,agent:76,ft:24}],['Rủi ro Hallucination',{prompt:78,rag:24,agent:30,ft:56}],['Độ phức tạp Harness',{prompt:14,rag:44,agent:74,ft:68}],['Rủi ro Bảo mật / Dữ liệu cũ',{prompt:58,rag:22,agent:48,ft:86}]] },
+      coding: { t:'Coding Agent đa file (đọc repo, sửa code, chạy test, tự sửa lỗi): bắt buộc Agentic Loop có Sandbox, Compaction và Max-Turn Cap. Fine-tuning hay Prompt đơn không tự kiểm chứng được.',
+        m:[['Token / GPU Cost',{prompt:18,rag:32,agent:82,ft:50}],['TTFT & Latency',{prompt:18,rag:34,agent:84,ft:26}],['Rủi ro Hallucination',{prompt:84,rag:58,agent:28,ft:62}],['Độ phức tạp Harness',{prompt:18,rag:48,agent:86,ft:72}],['Rủi ro Bảo mật / Dữ liệu cũ',{prompt:36,rag:32,agent:78,ft:64}]] },
+      support: { t:'Support CSKH cần độ tin cậy cao: kết hợp Hybrid RAG có citation + chỉ bật ít tool đọc (tra đơn hàng) và HITL cho hoàn tiền/đổi gói. Tránh agent tự do thiếu kiểm soát!',
+        m:[['Token / GPU Cost',{prompt:20,rag:32,agent:62,ft:38}],['TTFT & Latency',{prompt:18,rag:34,agent:66,ft:22}],['Rủi ro Hallucination',{prompt:80,rag:22,agent:32,ft:54}],['Độ phức tạp Harness',{prompt:16,rag:42,agent:68,ft:62}],['Rủi ro Bảo mật / Dữ liệu cũ',{prompt:48,rag:20,agent:62,ft:80}]] },
+      extract: { t:'Trích xuất dữ liệu khối lượng lớn (hóa đơn, phân loại ticket triệu bản ghi): Simple Prompt + Prefix Cache + Structured Output thắng về độ đơn giản; khi QPS cực lớn thì Fine-tuned Small Model rẻ vượt trội!',
+        m:[['Token / GPU Cost',{prompt:38,rag:52,agent:90,ft:16}],['TTFT & Latency',{prompt:28,rag:46,agent:86,ft:14}],['Rủi ro Hallucination',{prompt:26,rag:30,agent:34,ft:20}],['Độ phức tạp Harness',{prompt:14,rag:44,agent:76,ft:58}],['Rủi ro Bảo mật / Dữ liệu cũ',{prompt:22,rag:24,agent:52,ft:24}]] },
+      domain: { t:'Tri thức chuyên ngành ít đổi (thuật ngữ chuẩn, quy tắc định dạng, giọng văn cố định): Fine-tuned Small Model hoặc Prompt + Prefix Cache đều xuất sắc — cân nhắc chi phí tạo Golden Set trước khi train.',
+        m:[['Token / GPU Cost',{prompt:32,rag:42,agent:78,ft:18}],['TTFT & Latency',{prompt:28,rag:40,agent:80,ft:14}],['Rủi ro Hallucination',{prompt:40,rag:26,agent:32,ft:24}],['Độ phức tạp Harness',{prompt:14,rag:44,agent:72,ft:66}],['Rủi ro Bảo mật / Dữ liệu cũ',{prompt:26,rag:20,agent:48,ft:42}]] },
+    };
+    const APPL = [['prompt','Simple Prompt + Cache','var(--chart-4)'],['rag','Hybrid RAG','var(--chart-1)'],['agent','Agentic Loop (Tools/MCP)','var(--chart-2)'],['ft','Fine-tuned Small Model','var(--chart-3)']];
+    function renderCost() {
+      const d = COST_DATA[state.cs];
+      document.getElementById('cost-bars').innerHTML = d.m.map(([n,vs]) => `
+        <article class="card space-y-2"><h3>${n}</h3>
+        ${APPL.map(([k,lbl,c]) => {
+          const v=vs[k], tag=v<=25?'Rất thấp':v<=50?'Trung bình':v<=75?'Cao':'Rất cao';
+          return `<div class="small"><div class="flex-between"><span class="fw-600">${lbl}</span><span class="mono muted">${tag}</span></div>
+            <div class="bar-track" style="margin-top:4px;"><div class="bar-fill" style="width:${v}%;background:${c};"></div></div></div>`;
+        }).join('')}</article>`).join('');
+      document.getElementById('cost-takeaway').innerHTML = `<strong>Chốt thực tế:</strong> ${d.t}`;
+    }
+
+    // TAB 6: 18 AI HARNESS BUILDING BLOCKS
+    const STACK = [
+      { name:'vLLM', cat:'Inference Engine', lang:'Python + C++/CUDA', rt:'native', mech:'PagedAttention, Continuous Batching, Automatic Prefix Caching', when:'Serve LLM open-weight throughput cao trên GPU', trap:'Thiếu cấu hình max_model_len gây OOM KV cache' },
+      { name:'SGLang / TensorRT-LLM', cat:'Inference Engine', lang:'Python + C++/CUDA', rt:'native', mech:'RadixAttention tái dùng KV prefix, kernel FP8 tối ưu', when:'Agent lặp nhiều turn hoặc JSON có cấu trúc nặng', trap:'Tối ưu GPU sâu nên build & debug phức tạp hơn' },
+      { name:'llama.cpp / GGUF', cat:'Inference Engine', lang:'C/C++ (CPU/Metal)', rt:'native', mech:'Quantization Q4/Q8 chạy local không cần cụm GPU lớn', when:'Edge/laptop, dev offline, chi phí thấp', trap:'Concurrency nhiều user cùng lúc yếu hơn vLLM' },
+      { name:'pgvector / Qdrant', cat:'Vector / Hybrid Search', lang:'C / Rust', rt:'native', mech:'Chỉ mục HNSW, lọc metadata/ACL song song vector', when:'Kho RAG từ vài chục nghìn đến chục triệu chunk', trap:'Lọc ACL quá chặt sau ANN gây thiếu kết quả' },
+      { name:'Elasticsearch / OpenSearch', cat:'Vector / Hybrid Search', lang:'Java (Lucene)', rt:'gc', mech:'BM25 từ khóa chính xác + kNN hybrid (RRF)', when:'Tài liệu chứa nhiều mã lỗi, SKU, tên hàm kỹ thuật', trap:'Tốn RAM JVM và tune mapping phức tạp' },
+      { name:'Cross-Encoder Reranker', cat:'Vector / Hybrid Search', lang:'Python / ONNX / Rust', rt:'hybrid', mech:'Chấm lại cặp (query, chunk) sau vòng retrieval thô', when:'Lọc top 50 → top 6 để giảm rác và hallucination', trap:'Chậm nếu đẩy hàng trăm chunk dài vào rerank' },
+      { name:'State Graph (LangGraph)', cat:'Orchestration', lang:'Python / TypeScript', rt:'gc', mech:'Đồ thị node có điều kiện, checkpoint, pause/resume HITL', when:'Workflow nhiều nhánh cần lặp & lưu trạng thái', trap:'Over-engineer cho tác vụ tuyến tính 1–2 bước' },
+      { name:'Agent Harness Loop', cat:'Orchestration', lang:'TypeScript / Python / Rust', rt:'hybrid', mech:'Observe→Think→Act→Verify, compaction, budget cap', when:'Coding Agent, tác vụ mở cần tự chạy công cụ', trap:'Quên max-turn cap và cắt output log gây cháy token' },
+      { name:'Temporal / Durable Queue', cat:'Orchestration', lang:'Go + SDK (TS/Py/Go)', rt:'gc', mech:'Workflow bền bỉ chịu crash, retry, chờ người duyệt lâu', when:'Agent chạy nền dài phút/giờ gọi API bên ngoài', trap:'Phải đảm bảo bước gọi tool idempotent khi replay' },
+      { name:'MCP (Model Context Protocol)', cat:'Protocol / MCP', lang:'JSON-RPC (stdio / HTTP)', rt:'hybrid', mech:'Chuẩn khám phá & gọi Tools/Resources/Prompts', when:'Cắm 1 server dùng chung cho nhiều client/agent', trap:'Bật tràn lan 50 tool MCP làm nổ context schema' },
+      { name:'Structured Output (FSM/JSON)', cat:'Protocol / MCP', lang:'C++/Rust/Python (XGrammar)', rt:'native', mech:'Constrained decoding ép token theo JSON Schema', when:'Extract dữ liệu, classify, node trung gian DAG', trap:'Schema hợp lệ vẫn có thể sai logic nghiệp vụ' },
+      { name:'SSE Token Streaming API', cat:'Protocol / MCP', lang:'HTTP/1.1 & HTTP/2', rt:'native', mech:'Đẩy từng token & event tool call real-time về client', when:'Mọi UI chat/agent để cải thiện cảm giác TTFT', trap:'Buffer proxy Nginx mặc định làm nghẽn stream!' },
+      { name:'Container / MicroVM Sandbox', cat:'Sandbox / Tools', lang:'Rust (Firecracker) / Go', rt:'native', mech:'Cô lập FS/mạng/CPU/RAM khi agent chạy shell hoặc code', when:'Mọi Coding Agent & code-interpreter production', trap:'Mount nhầm ~/.ssh hay env secret vào sandbox' },
+      { name:'Ripgrep / Tree-sitter / LSP', cat:'Sandbox / Tools', lang:'Rust / C', rt:'native', mech:'Tìm kiếm & phân tích AST/symbol nhanh hơn đọc file mù', when:'Cung cấp ngữ cảnh code chính xác cho Coding Agent', trap:'Trả nguyên file 5.000 dòng thay vì slice cần sửa' },
+      { name:'Headless Browser (CDP)', cat:'Sandbox / Tools', lang:'TS / Rust / Chromium', rt:'hybrid', mech:'Điều khiển DOM, snapshot accessibility, xác thực UI', when:'Tự động hóa web động, kiểm thử E2E & scrape hợp lệ', trap:'Dump raw HTML khổng lồ làm ngập context window' },
+      { name:'OpenTelemetry GenAI / Langfuse', cat:'Evals / Obs', lang:'Go / TS / Python', rt:'hybrid', mech:'Trace từng span prompt, tool call, TTFT/TPOT, token cost', when:'Debug vòng lặp chậm, so sánh tỷ lệ Cache HIT', trap:'Log nguyên dữ liệu PII/secret chưa redact!' },
+      { name:'Golden Set + LLM-as-Judge', cat:'Evals / Obs', lang:'Python / TypeScript', rt:'gc', mech:'Chạy bộ test cố định (regex/unit + judge rubric)', when:'Cổng CI trước khi đổi prompt, model, RAG chunk', trap:'Judge bị thiên vị độ dài hoặc tự chấm chính mình' },
+      { name:'Guardrails & Secret Redactor', cat:'Evals / Obs', lang:'Rust / Go / Python', rt:'native', mech:'Quét PII/key, policy gate chặn lệnh cấm & injection', when:'Tuyến phòng thủ trước prompt & sau tool output', trap:'Coi classifier 1 lớp là chống injection tuyệt đối' },
+    ];
+    function renderStack() {
+      const kw = state.stackSearch.trim().toLowerCase();
+      const rows = STACK.filter(d => (state.stackCat==='all'||d.cat===state.stackCat) &&
+        (!kw || `${d.name} ${d.cat} ${d.lang} ${d.mech} ${d.when} ${d.trap}`.toLowerCase().includes(kw)));
+      document.getElementById('stack-body').innerHTML = rows.map(d => {
+        const cls = d.rt==='native'?'badge-native':d.rt==='gc'?'badge-gc':'badge-hybrid';
+        return `<tr><td class="fw-700">${d.name}</td><td><span class="badge">${d.cat}</span></td>
+          <td><span class="badge ${cls} mono">${d.lang}</span></td><td>${d.mech}</td><td>${d.when}</td><td class="muted">${d.trap}</td></tr>`;
+      }).join('') || `<tr><td colspan="6" class="muted" style="text-align:center;padding:20px;">Không có mục nào khớp bộ lọc.</td></tr>`;
+    }
+
+    // TAB 7: 24 TEACHER GLOSSARY TERMS
+    const GLOSSARY = [
+      { term:'Token & Tokenizer', cat:'Inference & Token',
+        analogy:'Mô hình không đọc chữ cái hay nguyên từ; nó cắt câu thành từng mảnh LEGO gọi là token.',
+        tech:'Thuật toán BPE/SentencePiece đổi text thành dãy số nguyên token ID trước khi vào Transformer.',
+        where:'Đếm quota context window, hóa đơn API, giới hạn tốc độ sinh chữ.',
+        pitfall:'Tiếng Việt có dấu thường tốn nhiều token hơn tiếng Anh — hãy đo thật bằng tokenizer!' },
+      { term:'Context Window & Lost in the Middle', cat:'Inference & Token',
+        analogy:'Cái bàn làm việc có hạn: xếp 500 trang lên bàn thì dễ thấy đầu và cuối, nhưng hay bỏ sót tờ kẹt giữa.',
+        tech:'Giới hạn tổng input + output mỗi lượt; độ hồi tưởng thực tế thường giảm ở vùng giữa prompt rất dài.',
+        where:'Đọc repo lớn, chat dài hàng chục turn, dump log/JSON thô.',
+        pitfall:'Đừng nhồi rác chỉ vì cửa sổ lớn — đặt constraint mấu chốt ở đầu hoặc cuối.' },
+      { term:'Prefill vs Decode (TTFT / TPOT)', cat:'Inference & Token',
+        analogy:'Prefill là cả lớp đọc đề một lượt; Decode là viết đáp án từng chữ một.',
+        tech:'Prefill compute-bound (quyết định TTFT); Decode memory-bandwidth-bound vì nạp lại weights + KV cache ở mỗi token (TPOT/TPS).',
+        where:'Streaming chatbot, coding agent gửi prompt lớn lặp lại.',
+        pitfall:'Prompt quá dài làm chậm cả TTFT lẫn tốc độ gõ chữ Decode do KV cache phình!' },
+      { term:'KV Cache & Prefix Caching', cat:'Inference & Token',
+        analogy:'Ghi nháp tóm tắt chương 1; lần sau chỉ đọc thêm câu hỏi mới ở chương 2 thay vì đọc lại từ đầu.',
+        tech:'Lưu tensor Key/Value của token đã Prefill trong VRAM; Prefix Cache tái dùng khi phần đầu khớp y hệt.',
+        where:'vLLM APC, SGLang RadixAttention, Prompt Caching API.',
+        pitfall:'Chèn timestamp hoặc UUID động vào đầu System Prompt sẽ phá sạch Cache HIT!' },
+      { term:'PagedAttention & Continuous Batching', cat:'Inference & Token',
+        analogy:'Thay vì giữ nguyên dãy ghế dài trống cho mỗi khách, rạp ghép linh hoạt ghế lẻ và đón khách mới ngay khi có chỗ.',
+        tech:'Quản lý KV cache theo block không liên tục (giống Virtual Memory OS) + ghép batch ở mức từng token.',
+        where:'vLLM, SGLang, TensorRT-LLM, TGI.',
+        pitfall:'Thiếu Continuous Batching khiến 1 output dài bắt cả nhóm request ngắn đứng đợi.' },
+      { term:'Quantization (FP16 → FP8 / INT4)', cat:'Inference & Token',
+        analogy:'Nén sách khổ lớn thành bản PDF gọn để xếp vừa kệ nhỏ mà chữ vẫn đọc rõ.',
+        tech:'Giảm số bit trọng số/KV cache để cắt VRAM và giảm băng thông HBM mỗi bước Decode.',
+        where:'GGUF (llama.cpp), AWQ, GPTQ, FP8 trên H100/L40S.',
+        pitfall:'Nén quá tay (2–3 bit) hoặc KV cache bừa bãi dễ làm hỏng khả năng gọi tool chính xác.' },
+      { term:'Context Engineering', cat:'Prompt & Context',
+        analogy:'Trước ca mổ, điều dưỡng xếp sẵn đúng 5 dụng cụ lên khay sạch chứ không đổ cả kho lên bàn.',
+        tech:'Kỹ thuật chọn lọc, cấu trúc, nén và sắp thứ tự toàn bộ thông tin đưa vào LLM theo từng turn.',
+        where:'System rules, RAG packing, history, output từ tool.',
+        pitfall:'Đừng vá lỗi bằng prompt dài dằng dặc khi gốc bệnh là thừa rác hoặc thiếu dữ kiện!' },
+      { term:'System Prompt vs Tool Schema Bloat', cat:'Prompt & Context',
+        analogy:'Dán 50 tờ nội quy và hướng dẫn 50 cái máy trước mặt làm nhân viên phân tâm trước khi khách mở lời.',
+        tech:'Mỗi lượt gọi API đều gánh lại toàn bộ system prompt + JSON schema các tool đang bật.',
+        where:'Cắm quá nhiều MCP server cùng lúc (Jira + Git + Slack + DB + Browser).',
+        pitfall:'Chỉ bật nhóm tool cần thiết (lazy load / tool search) và rút gọn mô tả thừa.' },
+      { term:'Structured Output & Constrained Decoding', cat:'Prompt & Context',
+        analogy:'Phát phiếu trắc nghiệm in sẵn ô trống thay vì giấy trắng để máy chấm đọc chuẩn 100%.',
+        tech:'Ràng buộc bộ lấy mẫu token theo grammar/FSM của JSON Schema.',
+        where:'Trích xuất hóa đơn, phân loại ticket, function calling, node DAG.',
+        pitfall:'Đúng cú pháp JSON chưa chắc đúng nghiệp vụ — vẫn phải validate logic ở code!' },
+      { term:'Temperature / Top-p / Seed', cat:'Prompt & Context',
+        analogy:'Temperature=0 giống kế toán luôn chọn đáp án chắc nhất; cao hơn giống họa sĩ dám pha màu liều hơn.',
+        tech:'Điều chỉnh độ trải phẳng của xác suất softmax trước khi chọn token kế; Top-p cắt đuôi xác suất thấp.',
+        where:'Extract/coding (0–0.2) vs sáng tạo/brainstorm (0.7–1.0).',
+        pitfall:'Ngay cả khi Temperature=0 + Seed, tính song song GPU vẫn có thể lệch nhẹ.' },
+      { term:'Thinking / Reasoning Tokens', cat:'Prompt & Context',
+        analogy:'Tờ giấy nháp cho học sinh giải thử phương trình trước khi chép đáp số sạch sang bài thi.',
+        tech:'Token suy luận trung gian giúp model chia nhỏ bài toán, tự phản biện và sửa giả thuyết.',
+        where:'Debug khó, lập kế hoạch đa bước, suy luận toán/logic.',
+        pitfall:'Thinking vẫn tính vào chi phí output & latency — đừng bật tối đa cho việc gắn nhãn!' },
+      { term:'Context Compaction & Subagent Isolation', cat:'Prompt & Context',
+        analogy:'Đọc xong 200 trang log thì tóm tắt thành 1 trang rồi cất xấp cũ; việc khảo sát ồn ào giao phụ tá làm bàn riêng.',
+        tech:'Nén history khi chạm ngưỡng token và cô lập thao tác nặng vào phiên context riêng.',
+        where:'Coding Agent chạy dài giờ, deep research.',
+        pitfall:'Tóm tắt quá gắt dễ rơi mất file path, error code hay constraint cứng!' },
+      { term:'Embedding & Vector Similarity', cat:'RAG & Knowledge',
+        analogy:'Xếp sách theo ý nghĩa thay vì chữ cái: "hủy đơn" và "hoàn tiền" nằm cạnh nhau dù khác chữ.',
+        tech:'Mã hóa đoạn văn thành vector số thực nhiều chiều; so độ gần bằng cosine/dot product (HNSW).',
+        where:'pgvector, Qdrant, Milvus, Weaviate.',
+        pitfall:'Thường hụt mã lỗi/SKU chính xác (ERR-4029) — nên ghép thêm BM25.' },
+      { term:'Chunking Strategy', cat:'RAG & Knowledge',
+        analogy:'Cắt sách theo từng mục tiêu đề hoàn chỉnh thay vì cứ 100 chữ lại cắt phăng ngang công thức.',
+        tech:'Chia tài liệu thành mảnh 300–800 token kèm overlap và metadata tiêu đề cha.',
+        where:'Ingest PDF/Markdown/HTML vào kho tri thức RAG.',
+        pitfall:'Cắt ngang bảng biểu hoặc code thiếu tiêu đề làm RAG trả lời sai cột!' },
+      { term:'Hybrid Search (BM25 + Dense Vector)', cat:'RAG & Knowledge',
+        analogy:'Tìm vừa theo nghĩa câu hỏi vừa theo đúng mặt chữ (mã sản phẩm, tên hàm, điều luật).',
+        tech:'Chạy song song BM25 và vector đặc rồi gộp thứ hạng bằng RRF (Reciprocal Rank Fusion).',
+        where:'Elasticsearch/OpenSearch, Qdrant Hybrid, pgvector + tsvector.',
+        pitfall:'Bắt buộc lọc quyền ACL/tenant ngay lúc retrieval — không nhờ prompt giấu bí mật!' },
+      { term:'Reranker (Cross-Encoder)', cat:'RAG & Knowledge',
+        analogy:'Sơ loại nhặt nhanh 50 hồ sơ; giám khảo vòng trong đọc kỹ cặp (câu hỏi + đoạn văn) chọn top 5 chuẩn nhất.',
+        tech:'Cross-Encoder tính tương tác chéo trực tiếp giữa token câu hỏi và chunk (chậm hơn nhưng sắc hơn).',
+        where:'BGE-Reranker, Cohere Rerank trước bước ghép prompt.',
+        pitfall:'Đổ thẳng top 30 chunk thô vào LLM tốn token và tăng hallucination.' },
+      { term:'Grounding & Citation', cat:'RAG & Knowledge',
+        analogy:'Khẳng định ý nào phải chỉ rõ "theo trang 12, mục 3.2" để người đọc kiểm chứng ngay.',
+        tech:'Ràng buộc câu trả lời bám chặt chunk truy xuất kèm mã nguồn và cho phép nói "không đủ dữ liệu".',
+        where:'CSKH, hỏi đáp pháp lý, nội quy công ty.',
+        pitfall:'Model vẫn có thể gắn citation giả — cần eval độ trung thành (faithfulness)!' },
+      { term:'Fine-tuning (SFT / LoRA / DPO)', cat:'RAG & Knowledge',
+        analogy:'Không phát tài liệu lúc đi thi (RAG), mà luyện 10.000 đề mẫu để thấm phản xạ và văn phong.',
+        tech:'Cập nhật một phần nhỏ (LoRA) hoặc toàn bộ trọng số theo dữ liệu ví dụ (SFT) / cặp ưu tiên (DPO).',
+        where:'Dạy format hẹp, giọng văn riêng, ép model nhỏ chạy rẻ QPS cao.',
+        pitfall:'Không thay thế RAG cho tri thức đổi hàng ngày vì khó xóa/sửa tức thì!' },
+      { term:'ReAct / Agentic Harness Loop', cat:'Agent, MCP & Evals',
+        analogy:'Bác sĩ khám (Observe), suy luận (Think), xét nghiệm (Act), xem kết quả (Verify) tới khi chắc chắn.',
+        tech:'Vòng lặp code bao quanh LLM: gửi context → nhận tool call → chạy tool → ghép output → kiểm dừng.',
+        where:'Coding Agent, trợ lý nghiên cứu, xử lý ticket tự động.',
+        pitfall:'Thiếu Max-Turn Cap và phát hiện lặp lỗi sẽ đốt sạch ngân sách token!' },
+      { term:'Tool Calling & Idempotency', cat:'Agent, MCP & Evals',
+        analogy:'Phiếu gọi bếp có mã duy nhất để mạng lag gửi lại không nấu thành 2 tô.',
+        tech:'Model xuất JSON hàm + tham số; code kiểm schema, thực thi kèm idempotency_key cho thao tác ghi.',
+        where:'Tạo đơn, hoàn tiền, gửi email, cập nhật Jira/GitHub.',
+        pitfall:'Thông báo lỗi tool rõ gợi ý sửa giúp model tự hồi phục nhanh hơn stack trace thô.' },
+      { term:'MCP (Model Context Protocol)', cat:'Agent, MCP & Evals',
+        analogy:'Cổng USB-C chuẩn cho AI: viết 1 MCP server là nhiều Agent cắm vào dùng chung ngay.',
+        tech:'Giao thức JSON-RPC (stdio / Streamable HTTP) chuẩn hóa Tools, Resources và Prompts.',
+        where:'IDE/CLI Coding Agent, hub điều phối tool doanh nghiệp.',
+        pitfall:'Bật tràn lan chục MCP server gây nổ schema và mở rộng mặt tấn công injection!' },
+      { term:'Sandbox & Human-in-the-Loop (HITL)', cat:'Agent, MCP & Evals',
+        analogy:'Tập lái trong sân kín có hàng rào (Sandbox); trước khi xuất tiền hay xóa dữ liệu thật phải sếp ký duyệt (HITL).',
+        tech:'Cô lập shell/code/browser bằng container hoặc MicroVM ít quyền + cổng duyệt con người.',
+        where:'Coding Agent, agent vận hành SQL/cloud, browser automation.',
+        pitfall:'Đừng dùng lời dặn system prompt làm bảo mật — phải ép ở tầng OS/permission!' },
+      { term:'Hallucination & Prompt Injection', cat:'Agent, MCP & Evals',
+        analogy:'Hallucination là chém gió trôi chảy khi không biết; Injection là kẻ gian giấu lệnh lạ trong email lừa trợ lý.',
+        tech:'Dự đoán xác suất thiếu bằng chứng vs lẫn ranh giới dữ liệu không tin cậy và lệnh điều khiển.',
+        where:'Tóm tắt web/email lạ, RAG mở, agent có tool ghi/gửi ngoài.',
+        pitfall:'Phải tách quyền tối thiểu + HITL — prompt không chữa dứt điểm injection!' },
+      { term:'Evals (Golden Set / Regression / Judge)', cat:'Agent, MCP & Evals',
+        analogy:'Bộ đề thi chuẩn lưu trong tủ; mỗi lần đổi cách dạy đều chấm lại đúng bộ đề đó.',
+        tech:'Tập test thực tế + kiểm tra cứng (schema/unit test) + LLM-as-Judge chấm điểm ngữ nghĩa.',
+        where:'CI/CD trước khi đổi prompt, model, tool hay chiến lược chunking.',
+        pitfall:'Sửa 1 bug lẻ không chạy lại Regression Suite rất dễ làm hỏng 10 case cũ!' },
+    ];
+    function renderGlossary() {
+      const kw = state.glossSearch.trim().toLowerCase();
+      const items = GLOSSARY.filter(g => (state.glossCat==='all'||g.cat===state.glossCat) &&
+        (!kw || `${g.term} ${g.cat} ${g.analogy} ${g.tech} ${g.where} ${g.pitfall}`.toLowerCase().includes(kw)));
+      document.getElementById('gloss-grid').innerHTML = items.map(g => `
+        <article class="term-card">
+          <div class="flex-between"><h3 style="font-size:15px;">${g.term}</h3><span class="badge">${g.cat}</span></div>
+          <p class="term-row analogy"><strong>Hiểu nôm na:</strong> ${g.analogy}</p>
+          <p class="term-row"><strong>Bản chất:</strong> ${g.tech}</p>
+          <p class="term-row"><strong>Gặp ở đâu:</strong> ${g.where}</p>
+          <p class="term-row pitfall"><strong>Mẹo / Lỗi hay gặp:</strong> ${g.pitfall}</p>
+        </article>`).join('') || `<div class="card muted">Không có thuật ngữ khớp từ khóa.</div>`;
+    }
+
+    // WIRING
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b===btn)));
+        ['flow','context','kv','rag','cost','map','glossary'].forEach(id => {
+          document.getElementById(`panel-${id}`).classList.toggle('hidden', id!==state.tab);
+        });
+      });
+    });
+    function bindSeg(id, key, fn) {
+      const box = document.getElementById(id);
+      box.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b===btn)));
+          fn(btn.dataset[key]);
+        });
+      });
+    }
+    bindSeg('flow-arch-btns', 'arch', v => { state.arch=v; renderFlow(); });
+    bindSeg('flow-mode-btns', 'fm', v => { state.fm=v; renderFlow(); });
+    bindSeg('ctx-btns', 'cx', v => { state.cx=v; renderContext(); });
+    bindSeg('kv-cache-btns', 'hit', v => { state.kvHit=Number(v); renderKV(); });
+    bindSeg('rag-btns', 'rg', v => { state.rg=v; renderRag(); });
+    bindSeg('cost-btns', 'cs', v => { state.cs=v; renderCost(); });
+    bindSeg('stack-filter-btns', 'cat', v => { state.stackCat=v; renderStack(); });
+    bindSeg('gloss-filter-btns', 'gcat', v => { state.glossCat=v; renderGlossary(); });
+    document.getElementById('kv-in-slider').addEventListener('input', e => { state.kvInIdx=Number(e.target.value); renderKV(); });
+    document.getElementById('kv-out-slider').addEventListener('input', e => { state.kvOutIdx=Number(e.target.value); renderKV(); });
+    document.getElementById('stack-search').addEventListener('input', e => { state.stackSearch=e.target.value; renderStack(); });
+    document.getElementById('gloss-search').addEventListener('input', e => { state.glossSearch=e.target.value; renderGlossary(); });
+
+    renderFlow(); renderContext(); renderKV(); renderRag(); renderGuards(); renderCost(); renderStack(); renderGlossary();
+  </script>
+</body>
+</html>

@@ -126,6 +126,25 @@ function collectPages(): { pages: PageInfo[]; posts: PageInfo[] } {
     posts.push(postInfo);
   }
 
+  // Discover companion interactive HTML labs under public/posts/<slug>/lab.html
+  const publicPostsDir = path.join(PUBLIC_DIR, 'posts');
+  if (fs.existsSync(publicPostsDir)) {
+    const postBySlug = new Map(posts.map(p => [p.slug, p]));
+    const entries = fs.readdirSync(publicPostsDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const labPath = path.join(publicPostsDir, entry.name, 'lab.html');
+      if (!fs.existsSync(labPath)) continue;
+      const parentPost = postBySlug.get(entry.name);
+      pages.push({
+        loc: `${BASE_URL}/posts/${entry.name}/lab.html`,
+        lastmod: parentPost?.lastmod || formatDate(fs.statSync(labPath).mtime),
+        changefreq: 'monthly',
+        priority: '0.7',
+      });
+    }
+  }
+
   return { pages, posts };
 }
 

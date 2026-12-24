@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Lab — Bản đồ tương tác Request, Concurrency, Queue &amp; Reliability · Nguyen Dinh Tu</title>
+  <meta name="description" content="Bản đồ tương tác 7 tab so sánh Java/Node.js/Go/Rust, ngân sách độ trễ 7 tầng, mô phỏng C10K epoll/Goroutine, Kafka vs RabbitMQ, 18 mảnh ghép và 24 thuật ngữ Backend." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tuquet.com/posts/ban-do-giai-phau-he-thong-backend/lab.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="tuquet.com" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Backend Lab — Bản đồ tương tác Request, Concurrency, Queue &amp; Reliability · Nguyen Dinh Tu" />
+  <meta property="og:description" content="Bản đồ tương tác 7 tab so sánh Java/Node.js/Go/Rust, ngân sách độ trễ 7 tầng, mô phỏng C10K epoll/Goroutine, Kafka vs RabbitMQ, 18 mảnh ghép và 24 thuật ngữ Backend." />
+  <meta property="og:url" content="https://tuquet.com/posts/ban-do-giai-phau-he-thong-backend/lab.html" />
+  <meta property="og:image" content="https://tuquet.com/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Backend Lab — Bản đồ tương tác Request, Concurrency, Queue &amp; Reliability · Nguyen Dinh Tu" />
+  <meta name="twitter:description" content="Bản đồ tương tác 7 tab so sánh Java/Node.js/Go/Rust, ngân sách độ trễ 7 tầng, mô phỏng C10K epoll/Goroutine, Kafka vs RabbitMQ, 18 mảnh ghép và 24 thuật ngữ Backend." />
+  <meta name="twitter:image" content="https://tuquet.com/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Backend Lab","headline":"Backend Lab — Bản đồ tương tác Request, Concurrency, Queue & Reliability · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab so sánh Java/Node.js/Go/Rust, ngân sách độ trễ 7 tầng, mô phỏng C10K epoll/Goroutine, Kafka vs RabbitMQ, 18 mảnh ghép và 24 thuật ngữ Backend.","url":"https://tuquet.com/posts/ban-do-giai-phau-he-thong-backend/lab.html","inLanguage":"vi","datePublished":"2026-12-23","dateModified":"2026-12-23","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-he-thong-backend"}}</script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --content: #f4f4f5;
+      --border: #e4e4e7;
+      --fg: #18181b;
+      --muted: #71717a;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+      --accent: #f4f4f5;
+      --success: #047857;
+      --warning: #9a5b00;
+      --error: #b91c1c;
+      --chart-1: #0f766e;
+      --chart-2: #c2410c;
+      --chart-3: #6d28d9;
+      --chart-4: #1d4ed8;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --card: #111113;
+      --content: #18181b;
+      --border: #27272a;
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --primary: #fafafa;
+      --primary-fg: #09090b;
+      --accent: #27272a;
+      --success: #4ade80;
+      --warning: #eab308;
+      --error: #f87171;
+      --chart-1: #4db6ac;
+      --chart-2: #d98a52;
+      --chart-3: #9b87d4;
+      --chart-4: #6897d4;
+      --shadow: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, .mono { font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+    code {
+      background: var(--content); border: 1px solid var(--border); border-radius: 4px;
+      padding: 1px 5px; font-size: 12px;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+    @media (min-width: 640px) { .container { padding: 28px 24px 48px; } }
+
+    .header {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .header-left { max-width: 720px; }
+    .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 26px; } }
+    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+    h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    h3 { margin: 0; font-size: 14px; font-weight: 650; }
+    p { margin: 0; }
+
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .legend-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .theme-btn {
+      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .tab-nav { overflow-x: auto; padding-bottom: 4px; }
+    .tab-strip { display: inline-flex; gap: 8px; white-space: nowrap; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
+    }
+
+    .panel { display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .card-tight { padding: 13px 14px; }
+    .controls { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 900px) { .controls-row { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--content); color: var(--fg); font-size: 12px; cursor: pointer; font-weight: 500;
+    }
+    .seg-btn:hover { border-color: var(--primary); }
+    .seg-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--primary); font-weight: 700; }
+
+    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) and (max-width: 959px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .svg-wrap { overflow-x: auto; padding-bottom: 4px; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+    .svg-node { cursor: pointer; transition: opacity 150ms ease; }
+    .svg-node:hover rect.node-box { stroke-width: 2.3; }
+    .flow-dash { stroke-dasharray: 6 4; animation: flowMove 1.4s linear infinite; }
+    @keyframes flowMove { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
+
+    .inspector {
+      border: 1px solid var(--border); background: var(--content); border-radius: 8px;
+      padding: 11px 13px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; border: 1px solid var(--border); background: var(--content); color: var(--muted); white-space: nowrap;
+    }
+    .badge-native { color: var(--success); border-color: var(--success); background: transparent; font-weight: 600; }
+    .badge-gc { color: var(--warning); border-color: var(--warning); background: transparent; font-weight: 600; }
+    .badge-hybrid { color: var(--primary); border-color: var(--primary); background: transparent; font-weight: 600; }
+
+    .bar-track {
+      width: 100%; height: 11px; border-radius: 999px; background: var(--content);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 280ms ease; }
+
+    .search-input {
+      width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px;
+    }
+    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--content); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+
+    .term-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+    }
+    .term-row { font-size: 12.5px; line-height: 1.5; }
+    .term-row.analogy {
+      background: var(--content); border-left: 3px solid var(--primary);
+      padding: 7px 10px; border-radius: 0 6px 6px 0;
+    }
+    .term-row.pitfall { color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+  
+    .lab-back {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
+    }
+    .lab-back a {
+      color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .lab-back a:hover { color: var(--fg); border-bottom-color: var(--border); }
+    .lab-back a.back-primary { color: var(--fg); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <nav class="lab-back" aria-label="Điều hướng bài viết">
+          <a class="back-primary" href="/posts/ban-do-giai-phau-he-thong-backend">← Quay lại bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/posts">Tất cả bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/">tuquet.com</a>
+        </nav>
+        <p class="eyebrow">Backend Lab · Bản đồ tương tác 7 tab</p>
+        <h1>Hiểu bản chất mọi hệ thống Backend: Request · Concurrency · Async · Cost</h1>
+        <p class="subtitle">
+          Từ gói tin mạng → LB/Gateway → Thread/Event Loop → Cache/Queue/DB, ngôn ngữ runtime (Java, Node.js, Go, Rust) và từ điển 24 thuật ngữ kiểu giáo viên.
+        </p>
+      </div>
+      <div class="header-right">
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-2);"></span>Java/Spring</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-3);"></span>Node.js</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-4);"></span>Go</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-1);"></span>Rust/Axum</span>
+        <button id="theme-toggle" class="theme-btn" type="button">Giao diện: Sáng</button>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tab-nav" aria-label="Các chuyên đề Backend">
+      <div class="tab-strip">
+        <button class="tab-btn" data-tab="flow" aria-selected="true">1. Request → Rẽ nhánh Xử lý</button>
+        <button class="tab-btn" data-tab="anatomy" aria-selected="false">2. Anatomy 1 Request (7 tầng)</button>
+        <button class="tab-btn" data-tab="conc" aria-selected="false">3. Concurrency &amp; OS I/O</button>
+        <button class="tab-btn" data-tab="async" aria-selected="false">4. Async, Queue &amp; Reliability</button>
+        <button class="tab-btn" data-tab="cost" aria-selected="false">5. Cost (Đánh đổi 5 trục)</button>
+        <button class="tab-btn" data-tab="map" aria-selected="false">6. Bản đồ &amp; Stack Backend</button>
+        <button class="tab-btn" data-tab="glossary" aria-selected="false">7. Thuật ngữ (Giáo viên)</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: REQUEST -> BRANCHING -->
+    <section id="panel-flow" class="panel">
+      <div class="card controls controls-row">
+        <div class="ctrl-group">
+          <span class="ctrl-label">Chọn Runtime xử lý Request</span>
+          <div class="btn-row" id="flow-rt-btns">
+            <button class="seg-btn" data-rt="java" aria-pressed="true">Java / Spring Boot (JVM)</button>
+            <button class="seg-btn" data-rt="node" aria-pressed="false">Node.js / NestJS (V8)</button>
+            <button class="seg-btn" data-rt="go" aria-pressed="false">Go / Gin (Goroutine)</button>
+            <button class="seg-btn" data-rt="rust" aria-pressed="false">Rust / Axum (Tokio)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Nhánh rẽ xử lý</span>
+          <div class="btn-row" id="flow-mode-btns">
+            <button class="seg-btn" data-fm="all" aria-pressed="true">Cả 3 nhánh</button>
+            <button class="seg-btn" data-fm="fast" aria-pressed="false">Fast (Cache HIT)</button>
+            <button class="seg-btn" data-fm="async" aria-pressed="false">Async (Queue/Broker)</button>
+            <button class="seg-btn" data-fm="cold" aria-pressed="false">Cold (DB + Downstream)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <h2 id="flow-title"></h2>
+          <span id="flow-badge" class="badge mono"></span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="flow-svg" viewBox="0 0 980 420" style="min-width:760px;" role="img" aria-label="Sơ đồ rẽ nhánh request Backend"></svg>
+        </div>
+        <div id="flow-inspector" class="inspector"></div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-2);">
+          <div class="flex-between"><h3>Java / Spring Boot</h3><span class="badge mono">JVM</span></div>
+          <p class="small muted"><strong>Thread Pool hoặc Virtual Threads (Java 21+).</strong> Hệ sinh thái transaction, security, Kafka rất chín.</p>
+          <p class="small fw-600" style="color:var(--warning);">→ RAM lớn; canh Heap/GC &amp; Tomcat pool.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-3);">
+          <div class="flex-between"><h3>Node.js / NestJS</h3><span class="badge mono">V8 + libuv</span></div>
+          <p class="small muted"><strong>1-thread Event Loop</strong> dùng <code>epoll</code>. Viết API I/O cực nhanh, chung TypeScript với Frontend.</p>
+          <p class="small fw-600" style="color:var(--error);">→ 1 vòng lặp nặng CPU treo toàn bộ server!</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-4);">
+          <div class="flex-between"><h3>Go (Gin / Echo)</h3><span class="badge mono">M:N GC</span></div>
+          <p class="small muted"><strong>Goroutines ~2 KB/task</strong>, binary tĩnh, khởi động &lt; 100 ms. Cân bằng nhất cho API &amp; gateway.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Concurrency tự nhiên, dễ vận hành.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-1);">
+          <div class="flex-between"><h3>Rust / Axum</h3><span class="badge mono">Tokio · No GC</span></div>
+          <p class="small muted"><strong>Async State Machine</strong> trên heap vài trăm byte, không GC pause. Tối ưu CPU/RAM cực hạn.</p>
+          <p class="small fw-600" style="color:var(--success);">→ P99 phẳng nhất; học &amp; dev MVP lâu hơn.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANATOMY 1 REQUEST (7 LAYERS) -->
+    <section id="panel-anatomy" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Ngân sách độ trễ 1 API Request (7 tầng từ Client đến Response)</h2>
+          <p class="small muted">Đổi kịch bản để thấy 90% thời gian API thường nằm ở <strong>DB/Network round-trip</strong> chứ không phải cú pháp ngôn ngữ!</p>
+        </div>
+        <div class="btn-row" id="anat-btns">
+          <button class="seg-btn" data-an="rest" aria-pressed="true">REST chuẩn (1 DB query)</button>
+          <button class="seg-btn" data-an="n1" aria-pressed="false">Thảm họa N+1 Query (50×)</button>
+          <button class="seg-btn" data-an="fast" aria-pressed="false">Redis Pipeline + gRPC</button>
+          <button class="seg-btn" data-an="event" aria-pressed="false">Async Outbox + Kafka</button>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <h3 id="anat-summary-title"></h3>
+          <span id="anat-total" class="badge mono fw-700" style="font-size:13px;"></span>
+        </div>
+        <div id="anat-bars" class="space-y-2"></div>
+        <div id="anat-takeaway" class="inspector"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONCURRENCY & OS I/O -->
+    <section id="panel-conc" class="panel hidden">
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Mô phỏng bài toán C10K: Ôm đồng thời bao nhiêu kết nối I/O trên 1 server?</h2>
+            <p class="small muted">Kéo số kết nối để thấy chi phí <strong>RAM stack/task (ước tính)</strong> và điểm nổ của từng mô hình (chưa tính OS TCP buffer/TLS).</p>
+          </div>
+          <label class="small muted" style="display:flex;align-items:center;gap:10px;">
+            <span>Kết nối</span>
+            <input id="conn-slider" type="range" min="0" max="4" value="2" style="width:160px;" />
+            <span id="conn-val" class="mono fw-700" style="color:var(--fg);width:85px;text-align:right;">10.000</span>
+          </label>
+        </div>
+        <div id="conc-cards" class="grid grid-4"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card space-y-3">
+          <h3>Kiểu cũ: Blocking Polling (1 thread = 1 khách ngồi chờ)</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 155" style="min-width:360px;" aria-label="Blocking threads">
+              <rect x="10" y="16" width="128" height="32" rx="6" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5"/>
+              <text x="74" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">Thread 1 (~1 MB)</text>
+              <rect x="10" y="58" width="128" height="32" rx="6" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5"/>
+              <text x="74" y="78" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">Thread 2 (~1 MB)</text>
+              <rect x="10" y="100" width="128" height="32" rx="6" fill="var(--content)" stroke="var(--error)" stroke-width="1.5"/>
+              <text x="74" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">Thread N... (OOM)</text>
+              <line x1="140" y1="32" x2="210" y2="74" stroke="var(--muted)" stroke-width="1.5"/>
+              <line x1="140" y1="74" x2="210" y2="74" stroke="var(--muted)" stroke-width="1.5"/>
+              <line x1="140" y1="116" x2="210" y2="74" stroke="var(--error)" stroke-width="1.5"/>
+              <rect x="216" y="42" width="234" height="64" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.6"/>
+              <text x="333" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">CPU đốt cho Context Switch</text>
+              <text x="333" y="88" text-anchor="middle" font-size="12" fill="var(--muted)">95% thời gian thread ngủ chờ DB/mạng</text>
+            </svg>
+          </div>
+        </article>
+        <article class="card space-y-3">
+          <h3>Kiểu mới: <code>epoll</code> / <code>io_uring</code> + Task nhẹ (M:N / Async)</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 155" style="min-width:360px;" aria-label="epoll multiplexing">
+              <rect x="10" y="20" width="118" height="106" rx="8" fill="var(--content)" stroke="var(--chart-4)" stroke-width="1.6"/>
+              <text x="69" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-4)">10.000+ Socket</text>
+              <text x="69" y="72" text-anchor="middle" font-size="12" fill="var(--muted)">Đang rảnh /</text>
+              <text x="69" y="90" text-anchor="middle" font-size="12" fill="var(--muted)">chờ I/O mạng</text>
+              <line x1="130" y1="73" x2="178" y2="73" stroke="var(--success)" stroke-width="2" class="flow-dash"/>
+              <polygon points="184,73 175,68 175,78" fill="var(--success)"/>
+              <rect x="188" y="34" width="108" height="78" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
+              <text x="242" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--success)">Kernel epoll</text>
+              <text x="242" y="86" text-anchor="middle" font-size="12" fill="var(--muted)">Chỉ báo fd sẵn</text>
+              <line x1="298" y1="73" x2="334" y2="73" stroke="var(--chart-1)" stroke-width="2"/>
+              <polygon points="340,73 331,68 331,78" fill="var(--chart-1)"/>
+              <rect x="344" y="28" width="106" height="90" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
+              <text x="397" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">4–8 OS Core</text>
+              <text x="397" y="78" text-anchor="middle" font-size="12" fill="var(--muted)">Ôm hết task</text>
+              <text x="397" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">vài KB / task</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: ASYNC, QUEUE & RELIABILITY -->
+    <section id="panel-async" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Sync Chain vs Kafka Streaming vs RabbitMQ Broker</h2>
+          <p class="small muted">Cách tách tác vụ chậm ra khỏi request path để tránh 1 service chết kéo sập cả hệ thống.</p>
+        </div>
+        <div class="btn-row" id="async-btns">
+          <button class="seg-btn" data-as="sync" aria-pressed="true">Sync HTTP/gRPC Chain</button>
+          <button class="seg-btn" data-as="kafka" aria-pressed="false">Apache Kafka (Log Stream)</button>
+          <button class="seg-btn" data-as="rabbit" aria-pressed="false">RabbitMQ (Smart Broker)</button>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="svg-wrap">
+          <svg id="async-svg" viewBox="0 0 980 248" style="min-width:740px;" aria-label="So sánh Sync vs Kafka vs RabbitMQ"></svg>
+        </div>
+        <div id="async-note" class="inspector"></div>
+      </div>
+
+      <div class="card space-y-3">
+        <h3>7 mẫu thiết kế chịu lỗi bắt buộc (Production Reliability Checklist)</h3>
+        <div class="grid grid-3" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
+          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--primary);">1. Timeout Budget</p>
+            <p class="small muted">Mọi I/O đều có deadline nhỏ dần: <code>Gateway 3s → A 2s → B 800ms</code>.</p>
+          </div>
+          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-2);">2. Retry + Backoff + Jitter</p>
+            <p class="small muted">Đợi tăng dần + ngẫu nhiên chống Thundering Herd; chỉ retry hàm idempotent.</p>
+          </div>
+          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--error);">3. Circuit Breaker</p>
+            <p class="small muted">Downstream lỗi liên tục → ngắt ngay (fail-fast) trả fallback.</p>
+          </div>
+          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--success);">4. Idempotency Key</p>
+            <p class="small muted">User bấm thanh toán 3 lần vẫn chỉ xử lý đúng 1 giao dịch.</p>
+          </div>
+          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-1);">5. Transactional Outbox</p>
+            <p class="small muted">Ghi DB + bảng <code>outbox</code> chung 1 transaction chống mất event Kafka.</p>
+          </div>
+          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-3);">6. Rate Limit + Backpressure</p>
+            <p class="small muted">Bounded queue + Token Bucket (<code>429</code>/<code>503</code>) chống OOM khi spike.</p>
+          </div>
+          <div style="padding:11px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--warning);">7. Graceful Shutdown</p>
+            <p class="small muted">Tắt Readiness trước → xử lý nốt request đang bay → rồi mới đóng DB pool.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: COST -->
+    <section id="panel-cost" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Chi phí &amp; Đánh đổi 5 trục (thấp hơn = rẻ hơn / lợi thế hơn)</h2>
+          <p class="small muted">So sánh tương đối theo bản chất runtime — không phải benchmark cứng cho mọi ứng dụng.</p>
+        </div>
+        <div class="btn-row" id="cost-btns">
+          <button class="seg-btn" data-cs="crud" aria-pressed="true">Enterprise CRUD API</button>
+          <button class="seg-btn" data-cs="ws" aria-pressed="false">Realtime WS C100K</button>
+          <button class="seg-btn" data-cs="cpu" aria-pressed="false">CPU Heavy / Proxy / Crypto</button>
+          <button class="seg-btn" data-cs="pipe" aria-pressed="false">Event Pipeline (Kafka)</button>
+          <button class="seg-btn" data-cs="mvp" aria-pressed="false">Startup Ship MVP nhanh</button>
+        </div>
+      </div>
+      <div id="cost-bars" class="grid grid-3"></div>
+      <div id="cost-takeaway" class="card" style="border-left:4px solid var(--primary);font-size:13.5px;"></div>
+    </section>
+
+    <!-- TAB 6: UNIVERSAL BACKEND MAP -->
+    <section id="panel-map" class="panel hidden">
+      <div class="card space-y-3">
+        <h2>Khung 6 câu hỏi giải phẫu MỌI hệ thống Backend mới trong 5 phút</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--primary);">1. Ingress &amp; Protocol?</p>
+            <p class="small muted">REST JSON, gRPC, WS, GraphQL? L4 hay L7 LB?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-2);">2. Concurrency?</p>
+            <p class="small muted">Thread Pool, Event Loop, Goroutine hay Tokio?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-1);">3. State &amp; Cache?</p>
+            <p class="small muted">Stateless? Pool size DB bao nhiêu? Cache layer nào?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-3);">4. Async / Broker?</p>
+            <p class="small muted">Sync chain hay Kafka (replay) / RabbitMQ (DLQ)?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--error);">5. Resilience?</p>
+            <p class="small muted">Timeout, Retry+Jitter, Idempotency, Outbox, Saga?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--success);">6. Obs &amp; Security?</p>
+            <p class="small muted">OTel trace_id, P99, JWT/OAuth2, Rate limit?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Bảng tra cứu 18 mảnh ghép cốt lõi của Backend hiện đại</h2>
+            <p class="small muted">Biết rõ ngôn ngữ, vai trò, khi nào dùng và cái bẫy chí mạng của từng lớp.</p>
+          </div>
+          <input id="stack-search" class="search-input" type="search" placeholder="Tìm Nginx, Kafka, Rust, gRPC, OAuth2..." />
+        </div>
+        <div class="btn-row" id="stack-filter-btns">
+          <button class="seg-btn" data-cat="all" aria-pressed="true">Tất cả (18)</button>
+          <button class="seg-btn" data-cat="Protocol / API" aria-pressed="false">Protocol / API</button>
+          <button class="seg-btn" data-cat="Proxy / Gateway" aria-pressed="false">Proxy / Gateway</button>
+          <button class="seg-btn" data-cat="Runtime" aria-pressed="false">Runtime</button>
+          <button class="seg-btn" data-cat="Cache / Broker" aria-pressed="false">Cache / Broker</button>
+          <button class="seg-btn" data-cat="Auth / Security" aria-pressed="false">Auth / Security</button>
+          <button class="seg-btn" data-cat="Obs / Infra" aria-pressed="false">Obs / Infra</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thành phần</th>
+                <th>Lớp</th>
+                <th>Ngôn ngữ / Chuẩn</th>
+                <th>Cơ chế chính</th>
+                <th>Dùng khi nào</th>
+                <th>Bẫy hay gặp</th>
+              </tr>
+            </thead>
+            <tbody id="stack-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: GLOSSARY + LINUX I/O LADDER -->
+    <section id="panel-glossary" class="panel hidden">
+      <div class="card space-y-3">
+        <div>
+          <h2>Bản đồ 6 tầng mạng &amp; I/O khi 1 Request chạm Backend Linux</h2>
+          <p class="small muted">Hiểu đường đi từ Card mạng → Kernel → User Space để nắm trọn <code>epoll</code>, Zero-Copy, TLS, Context Switch và Socket Buffer.</p>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 236" style="min-width:740px;" role="img" aria-label="6 tầng mạng Linux Backend">
+            <rect x="14" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
+            <rect x="14" y="16" width="144" height="7" rx="3" fill="var(--chart-2)"/>
+            <text x="86" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">1. CLIENT / MẠNG</text>
+            <text x="86" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">DNS + TCP + TLS</text>
+            <text x="86" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">10–150 ms RTT</text>
+            <text x="86" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Keep-Alive / HTTP/2</text>
+            <text x="86" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">bỏ handshake lặp</text>
+
+            <rect x="176" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
+            <rect x="176" y="16" width="144" height="7" rx="3" fill="var(--error)"/>
+            <text x="248" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">2. PHẦN CỨNG</text>
+            <text x="248" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">NIC (Card mạng)</text>
+            <text x="248" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">DMA đẩy gói tin</text>
+            <text x="248" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">lên Ring Buffer</text>
+            <text x="248" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">→ ngắt IRQ / NAPI</text>
+
+            <rect x="338" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8"/>
+            <rect x="338" y="16" width="144" height="7" rx="3" fill="var(--primary)"/>
+            <text x="410" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">3. KERNEL OS</text>
+            <text x="410" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">TCP/IP &amp; Socket</text>
+            <text x="410" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Receive/Send Buf</text>
+            <text x="410" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">SYN queue / Accept</text>
+            <text x="410" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">queue (giới hạn!)</text>
+
+            <rect x="500" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
+            <rect x="500" y="16" width="144" height="7" rx="3" fill="var(--success)"/>
+            <text x="572" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">4. BÁO HIỆU</text>
+            <text x="572" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">epoll / io_uring</text>
+            <text x="572" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">1 thread theo dõi</text>
+            <text x="572" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">chục nghìn fd</text>
+            <text x="572" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">không cần poll mù</text>
+
+            <rect x="662" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.8"/>
+            <rect x="662" y="16" width="144" height="7" rx="3" fill="var(--chart-3)"/>
+            <text x="734" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3)">5. USER SPACE</text>
+            <text x="734" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">App Runtime</text>
+            <text x="734" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Parse HTTP/JSON</text>
+            <text x="734" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Thread / Loop / Go</text>
+            <text x="734" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Syscall có chi phí</text>
+
+            <rect x="824" y="16" width="142" height="178" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
+            <rect x="824" y="16" width="142" height="7" rx="3" fill="var(--chart-1)"/>
+            <text x="895" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">6. HẠ TẦNG ĐÍCH</text>
+            <text x="895" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Pool → DB/Queue</text>
+            <text x="895" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Redis · Kafka · DB</text>
+            <text x="895" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Nơi chiếm 80–95%</text>
+            <text x="895" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">latency API thực tế</text>
+
+            <line x1="30" y1="214" x2="950" y2="214" stroke="var(--muted)" stroke-width="1.6"/>
+            <polygon points="956,214 946,209 946,219" fill="var(--muted)"/>
+            <text x="490" y="230" text-anchor="middle" font-size="12" fill="var(--muted)">Đường vào của 1 Request (Kafka sendfile đẩy ngược từ OS PageCache thẳng ra NIC mà né tầng 5!)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Từ điển Backend (Giáo viên giải thích dễ hiểu)</h2>
+            <p class="small muted">4 ý ngắn mỗi thẻ: Hiểu nôm na → Bản chất → Gặp ở đâu → Mẹo / Lỗi hay gặp.</p>
+          </div>
+          <input id="gloss-search" class="search-input" type="search" placeholder="Tìm epoll, Outbox, Saga, JWT, P99..." />
+        </div>
+        <div class="btn-row" id="gloss-filter-btns">
+          <button class="seg-btn" data-gcat="all" aria-pressed="true">Tất cả (24)</button>
+          <button class="seg-btn" data-gcat="OS & Concurrency" aria-pressed="false">OS &amp; Concurrency</button>
+          <button class="seg-btn" data-gcat="Mạng & Protocol" aria-pressed="false">Mạng &amp; Protocol</button>
+          <button class="seg-btn" data-gcat="Resilience & Data" aria-pressed="false">Resilience &amp; Data</button>
+          <button class="seg-btn" data-gcat="Auth & Obs" aria-pressed="false">Auth &amp; Obs</button>
+        </div>
+      </div>
+
+      <div id="gloss-grid" class="grid grid-2"></div>
+    </section>
+
+  </div>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? 'Giao diện: Tối' : 'Giao diện: Sáng';
+      try { localStorage.setItem('be-lab-theme', t); } catch (_) {}
+    }
+    const saved = (() => { try { return localStorage.getItem('be-lab-theme'); } catch (_) { return null; } })();
+    applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    const state = {
+      tab: 'flow',
+      rt: 'java',
+      fm: 'all',
+      an: 'rest',
+      connIdx: 2,
+      as: 'sync',
+      cs: 'crud',
+      stackCat: 'all',
+      stackSearch: '',
+      glossCat: 'all',
+      glossSearch: '',
+    };
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}, parent = null) {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    function addTextLines(p, x, y, lines, opts = {}) {
+      const lh = opts.lh || 16;
+      const sy = y - ((lines.length - 1) * lh) / 2;
+      lines.forEach((line, i) => {
+        const t = el('text', {
+          x, y: sy + i * lh, 'text-anchor': opts.anchor || 'middle',
+          'font-size': opts.size || 12, 'font-weight': opts.weight || '400',
+          fill: opts.fill || 'var(--fg)',
+        }, p);
+        t.textContent = line;
+      });
+    }
+    function addDefs(svg) {
+      const defs = el('defs', {}, svg);
+      [['m-muted','var(--muted)'],['m-ok','var(--success)'],['m-warn','var(--warning)'],['m-err','var(--error)'],['m-pri','var(--primary)']].forEach(([id,c]) => {
+        const m = el('marker', { id, viewBox:'0 0 10 10', refX:'8.5', refY:'5', markerWidth:'6.5', markerHeight:'6.5', orient:'auto-start-reverse' }, defs);
+        el('path', { d:'M 0 1 L 10 5 L 0 9 z', fill:c }, m);
+      });
+    }
+
+    // TAB 1: REQUEST BRANCHING
+    const FLOW_META = {
+      java: ['Java / Spring Boot (JVM): Thread Pool / Virtual Threads (21+)', 'JVM · GC + Tomcat/Netty', 'var(--chart-2)',
+        ['Thread Pool / Loom', 'Virtual Thread ~2KB'],
+        'Với Tomcat cũ: mỗi request chiếm 1 OS thread ~1MB (dễ cạn pool nếu downstream chậm). Bật Virtual Threads (Java 21+) cho phép ôm chục nghìn I/O chờ nhẹ nhàng.'],
+      node: ['Node.js / NestJS (V8 + libuv): Single-thread Event Loop', 'epoll / kqueue + Worker 4', 'var(--chart-3)',
+        ['Event Loop (1 thread)', 'epoll / libuv'],
+        'Cực nhẹ cho I/O API/WebSocket vì không tốn context switch. BẪY CHẾT NGƯỜI: parse JSON cực lớn hoặc vòng lặp CPU nặng trên luồng chính sẽ đứng hình mọi user!'],
+      go: ['Go / Gin / Echo: Goroutines M:N Scheduler', 'Binary tĩnh · ~2KB/task', 'var(--chart-4)',
+        ['Go Scheduler (M:N)', 'Goroutine (~2KB)'],
+        'Mỗi request tạo 1 Goroutine nhẹ (~2KB). Khi chờ DB/HTTP, Go netpoller tự nhường OS thread cho goroutine khác — viết code đồng bộ dễ đọc mà hiệu năng cao!'],
+      rust: ['Rust / Axum (Tokio): Async State Machine không GC', 'Work-Stealing · Zero GC', 'var(--chart-1)',
+        ['Tokio Runtime', 'Future (~vài trăm B)'],
+        'Không có GC pause, memory footprint nhỏ nhất. Mỗi task async được compiler biến thành state machine tí hon. Phù hợp nhất cho gateway/proxy/realtime chịu tải cao.'],
+    };
+
+    function renderFlow() {
+      const [title, badge, color, gateLines, gateInfo] = FLOW_META[state.rt];
+      document.getElementById('flow-title').textContent = title;
+      document.getElementById('flow-badge').textContent = badge;
+      const svg = document.getElementById('flow-svg');
+      svg.innerHTML = '';
+      addDefs(svg);
+      const mode = state.fm;
+
+      const nodes = [
+        { id:'c', x:16, y:170, w:132, h:72, tag:'INGRESS', c:'var(--primary)', lines:['Client → TLS','LB / Gateway'], modes:['fast','async','cold'],
+          info:'DNS → TLS Termination → L7 Load Balancer / API Gateway kiểm tra Auth JWT, Rate Limit (Token Bucket) trước khi vào app.' },
+        { id:'g', x:196, y:160, w:162, h:92, tag:'RUNTIME', c:color, lines:gateLines, modes:['fast','async','cold'], info:gateInfo },
+        { id:'fast', x:424, y:34, w:222, h:80, tag:'NHÁNH 1 · FAST', c:'var(--success)', lines:['Local / Redis HIT','Trả thẳng < 2–5 ms'], modes:['fast'],
+          info:'L1 cache in-process hoặc Redis Cache-Aside HIT. Không chạm đĩa DB, giải phóng worker/task cực nhanh.' },
+        { id:'async', x:424, y:166, w:222, h:84, tag:'NHÁNH 2 · ASYNC', c:'var(--warning)', lines:['Đẩy Queue / Outbox','Trả 202 Accepted'], modes:['async'],
+          info:'Việc chậm (email, PDF, AI, đồng bộ OLAP) tách ra Kafka/RabbitMQ. Nhớ ghi Outbox chung transaction DB chống mất event!' },
+        { id:'cold', x:424, y:300, w:222, h:86, tag:'NHÁNH 3 · COLD', c:'var(--error)', lines:['Conn Pool → DB','+ External HTTP'], modes:['cold'],
+          info:'Bắt buộc đi qua Connection Pool có giới hạn (10–30 conn/pod) + Timeout + Circuit Breaker chống 1 service chậm treo cả cụm.' },
+        { id:'ser', x:708, y:148, w:140, h:116, tag:'SERIALIZE', c:color, lines:['Middleware','JSON / Protobuf','OTel trace_id'], modes:['fast','async','cold'],
+          info:'Đóng gói response, gắn header trace_id để tra Jaeger/Tempo, ghi log structured + metric RED (Rate/Error/Duration).' },
+        { id:'out', x:882, y:174, w:86, h:64, tag:'OUT', c:'var(--success)', lines:['HTTP 200','/ 202'], modes:['fast','async','cold'],
+          info:'Ghi vào socket Send Buffer → kernel TCP đẩy qua card mạng về Client.' },
+      ];
+      const edges = [
+        ['c','g','Route L7',['fast','async','cold'],'var(--primary)','m-pri'],
+        ['g','fast','Cache HIT',['fast'],'var(--success)','m-ok'],
+        ['g','async','Tách việc nặng',['async'],'var(--warning)','m-warn'],
+        ['g','cold','MISS / Ghi DB',['cold'],'var(--error)','m-err'],
+        ['fast','ser','Response',['fast'],'var(--success)','m-ok'],
+        ['async','ser','ACK broker',['async'],'var(--warning)','m-warn'],
+        ['cold','ser','Commit/Read',['cold'],'var(--error)','m-err'],
+        ['ser','out','Flush',['fast','async','cold'],'var(--success)','m-ok'],
+      ];
+      const map = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+      [[16,132,'1. GATEWAY'],[196,162,'2. RUNTIME'],[424,222,'3. RẼ NHÁNH XỬ LÝ'],[708,140,'4. RESPONSE'],[882,86,'5. CLIENT']]
+        .forEach(([x,w,l]) => {
+          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'var(--muted)' }, svg);
+          t.textContent = l;
+        });
+
+      edges.forEach(([fId,tId,lbl,ms,c,mk]) => {
+        const f = map[fId], t = map[tId];
+        const x1=f.x+f.w, y1=f.y+f.h/2, x2=t.x, y2=t.y+t.h/2, mx=(x1+x2)/2;
+        const on = mode==='all' || ms.includes(mode);
+        el('path', { d:`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, fill:'none',
+          stroke:on?c:'var(--border)', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
+          'marker-end':`url(#${on?mk:'m-muted'})`, class:on&&mode!=='all'?'flow-dash':'' }, svg);
+        const pw = Math.min(126, Math.max(64, lbl.length*6.5+14)), ly=(y1+y2)/2-8;
+        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'var(--card)', stroke:on?'var(--border)':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
+        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':12, fill:on?'var(--fg)':'var(--muted)', opacity:on?1:0.35 }, svg);
+        tx.textContent = lbl;
+      });
+
+      nodes.forEach(n => {
+        const on = mode==='all' || n.modes.includes(mode);
+        const g = el('g', { class:'svg-node', opacity:on?1:0.34, tabindex:'0', role:'button' }, svg);
+        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'var(--content)', stroke:on?n.c:'var(--border)', 'stroke-width':on?1.8:1.2 }, g);
+        el('rect', { x:n.x, y:n.y, width:n.w, height:6, rx:3, fill:n.c, opacity:on?0.9:0.3 }, g);
+        const tg = el('text', { x:n.x+10, y:n.y+22, 'font-size':12, 'font-weight':'700', fill:n.c }, g);
+        tg.textContent = n.tag;
+        addTextLines(g, n.x+n.w/2, n.y+n.h/2+10, n.lines, { weight:'600' });
+        const show = () => { document.getElementById('flow-inspector').innerHTML = `<strong style="color:${n.c};">${n.lines[0]}:</strong> <span>${n.info}</span>`; };
+        g.addEventListener('click', show);
+        g.addEventListener('keydown', ev => { if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show();} });
+      });
+
+      document.getElementById('flow-inspector').innerHTML = `<strong>Gợi ý:</strong> <span class="muted">Bấm vào từng ô trên sơ đồ để soi cơ chế bên dưới (Thread/epoll/Pool/Outbox).</span>`;
+    }
+
+    // TAB 2: ANATOMY 1 REQUEST
+    const ANAT = {
+      rest: { title:'REST JSON chuẩn (TLS Keep-Alive + 1 câu SQL có index)', total:'~38 ms', max:40,
+        note:'Code logic của bạn chỉ chiếm ~1 ms! Thời gian chủ yếu là mạng Client↔Server (16 ms) và DB round-trip (14 ms).',
+        steps:[['1. TLS + LB / Gateway (Keep-Alive)',8,'var(--primary)'],['2. Auth JWT + Rate Limit',2,'var(--chart-3)'],['3. Deserialize JSON + Validate',1,'var(--chart-1)'],['4. Business Logic (CPU)',1,'var(--success)'],['5. DB Query (Conn Pool, có index)',14,'var(--chart-2)'],['6. Serialize JSON',1,'var(--chart-1)'],['7. Network Return về Client',11,'var(--primary)']] },
+      n1: { title:'Thảm họa N+1 Query (1 lấy list + 50 query lẻ trong vòng lặp!)', total:'~340 ms (chậm 9×!)', max:300,
+        note:'Code vẫn chạy 1 ms! Nhưng ORM lazy-load bắn 50 round-trip nối tiếp xuống DB. Sửa bằng JOIN / WHERE IN gom 1 query.',
+        steps:[['1. TLS + LB / Gateway',8,'var(--primary)'],['2. Auth JWT + Rate Limit',2,'var(--chart-3)'],['3. Deserialize JSON',1,'var(--chart-1)'],['4. Business Logic',2,'var(--success)'],['5. DB: 1 + 50 queries (N+1!)',305,'var(--error)'],['6. Serialize JSON lớn',11,'var(--warning)'],['7. Network Return',11,'var(--primary)']] },
+      fast: { title:'Nội bộ Service-to-Service: gRPC Protobuf + Redis Pipeline', total:'~5.5 ms', max:10,
+        note:'Bỏ TLS ngoài internet (mTLS keep-alive nội bộ), Protobuf siêu gọn, Redis Pipeline gom 10 lệnh thành 1 round-trip.',
+        steps:[['1. Internal LB (HTTP/2 mux)',0.6,'var(--primary)'],['2. Service Auth / mTLS',0.4,'var(--chart-3)'],['3. Decode Protobuf',0.2,'var(--chart-1)'],['4. Business Logic',0.5,'var(--success)'],['5. Redis Pipeline (1 RTT)',2.8,'var(--chart-4)'],['6. Encode Protobuf',0.2,'var(--chart-1)'],['7. Network Return LAN',0.8,'var(--primary)']] },
+      event: { title:'Ghi đơn hàng kiểu chịu tải cao: DB + Outbox → trả 202 ngay', total:'~24 ms (tách gửi mail/AI)', max:30,
+        note:'Thay vì bắt user đứng chờ gửi email (800 ms) + gọi AI/payment sync (2 s), ghi DB + outbox trong 1 TX rồi trả kết quả ngay!',
+        steps:[['1. TLS + LB / Gateway',8,'var(--primary)'],['2. Auth + Idempotency Key',2,'var(--chart-3)'],['3. Deserialize JSON',1,'var(--chart-1)'],['4. Validate đơn hàng',1,'var(--success)'],['5. DB TX: orders + outbox',7,'var(--chart-2)'],['6. Serialize 202 Accepted',0.5,'var(--chart-1)'],['7. Network Return (job chạy sau!)',4.5,'var(--primary)']] },
+    };
+    function renderAnatomy() {
+      const d = ANAT[state.an];
+      document.getElementById('anat-summary-title').textContent = d.title;
+      document.getElementById('anat-total').textContent = `Tổng: ${d.total}`;
+      document.getElementById('anat-bars').innerHTML = d.steps.map(([name,ms,c]) => {
+        const pct = Math.min(100, Math.max(2, (ms / d.max) * 100));
+        return `<div style="padding:9px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+          <div class="flex-between small" style="margin-bottom:5px;"><span class="fw-600">${name}</span><span class="mono fw-700" style="color:${c};">${ms} ms</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c};"></div></div></div>`;
+      }).join('');
+      document.getElementById('anat-takeaway').innerHTML = `<strong>Bài học cốt lõi:</strong> ${d.note}`;
+    }
+
+    // TAB 3: CONCURRENCY SIMULATOR
+    const CONNS = [100, 1000, 10000, 25000, 50000];
+    function fmtMB(mb) { return mb >= 1024 ? `${(mb/1024).toFixed(1)} GB` : `${Math.round(mb)} MB`; }
+    function renderConc() {
+      const n = CONNS[state.connIdx];
+      document.getElementById('conn-val').textContent = n.toLocaleString('vi-VN');
+      const models = [
+        { name:'Thread-per-Request', sub:'Java/Spring cũ (-Xss1m)', c:'var(--chart-2)', mb:n*1,
+          note: n>=10000 ? 'BÙM RAM stack + bão Context Switch!' : n>=1000 ? 'Căng RAM & OS scheduler.' : 'Ổn ở tải nhỏ, dễ debug.' },
+        { name:'Event Loop (1 thread)', sub:'Node.js / Nginx / Redis', c:'var(--chart-3)', mb:n*0.006,
+          note: 'Nhẹ I/O nhưng 1 vòng lặp CPU nặng làm lag mọi kết nối!' },
+        { name:'Goroutines / VThreads', sub:'Go (~2–4KB) / Java 21', c:'var(--chart-4)', mb:n*0.003,
+          note: 'Điểm ngọt: viết code tuần tự dễ đọc mà ôm chục nghìn I/O.' },
+        { name:'Tokio Async (Rust)', sub:'State machine (~1KB)', c:'var(--chart-1)', mb:n*0.001,
+          note: 'Nhẹ nhất, không GC pause — P99 phẳng cả ở tải cực cao.' },
+      ];
+      document.getElementById('conc-cards').innerHTML = models.map(m => {
+        const danger = m.mb >= 4096 ? 'var(--error)' : m.mb >= 512 ? 'var(--warning)' : 'var(--success)';
+        return `<article class="card card-tight space-y-2" style="border-top:3px solid ${m.c};">
+          <div><h3>${m.name}</h3><p class="small muted">${m.sub}</p></div>
+          <p class="mono fw-700" style="font-size:22px;color:${danger};">${fmtMB(m.mb)}</p>
+          <p class="small muted">ước tính RAM stack/task</p>
+          <p class="small" style="padding-top:6px;border-top:1px solid var(--border);">${m.note}</p>
+        </article>`;
+      }).join('');
+    }
+
+    // TAB 4: ASYNC / BROKER
+    const ASYNC_MODELS = {
+      sync: { c:'var(--error)', note:'Chuỗi đồng bộ A → B → C → D: độ trễ cộng dồn, chỉ cần service D chậm 5s là cả chuỗi kẹt hết thread pool (Cascading Failure). Chỉ dùng khi bắt buộc cần kết quả ngay.',
+        steps:[['Client','Gọi POST /order\n(chờ suốt!)'],['Service A','Giữ thread mở\nchờ B'],['Service B','Giữ thread mở\nchờ C'],['Service C','Chờ Mail/AI/Bank\n(chậm 3–10s!)'],['Sập dây chuyền','Hết pool → 504\ncho cả hệ thống']] },
+      kafka: { c:'var(--chart-1)', note:'Apache Kafka (Java/Scala nhưng né Heap bằng OS PageCache + sendfile!): ghi nối append-only theo Partition. Nhiều Consumer Group độc lập tự đọc theo Offset — REPLAY lại dữ liệu cũ thoải mái!',
+        steps:[['Producer','Ghi Order + Outbox\n→ push Kafka'],['Partition Log','Ghi tuần tự đĩa\n(giữ 7–30 ngày)'],['Group: Billing','Đọc Offset riêng\n(trừ tiền)'],['Group: OLAP','Batch đẩy sang\nApache Doris'],['Group: Replay','Bug xong tua lại\nOffset đọc lại!']] },
+      rabbit: { c:'var(--chart-2)', note:'RabbitMQ (Erlang/BEAM): Broker thông minh. Exchange định tuyến linh hoạt (Direct/Topic/Fanout) vào từng Queue. Worker xong mới ACK — lỗi đẩy sang Retry Queue rồi Dead Letter Queue (DLQ) để điều tra.',
+        steps:[['Producer','Gửi job email/PDF\nvào Exchange'],['Exchange','Route theo routing\nkey / topic'],['Queue','Đợi worker rảnh\n(chặn unbounded)'],['Worker + ACK','Xử lý xong báo ACK\n(xóa khỏi queue)'],['DLQ (nếu lỗi)','Retry N lần fail\n→ đẩy DLQ debug']] },
+    };
+    function renderAsync() {
+      const m = ASYNC_MODELS[state.as];
+      const svg = document.getElementById('async-svg');
+      svg.innerHTML = '';
+      const boxW=166, boxH=128, gap=30, startX=16, y=60;
+      m.steps.forEach((st,i) => {
+        const x=startX+i*(boxW+gap), last=i===4, c=last&&state.as==='sync'?'var(--error)':m.c;
+        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'var(--content)', stroke:c, 'stroke-width':1.8 }, svg);
+        el('rect', { x, y, width:boxW, height:6, rx:3, fill:c }, svg);
+        const sb = el('text', { x:x+12, y:y+26, 'font-size':12, 'font-weight':'700', fill:c }, svg);
+        sb.textContent = `BƯỚC ${i+1}`;
+        const tt = el('text', { x:x+boxW/2, y:y+54, 'text-anchor':'middle', 'font-size':13, 'font-weight':'700', fill:'var(--fg)' }, svg);
+        tt.textContent = st[0];
+        addTextLines(svg, x+boxW/2, y+90, st[1].split('\n'), { fill:'var(--muted)', lh:17 });
+        if (!last) {
+          const ax=x+boxW+gap-2, ay=y+boxH/2;
+          el('line', { x1:x+boxW, y1:ay, x2:ax, y2:ay, stroke:m.c, 'stroke-width':2.2 }, svg);
+          el('polygon', { points:`${ax+2},${ay} ${ax-7},${ay-5} ${ax-7},${ay+5}`, fill:m.c }, svg);
+        }
+      });
+      document.getElementById('async-note').textContent = m.note;
+    }
+
+    // TAB 5: COST
+    const COST_DATA = {
+      crud: { t:'CRUD Enterprise (nhiều rule nghiệp vụ, RBAC, transaction, Kafka): Java/Spring Boot và Go dẫn đầu về độ chín và an toàn team lớn. Rust/Node vẫn chạy tốt nhưng khác điểm mạnh.',
+        m:[['RAM Footprint',{rust:12,go:28,node:48,java:78}],['CPU Efficiency',{rust:14,go:26,node:58,java:42}],['P99 Tail Latency',{rust:12,go:26,node:52,java:48}],['Dev Speed / Libs',{java:22,node:20,go:32,rust:70}],['Startup / Image',{rust:14,go:20,node:38,java:74}]] },
+      ws: { t:'Realtime WebSocket 100K kết nối đồng thời: Rust (Tokio) & Go (Goroutines) cực tiết kiệm RAM/conn. Node.js ổn nếu nhẹ CPU. Java nên bật Netty hoặc Virtual Threads (21+).',
+        m:[['RAM / 100K conn',{rust:15,go:28,node:40,java:68}],['CPU / msg broadcast',{rust:12,go:28,node:55,java:46}],['P99 Tail Latency',{rust:10,go:24,node:62,java:50}],['Dev Speed',{node:22,go:26,java:38,rust:68}],['Rủi ro bị block CPU',{rust:12,go:18,java:22,node:90}]] },
+      cpu: { t:'Reverse Proxy / Crypto / Xử lý ảnh-video / Parser nặng: Rust/C++ thắng tuyệt đối. Node.js dính tử huyệt single-thread blocking — phải đẩy sang Worker/Rust/Go.',
+        m:[['RAM Footprint',{rust:14,go:34,node:62,java:72}],['CPU Throughput',{rust:12,go:32,node:78,java:42}],['P99 Tail Latency',{rust:12,go:30,node:88,java:54}],['Dev Speed',{go:30,rust:64,java:38,node:48}],['GC Pause Risk',{rust:5,go:28,node:58,java:62}]] },
+      pipe: { t:'Pipeline xử lý triệu event Kafka / ETL: Java (Kafka/Flink/Spring chín nhất), Go và Rust (rẻ cloud gấp nhiều lần). Chọn theo kỹ năng team & số lượng connector sẵn có.',
+        m:[['RAM Footprint',{rust:15,go:30,node:60,java:80}],['CPU / msg',{rust:14,go:28,node:68,java:42}],['P99 Spike',{rust:12,go:26,node:72,java:58}],['Ecosystem Connector',{java:16,go:38,node:45,rust:56}],['Cloud $/TPS',{rust:15,go:28,node:64,java:52}]] },
+      mvp: { t:'Startup ship sản phẩm MVP nhanh nhất (đặc biệt team Fullstack TS): Node.js/NestJS/Fastify hoặc Go ăn điểm mạnh. Đừng premature-optimize bằng Rust khi chưa có PMF!',
+        m:[['Thời gian ra MVP',{node:16,go:28,java:44,rust:78}],['Tuyển nhân sự dễ',{node:18,java:22,go:40,rust:78}],['RAM cơ bản',{rust:12,go:26,node:46,java:74}],['Chi phí debug sớm',{node:28,go:26,java:34,rust:62}],['Chịu tải giai đoạn sau',{rust:10,go:22,java:26,node:44}]] },
+    };
+    const RTL = [['java','Java/Spring','var(--chart-2)'],['node','Node.js','var(--chart-3)'],['go','Go','var(--chart-4)'],['rust','Rust/Axum','var(--chart-1)']];
+    function renderCost() {
+      const d = COST_DATA[state.cs];
+      document.getElementById('cost-bars').innerHTML = d.m.map(([n,vs]) => `
+        <article class="card space-y-2"><h3>${n}</h3>
+        ${RTL.map(([k,lbl,c]) => {
+          const v=vs[k], tag=v<=25?'Rất thấp':v<=50?'Trung bình':v<=75?'Cao':'Rất cao';
+          return `<div class="small"><div class="flex-between"><span class="fw-600">${lbl}</span><span class="mono muted">${tag}</span></div>
+            <div class="bar-track" style="margin-top:4px;"><div class="bar-fill" style="width:${v}%;background:${c};"></div></div></div>`;
+        }).join('')}</article>`).join('');
+      document.getElementById('cost-takeaway').innerHTML = `<strong>Chốt thực tế:</strong> ${d.t}`;
+    }
+
+    // TAB 6: 18 BACKEND BUILDING BLOCKS
+    const STACK = [
+      { name:'REST / HTTP/1.1 & HTTP/2', cat:'Protocol / API', lang:'JSON · OpenAPI', rt:'native', mech:'Request/response, Keep-Alive, HTTP/2 multiplex', when:'API public, web/mobile client', trap:'N+1 query, offset pagination sâu' },
+      { name:'gRPC / Protobuf', cat:'Protocol / API', lang:'Binary · HTTP/2', rt:'native', mech:'Schema chặt, stream 2 chiều, decode cực nhanh', when:'Service-to-service nội bộ tải cao', trap:'Khó debug trực tiếp bằng curl/browser' },
+      { name:'WebSocket / SSE', cat:'Protocol / API', lang:'TCP Upgrade / HTTP', rt:'native', mech:'Push realtime 2 chiều (WS) / 1 chiều (SSE)', when:'Chat, live dashboard, token streaming AI', trap:'Stateful conn; cần sticky/Redis PubSub' },
+      { name:'Nginx / OpenResty', cat:'Proxy / Gateway', lang:'C (epoll)', rt:'native', mech:'Reverse proxy L7, TLS, static, cache', when:'Đầu vào chuẩn cho hầu hết VPS/server', trap:'Default limit worker_connections quá thấp' },
+      { name:'Envoy / Traefik / Cloudflare', cat:'Proxy / Gateway', lang:'C++ / Go / Rust', rt:'hybrid', mech:'Dynamic routing, mTLS, retry, rate limit, WAF', when:'K8s ingress, Service Mesh, edge global', trap:'Cấu hình retry chồng tầng gây bão tải' },
+      { name:'Spring Boot (Java 21+)', cat:'Runtime', lang:'Java / Kotlin (JVM)', rt:'gc', mech:'DI, Security, TX, Virtual Threads (Loom)', when:'Hệ nghiệp vụ lớn, banking, enterprise', trap:'Heap sai hoặc quên timeout HTTP client' },
+      { name:'Node.js / NestJS / Fastify', cat:'Runtime', lang:'TS/JS (V8 + libuv)', rt:'gc', mech:'1-thread Event Loop non-blocking I/O', when:'API BFF, MVP nhanh, chung type FE', trap:'CPU-bound block toàn bộ người dùng' },
+      { name:'Go (Gin / Echo / Fiber)', cat:'Runtime', lang:'Go (Goroutine)', rt:'gc', mech:'M:N scheduler nhẹ, binary tĩnh', when:'Microservice, gateway, CLI, cloud infra', trap:'Leak goroutine khi quên đóng context' },
+      { name:'Rust (Axum / Actix)', cat:'Runtime', lang:'Rust (Tokio)', rt:'native', mech:'Zero-GC async state machine, an toàn bộ nhớ', when:'Edge/proxy, high-QPS, tối ưu cloud cost', trap:'Dùng cho MVP vội gây chậm tiến độ' },
+      { name:'Redis', cat:'Cache / Broker', lang:'C (jemalloc)', rt:'native', mech:'In-memory dict/zset/Lua, single-thread', when:'Cache, rate limit, session, lock, queue nhẹ', trap:'KEYS *, hot key, stampede khi hết TTL' },
+      { name:'Apache Kafka', cat:'Cache / Broker', lang:'Java/Scala (OS Cache)', rt:'gc', mech:'Commit log partition, offset, replay, sendfile', when:'Event streaming, CDC, đệm batch lớn', trap:'Quá nhiều partition nhỏ, consumer lag' },
+      { name:'RabbitMQ', cat:'Cache / Broker', lang:'Erlang (BEAM)', rt:'gc', mech:'Exchange/Queue routing, ACK/NACK, DLQ', when:'Task queue, retry linh hoạt, SLA từng job', trap:'Nhồi triệu message dài hạn thay vì Kafka' },
+      { name:'Debezium (CDC)', cat:'Cache / Broker', lang:'Java (Kafka Connect)', rt:'gc', mech:'Đọc binlog/WAL DB đẩy thành stream Kafka', when:'Đồng bộ MySQL/PG → Doris/ES/Cache (Outbox)', trap:'Mất slot WAL Postgres làm đầy đĩa!' },
+      { name:'JWT / OAuth2 / OIDC', cat:'Auth / Security', lang:'RSA/EdDSA · HTTP', rt:'native', mech:'Token có chữ ký + Access ngắn / Refresh dài', when:'SSO, đăng nhập API stateless, mobile', trap:'JWT sống 30 ngày không thu hồi được' },
+      { name:'Rate Limit (Token Bucket)', cat:'Auth / Security', lang:'Redis Lua / Envoy', rt:'native', mech:'Giới hạn theo user/IP/API key chống DDoS', when:'Mọi API public, login, thanh toán', trap:'Check-then-inc không atomic bị race!' },
+      { name:'OpenTelemetry + Prometheus', cat:'Obs / Infra', lang:'Spec + Go/Rust', rt:'hybrid', mech:'Logs + Metrics (RED/P99) + Distributed Trace', when:'Biết chính xác service/SQL nào gây chậm', trap:'Label cardinality cao nổ RAM Prometheus' },
+      { name:'Docker / Kubernetes', cat:'Obs / Infra', lang:'Go (containerd/K8s)', rt:'gc', mech:'Đóng gói, autoscaling, Readiness/Liveness', when:'Deploy lặp lại, multi-instance HA', trap:'Gắn DB vào Liveness gây restart bão' },
+      { name:'Terraform / CI-CD / Secrets', cat:'Obs / Infra', lang:'Go / YAML / Vault', rt:'gc', mech:'IaC, test gate, deploy Canary/Blue-Green', when:'Quản lý infra & secret tách khỏi git', trap:'Để .env lộ key hoặc deploy không rollback' },
+    ];
+    function renderStack() {
+      const kw = state.stackSearch.trim().toLowerCase();
+      const rows = STACK.filter(d => (state.stackCat==='all'||d.cat===state.stackCat) &&
+        (!kw || `${d.name} ${d.cat} ${d.lang} ${d.mech} ${d.when}`.toLowerCase().includes(kw)));
+      document.getElementById('stack-body').innerHTML = rows.map(d => {
+        const cls = d.rt==='native'?'badge-native':d.rt==='gc'?'badge-gc':'badge-hybrid';
+        return `<tr><td class="fw-700">${d.name}</td><td><span class="badge">${d.cat}</span></td>
+          <td><span class="badge ${cls} mono">${d.lang}</span></td><td>${d.mech}</td><td>${d.when}</td><td class="muted">${d.trap}</td></tr>`;
+      }).join('') || `<tr><td colspan="6" class="muted" style="text-align:center;padding:20px;">Không có mục nào khớp bộ lọc.</td></tr>`;
+    }
+
+    // TAB 7: 24 TEACHER GLOSSARY TERMS
+    const GLOSSARY = [
+      { term:'Event Loop', cat:'OS & Concurrency',
+        analogy:'1 anh bồi bàn cực nhanh: ghi order đưa bếp rồi chạy bàn khác ngay; bếp bấm chuông mới quay lại bê ra.',
+        tech:'Vòng lặp đơn luồng nhận sự kiện socket sẵn sàng từ OS (epoll/kqueue) rồi chạy callback.',
+        where:'Node.js (libuv), Nginx, Redis, Python asyncio.',
+        pitfall:'Chạy việc nặng CPU ngay trên loop sẽ treo TOÀN BỘ user!' },
+      { term:'epoll / kqueue / io_uring', cat:'OS & Concurrency',
+        analogy:'Bảng đèn báo ở quầy bếp — OS tự bật đèn đúng bàn có dữ liệu thay vì đi gõ cửa hỏi từng bàn.',
+        tech:'Cơ chế I/O multiplexing của kernel Linux (epoll, io_uring) và macOS (kqueue).',
+        where:'Nginx, Netty, Node.js, Go netpoller, Rust Tokio.',
+        pitfall:'Chính nó giúp 1 server rẻ ôm 10.000+ kết nối cùng lúc.' },
+      { term:'Virtual Thread / Goroutine', cat:'OS & Concurrency',
+        analogy:'OS thread là nhân viên ngồi ghế tốn ~1 MB; Goroutine là tờ phiếu việc tí hon ~2 KB ai rảnh thì nhặt.',
+        tech:'Mô hình M:N scheduler ánh xạ hàng trăm nghìn task nhẹ lên vài OS thread.',
+        where:'Go Goroutines, Java 21+ Virtual Threads, Kotlin Coroutines.',
+        pitfall:'Đừng quên giới hạn concurrency khi gọi DB (pool vẫn có hạn!).' },
+      { term:'Context Switch', cat:'OS & Concurrency',
+        analogy:'Cứ làm 2 dòng lại cất hồ sơ, lấy hồ sơ khác đọc lại từ đầu — đổi liên tục thì hết ngày chẳng xong gì.',
+        tech:'CPU lưu/khôi phục thanh ghi, stack và làm nguội L1/L2 cache khi đổi thread.',
+        where:'Mọi OS đa nhiệm khi đặt số thread vượt xa CPU core.',
+        pitfall:'Tăng Tomcat maxThreads lên 5.000 không làm API nhanh hơn!' },
+      { term:'Connection Pool & Keep-Alive', cat:'OS & Concurrency',
+        analogy:'Thuê sẵn 20 xe taxi đỗ sảnh thay vì mỗi chuyến giao hàng lại mua xe mới (TCP + TLS + DB auth).',
+        tech:'Tái sử dụng kết nối TCP/HTTP/DB đã bắt tay sẵn.',
+        where:'HikariCP, pgxpool, OkHttp, Envoy, Nginx upstream.',
+        pitfall:'50 Pod × 50 conn = 2.500 conn làm DB ngạt thở; pool nhỏ vừa đủ thường nhanh hơn.' },
+      { term:'Backpressure (Áp ngược)', cat:'OS & Concurrency',
+        analogy:'Quán kín chỗ thì bảo vệ phát số chờ ở cửa thay vì nhồi hết 500 khách vào bếp.',
+        tech:'Báo ngược cho bên gửi giảm tốc khi downstream quá tải (429/503, bounded channel).',
+        where:'Kafka pull, Reactive Streams, Go buffered channel, Gateway.',
+        pitfall:'Queue không giới hạn trong RAM là vé 1 chiều tới OOM!' },
+      { term:'Race Condition & Distributed Lock', cat:'OS & Concurrency',
+        analogy:'2 người cùng nhìn thấy còn 1 vé cuối rồi cùng bán cho 2 khách khác nhau.',
+        tech:'Cạnh tranh ghi đồng thời; giải bằng DB atomic update, Mutex hoặc Redis Redlock/SET NX + fencing token.',
+        where:'Tồn kho, ví tiền, trừ coupon, rate limit.',
+        pitfall:'Check-then-act ở app không atomic luôn thua race condition!' },
+      { term:'TLS Handshake', cat:'Mạng & Protocol',
+        analogy:'2 người trao đổi mật mã khóa két an toàn trước khi gửi thư thật.',
+        tech:'Đàm phán mã hóa bất đối xứng → đối xứng (TLS 1.3 rút còn 1 RTT).',
+        where:'HTTPS ở Cloudflare / Nginx / ALB (TLS termination).',
+        pitfall:'Không bật Keep-Alive/HTTP2 khiến mọi request tốn thêm cú bắt tay.' },
+      { term:'L4 vs L7 Load Balancer', cat:'Mạng & Protocol',
+        analogy:'L4 chỉ nhìn địa chỉ IP/Port trên vỏ hộp; L7 mở phong bì đọc URL, Header, Cookie để chia luồng.',
+        tech:'L4 chuyển tiếp TCP/UDP cực nhanh; L7 hiểu HTTP/gRPC để route/retry/rate-limit.',
+        where:'L4: NLB/IPVS; L7: Nginx/Envoy/Traefik/ALB.',
+        pitfall:'Dùng L7 cho tải khổng lồ tốn CPU giải mã TLS hơn L4.' },
+      { term:'JSON vs Protobuf', cat:'Mạng & Protocol',
+        analogy:'JSON là thư tay viết rõ tên từng ô; Protobuf là mã số hành chính siêu gọn máy đọc rất nhanh.',
+        tech:'Text serialization dễ debug vs Binary schema chặt chẽ (gRPC).',
+        where:'JSON cho API public; Protobuf cho nội bộ microservice.',
+        pitfall:'Trả JSON dư thừa 50 field không dùng tốn băng thông & CPU.' },
+      { term:'N+1 Query Problem', cat:'Mạng & Protocol',
+        analogy:'Đi chợ mua 50 quả trứng nhưng chạy về nhà 50 chuyến, mỗi chuyến cầm đúng 1 quả.',
+        tech:'1 query lấy danh sách rồi vòng lặp bắn thêm N query con xuống DB.',
+        where:'ORM (Hibernate, Prisma, TypeORM) lazy loading.',
+        pitfall:'Sửa bằng JOIN / WHERE id IN (...) / DataLoader batch.' },
+      { term:'P50 / P95 / P99 (Tail Latency)', cat:'Mạng & Protocol',
+        analogy:'Trung bình che giấu bi kịch: P99 = 800 ms nghĩa là cứ 100 request có 1 request cực chậm.',
+        tech:'Phân vị độ trễ. 1 trang gọi 10 API song song P99 → ~9.6% user sẽ dính ít nhất 1 API chậm!',
+        where:'SLA, Prometheus histogram, Grafana.',
+        pitfall:'Đừng bao giờ tối ưu bằng mỗi chỉ số avg (mean)!' },
+      { term:'Timeout Budget', cat:'Resilience & Data',
+        analogy:'Khách chỉ cho bạn 2 giây, đừng gọi hỏi phòng bên và cho nó quyền chờ 30 giây.',
+        tech:'Hạn chờ giảm dần từ ngoài vào trong (Gateway 3s → A 2s → B 800ms).',
+        where:'HTTP client, gRPC deadline, DB statement_timeout.',
+        pitfall:'1 cú call không có timeout đủ sức treo toàn bộ thread pool.' },
+      { term:'Retry + Backoff + Jitter', cat:'Resilience & Data',
+        analogy:'Máy bận thì gọi lại sau 1s → 2s → 4s + lệch ngẫu nhiên kẻo 10.000 người bấm gọi cùng 1 giây.',
+        tech:'Tránh Thundering Herd khi service vừa phục hồi.',
+        where:'HTTP client, Kafka consumer retry, AWS SDK.',
+        pitfall:'CHỈ retry thao tác idempotent (không retry thanh toán không có key!).' },
+      { term:'Circuit Breaker', cat:'Resilience & Data',
+        analogy:'Đường dây chập thì cầu dao tự ngắt để khỏi cháy cả nhà; vài chục giây sau thử đóng lại.',
+        tech:'3 trạng thái Closed → Open (fail fast) → Half-Open (dò lại).',
+        where:'Resilience4j, Envoy, Polly, Service Mesh.',
+        pitfall:'Không trả fallback rõ ràng làm UX tưởng hệ thống mất dữ liệu.' },
+      { term:'Idempotency Key', cat:'Resilience & Data',
+        analogy:'Mã phiếu duy nhất trên lệnh chuyển tiền: mạng lag bấm 3 lần vẫn chỉ trừ tiền 1 lần.',
+        tech:'Unique key lưu ở DB/Redis đảm bảo xử lý lặp vẫn cho đúng 1 kết quả.',
+        where:'Stripe/payment, webhook, Kafka consumer (at-least-once).',
+        pitfall:'Kafka mặc định là at-least-once nên consumer BẮT BUỘC phải idempotent.' },
+      { term:'Transactional Outbox Pattern', cat:'Resilience & Data',
+        analogy:'Bỏ luôn phiếu gọi shipper vào cùng két hóa đơn trong 1 lần khóa, khỏi sợ lưu xong quên gọi.',
+        tech:'Ghi bảng nghiệp vụ + bảng outbox chung 1 DB TX, rồi relay/Debezium đẩy Kafka.',
+        where:'Microservice cần tránh lỗi dual-write giữa DB và Broker.',
+        pitfall:'Cần job dọn bảng outbox cũ kẻo phình đĩa DB.' },
+      { term:'Saga Pattern', cat:'Resilience & Data',
+        analogy:'Đặt vé máy bay xong mà hết phòng khách sạn → gọi hủy vé (bù trừ), không rollback DB hãng bay được.',
+        tech:'Chuỗi local TX + compensating TX thay cho 2PC khóa xuyên mạng.',
+        where:'Đặt vé, e-commerce, fintech đa microservice.',
+        pitfall:'Bù trừ cũng phải thiết kế idempotent & có log kiểm toán.' },
+      { term:'CQRS', cat:'Resilience & Data',
+        analogy:'Tách riêng quầy nhận đơn (Write) khỏi bảng điện tử tra cứu báo cáo (Read).',
+        tech:'Write vào OLTP (MySQL/Postgres); Read từ Redis/ES/Apache Doris đồng bộ qua event.',
+        where:'Hệ đọc nhiều hơn ghi 10–100×, cần dashboard realtime.',
+        pitfall:'Chấp nhận eventual consistency (chậm vài trăm ms–vài giây).' },
+      { term:'Token Bucket (Rate Limit)', cat:'Auth & Obs',
+        analogy:'Xô tối đa 100 xu (burst), mỗi giây nhỏ thêm 10 xu; hết xu thì tạm từ chối 429.',
+        tech:'Thuật toán giới hạn lưu lượng mượt, cho phép burst ngắn.',
+        where:'Nginx, Cloudflare, API Gateway, Redis Lua script.',
+        pitfall:'Chạy trên nhiều pod cần store tập trung (Redis) hoặc gateway.' },
+      { term:'JWT vs Stateful Session', cat:'Auth & Obs',
+        analogy:'Session là thẻ gửi xe ghi trong sổ; JWT là vé có dấu đóng sẵn (khó thu hồi ngay nếu lỡ mất).',
+        tech:'Access JWT ngắn hạn (5–15 phút) + Refresh Token lưu Redis/DB để revoke được.',
+        where:'Đăng nhập API, mobile app, SSO.',
+        pitfall:'Đừng nhét dữ liệu nhạy cảm vào payload JWT (chỉ Base64, KHÔNG mã hóa!).' },
+      { term:'OAuth2 / OIDC', cat:'Auth & Obs',
+        analogy:'Valet key xe ô tô: cho bảo vệ lái xe ra bãi nhưng không mở được cốp đồ riêng.',
+        tech:'OAuth2 = ủy quyền truy cập (authorization); OIDC = xác thực danh tính (authentication).',
+        where:'Login Google/GitHub, Keycloak, Auth0, enterprise SSO.',
+        pitfall:'Quên kiểm tra state/PKCE dễ dính lỗ hổng CSRF / đánh cắp code.' },
+      { term:'Liveness vs Readiness Probe', cat:'Auth & Obs',
+        analogy:'Readiness = "quán mở cửa đón khách chưa?"; Liveness = "đầu bếp còn tỉnh không để gọi cấp cứu?".',
+        tech:'Readiness fail → rút khỏi Load Balancer; Liveness fail → K8s restart container.',
+        where:'Kubernetes, Docker healthcheck, deploy zero-downtime.',
+        pitfall:'Gắn check DB vào Liveness khiến DB hơi lag làm K8s restart sạch toàn bộ Pod!' },
+      { term:'OpenTelemetry (3 trụ Obs)', cat:'Auth & Obs',
+        analogy:'Metrics là nhiệt kế báo sốt, Logs là lời khai chi tiết, Traces là phim X-quang chỉ đúng chỗ đau.',
+        tech:'Chuẩn thống nhất phát tán trace_id từ Gateway → Service → Redis → SQL.',
+        where:'Jaeger, Tempo, Grafana, Prometheus, Loki.',
+        pitfall:'Không truyền trace_id xuyên HTTP/Kafka header thì debug microservice như mò kim.' },
+    ];
+    function renderGlossary() {
+      const kw = state.glossSearch.trim().toLowerCase();
+      const items = GLOSSARY.filter(g => (state.glossCat==='all'||g.cat===state.glossCat) &&
+        (!kw || `${g.term} ${g.cat} ${g.analogy} ${g.tech} ${g.where} ${g.pitfall}`.toLowerCase().includes(kw)));
+      document.getElementById('gloss-grid').innerHTML = items.map(g => `
+        <article class="term-card">
+          <div class="flex-between"><h3 style="font-size:15px;">${g.term}</h3><span class="badge">${g.cat}</span></div>
+          <p class="term-row analogy"><strong>Hiểu nôm na:</strong> ${g.analogy}</p>
+          <p class="term-row"><strong>Bản chất:</strong> ${g.tech}</p>
+          <p class="term-row"><strong>Gặp ở đâu:</strong> ${g.where}</p>
+          <p class="term-row pitfall"><strong>Mẹo / Lỗi hay gặp:</strong> ${g.pitfall}</p>
+        </article>`).join('') || `<div class="card muted">Không có thuật ngữ khớp từ khóa.</div>`;
+    }
+
+    // WIRING
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b===btn)));
+        ['flow','anatomy','conc','async','cost','map','glossary'].forEach(id => {
+          document.getElementById(`panel-${id}`).classList.toggle('hidden', id!==state.tab);
+        });
+      });
+    });
+    function bindSeg(id, key, fn) {
+      const box = document.getElementById(id);
+      box.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b===btn)));
+          fn(btn.dataset[key]);
+        });
+      });
+    }
+    bindSeg('flow-rt-btns', 'rt', v => { state.rt=v; renderFlow(); });
+    bindSeg('flow-mode-btns', 'fm', v => { state.fm=v; renderFlow(); });
+    bindSeg('anat-btns', 'an', v => { state.an=v; renderAnatomy(); });
+    bindSeg('async-btns', 'as', v => { state.as=v; renderAsync(); });
+    bindSeg('cost-btns', 'cs', v => { state.cs=v; renderCost(); });
+    bindSeg('stack-filter-btns', 'cat', v => { state.stackCat=v; renderStack(); });
+    bindSeg('gloss-filter-btns', 'gcat', v => { state.glossCat=v; renderGlossary(); });
+    document.getElementById('conn-slider').addEventListener('input', e => { state.connIdx=Number(e.target.value); renderConc(); });
+    document.getElementById('stack-search').addEventListener('input', e => { state.stackSearch=e.target.value; renderStack(); });
+    document.getElementById('gloss-search').addEventListener('input', e => { state.glossSearch=e.target.value; renderGlossary(); });
+
+    renderFlow(); renderAnatomy(); renderConc(); renderAsync(); renderCost(); renderStack(); renderGlossary();
+  </script>
+</body>
+</html>

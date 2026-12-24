@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Lab — Bản đồ tương tác Render, Event Loop, SSR &amp; 60fps · Nguyen Dinh Tu</title>
+  <meta name="description" content="Bản đồ tương tác 7 tab về React Fiber/Vue Proxy/Signals, ngân sách khung hình 16.6ms, JS Event Loop stepper, CSR/SSR/SSG/Hydration, 18 mảnh ghép và 24 thuật ngữ Frontend." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tuquet.com/posts/ban-do-giai-phau-frontend-browser-engine/lab.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="tuquet.com" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Frontend Lab — Bản đồ tương tác Render, Event Loop, SSR &amp; 60fps · Nguyen Dinh Tu" />
+  <meta property="og:description" content="Bản đồ tương tác 7 tab về React Fiber/Vue Proxy/Signals, ngân sách khung hình 16.6ms, JS Event Loop stepper, CSR/SSR/SSG/Hydration, 18 mảnh ghép và 24 thuật ngữ Frontend." />
+  <meta property="og:url" content="https://tuquet.com/posts/ban-do-giai-phau-frontend-browser-engine/lab.html" />
+  <meta property="og:image" content="https://tuquet.com/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Frontend Lab — Bản đồ tương tác Render, Event Loop, SSR &amp; 60fps · Nguyen Dinh Tu" />
+  <meta name="twitter:description" content="Bản đồ tương tác 7 tab về React Fiber/Vue Proxy/Signals, ngân sách khung hình 16.6ms, JS Event Loop stepper, CSR/SSR/SSG/Hydration, 18 mảnh ghép và 24 thuật ngữ Frontend." />
+  <meta name="twitter:image" content="https://tuquet.com/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Frontend Lab","headline":"Frontend Lab — Bản đồ tương tác Render, Event Loop, SSR & 60fps · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab về React Fiber/Vue Proxy/Signals, ngân sách khung hình 16.6ms, JS Event Loop stepper, CSR/SSR/SSG/Hydration, 18 mảnh ghép và 24 thuật ngữ Frontend.","url":"https://tuquet.com/posts/ban-do-giai-phau-frontend-browser-engine/lab.html","inLanguage":"vi","datePublished":"2026-12-22","dateModified":"2026-12-22","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-frontend-browser-engine"}}</script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --content: #f4f4f5;
+      --border: #e4e4e7;
+      --fg: #18181b;
+      --muted: #71717a;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+      --accent: #f4f4f5;
+      --success: #047857;
+      --warning: #9a5b00;
+      --error: #b91c1c;
+      --chart-1: #0f766e;
+      --chart-2: #c2410c;
+      --chart-3: #6d28d9;
+      --chart-4: #1d4ed8;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --card: #111113;
+      --content: #18181b;
+      --border: #27272a;
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --primary: #fafafa;
+      --primary-fg: #09090b;
+      --accent: #27272a;
+      --success: #4ade80;
+      --warning: #eab308;
+      --error: #f87171;
+      --chart-1: #4db6ac;
+      --chart-2: #d98a52;
+      --chart-3: #9b87d4;
+      --chart-4: #6897d4;
+      --shadow: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, .mono { font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+    code {
+      background: var(--content); border: 1px solid var(--border); border-radius: 4px;
+      padding: 1px 5px; font-size: 12px;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+    @media (min-width: 640px) { .container { padding: 28px 24px 48px; } }
+
+    .header {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .header-left { max-width: 720px; }
+    .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 26px; } }
+    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+    h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    h3 { margin: 0; font-size: 14px; font-weight: 650; }
+    p { margin: 0; }
+
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .legend-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .theme-btn {
+      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .tab-nav { overflow-x: auto; padding-bottom: 4px; }
+    .tab-strip { display: inline-flex; gap: 8px; white-space: nowrap; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
+    }
+
+    .panel { display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .card-tight { padding: 13px 14px; }
+    .controls { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 900px) { .controls-row { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--content); color: var(--fg); font-size: 12px; cursor: pointer; font-weight: 500;
+    }
+    .seg-btn:hover { border-color: var(--primary); }
+    .seg-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--primary); font-weight: 700; }
+
+    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) and (max-width: 959px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .svg-wrap { overflow-x: auto; padding-bottom: 4px; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+    .svg-node { cursor: pointer; transition: opacity 150ms ease; }
+    .svg-node:hover rect.node-box { stroke-width: 2.3; }
+    .flow-dash { stroke-dasharray: 6 4; animation: flowMove 1.4s linear infinite; }
+    @keyframes flowMove { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
+
+    .inspector {
+      border: 1px solid var(--border); background: var(--content); border-radius: 8px;
+      padding: 11px 13px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; border: 1px solid var(--border); background: var(--content); color: var(--muted); white-space: nowrap;
+    }
+    .badge-native { color: var(--success); border-color: var(--success); background: transparent; font-weight: 600; }
+    .badge-gc { color: var(--warning); border-color: var(--warning); background: transparent; font-weight: 600; }
+    .badge-hybrid { color: var(--primary); border-color: var(--primary); background: transparent; font-weight: 600; }
+    .badge-err { color: var(--error); border-color: var(--error); background: transparent; font-weight: 600; }
+
+    .bar-track {
+      position: relative; width: 100%; height: 11px; border-radius: 999px; background: var(--content);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 280ms ease; }
+    .budget-marker {
+      position: absolute; top: 0; bottom: 0; width: 2px; background: var(--fg); opacity: 0.55; pointer-events: none;
+    }
+
+    .code-box {
+      margin: 0; padding: 12px 14px; border-radius: 8px; background: var(--content); border: 1px solid var(--border);
+      font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 12px; line-height: 1.65; overflow-x: auto;
+    }
+    .code-line { display: block; padding: 1px 6px; border-radius: 4px; white-space: pre; }
+    .code-line.active { background: var(--accent); color: var(--primary); font-weight: 700; }
+    .console-box {
+      padding: 12px 14px; border-radius: 8px; background: var(--content); border: 1px solid var(--border);
+      font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 12px; min-height: 148px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .console-line { padding: 3px 8px; border-radius: 4px; background: var(--card); border: 1px solid var(--border); }
+
+    .metric-chip {
+      padding: 10px 12px; border-radius: 8px; background: var(--content); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+
+    .search-input {
+      width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px;
+    }
+    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--content); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+
+    .term-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+    }
+    .term-row { font-size: 12.5px; line-height: 1.5; }
+    .term-row.analogy {
+      background: var(--content); border-left: 3px solid var(--primary);
+      padding: 7px 10px; border-radius: 0 6px 6px 0;
+    }
+    .term-row.pitfall { color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+  
+    .lab-back {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
+    }
+    .lab-back a {
+      color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .lab-back a:hover { color: var(--fg); border-bottom-color: var(--border); }
+    .lab-back a.back-primary { color: var(--fg); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <nav class="lab-back" aria-label="Điều hướng bài viết">
+          <a class="back-primary" href="/posts/ban-do-giai-phau-frontend-browser-engine">← Quay lại bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/posts">Tất cả bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/">tuquet.com</a>
+        </nav>
+        <p class="eyebrow">Frontend Lab · Bản đồ tương tác 7 tab</p>
+        <h1>Hiểu bản chất mọi ứng dụng Frontend: Render · 16.6ms · Event Loop · Cost</h1>
+        <p class="subtitle">
+          Từ State đổi → VDOM / Proxy / Signals → Layout / Paint / Composite (GPU), JS Event Loop, CSR/SSR/SSG/Hydration và từ điển 24 thuật ngữ kiểu giáo viên.
+        </p>
+      </div>
+      <div class="header-right">
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-4);"></span>React</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-1);"></span>Vue 3</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-2);"></span>Svelte/Solid</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-3);"></span>Vanilla DOM</span>
+        <button id="theme-toggle" class="theme-btn" type="button">Giao diện: Sáng</button>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tab-nav" aria-label="Các chuyên đề Frontend">
+      <div class="tab-strip">
+        <button class="tab-btn" data-tab="flow" aria-selected="true">1. Render → Rẽ nhánh Frame</button>
+        <button class="tab-btn" data-tab="crp" aria-selected="false">2. Critical Rendering Path (16.6ms)</button>
+        <button class="tab-btn" data-tab="loop" aria-selected="false">3. JS Event Loop &amp; Main Thread</button>
+        <button class="tab-btn" data-tab="modes" aria-selected="false">4. CSR / SSR / SSG / Hydration</button>
+        <button class="tab-btn" data-tab="cost" aria-selected="false">5. Cost (Đánh đổi 5 trục)</button>
+        <button class="tab-btn" data-tab="map" aria-selected="false">6. Bản đồ &amp; Stack Frontend</button>
+        <button class="tab-btn" data-tab="glossary" aria-selected="false">7. Thuật ngữ (Giáo viên)</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: RENDER -> BRANCHING FRAME -->
+    <section id="panel-flow" class="panel">
+      <div class="card controls controls-row">
+        <div class="ctrl-group">
+          <span class="ctrl-label">Chọn cơ chế Reactivity / Framework</span>
+          <div class="btn-row" id="flow-fw-btns">
+            <button class="seg-btn" data-fw="react" aria-pressed="true">React (Fiber / VDOM)</button>
+            <button class="seg-btn" data-fw="vue" aria-pressed="false">Vue 3 (Proxy + VDOM)</button>
+            <button class="seg-btn" data-fw="signals" aria-pressed="false">Svelte / Solid (Signals)</button>
+            <button class="seg-btn" data-fw="vanilla" aria-pressed="false">Vanilla DOM</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Nhánh rẽ Frame Pipeline</span>
+          <div class="btn-row" id="flow-mode-btns">
+            <button class="seg-btn" data-fm="all" aria-pressed="true">Cả 3 nhánh</button>
+            <button class="seg-btn" data-fm="composite" aria-pressed="false">Composite-only (GPU)</button>
+            <button class="seg-btn" data-fm="paint" aria-pressed="false">Paint only</button>
+            <button class="seg-btn" data-fm="layout" aria-pressed="false">Layout Thrashing</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <h2 id="flow-title"></h2>
+          <span id="flow-badge" class="badge mono"></span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="flow-svg" viewBox="0 0 980 420" style="min-width:760px;" role="img" aria-label="Sơ đồ rẽ nhánh cập nhật frame Frontend"></svg>
+        </div>
+        <div id="flow-inspector" class="inspector"></div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-4);">
+          <div class="flex-between"><h3>React (Fiber)</h3><span class="badge mono">VDOM</span></div>
+          <p class="small muted"><strong>Re-render hàm component + diff cây Fiber.</strong> Có Concurrent Mode ngắt quãng ưu tiên thao tác người dùng.</p>
+          <p class="small fw-600" style="color:var(--warning);">→ State ở cao quá kéo cả nhánh con chạy lại.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-1);">
+          <div class="flex-between"><h3>Vue 3</h3><span class="badge mono">Proxy + VDOM</span></div>
+          <p class="small muted"><strong>Proxy track từng thuộc tính</strong> + compiler gắn <code>patchFlag</code> để bỏ qua node tĩnh khi diff.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Tự động gọn mà vẫn dễ đọc template.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-2);">
+          <div class="flex-between"><h3>Svelte / Solid</h3><span class="badge mono">Signals</span></div>
+          <p class="small muted"><strong>Không dùng VDOM diff.</strong> Khi signal đổi, cập nhật thẳng đúng text/attr node phụ thuộc trên DOM.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Chi phí CPU JS &amp; bundle nhỏ nhất.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-3);">
+          <div class="flex-between"><h3>Vanilla DOM</h3><span class="badge mono">Native API</span></div>
+          <p class="small muted"><strong>Gọi thẳng <code>classList</code>, <code>style.transform</code>.</strong> Không overhead framework hay runtime diff.</p>
+          <p class="small fw-600" style="color:var(--error);">→ Tự lo state &amp; dễ dính Layout Thrashing.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: CRITICAL RENDERING PATH (16.6ms) -->
+    <section id="panel-crp" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Ngân sách Frame 16.6 ms (60fps) &amp; So sánh First Load</h2>
+          <p class="small muted">Mỗi frame 60Hz chỉ có <strong>16.6 ms</strong> (120Hz = 8.3 ms) để xong cả JS, Style, Layout, Paint, Composite — vượt vạch là drop frame (jank)!</p>
+        </div>
+        <div class="btn-row" id="crp-btns">
+          <button class="seg-btn" data-crp="gpu" aria-pressed="true">CSS transform/opacity (GPU)</button>
+          <button class="seg-btn" data-crp="rerender" aria-pressed="false">Heavy React re-render (jank)</button>
+          <button class="seg-btn" data-crp="thrash" aria-pressed="false">Layout Thrashing (loop!)</button>
+          <button class="seg-btn" data-crp="firstload" aria-pressed="false">First Load: CSR vs SSG/SSR</button>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <h3 id="crp-title"></h3>
+          <span id="crp-total" class="badge mono fw-700" style="font-size:13px;"></span>
+        </div>
+        <div id="crp-bars" class="space-y-2"></div>
+        <div id="crp-takeaway" class="inspector"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: JS EVENT LOOP & MAIN THREAD -->
+    <section id="panel-loop" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>JS Event Loop &amp; Main Thread (Mô phỏng từng bước chạy)</h2>
+          <p class="small muted">Hiểu chắc thứ tự: <strong>Sync Stack → vắt kiệt Microtask → Macrotask / rAF → Render Pipeline</strong>.</p>
+        </div>
+        <div class="btn-row" style="align-items:center;">
+          <button id="loop-prev" class="seg-btn" type="button">← Bước trước</button>
+          <button id="loop-next" class="seg-btn" type="button">Bước tiếp →</button>
+          <button id="loop-reset" class="seg-btn" type="button">Reset</button>
+          <label class="small muted" style="display:inline-flex;align-items:center;gap:8px;margin-left:6px;">
+            <input id="loop-slider" type="range" min="0" max="9" value="0" style="width:130px;" />
+            <span id="loop-step-label" class="mono fw-700" style="color:var(--fg);min-width:68px;text-align:right;">0 / 9</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="svg-wrap">
+          <svg id="loop-svg" viewBox="0 0 980 238" style="min-width:760px;" role="img" aria-label="Sơ đồ JS Event Loop và Render Pipeline"></svg>
+        </div>
+        <div id="loop-inspector" class="inspector"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card space-y-2">
+          <div class="flex-between">
+            <h3>Đoạn code kinh điển (bấm Bước tiếp để chạy)</h3>
+            <span class="badge mono">JS Engine</span>
+          </div>
+          <div id="loop-code" class="code-box"></div>
+        </article>
+        <article class="card space-y-2">
+          <div class="flex-between">
+            <h3>Console Output &amp; Trạng thái Queue</h3>
+            <span class="badge badge-hybrid mono">Live trace</span>
+          </div>
+          <div id="loop-console" class="console-box"></div>
+          <p class="small muted">
+            <strong>Lưu ý chính xác kỹ thuật:</strong> Thứ tự <code>1 → 2 → 3 → 4</code> là <strong>bắt buộc 100%</strong> theo chuẩn ECMAScript/HTML. Thứ tự giữa <code>setTimeout(0)</code> (Macrotask) và <code>rAF</code> (ngay trước Paint) có thể đảo tùy thời điểm VSync thực tế của màn hình.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: CSR / SSR / SSG / HYDRATION -->
+    <section id="panel-modes" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>CSR vs SSR vs SSG vs ISR / Streaming SSR</h2>
+          <p class="small muted">Chọn chiến lược để thấy HTML được dựng ở đâu, khi nào Hydrate, và tác động lên <code>TTFB</code>, <code>FCP</code>, <code>LCP</code>, <code>INP</code>, <code>SEO</code>, chi phí server &amp; CDN.</p>
+        </div>
+        <div class="btn-row" id="mode-btns">
+          <button class="seg-btn" data-md="csr" aria-pressed="true">CSR (SPA)</button>
+          <button class="seg-btn" data-md="ssr" aria-pressed="false">SSR</button>
+          <button class="seg-btn" data-md="ssg" aria-pressed="false">SSG</button>
+          <button class="seg-btn" data-md="isr" aria-pressed="false">ISR / Streaming SSR</button>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <h3 id="mode-title"></h3>
+          <span id="mode-badge" class="badge mono"></span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="mode-svg" viewBox="0 0 980 248" style="min-width:740px;" role="img" aria-label="Sơ đồ so sánh CSR SSR SSG ISR Streaming SSR"></svg>
+        </div>
+        <div id="mode-metrics" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));"></div>
+        <div id="mode-note" class="inspector"></div>
+      </div>
+
+      <div class="card space-y-3">
+        <h3>Bảng đối chiếu nhanh 4 chiến lược Rendering</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chiến lược</th>
+                <th>TTFB</th>
+                <th>FCP / LCP</th>
+                <th>TTI / INP</th>
+                <th>SEO</th>
+                <th>Server Cost</th>
+                <th>CDN Cache</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-700">CSR (SPA)</td>
+                <td><span class="badge badge-native">Rất nhanh</span></td>
+                <td><span class="badge badge-err">Chậm (chờ JS)</span></td>
+                <td>Vừa–chậm (bundle to)</td>
+                <td>Yếu hơn</td>
+                <td><span class="badge badge-native">Rất rẻ</span></td>
+                <td>Dễ (static)</td>
+              </tr>
+              <tr>
+                <td class="fw-700">SSR</td>
+                <td><span class="badge badge-gc">Chậm (chờ DB)</span></td>
+                <td><span class="badge badge-native">Nhanh</span></td>
+                <td>Chờ Hydration</td>
+                <td><span class="badge badge-native">Tốt</span></td>
+                <td><span class="badge badge-err">Cao</span></td>
+                <td>Khó (cá nhân hóa)</td>
+              </tr>
+              <tr>
+                <td class="fw-700">SSG</td>
+                <td><span class="badge badge-native">Tức thì</span></td>
+                <td><span class="badge badge-native">Nhanh nhất</span></td>
+                <td><span class="badge badge-native">Rất nhanh</span></td>
+                <td><span class="badge badge-native">Tốt nhất</span></td>
+                <td><span class="badge badge-native">Gần bằng 0</span></td>
+                <td><span class="badge badge-native">100% Edge</span></td>
+              </tr>
+              <tr>
+                <td class="fw-700">ISR / Streaming</td>
+                <td><span class="badge badge-native">Nhanh</span></td>
+                <td><span class="badge badge-native">Rất nhanh</span></td>
+                <td>Tốt (selective)</td>
+                <td><span class="badge badge-native">Rất tốt</span></td>
+                <td><span class="badge badge-gc">Vừa</span></td>
+                <td>Linh hoạt (TTL/SWR)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: COST (5 AXES) -->
+    <section id="panel-cost" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Chi phí &amp; Rào cản 5 trục (thanh ngắn hơn = nhẹ hơn / rẻ hơn / lợi thế hơn)</h2>
+          <p class="small muted">So sánh tương đối theo bản chất kiến trúc từng stack — không phải benchmark cứng cho mọi dự án.</p>
+        </div>
+        <div class="btn-row" id="cost-btns">
+          <button class="seg-btn" data-cs="dash" aria-pressed="true">Dashboard Realtime</button>
+          <button class="seg-btn" data-cs="blog" aria-pressed="false">Blog / Docs SEO</button>
+          <button class="seg-btn" data-cs="ecom" aria-pressed="false">E-commerce LCP gắt</button>
+          <button class="seg-btn" data-cs="canvas" aria-pressed="false">Rich Canvas / Editor</button>
+          <button class="seg-btn" data-cs="mvp" aria-pressed="false">Ship MVP nhanh</button>
+        </div>
+      </div>
+      <div id="cost-bars" class="grid grid-3"></div>
+      <div id="cost-takeaway" class="card" style="border-left:4px solid var(--primary);font-size:13.5px;"></div>
+    </section>
+
+    <!-- TAB 6: MAP & STACK (18 BUILDING BLOCKS) -->
+    <section id="panel-map" class="panel hidden">
+      <div class="card space-y-3">
+        <h2>Khung 6 câu hỏi giải phẫu MỌI ứng dụng Frontend mới trong 5 phút</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--primary);">1. Rendering?</p>
+            <p class="small muted">CSR, SSR, SSG, ISR hay RSC? HTML đầu đến từ đâu?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-4);">2. Reactivity?</p>
+            <p class="small muted">VDOM Fiber, Proxy + PatchFlag hay Signals không VDOM?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-2);">3. Frame 16.6ms?</p>
+            <p class="small muted">Composite GPU hay dính Reflow / Layout Thrashing?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-1);">4. State &amp; Cache?</p>
+            <p class="small muted">Tách Server State (Query) khỏi UI State &amp; URL?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-3);">5. Bundle &amp; Net?</p>
+            <p class="small muted">Bao nhiêu KB JS? Code splitting, HTTP cache, CDN?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--success);">6. A11y &amp; Vitals?</p>
+            <p class="small muted">Keyboard, XSS/CSRF, LCP/INP/CLS trên máy thật?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Bảng tra cứu 18 mảnh ghép cốt lõi của Frontend hiện đại</h2>
+            <p class="small muted">Biết rõ engine/ngôn ngữ, cơ chế chính, khi nào dùng và cái bẫy chí mạng của từng lớp.</p>
+          </div>
+          <input id="stack-search" class="search-input" type="search" placeholder="Tìm React, Vue, Vite, TanStack, WebSocket..." />
+        </div>
+        <div class="btn-row" id="stack-filter-btns">
+          <button class="seg-btn" data-cat="all" aria-pressed="true">Tất cả (18)</button>
+          <button class="seg-btn" data-cat="Rendering" aria-pressed="false">Rendering</button>
+          <button class="seg-btn" data-cat="State / Data" aria-pressed="false">State / Data</button>
+          <button class="seg-btn" data-cat="Styling" aria-pressed="false">Styling</button>
+          <button class="seg-btn" data-cat="Bundler / Runtime" aria-pressed="false">Bundler / Runtime</button>
+          <button class="seg-btn" data-cat="Network / Cache" aria-pressed="false">Network / Cache</button>
+          <button class="seg-btn" data-cat="Testing / Perf" aria-pressed="false">Testing / Perf</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thành phần</th>
+                <th>Lớp</th>
+                <th>Ngôn ngữ / Engine</th>
+                <th>Cơ chế chính</th>
+                <th>Dùng khi nào</th>
+                <th>Bẫy hay gặp</th>
+              </tr>
+            </thead>
+            <tbody id="stack-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: GLOSSARY + 6-LAYER BROWSER ARCHITECTURE -->
+    <section id="panel-glossary" class="panel hidden">
+      <div class="card space-y-3">
+        <div>
+          <h2>Bản đồ 6 tầng kiến trúc Trình duyệt (từ Mạng đến Pixel GPU)</h2>
+          <p class="small muted">Hiểu đường đi của byte HTML/CSS/JS cho tới pixel 60fps để nắm trọn <code>DOM/CSSOM</code>, <code>Layout</code>, <code>Paint</code>, <code>Composite</code> và <code>Event Loop</code>.</p>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 236" style="min-width:740px;" role="img" aria-label="6 tầng kiến trúc trình duyệt Frontend">
+            <rect x="14" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8"/>
+            <rect x="14" y="16" width="144" height="7" rx="3" fill="var(--primary)"/>
+            <text x="86" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">1. NETWORK</text>
+            <text x="86" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">HTTP &amp; Cache</text>
+            <text x="86" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">DNS · TLS · HTTP/2</text>
+            <text x="86" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">CDN / ETag / SWR</text>
+            <text x="86" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Brotli stream bytes</text>
+
+            <rect x="176" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
+            <rect x="176" y="16" width="144" height="7" rx="3" fill="var(--chart-2)"/>
+            <text x="248" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">2. PARSER</text>
+            <text x="248" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">HTML / CSS</text>
+            <text x="248" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Tokenize → Nodes</text>
+            <text x="248" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">CSS chặn render</text>
+            <text x="248" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">&lt;script&gt; nên defer</text>
+
+            <rect x="338" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--chart-4)" stroke-width="1.8"/>
+            <rect x="338" y="16" width="144" height="7" rx="3" fill="var(--chart-4)"/>
+            <text x="410" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-4)">3. TREES</text>
+            <text x="410" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">DOM / CSSOM</text>
+            <text x="410" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Ghép Render Tree</text>
+            <text x="410" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Bỏ display:none</text>
+            <text x="410" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Tính Computed Style</text>
+
+            <rect x="500" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="1.8"/>
+            <rect x="500" y="16" width="144" height="7" rx="3" fill="var(--warning)"/>
+            <text x="572" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">4. GEOMETRY</text>
+            <text x="572" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Layout / Paint</text>
+            <text x="572" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Reflow đo x, y, w, h</text>
+            <text x="572" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Paint tô màu/bóng</text>
+            <text x="572" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Cực đắt trên CPU</text>
+
+            <rect x="662" y="16" width="144" height="178" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
+            <rect x="662" y="16" width="144" height="7" rx="3" fill="var(--success)"/>
+            <text x="734" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">5. GPU PIXELS</text>
+            <text x="734" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">Composite / GPU</text>
+            <text x="734" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Ghép texture layer</text>
+            <text x="734" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">transform / opacity</text>
+            <text x="734" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Mượt 60 / 120 fps</text>
+
+            <rect x="824" y="16" width="142" height="178" rx="10" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.8"/>
+            <rect x="824" y="16" width="142" height="7" rx="3" fill="var(--chart-3)"/>
+            <text x="895" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3)">6. JS RUNTIME</text>
+            <text x="895" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">V8 / Event Loop</text>
+            <text x="895" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">Stack + Heap (GC)</text>
+            <text x="895" y="124" text-anchor="middle" font-size="12" fill="var(--muted)">Micro/Macro + rAF</text>
+            <text x="895" y="144" text-anchor="middle" font-size="12" fill="var(--muted)">Chặn 3–4 nếu lag!</text>
+
+            <line x1="30" y1="214" x2="800" y2="214" stroke="var(--muted)" stroke-width="1.6"/>
+            <polygon points="806,214 796,209 796,219" fill="var(--muted)"/>
+            <line x1="895" y1="202" x2="895" y2="214" stroke="var(--chart-3)" stroke-width="1.6"/>
+            <line x1="895" y1="214" x2="410" y2="214" stroke="var(--chart-3)" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <text x="490" y="231" text-anchor="middle" font-size="12" fill="var(--muted)">JS (tầng 6) sửa DOM/CSSOM (tầng 3) và kích hoạt lại chuỗi tầng 4 → 5 trong cùng ngân sách 16.6 ms!</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Từ điển Frontend (Giáo viên giải thích dễ hiểu)</h2>
+            <p class="small muted">4 ý ngắn mỗi thẻ: Hiểu nôm na → Bản chất → Gặp ở đâu → Mẹo / Lỗi hay gặp.</p>
+          </div>
+          <input id="gloss-search" class="search-input" type="search" placeholder="Tìm Hydration, Signals, INP, CORS, rAF..." />
+        </div>
+        <div class="btn-row" id="gloss-filter-btns">
+          <button class="seg-btn" data-gcat="all" aria-pressed="true">Tất cả (24)</button>
+          <button class="seg-btn" data-gcat="Browser & Rendering" aria-pressed="false">Browser &amp; Rendering</button>
+          <button class="seg-btn" data-gcat="JS Engine & Event Loop" aria-pressed="false">JS Engine &amp; Event Loop</button>
+          <button class="seg-btn" data-gcat="Reactivity & State" aria-pressed="false">Reactivity &amp; State</button>
+          <button class="seg-btn" data-gcat="Network, Cache & Build" aria-pressed="false">Network, Cache &amp; Build</button>
+        </div>
+      </div>
+
+      <div id="gloss-grid" class="grid grid-2"></div>
+    </section>
+
+  </div>
+
+  <script>
+    // Theme toggle (fe-lab-theme)
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? 'Giao diện: Tối' : 'Giao diện: Sáng';
+      try { localStorage.setItem('fe-lab-theme', t); } catch (_) {}
+    }
+    const saved = (() => { try { return localStorage.getItem('fe-lab-theme'); } catch (_) { return null; } })();
+    applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    const state = {
+      tab: 'flow',
+      fw: 'react',
+      fm: 'all',
+      crp: 'gpu',
+      loopStep: 0,
+      md: 'csr',
+      cs: 'dash',
+      stackCat: 'all',
+      stackSearch: '',
+      glossCat: 'all',
+      glossSearch: '',
+    };
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function el(tag, attrs = {}, parent = null) {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    function addTextLines(p, x, y, lines, opts = {}) {
+      const lh = opts.lh || 16;
+      const sy = y - ((lines.length - 1) * lh) / 2;
+      lines.forEach((line, i) => {
+        const t = el('text', {
+          x, y: sy + i * lh, 'text-anchor': opts.anchor || 'middle',
+          'font-size': opts.size || 12, 'font-weight': opts.weight || '400',
+          fill: opts.fill || 'var(--fg)',
+        }, p);
+        t.textContent = line;
+      });
+    }
+    function addDefs(svg) {
+      const defs = el('defs', {}, svg);
+      [['m-muted','var(--muted)'],['m-ok','var(--success)'],['m-warn','var(--warning)'],['m-err','var(--error)'],['m-pri','var(--primary)']].forEach(([id,c]) => {
+        const m = el('marker', { id, viewBox:'0 0 10 10', refX:'8.5', refY:'5', markerWidth:'6.5', markerHeight:'6.5', orient:'auto-start-reverse' }, defs);
+        el('path', { d:'M 0 1 L 10 5 L 0 9 z', fill:c }, m);
+      });
+    }
+
+    // TAB 1: RENDER -> BRANCHING FRAME
+    const FLOW_META = {
+      react: ['React (Fiber / VDOM): Render Tree → Reconciliation → Commit DOM', 'Fiber · Concurrent Mode', 'var(--chart-4)',
+        ['Fiber Reconcile', 'Diff VDOM → Commit'],
+        'setState đưa update vào hàng đợi Fiber. React chạy lại hàm component con, diff cây cũ/mới (tùy key & memo), rồi mới commit tối thiểu sang DOM thật trước nhịp rAF.'],
+      vue: ['Vue 3 (Proxy + Fine-grained + VDOM): Theo dõi dependency chính xác', 'Proxy · PatchFlag', 'var(--chart-1)',
+        ['Proxy Track + Patch', 'Chỉ render comp bẩn'],
+        'Proxy ghi nhớ component nào đọc property nào. Khi data đổi, chỉ đúng component đó re-render; compiler gắn patchFlag để bỏ qua toàn bộ thẻ HTML tĩnh khi diff.'],
+      signals: ['Svelte / Solid (Compile-time / Signals): Không cần VDOM diff', 'Zero VDOM · Direct DOM', 'var(--chart-2)',
+        ['Signal Graph', 'Chạm thẳng node DOM'],
+        'Không dựng cây VDOM nháp trong RAM. Khi signal thay đổi, runtime/compiler chạy thẳng đúng effect và gán trực tiếp textContent / attribute / style lên DOM thật.'],
+      vanilla: ['Vanilla DOM: Tự thao tác trực tiếp bằng API trình duyệt', '0 KB Overhead', 'var(--chart-3)',
+        ['DOM API trực tiếp', 'classList / style'],
+        'Không có scheduler hay lớp trừu tượng. Nhanh tuyệt đối nếu gom đọc trước – ghi sau; dễ dính Layout Thrashing nếu gọi getBoundingClientRect() trong vòng lặp!'],
+    };
+
+    function renderFlow() {
+      const [title, badge, color, gateLines, gateInfo] = FLOW_META[state.fw];
+      document.getElementById('flow-title').textContent = title;
+      document.getElementById('flow-badge').textContent = badge;
+      const svg = document.getElementById('flow-svg');
+      svg.innerHTML = '';
+      addDefs(svg);
+      const mode = state.fm;
+
+      const nodes = [
+        { id:'ev', x:16, y:170, w:134, h:72, tag:'TRIGGER', c:'var(--primary)', lines:['User Event / API','State Update'], modes:['composite','paint','layout'],
+          info:'Click, gõ phím, scroll hoặc API trả về làm thay đổi state/data — khởi động 1 vòng cập nhật giao diện trong khung 16.6 ms.' },
+        { id:'rt', x:198, y:160, w:162, h:92, tag:'FRAMEWORK', c:color, lines:gateLines, modes:['composite','paint','layout'], info:gateInfo },
+        { id:'comp', x:424, y:34, w:224, h:80, tag:'NHÁNH 1 · COMPOSITE', c:'var(--success)', lines:['transform / opacity','GPU Thread 60/120fps!'], modes:['composite'],
+          info:'Bỏ qua hoàn toàn Layout & Paint! Compositor Thread của GPU chỉ dịch/làm mờ tấm texture layer có sẵn — cực mượt dù Main Thread hơi bận.' },
+        { id:'pnt', x:424, y:166, w:224, h:84, tag:'NHÁNH 2 · PAINT ONLY', c:'var(--warning)', lines:['color / box-shadow','Vẽ lại pixel (CPU)'], modes:['paint'],
+          info:'Không đổi kích thước/vị trí nên né được Reflow, nhưng vẫn phải tô lại bitmap (Paint) rồi upload texture sang GPU. Ổn cho vùng nhỏ; nặng nếu blur/shadow lớn.' },
+        { id:'lay', x:424, y:300, w:224, h:86, tag:'NHÁNH 3 · LAYOUT', c:'var(--error)', lines:['width / top / read+write','Reflow đắt đỏ!'], modes:['layout'],
+          info:'Đổi hình học (width, height, top, font-size) hoặc xen kẽ ghi style rồi đọc getBoundingClientRect() buộc browser tính lại cả cây Layout + Paint + Composite!' },
+        { id:'gpu', x:708, y:148, w:140, h:116, tag:'COMPOSITOR', c:color, lines:['Layer Tiles','Raster → GPU','VSync Queue'], modes:['composite','paint','layout'],
+          info:'Các lớp bitmap được ghép thành khung hình cuối cùng trên GPU và chờ tín hiệu VSync (16.6 ms @ 60Hz / 8.3 ms @ 120Hz).' },
+        { id:'out', x:882, y:174, w:86, h:64, tag:'SCREEN', c:'var(--success)', lines:['60 / 120','fps'], modes:['composite','paint','layout'],
+          info:'Màn hình hiển thị frame mới. Nếu tổng JS + Style + Layout + Paint > 16.6 ms, frame bị rớt (dropped frame / jank).' },
+      ];
+      const edges = [
+        ['ev','rt','Schedule',['composite','paint','layout'],'var(--primary)','m-pri'],
+        ['rt','comp','transform/opacity',['composite'],'var(--success)','m-ok'],
+        ['rt','pnt','color/shadow',['paint'],'var(--warning)','m-warn'],
+        ['rt','lay','width/top/loop',['layout'],'var(--error)','m-err'],
+        ['comp','gpu','Skip L+P',['composite'],'var(--success)','m-ok'],
+        ['pnt','gpu','Upload tile',['paint'],'var(--warning)','m-warn'],
+        ['lay','gpu','Reflow→Paint',['layout'],'var(--error)','m-err'],
+        ['gpu','out','VSync',['composite','paint','layout'],'var(--success)','m-ok'],
+      ];
+      const map = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+      [[16,134,'1. EVENT / STATE'],[198,162,'2. CẬP NHẬT DOM'],[424,224,'3. RẼ NHÁNH FRAME'],[708,140,'4. COMPOSITE'],[882,86,'5. HIỂN THỊ']]
+        .forEach(([x,w,l]) => {
+          const t = el('text', { x:x+w/2, y:18, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:'var(--muted)' }, svg);
+          t.textContent = l;
+        });
+
+      edges.forEach(([fId,tId,lbl,ms,c,mk]) => {
+        const f = map[fId], t = map[tId];
+        const x1=f.x+f.w, y1=f.y+f.h/2, x2=t.x, y2=t.y+t.h/2, mx=(x1+x2)/2;
+        const on = mode==='all' || ms.includes(mode);
+        el('path', { d:`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, fill:'none',
+          stroke:on?c:'var(--border)', 'stroke-width':on?(mode==='all'?2:3):1.2, opacity:on?1:0.28,
+          'marker-end':`url(#${on?mk:'m-muted'})`, class:on&&mode!=='all'?'flow-dash':'' }, svg);
+        const pw = Math.min(130, Math.max(66, lbl.length*6.4+14)), ly=(y1+y2)/2-8;
+        el('rect', { x:mx-pw/2, y:ly-12, width:pw, height:18, rx:4, fill:'var(--card)', stroke:on?'var(--border)':'none', 'stroke-width':0.8, opacity:on?0.96:0.25 }, svg);
+        const tx = el('text', { x:mx, y:ly+1, 'text-anchor':'middle', 'font-size':12, fill:on?'var(--fg)':'var(--muted)', opacity:on?1:0.35 }, svg);
+        tx.textContent = lbl;
+      });
+
+      nodes.forEach(n => {
+        const on = mode==='all' || n.modes.includes(mode);
+        const g = el('g', { class:'svg-node', opacity:on?1:0.34, tabindex:'0', role:'button' }, svg);
+        el('rect', { class:'node-box', x:n.x, y:n.y, width:n.w, height:n.h, rx:10, fill:'var(--content)', stroke:on?n.c:'var(--border)', 'stroke-width':on?1.8:1.2 }, g);
+        el('rect', { x:n.x, y:n.y, width:n.w, height:6, rx:3, fill:n.c, opacity:on?0.9:0.3 }, g);
+        const tg = el('text', { x:n.x+10, y:n.y+22, 'font-size':12, 'font-weight':'700', fill:n.c }, g);
+        tg.textContent = n.tag;
+        addTextLines(g, n.x+n.w/2, n.y+n.h/2+10, n.lines, { weight:'600' });
+        const show = () => { document.getElementById('flow-inspector').innerHTML = `<strong style="color:${n.c};">${n.lines[0]}:</strong> <span>${n.info}</span>`; };
+        g.addEventListener('click', show);
+        g.addEventListener('keydown', ev => { if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show();} });
+      });
+
+      document.getElementById('flow-inspector').innerHTML = `<strong>Gợi ý:</strong> <span class="muted">Bấm vào từng ô trên sơ đồ để soi chi phí CPU/GPU của từng nhánh (Composite vs Paint vs Layout Thrashing).</span>`;
+    }
+
+    // TAB 2: CRITICAL RENDERING PATH (16.6ms)
+    const CRP = {
+      gpu: {
+        title: 'Animation CSS transform / opacity (Mượt 60fps & 120fps trên GPU)',
+        total: '~3.2 ms / 16.6 ms (Còn dư 81%!)',
+        max: 20, budgetAt: 16.6, status: 'badge-native',
+        note: 'Không động chạm hình học hay màu pixel — bỏ qua Layout & Paint, chỉ Composite trên GPU. Dư sức đạt cả 120fps (8.3 ms/frame)!',
+        steps: [
+          ['1. JS / Trigger (toggle class / WAAPI)', 0.6, 'var(--primary)'],
+          ['2. Style Recalc (chỉ node gắn class)', 0.4, 'var(--chart-3)'],
+          ['3. Layout / Reflow (BỎ QUA)', 0.0, 'var(--success)'],
+          ['4. Paint / Raster (BỎ QUA — layer sẵn)', 0.0, 'var(--success)'],
+          ['5. Composite trên GPU Thread', 1.4, 'var(--chart-1)'],
+          ['6. VSync Commit ra màn hình', 0.8, 'var(--success)'],
+        ],
+      },
+      rerender: {
+        title: 'Heavy React re-render (Đặt state quá cao + thiếu memo / virtualization)',
+        total: '~35.0 ms / 16.6 ms (Rớt 2 frame!)',
+        max: 25, budgetAt: 16.6, status: 'badge-err',
+        note: 'Chỉ 1 cú gõ ô tìm kiếm nhưng re-render cả 1.500 row bảng! Tách state xuống thấp, dùng virtualization (chỉ render ~25 dòng nhìn thấy) và memo có chọn lọc.',
+        steps: [
+          ['1. JS Event + React Re-render 1.500 row', 21.5, 'var(--error)'],
+          ['2. Fiber Diff & Commit DOM mutations', 5.2, 'var(--chart-2)'],
+          ['3. Style Recalc (toàn nhánh bảng)', 2.3, 'var(--warning)'],
+          ['4. Layout / Reflow (cột bảng co giãn)', 2.9, 'var(--chart-2)'],
+          ['5. Paint (text + border + badge)', 2.1, 'var(--warning)'],
+          ['6. Composite & Commit GPU', 1.0, 'var(--chart-1)'],
+        ],
+      },
+      thrash: {
+        title: 'Layout Thrashing (Ghi style rồi gọi getBoundingClientRect() trong vòng lặp!)',
+        total: '~58.4 ms / 16.6 ms (Jank cực nặng 3.5×!)',
+        max: 40, budgetAt: 16.6, status: 'badge-err',
+        note: 'Mỗi vòng lặp "đổi width → đọc offsetWidth" ép browser phải chạy lại Layout ĐỒNG BỘ 100 lần! Sửa bằng cách gom mọi lệnh ĐỌC lên trước, GHI xuống sau (hoặc dùng transform).',
+        steps: [
+          ['1. JS loop 100× set style + read rect', 6.4, 'var(--primary)'],
+          ['2. Forced Sync Style Recalc (100×)', 11.2, 'var(--warning)'],
+          ['3. Forced Sync Layout / Reflow (100×!)', 34.8, 'var(--error)'],
+          ['4. Paint lại vùng bị ảnh hưởng', 4.6, 'var(--chart-2)'],
+          ['5. Composite & Commit GPU', 1.4, 'var(--chart-1)'],
+        ],
+      },
+      firstload: {
+        title: 'So sánh First Load: CSR (SPA tải bundle nặng) vs SSG / SSR (có HTML sẵn)',
+        total: 'CSR ~1.480 ms vs SSG/SSR ~260 ms (Nhanh 5.7×)',
+        max: 1500, budgetAt: null, status: 'badge-hybrid',
+        note: 'First Load tính bằng ms-giây (không phải 16.6ms runtime). CSR bắt user nhìn màn hình trắng đến khi tải xong JS → Parse → Fetch API → Render. SSG/SSR trả HTML thật ngay nên FCP/LCP thắng áp đảo!',
+        steps: [
+          ['CSR · 1. DNS + TLS + tải index.html rỗng', 140, 'var(--primary)'],
+          ['CSR · 2. Tải JS Bundle (400 KB gzip)', 420, 'var(--error)'],
+          ['CSR · 3. Parse + Compile + Execute JS', 310, 'var(--warning)'],
+          ['CSR · 4. Fetch API waterfall + Render đầu', 610, 'var(--error)'],
+          ['SSG/SSR · 1. TTFB CDN/Server (có HTML)', 110, 'var(--success)'],
+          ['SSG/SSR · 2. CSS Critical + First Paint (FCP!)', 150, 'var(--chart-1)'],
+          ['SSG/SSR · 3. Tải JS & Hydrate nền (sau FCP)', 290, 'var(--chart-4)'],
+        ],
+      },
+    };
+    function renderCRP() {
+      const d = CRP[state.crp];
+      document.getElementById('crp-title').textContent = d.title;
+      const tot = document.getElementById('crp-total');
+      tot.textContent = d.total;
+      tot.className = `badge mono fw-700 ${d.status}`;
+      const markerHtml = d.budgetAt
+        ? `<div class="budget-marker" style="left:${Math.min(99, (d.budgetAt / d.max) * 100)}%;" title="Ngưỡng 16.6 ms (60fps)"></div>`
+        : '';
+      const legend = d.budgetAt
+        ? `<p class="small muted">Vạch dọc đen trên thanh = ngưỡng <strong>16.6 ms (60fps)</strong>. Mọi bước vượt vạch sẽ làm rớt khung hình!</p>`
+        : `<p class="small muted">So sánh trực tiếp chuỗi chặn FCP của <strong>CSR</strong> (tổng ~1.480 ms) với <strong>SSG/SSR</strong> (FCP ~260 ms, Hydrate chạy nền sau).</p>`;
+      document.getElementById('crp-bars').innerHTML = legend + d.steps.map(([name, ms, c]) => {
+        const pct = ms === 0 ? 1 : Math.min(100, Math.max(2, (ms / d.max) * 100));
+        return `<div style="padding:9px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+          <div class="flex-between small" style="margin-bottom:5px;"><span class="fw-600">${name}</span><span class="mono fw-700" style="color:${c};">${ms} ms</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c};"></div>${markerHtml}</div></div>`;
+      }).join('');
+      document.getElementById('crp-takeaway').innerHTML = `<strong>Bài học cốt lõi:</strong> ${d.note}`;
+    }
+
+    // TAB 3: JS EVENT LOOP & MAIN THREAD
+    const LOOP_CODE = [
+      "console.log('1. sync A');",
+      "setTimeout(() => console.log('5. setTimeout(0)'), 0);",
+      "Promise.resolve().then(() => {",
+      "  console.log('3. Promise.then 1');",
+      "  queueMicrotask(() => console.log('4. queueMicrotask'));",
+      "});",
+      "requestAnimationFrame(() => console.log('6. rAF (trước paint)'));",
+      "console.log('2. sync B');",
+    ];
+    const LOOP_STEPS = [
+      { line:-1, active:'', stack:[], micro:[], macro:[], raf:[], render:'Chờ script', out:[],
+        note:'Bắt đầu: Call Stack, Microtask Queue, Macrotask Queue và rAF Queue đều rỗng. Bấm "Bước tiếp →" để chạy từng dòng.' },
+      { line:0, active:'stack', stack:['main()','console.log(1)'], micro:[], macro:[], raf:[], render:'Bận JS', out:['1. sync A'],
+        note:'Dòng 1 là code đồng bộ (sync) → đẩy vào Call Stack chạy ngay lập tức và in "1. sync A".' },
+      { line:1, active:'macro', stack:['main()','setTimeout(0)'], micro:[], macro:['cb: log(5)'], raf:[], render:'Bận JS', out:['1. sync A'],
+        note:'setTimeout(0) giao timer cho Web API của trình duyệt. Hết hạn tối thiểu → xếp callback vào Macrotask Queue (chưa chạy ngay!).' },
+      { line:2, active:'micro', stack:['main()','Promise.then()'], micro:['cb: log(3) + qMicro'], macro:['cb: log(5)'], raf:[], render:'Bận JS', out:['1. sync A'],
+        note:'Promise đã resolved → callback .then() được đẩy ngay vào Microtask Queue (làn VIP!).' },
+      { line:6, active:'raf', stack:['main()','requestAnimationFrame'], micro:['cb: log(3) + qMicro'], macro:['cb: log(5)'], raf:['cb: log(6) trước paint'], render:'Chờ VSync', out:['1. sync A'],
+        note:'requestAnimationFrame (rAF) đăng ký callback chạy ngay trước bước Style/Layout/Paint của frame kế tiếp.' },
+      { line:7, active:'stack', stack:['main()','console.log(2)'], micro:['cb: log(3) + qMicro'], macro:['cb: log(5)'], raf:['cb: log(6) trước paint'], render:'Bận JS', out:['1. sync A','2. sync B'],
+        note:'Dòng cuối đồng bộ chạy ngay trên Call Stack → in "2. sync B". Sau dòng này Call Stack trống, Event Loop bắt đầu dọn Microtask!' },
+      { line:3, active:'micro', stack:['cb: Promise.then'], micro:['cb: log(4) qMicro'], macro:['cb: log(5)'], raf:['cb: log(6) trước paint'], render:'Chờ Micro', out:['1. sync A','2. sync B','3. Promise.then 1'],
+        note:'Call Stack rỗng → Event Loop ưu tiên vắt kiệt Microtask Queue! In "3. Promise.then 1", đồng thời dòng 4 lại nhét thêm 1 microtask mới.' },
+      { line:4, active:'micro', stack:['cb: queueMicrotask'], micro:[], macro:['cb: log(5)'], raf:['cb: log(6) trước paint'], render:'Chờ VSync', out:['1. sync A','2. sync B','3. Promise.then 1','4. queueMicrotask'],
+        note:'QUAN TRỌNG: Microtask MỚI sinh ra cũng phải chạy XONG SẠCH trước khi Event Loop được rời khỏi pha Microtask → in "4. queueMicrotask".' },
+      { line:1, active:'macro', stack:['cb: setTimeout(0)'], micro:[], macro:[], raf:['cb: log(6) trước paint'], render:'Sắp Paint', out:['1. sync A','2. sync B','3. Promise.then 1','4. queueMicrotask','5. setTimeout(0)'],
+        note:'Hết sạch Microtask → lấy 1 Macrotask ra chạy (setTimeout 0) → in "5. setTimeout(0)". (Lưu ý: nếu frame đã đến nhịp VSync, rAF có thể chạy trước!)' },
+      { line:6, active:'render', stack:['rAF callback'], micro:[], macro:[], raf:[], render:'Style→Layout→Paint→GPU', out:['1. sync A','2. sync B','3. Promise.then 1','4. queueMicrotask','5. setTimeout(0)','6. rAF (trước paint)'],
+        note:'Đúng nhịp VSync: gọi rAF ("6. rAF") → chạy chuỗi Style → Layout → Paint → Composite lên GPU. Xong 1 vòng frame hoàn chỉnh!' },
+    ];
+    function renderLoop() {
+      const idx = state.loopStep;
+      const st = LOOP_STEPS[idx];
+      document.getElementById('loop-slider').value = String(idx);
+      document.getElementById('loop-step-label').textContent = `${idx} / ${LOOP_STEPS.length - 1}`;
+      document.getElementById('loop-prev').disabled = idx === 0;
+      document.getElementById('loop-next').disabled = idx === LOOP_STEPS.length - 1;
+
+      const svg = document.getElementById('loop-svg');
+      svg.innerHTML = '';
+      addDefs(svg);
+      const boxes = [
+        { k:'stack', x:14, w:172, c:'var(--primary)', title:'1. CALL STACK', sub:'Sync JS (LIFO)', items:st.stack },
+        { k:'micro', x:208, w:176, c:'var(--chart-3)', title:'2. MICROTASK', sub:'Promise / queueMicrotask', items:st.micro },
+        { k:'macro', x:406, w:172, c:'var(--warning)', title:'3. MACROTASK', sub:'setTimeout / I/O / click', items:st.macro },
+        { k:'raf', x:600, w:168, c:'var(--chart-1)', title:'4. rAF QUEUE', sub:'Trước lúc vẽ frame', items:st.raf },
+        { k:'render', x:790, w:176, c:'var(--success)', title:'5. RENDER PIPELINE', sub:'Style→Layout→Paint→GPU', items:[st.render] },
+      ];
+      boxes.forEach((b, i) => {
+        const on = st.active === b.k;
+        el('rect', { x:b.x, y:24, width:b.w, height:172, rx:10, fill:'var(--content)', stroke:on?b.c:'var(--border)', 'stroke-width':on?2.8:1.4 }, svg);
+        el('rect', { x:b.x, y:24, width:b.w, height:7, rx:3, fill:b.c, opacity:on?1:0.55 }, svg);
+        const tt = el('text', { x:b.x+b.w/2, y:52, 'text-anchor':'middle', 'font-size':12, 'font-weight':'700', fill:on?b.c:'var(--fg)' }, svg);
+        tt.textContent = b.title;
+        const sb = el('text', { x:b.x+b.w/2, y:70, 'text-anchor':'middle', 'font-size':11, fill:'var(--muted)' }, svg);
+        sb.textContent = b.sub;
+        const shown = b.items.length ? b.items : ['(rỗng)'];
+        shown.forEach((txt, j) => {
+          const py = 92 + j * 34;
+          el('rect', { x:b.x+12, y:py, width:b.w-24, height:26, rx:5, fill:b.items.length?'var(--card)':'transparent', stroke:b.items.length?b.c:'var(--border)', 'stroke-dasharray':b.items.length?'':'3 3', 'stroke-width':1.1 }, svg);
+          const tx = el('text', { x:b.x+b.w/2, y:py+17, 'text-anchor':'middle', 'font-size':11.5, 'font-weight':b.items.length?'600':'400', fill:b.items.length?'var(--fg)':'var(--muted)' }, svg);
+          tx.textContent = txt;
+        });
+        if (i < boxes.length - 1) {
+          const nx = boxes[i + 1].x;
+          el('line', { x1:b.x+b.w, y1:110, x2:nx-2, y2:110, stroke:'var(--muted)', 'stroke-width':1.7, 'marker-end':'url(#m-muted)' }, svg);
+        }
+      });
+      const foot = el('text', { x:490, y:222, 'text-anchor':'middle', 'font-size':12, fill:'var(--muted)' }, svg);
+      foot.textContent = 'Ưu tiên bất di bất dịch: Stack rỗng → vắt kiệt TOÀN BỘ Microtask → mới tới 1 Macrotask hoặc nhịp rAF + Render.';
+
+      document.getElementById('loop-inspector').innerHTML = `<strong style="color:var(--primary);">Bước ${idx}:</strong> <span>${st.note}</span>`;
+      document.getElementById('loop-code').innerHTML = LOOP_CODE.map((ln, i) =>
+        `<span class="code-line ${i === st.line ? 'active' : ''}">${i + 1}. ${esc(ln)}</span>`
+      ).join('');
+      document.getElementById('loop-console').innerHTML = st.out.length
+        ? st.out.map((line, i) => `<div class="console-line"><span class="muted">#${i + 1}</span> <strong>${esc(line)}</strong></div>`).join('')
+        : '<span class="muted">(chưa có output — bấm "Bước tiếp →")</span>';
+    }
+
+    // TAB 4: CSR / SSR / SSG / HYDRATION
+    const MODES = {
+      csr: {
+        title: 'CSR (Single Page App): Trình duyệt tự dựng HTML từ bundle JS',
+        badge: 'Vite SPA · Client-only',
+        c: 'var(--chart-3)',
+        steps: [
+          ['CDN / Static', 'Trả index.html rỗng\n(<div id="root">)'],
+          ['Tải JS Bundle', 'Download + Parse\n+ Compile JS lớn'],
+          ['JS Execute', 'Framework boot\n& gọi API (waterfall)'],
+          ['Render UI', 'FCP / LCP muộn\n(nội dung mới hiện)'],
+          ['Interactive', 'Gắn event ngay\nkhi vừa render xong'],
+        ],
+        metrics: [['TTFB','Rất nhanh (CDN)','var(--success)'],['FCP','Chậm (chờ JS)','var(--error)'],['LCP','Chậm nhất','var(--error)'],['TTI / INP','Vừa (nặng JS)','var(--warning)'],['SEO','Yếu hơn','var(--warning)'],['Server Cost','Rất rẻ','var(--success)'],['CDN Cache','Dễ (static)','var(--success)']],
+        note: 'Hợp nhất cho Dashboard nội bộ, Admin console, công cụ sau đăng nhập (nơi không cần SEO và user ở lại phiên làm việc lâu). Tránh dùng cho landing page/e-commerce cần LCP nhanh!',
+      },
+      ssr: {
+        title: 'SSR (Server-Side Rendering): Dựng HTML mới mỗi khi có Request',
+        badge: 'Per-request HTML + Hydration',
+        c: 'var(--chart-2)',
+        steps: [
+          ['Request → Server', 'Đọc Cookie/Header\ngọi DB/API nội bộ'],
+          ['Render HTML', 'Dựng HTML đầy đủ\ntrên Node/Bun/Edge'],
+          ['Browser FCP!', 'Hiện nội dung ngay\n(chưa bấm được!)'],
+          ['Tải JS + Hydrate', 'Gắn listener lên\ncây DOM sẵn có'],
+          ['Interactive', 'TTI/INP ổn khi\nHydration hoàn tất'],
+        ],
+        metrics: [['TTFB','Chậm (chờ DB)','var(--warning)'],['FCP','Nhanh','var(--success)'],['LCP','Nhanh','var(--success)'],['TTI / INP','Chờ Hydrate','var(--warning)'],['SEO','Tốt','var(--success)'],['Server Cost','Cao (CPU/req)','var(--error)'],['CDN Cache','Khó (dynamic)','var(--warning)']],
+        note: 'Lợi thế: luôn mới 100% và SEO tốt. Bẫy lớn: "màn hình nhìn thấy được nhưng bấm chưa ăn" (Uncanny Valley trước Hydration xong) và tốn CPU server theo từng lượt truy cập.',
+      },
+      ssg: {
+        title: 'SSG (Static Site Generation): Dựng sẵn HTML lúc Build, đẩy lên CDN Edge',
+        badge: 'Build-time HTML · 0 Server',
+        c: 'var(--success)',
+        steps: [
+          ['Lúc Build (CI)', 'Kéo Markdown/CMS\ndựng sẵn mọi HTML'],
+          ['Đẩy lên CDN', 'Lưu file tĩnh khắp\nEdge toàn cầu'],
+          ['User Request', 'TTFB cực thấp\ntừ POP gần nhất'],
+          ['FCP / LCP!', 'Hiện ngay tức thì\n(ít/không có JS)'],
+          ['Island Hydrate', 'Chỉ Hydrate widget\ntương tác (nếu cần)'],
+        ],
+        metrics: [['TTFB','Tức thì','var(--success)'],['FCP','Nhanh nhất','var(--success)'],['LCP','Nhanh nhất','var(--success)'],['TTI / INP','Rất nhanh','var(--success)'],['SEO','Tốt nhất','var(--success)'],['Server Cost','Gần bằng 0','var(--success)'],['CDN Cache','100% Edge','var(--success)']],
+        note: 'Vua tốc độ & chi phí cho Blog, Documentation, Marketing site (như VitePress, Astro, vite-ssg). Giới hạn: dữ liệu không đổi theo từng user và build chậm khi có >50.000 trang.',
+      },
+      isr: {
+        title: 'ISR / Streaming SSR: Vừa nhanh như tĩnh, vừa tươi mới & stream theo chunk',
+        badge: 'Hybrid · Suspense Stream',
+        c: 'var(--chart-1)',
+        steps: [
+          ['Shell / Cache HIT', 'Trả khung + HTML cũ\ntừ CDN Edge ngay'],
+          ['Stream Chunk', 'Suspense gửi dần\nphần giá / tồn kho'],
+          ['Revalidate nền', 'TTL hết hạn → dựng\nlại trang ở nền'],
+          ['Selective Hydrate', 'Hydrate vùng user\nvừa click trước!'],
+          ['Cập nhật Cache', 'Request sau nhận\nbản mới tinh'],
+        ],
+        metrics: [['TTFB','Nhanh','var(--success)'],['FCP','Rất nhanh','var(--success)'],['LCP','Rất nhanh','var(--success)'],['TTI / INP','Tốt (selective)','var(--success)'],['SEO','Rất tốt','var(--success)'],['Server Cost','Trung bình','var(--warning)'],['CDN Cache','Linh hoạt (SWR)','var(--success)']],
+        note: 'Điểm ngọt cho E-commerce và trang tin lớn. Nhớ thiết kế chiến lược Cache Invalidation (tag/on-demand revalidate) để không hiện giá sản phẩm cũ quá lâu!',
+      },
+    };
+    function renderModes() {
+      const m = MODES[state.md];
+      document.getElementById('mode-title').textContent = m.title;
+      document.getElementById('mode-badge').textContent = m.badge;
+      const svg = document.getElementById('mode-svg');
+      svg.innerHTML = '';
+      const boxW=166, boxH=128, gap=30, startX=16, y=60;
+      m.steps.forEach((st, i) => {
+        const x=startX+i*(boxW+gap), last=i===4;
+        el('rect', { x, y, width:boxW, height:boxH, rx:10, fill:'var(--content)', stroke:m.c, 'stroke-width':1.8 }, svg);
+        el('rect', { x, y, width:boxW, height:6, rx:3, fill:m.c }, svg);
+        const sb = el('text', { x:x+12, y:y+26, 'font-size':12, 'font-weight':'700', fill:m.c }, svg);
+        sb.textContent = `BƯỚC ${i+1}`;
+        const tt = el('text', { x:x+boxW/2, y:y+54, 'text-anchor':'middle', 'font-size':13, 'font-weight':'700', fill:'var(--fg)' }, svg);
+        tt.textContent = st[0];
+        addTextLines(svg, x+boxW/2, y+90, st[1].split('\n'), { fill:'var(--muted)', lh:17 });
+        if (!last) {
+          const ax=x+boxW+gap-2, ay=y+boxH/2;
+          el('line', { x1:x+boxW, y1:ay, x2:ax, y2:ay, stroke:m.c, 'stroke-width':2.2 }, svg);
+          el('polygon', { points:`${ax+2},${ay} ${ax-7},${ay-5} ${ax-7},${ay+5}`, fill:m.c }, svg);
+        }
+      });
+      document.getElementById('mode-metrics').innerHTML = m.metrics.map(([k,v,c]) =>
+        `<div class="metric-chip"><span class="small muted fw-600">${k}</span><span class="small fw-700" style="color:${c};">${v}</span></div>`
+      ).join('');
+      document.getElementById('mode-note').innerHTML = `<strong>Khi nào chọn:</strong> ${m.note}`;
+    }
+
+    // TAB 5: COST (5 AXES)
+    const COST_DATA = {
+      dash: { t: 'Dashboard Realtime (bảng lớn, WebSocket liên tục, sau đăng nhập): SvelteKit/Solid hoặc Vue 3/React (CSR) đều rất tốt. Ưu tiên virtualization, tách server state khỏi UI state và né SSR không cần thiết.',
+        m: [['Bundle JS',{react:64,vue:44,svelte:24,astro:20}],['CPU Main Thread',{react:60,vue:38,svelte:22,astro:32}],['Server Cost',{react:42,vue:34,svelte:28,astro:16}],['Độ trễ SEO / TTFB',{react:58,vue:48,svelte:30,astro:18}],['Thời gian Dev (lâu)',{react:28,vue:26,svelte:34,astro:64}]] },
+      blog: { t: 'Blog / Docs cần SEO tuyệt đối: Vanilla/Astro (Zero-JS Islands) thắng áp đảo về Bundle, CPU, Server Cost và LCP. SvelteKit/Nuxt cũng cực gọn nếu muốn dùng chung component app.',
+        m: [['Bundle JS',{react:76,vue:52,svelte:28,astro:8}],['CPU Main Thread',{react:68,vue:42,svelte:22,astro:10}],['Server Cost',{react:40,vue:32,svelte:22,astro:8}],['Độ trễ SEO / TTFB',{react:34,vue:28,svelte:20,astro:8}],['Thời gian Dev (lâu)',{react:32,vue:28,svelte:26,astro:18}]] },
+      ecom: { t: 'E-commerce LCP gắt (hàng chục nghìn SKU, sống nhờ SEO & tỉ lệ chuyển đổi): Next.js/Nuxt/SvelteKit với ISR + Streaming SSR hoặc Astro Islands cho trang sản phẩm. Luôn giữ Hydration gọn!',
+        m: [['Bundle JS',{react:72,vue:48,svelte:26,astro:16}],['CPU Main Thread',{react:66,vue:42,svelte:24,astro:18}],['Server Cost',{react:62,vue:50,svelte:38,astro:22}],['Độ trễ SEO / TTFB',{react:26,vue:24,svelte:20,astro:12}],['Thời gian Dev (lâu)',{react:26,vue:28,svelte:34,astro:46}]] },
+      canvas: { t: 'Rich Canvas / Web Editor (Figma-like, timeline video, spreadsheet): Core render nên viết bằng Vanilla Canvas/WebGL/WASM + Web Worker, framework chỉ bọc thanh công cụ xung quanh!',
+        m: [['Bundle JS',{react:60,vue:44,svelte:24,astro:16}],['CPU Main Thread',{react:70,vue:48,svelte:28,astro:14}],['Server Cost',{react:26,vue:24,svelte:22,astro:14}],['Độ trễ SEO / TTFB',{react:64,vue:56,svelte:44,astro:24}],['Thời gian Dev (lâu)',{react:30,vue:32,svelte:36,astro:68}]] },
+      mvp: { t: 'Startup Ship MVP nhanh nhất: Chọn stack team đã thạo nhất — thường là React/Next.js hoặc Vue/Nuxt nhờ kho thư viện UI sẵn (shadcn, TanStack). Đừng tối ưu quá sớm khi chưa có người dùng!',
+        m: [['Bundle JS',{react:64,vue:44,svelte:24,astro:14}],['CPU Main Thread',{react:54,vue:38,svelte:24,astro:18}],['Server Cost',{react:44,vue:36,svelte:28,astro:16}],['Độ trễ SEO / TTFB',{react:28,vue:26,svelte:22,astro:14}],['Thời gian Dev (lâu)',{react:18,vue:20,svelte:28,astro:52}]] },
+    };
+    const FWL = [['react','React / Next.js','var(--chart-4)'],['vue','Vue / Nuxt','var(--chart-1)'],['svelte','SvelteKit','var(--chart-2)'],['astro','Vanilla / Astro','var(--chart-3)']];
+    function renderCost() {
+      const d = COST_DATA[state.cs];
+      document.getElementById('cost-bars').innerHTML = d.m.map(([n,vs]) => `
+        <article class="card space-y-2"><h3>${n}</h3>
+        ${FWL.map(([k,lbl,c]) => {
+          const v = vs[k], tag = v<=25?'Rất thấp':v<=50?'Trung bình':v<=75?'Cao':'Rất cao';
+          return `<div class="small"><div class="flex-between"><span class="fw-600">${lbl}</span><span class="mono muted">${tag}</span></div>
+            <div class="bar-track" style="margin-top:4px;"><div class="bar-fill" style="width:${v}%;background:${c};"></div></div></div>`;
+        }).join('')}</article>`).join('');
+      document.getElementById('cost-takeaway').innerHTML = `<strong>Chốt thực tế:</strong> ${d.t}`;
+    }
+
+    // TAB 6: 18 FRONTEND BUILDING BLOCKS
+    const STACK = [
+      { name:'React (Fiber / VDOM)', cat:'Rendering', lang:'JS/TS · Concurrent', rt:'hybrid', mech:'Diff VDOM theo Fiber, ưu tiên render ngắt quãng', when:'App lớn, hệ sinh thái rộng, team đa dạng', trap:'State đặt quá cao gây re-render dây chuyền' },
+      { name:'Vue 3 (Proxy + VDOM)', cat:'Rendering', lang:'JS/TS · PatchFlag', rt:'native', mech:'Proxy tracking mịn + compiler tối ưu VDOM', when:'SaaS, console, cân bằng tốc độ dev & perf', trap:'Destructure reactive mất kết nối theo dõi' },
+      { name:'Svelte / Solid', cat:'Rendering', lang:'Compiler / Signals', rt:'native', mech:'Zero VDOM; cập nhật thẳng node DOM phụ thuộc', when:'App nặng tương tác, thiết bị yếu, bundle nhỏ', trap:'Hệ sinh thái plugin nhỏ hơn React/Vue' },
+      { name:'TanStack Query / SWR', cat:'State / Data', lang:'TS · Async Cache', rt:'native', mech:'Dedupe, cache, background refetch, rollback', when:'Mọi dữ liệu lấy từ REST / GraphQL server', trap:'Quên invalidate cache sau mutation gây data cũ' },
+      { name:'Pinia / Zustand', cat:'State / Data', lang:'TS · Client Store', rt:'native', mech:'Store gọn nhẹ, subscribe theo từng selector', when:'State UI dùng chung (auth, theme, drawer)', trap:'Nhồi hết API response vào store thay vì Query' },
+      { name:'Zod / Valibot', cat:'State / Data', lang:'TS · Runtime Schema', rt:'native', mech:'Validate dữ liệu form & JSON API lúc chạy', when:'Biên mạng (API response) và form phức tạp', trap:'Tin mù type TypeScript mà không validate runtime' },
+      { name:'Tailwind CSS', cat:'Styling', lang:'Rust Oxide / CSS', rt:'native', mech:'Utility-first, sinh CSS tối giản lúc build', when:'UI sản phẩm cần tốc độ & design token thống nhất', trap:'Quên tách class/component làm template rối mắt' },
+      { name:'CSS Custom Props & Layers', cat:'Styling', lang:'Native Browser CSS', rt:'native', mech:'Theme động bằng biến CSS, @layer kiểm soát cascade', when:'Design system, Dark/Light mode, zero runtime JS', trap:'Over-use !important phá vỡ thứ tự cascade' },
+      { name:'Dialog / Popover / View Transitions', cat:'Styling', lang:'Native HTML/CSS', rt:'native', mech:'Top layer sẵn A11y + chuyển cảnh mượt cấp browser', when:'Modal, tooltip, menu, chuyển route mượt nhẹ', trap:'Tự viết modal div mà quên focus trap & Esc' },
+      { name:'Vite (esbuild / Rollup)', cat:'Bundler / Runtime', lang:'JS / Go / Rust', rt:'native', mech:'Dev native ESM siêu nhanh, build code-split chuẩn', when:'Mặc định cho hầu hết dự án SPA/Vue/React mới', trap:'Barrel index.ts phá Tree Shaking làm phình chunk' },
+      { name:'TypeScript (Strict Mode)', cat:'Bundler / Runtime', lang:'TS Compiler / tsc', rt:'hybrid', mech:'Kiểm tra kiểu tĩnh lúc dev, triệt tiêu typo contract', when:'Mọi dự án từ trung bình trở lên, chung contract API', trap:'Rải any khắp nơi tạo cảm giác an toàn giả tạo' },
+      { name:'Next.js / Nuxt / Astro', cat:'Bundler / Runtime', lang:'Meta-frameworks', rt:'gc', mech:'SSR, SSG, ISR, Streaming, Islands, file routing', when:'Web public cần SEO/LCP nhanh hoặc fullstack gọn', trap:'Gắn SSR/Hydration nặng cho trang tài liệu tĩnh' },
+      { name:'HTTP Cache / ETag / CDN', cat:'Network / Cache', lang:'HTTP Headers · Edge', rt:'native', mech:'max-age/immutable cho asset; ETag 304/SWR cho HTML', when:'Mọi sản phẩm web public giảm latency & egress', trap:'Cache immutable cho index.html làm kẹt bản cũ!' },
+      { name:'Service Worker / Workbox', cat:'Network / Cache', lang:'Worker JS · Cache API', rt:'gc', mech:'Proxy mạng trong browser cho offline & pre-cache', when:'PWA, app chạy mạng chập chờn, tài liệu offline', trap:'Update SW lỗi khiến user mắc kẹt bản JS hỏng' },
+      { name:'WebSocket / SSE / Fetch Stream', cat:'Network / Cache', lang:'TCP / HTTP Stream', rt:'native', mech:'Push realtime 2 chiều (WS) hoặc 1 chiều (SSE)', when:'Chat, dashboard live, token streaming AI', trap:'Quên reconnect + AbortController khi đổi trang' },
+      { name:'Vitest / Playwright', cat:'Testing / Perf', lang:'TS · Unit & E2E', rt:'native', mech:'Unit nhanh tương thích Vite; E2E chạy browser thật', when:'Test logic cốt lõi + luồng đăng nhập/thanh toán', trap:'Chụp snapshot cứng dễ gãy, thiếu test hành vi thật' },
+      { name:'Core Web Vitals (RUM)', cat:'Testing / Perf', lang:'LCP / INP / CLS', rt:'hybrid', mech:'Đo tốc độ tải, độ nhạy bấm và nhảy layout thật', when:'Theo dõi UX thật trên mạng 4G & máy yếu', trap:'Chỉ nhìn Lighthouse trên máy dev rồi kết luận ổn' },
+      { name:'Chrome DevTools (Perf/Heap)', cat:'Testing / Perf', lang:'Blink Inspector', rt:'native', mech:'Flamechart tìm Long Task, Layout shift & Memory leak', when:'Mỗi khi UI giật lag (<60fps) hoặc RAM tăng mãi', trap:'Đo perf ở dev mode (chưa minify) làm sai lệch số' },
+    ];
+    function renderStack() {
+      const kw = state.stackSearch.trim().toLowerCase();
+      const rows = STACK.filter(d => (state.stackCat==='all'||d.cat===state.stackCat) &&
+        (!kw || `${d.name} ${d.cat} ${d.lang} ${d.mech} ${d.when} ${d.trap}`.toLowerCase().includes(kw)));
+      document.getElementById('stack-body').innerHTML = rows.map(d => {
+        const cls = d.rt==='native'?'badge-native':d.rt==='gc'?'badge-gc':'badge-hybrid';
+        return `<tr><td class="fw-700">${esc(d.name)}</td><td><span class="badge">${esc(d.cat)}</span></td>
+          <td><span class="badge ${cls} mono">${esc(d.lang)}</span></td><td>${esc(d.mech)}</td><td>${esc(d.when)}</td><td class="muted">${esc(d.trap)}</td></tr>`;
+      }).join('') || `<tr><td colspan="6" class="muted" style="text-align:center;padding:20px;">Không có mục nào khớp bộ lọc.</td></tr>`;
+    }
+
+    // TAB 7: 24 TEACHER GLOSSARY TERMS
+    const GLOSSARY = [
+      { term:'Critical Rendering Path (CRP)', cat:'Browser & Rendering',
+        analogy:'Dây chuyền biến bản thiết kế (HTML + CSS) thành hình ảnh trên màn hình qua đúng thứ tự từng trạm.',
+        tech:'Parse HTML/CSS → DOM + CSSOM → Render Tree → Layout → Paint → Composite.',
+        where:'Mọi trình duyệt (Blink, Gecko, WebKit) ở lần tải đầu và mỗi khi DOM đổi.',
+        pitfall:'CSS trong <head> chặn render; <script> thiếu defer/module chặn cả parser HTML!' },
+      { term:'DOM & CSSOM', cat:'Browser & Rendering',
+        analogy:'DOM là khung xương cây của ngôi nhà (HTML); CSSOM là bảng chỉ dẫn sơn/kích thước cho từng phòng (CSS).',
+        tech:'Hai cấu trúc cây được ghép thành Render Tree (bỏ qua node display: none).',
+        where:'document.querySelector, DevTools Elements/Computed, framework commit.',
+        pitfall:'Trang có 10.000+ DOM node làm mọi bước Style/Layout chậm thấy rõ.' },
+      { term:'Reflow (Layout) vs Repaint vs Composite', cat:'Browser & Rendering',
+        analogy:'Dời bức tường (Reflow), sơn lại màu tường (Repaint), hay kéo tấm kính có sẵn trên GPU (Composite).',
+        tech:'Reflow tính lại hình học (width/top); Repaint tô pixel (color/shadow); Composite ghép layer (transform/opacity).',
+        where:'CSS transition, animation, modal/drawer/sidebar.',
+        pitfall:'Muốn mượt 60/120fps, chỉ animate transform và opacity — né top/left/height!' },
+      { term:'Layout Thrashing (Forced Sync Layout)', cat:'Browser & Rendering',
+        analogy:'Vừa đặt 1 viên gạch lại bắt kiến trúc sư đo lại cả tòa nhà ngay lập tức, lặp lại 100 lần.',
+        tech:'Xen kẽ ghi style rồi đọc layout (getBoundingClientRect, offsetHeight) trong vòng lặp ép Reflow đồng bộ.',
+        where:'Scroll handler, resize script, tooltip tự đo vị trí trong vòng for.',
+        pitfall:'Luôn gom hết lệnh ĐỌC lên trước rồi mới GHI xuống sau (hoặc dùng ResizeObserver).' },
+      { term:'GPU Layer & will-change', cat:'Browser & Rendering',
+        analogy:'Dán riêng tấm phim trong suốt cho diễn viên chính để di chuyển không phải vẽ lại phông nền.',
+        tech:'Tách element thành Compositor Layer trong VRAM GPU để composite nhanh không vẽ lại CPU.',
+        where:'Animation mượt, position: fixed, will-change: transform.',
+        pitfall:'Dán will-change lên hàng trăm thẻ sẽ ăn sạch VRAM GPU trên điện thoại!' },
+      { term:'Core Web Vitals (LCP / INP / CLS)', cat:'Browser & Rendering',
+        analogy:'3 bài kiểm tra UX: Hiện nội dung nhanh chưa (LCP), bấm ăn ngay không (INP), có tự nhảy chỗ không (CLS).',
+        tech:'Ngưỡng tốt: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 đo trên người dùng thật (RUM).',
+        where:'Lighthouse, DevTools Performance, Search Console, RUM.',
+        pitfall:'Nhớ gắn width/height cho ảnh chống CLS và đừng lazy-load ảnh hero (LCP)!' },
+      { term:'Call Stack & Heap (GC)', cat:'JS Engine & Event Loop',
+        analogy:'Call Stack là chồng đĩa gọi hàm đang chạy; Heap là kho chứa object để GC thu gom khi bỏ không.',
+        tech:'Stack chạy LIFO tức thì; Heap cấp phát động và có thể tạo GC pause nhẹ trên Main Thread.',
+        where:'V8 (Chrome/Node), SpiderMonkey (Firefox), JavaScriptCore (Safari).',
+        pitfall:'Đệ quy thiếu điểm dừng nổ Stack; tạo rác object liên tục trong loop 60fps gây khựng GC.' },
+      { term:'Event Loop (Microtask vs Macrotask)', cat:'JS Engine & Event Loop',
+        analogy:'1 quầy phục vụ: xong việc chính là dọn sạch khay VIP (Microtask) rồi mới tới 1 việc thường (Macrotask).',
+        tech:'Promise.then / queueMicrotask chạy vắt kiệt trước setTimeout / I/O hoặc lần vẽ frame kế tiếp.',
+        where:'Mọi code bất đồng bộ trong trình duyệt và Node.js.',
+        pitfall:'Microtask tự đẻ ra microtask vô tận sẽ bỏ đói UI, đóng băng luôn trang web!' },
+      { term:'requestAnimationFrame (rAF)', cat:'JS Engine & Event Loop',
+        analogy:'Báo thức hẹn đúng khoảnh khắc ngay trước khi thợ vẽ bắt đầu quét khung hình mới (16.6ms @ 60Hz).',
+        tech:'Callback chạy theo nhịp VSync trước Style → Layout → Paint; tự tạm nghỉ khi tab ẩn.',
+        where:'Animation JS, canvas game loop, cuộn mượt, gom ghi DOM.',
+        pitfall:'Đừng dùng setInterval(fn, 16) cho animation vì lệch VSync gây giật khung và hao pin!' },
+      { term:'Closure & Memory Leak', cat:'JS Engine & Event Loop',
+        analogy:'Hàm con giữ balo biến của hàm cha; đóng trang quên vứt balo thì RAM phình dần.',
+        tech:'Tham chiếu còn sót từ event listener, timer, cache global hoặc detached DOM node ngăn GC dọn.',
+        where:'React hooks, Vue composables, event bus, widget bên thứ ba.',
+        pitfall:'Mọi addEventListener / setInterval / WebSocket đều phải cleanup khi unmount!' },
+      { term:'Debounce vs Throttle', cat:'JS Engine & Event Loop',
+        analogy:'Debounce = im lặng 300ms mới làm (gõ search); Throttle = mỗi 100ms làm tối đa 1 lần (scroll).',
+        tech:'Hai cách giới hạn tần suất gọi hàm cho event bắn dồn dập.',
+        where:'Autocomplete search (Debounce), scroll progress / infinite scroll (Throttle).',
+        pitfall:'Nhớ kèm AbortController khi search để kết quả cũ về sau không đè kết quả mới!' },
+      { term:'Web Worker & Main Thread', cat:'JS Engine & Event Loop',
+        analogy:'Thuê phụ bếp ngồi phòng riêng xay đá để bếp chính vẫn rảnh tay đón khách và nghe click.',
+        tech:'Luồng nền không chạm DOM trực tiếp, giao tiếp qua postMessage (hỗ trợ zero-copy Transferable).',
+        where:'Parse CSV/JSON lớn, nén ảnh, tìm kiếm fuzzy, WASM, editor.',
+        pitfall:'Đừng gửi object cực lớn qua postMessage copy chậm — dùng Transferable ArrayBuffer!' },
+      { term:'Virtual DOM & Reconciliation (Fiber)', cat:'Reactivity & State',
+        analogy:'Vẽ nháp giao diện mới trong RAM, so xem khác chỗ nào rồi mới sửa đúng chỗ đó trên DOM thật.',
+        tech:'Cây JS nhẹ + diff theo type/key; Fiber chia việc thành chunk nhỏ để ưu tiên sự kiện gấp.',
+        where:'React, Preact, Vue 3 (kết hợp patchFlag).',
+        pitfall:'Cấm dùng index mảng làm key cho list có thêm/xóa/sort — state sẽ bị gắn nhầm!' },
+      { term:'Signals & Fine-Grained Reactivity', cat:'Reactivity & State',
+        analogy:'Nối dây điện trực tiếp từ công tắc (signal) tới đúng bóng đèn (text node), không quét cả nhà.',
+        tech:'Khi giá trị đổi, chạy thẳng đúng effect/DOM node phụ thuộc — bỏ qua bước diff VDOM.',
+        where:'SolidJS, Svelte 5 Runes, Vue Reactivity core, Angular/Preact Signals.',
+        pitfall:'Đừng destructure mất reactive getter kẻo đứt dây theo dõi cập nhật!' },
+      { term:'Hydration & Island Hydration', cat:'Reactivity & State',
+        analogy:'HTML server là búp bê đã mặc đẹp (xem ngay); Hydration là lắp pin để bấm vào có phản hồi.',
+        tech:'Gắn event listener & state lên DOM sẵn có; Island Hydration chỉ kích hoạt đúng vùng cần tương tác.',
+        where:'Next.js, Nuxt, SvelteKit, Astro Islands, Qwik.',
+        pitfall:'Hydration Mismatch khi server/client render khác nhau (Date.now, Math.random, window).' },
+      { term:'Controlled vs Uncontrolled Component', cat:'Reactivity & State',
+        analogy:'Controlled = sếp ghi sổ từng phím gõ; Uncontrolled = để thẻ <input> tự giữ, cần mới đọc qua ref.',
+        tech:'Nguồn sự thật nằm ở state JS framework hay nằm sẵn trong DOM input gốc.',
+        where:'Form, input, select, file upload, React/Vue form libraries.',
+        pitfall:'Form 50 ô mà Controlled ở component cha sẽ re-render cả 50 ô mỗi phím gõ!' },
+      { term:'Server State vs Client State', cat:'Reactivity & State',
+        analogy:'Data server như bảng giá chứng khoán (nhanh cũ); Client state như tab đang mở hay chế độ Sáng/Tối.',
+        tech:'Server state cần cache/dedupe/refetch/invalidation; Client state đồng bộ nội bộ tức thì.',
+        where:'Server: TanStack Query / SWR; Client: Pinia / Zustand / URL params.',
+        pitfall:'Đừng nhét mọi API response vào store global rồi tự viết tay isLoading & cache TTL!' },
+      { term:'Stale Closure (Bẫy Hook cũ)', cat:'Reactivity & State',
+        analogy:'Nhìn tấm ảnh chụp lúc 8h trong phòng tối và tưởng ngoài trời vẫn đang là 8h sáng.',
+        tech:'Callback trong useEffect / setInterval / handler giữ tham chiếu state của lần render cũ.',
+        where:'React hooks (useEffect, useCallback, useMemo) thiếu dependency.',
+        pitfall:'Bật eslint exhaustive-deps, dùng functional update (c => c + 1) hoặc useRef!' },
+      { term:'HTTP Cache (Cache-Control / ETag / SWR)', cat:'Network, Cache & Build',
+        analogy:'Đồ có mã phiên bản thì cất tủ 1 năm (immutable); đồ hay đổi thì hỏi lại mã tem (ETag → 304).',
+        tech:'Header max-age, immutable, ETag, stale-while-revalidate điều khiển Browser & CDN cache.',
+        where:'Asset JS/CSS có hash (Vite), HTML entry, API GET công khai, CDN Edge.',
+        pitfall:'Gắn nhầm immutable 1 năm cho index.html sẽ làm user kẹt vĩnh viễn bản cũ!' },
+      { term:'CORS & Preflight (OPTIONS)', cat:'Network, Cache & Build',
+        analogy:'Bảo vệ trình duyệt hỏi chủ nhà API trước: "Trang a.com xin đọc dữ liệu nhà anh, cho không?".',
+        tech:'Chính sách Same-Origin chỉ chạy trên trình duyệt; request lạ tự bắn thêm 1 lệnh OPTIONS trước.',
+        where:'FE khác domain/port gọi API backend, auth cookie withCredentials.',
+        pitfall:'CORS không chặn được curl/Postman — nó KHÔNG thay thế kiểm tra bảo mật backend!' },
+      { term:'Tree Shaking & Code Splitting', cat:'Network, Cache & Build',
+        analogy:'Lắc cây cho lá khô (dead code) rụng bớt; xé từ điển 5 MB thành nhiều tập mỏng tải dần.',
+        tech:'Loại code không dùng nhờ ES Modules tĩnh + tách chunk động qua dynamic import().',
+        where:'Vite, Rollup, Rolldown, esbuild, Webpack, lazy route/chart.',
+        pitfall:'Barrel index.ts hoặc import CommonJS kiểu cũ dễ phá Tree Shaking!' },
+      { term:'Prefetch / Preload / Preconnect', cat:'Network, Cache & Build',
+        analogy:'Preconnect mở sẵn cổng; Preload lấy sẵn món chính trang này; Prefetch trữ trước món trang sau.',
+        tech:'Resource hints trong <head> giảm waterfall DNS/TLS và tải sớm tài nguyên tới hạn.',
+        where:'<link rel="preload"> font/hero img, preconnect CDN, hover route prefetch.',
+        pitfall:'Lạm dụng preload 10 thứ phụ sẽ cướp băng thông của ảnh LCP!' },
+      { term:'XSS vs CSRF (Frontend Security)', cat:'Network, Cache & Build',
+        analogy:'XSS là kẻ xấu cài script chạy ngay trong nhà; CSRF là lừa bạn gửi lệnh khi đã đăng nhập sẵn.',
+        tech:'XSS inject JS qua HTML chưa sanitize; CSRF lợi dụng cookie trình duyệt tự đính kèm.',
+        where:'Rich text (dangerouslySetInnerHTML / v-html), form/API cookie session.',
+        pitfall:'Luôn sanitize bằng DOMPurify + CSP; đặt cookie HttpOnly + SameSite=Lax/Strict.' },
+      { term:'Optimistic Update & Rollback', cat:'Network, Cache & Build',
+        analogy:'Bấm nút Tim đỏ lên ngay cho sướng tay; nếu mạng rớt thì âm thầm trả lại cũ và báo nhẹ.',
+        tech:'Cập nhật UI trước khi server OK kèm snapshot rollback khi mutation lỗi.',
+        where:'Like, bookmark, kanban kéo thả, todo list (TanStack Query onMutate).',
+        pitfall:'Cấm dùng cho thanh toán chuyển tiền hoặc hành động xóa không thể hoàn tác!' },
+    ];
+    function renderGlossary() {
+      const kw = state.glossSearch.trim().toLowerCase();
+      const items = GLOSSARY.filter(g => (state.glossCat==='all'||g.cat===state.glossCat) &&
+        (!kw || `${g.term} ${g.cat} ${g.analogy} ${g.tech} ${g.where} ${g.pitfall}`.toLowerCase().includes(kw)));
+      document.getElementById('gloss-grid').innerHTML = items.map(g => `
+        <article class="term-card">
+          <div class="flex-between"><h3 style="font-size:15px;">${esc(g.term)}</h3><span class="badge">${esc(g.cat)}</span></div>
+          <p class="term-row analogy"><strong>Hiểu nôm na:</strong> ${esc(g.analogy)}</p>
+          <p class="term-row"><strong>Bản chất:</strong> ${esc(g.tech)}</p>
+          <p class="term-row"><strong>Gặp ở đâu:</strong> ${esc(g.where)}</p>
+          <p class="term-row pitfall"><strong>Mẹo / Lỗi hay gặp:</strong> ${esc(g.pitfall)}</p>
+        </article>`).join('') || `<div class="card muted">Không có thuật ngữ khớp từ khóa.</div>`;
+    }
+
+    // WIRING
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b===btn)));
+        ['flow','crp','loop','modes','cost','map','glossary'].forEach(id => {
+          document.getElementById(`panel-${id}`).classList.toggle('hidden', id!==state.tab);
+        });
+      });
+    });
+    function bindSeg(id, key, fn) {
+      const box = document.getElementById(id);
+      box.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b===btn)));
+          fn(btn.dataset[key]);
+        });
+      });
+    }
+    bindSeg('flow-fw-btns', 'fw', v => { state.fw=v; renderFlow(); });
+    bindSeg('flow-mode-btns', 'fm', v => { state.fm=v; renderFlow(); });
+    bindSeg('crp-btns', 'crp', v => { state.crp=v; renderCRP(); });
+    bindSeg('mode-btns', 'md', v => { state.md=v; renderModes(); });
+    bindSeg('cost-btns', 'cs', v => { state.cs=v; renderCost(); });
+    bindSeg('stack-filter-btns', 'cat', v => { state.stackCat=v; renderStack(); });
+    bindSeg('gloss-filter-btns', 'gcat', v => { state.glossCat=v; renderGlossary(); });
+    document.getElementById('loop-prev').addEventListener('click', () => { if (state.loopStep > 0) { state.loopStep--; renderLoop(); } });
+    document.getElementById('loop-next').addEventListener('click', () => { if (state.loopStep < LOOP_STEPS.length - 1) { state.loopStep++; renderLoop(); } });
+    document.getElementById('loop-reset').addEventListener('click', () => { state.loopStep = 0; renderLoop(); });
+    document.getElementById('loop-slider').addEventListener('input', e => { state.loopStep = Number(e.target.value); renderLoop(); });
+    document.getElementById('stack-search').addEventListener('input', e => { state.stackSearch=e.target.value; renderStack(); });
+    document.getElementById('gloss-search').addEventListener('input', e => { state.glossSearch=e.target.value; renderGlossary(); });
+
+    renderFlow(); renderCRP(); renderLoop(); renderModes(); renderCost(); renderStack(); renderGlossary();
+  </script>
+</body>
+</html>

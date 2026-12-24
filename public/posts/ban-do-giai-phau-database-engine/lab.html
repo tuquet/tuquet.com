@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DB Engine Lab — Bản đồ tương tác 7 tab giải phẫu mọi loại Database · Nguyen Dinh Tu</title>
+  <meta name="description" content="Bản đồ tương tác 7 tab giải thích cơ chế Cache, Pages trên Disk, Read SIMD, Write/Compaction, Cost 5 trục, 18 Database (C++/Rust vs JVM/Go) và 24 thuật ngữ kiểu giáo viên." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tuquet.com/posts/ban-do-giai-phau-database-engine/lab.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="tuquet.com" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="DB Engine Lab — Bản đồ tương tác 7 tab giải phẫu mọi loại Database · Nguyen Dinh Tu" />
+  <meta property="og:description" content="Bản đồ tương tác 7 tab giải thích cơ chế Cache, Pages trên Disk, Read SIMD, Write/Compaction, Cost 5 trục, 18 Database (C++/Rust vs JVM/Go) và 24 thuật ngữ kiểu giáo viên." />
+  <meta property="og:url" content="https://tuquet.com/posts/ban-do-giai-phau-database-engine/lab.html" />
+  <meta property="og:image" content="https://tuquet.com/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DB Engine Lab — Bản đồ tương tác 7 tab giải phẫu mọi loại Database · Nguyen Dinh Tu" />
+  <meta name="twitter:description" content="Bản đồ tương tác 7 tab giải thích cơ chế Cache, Pages trên Disk, Read SIMD, Write/Compaction, Cost 5 trục, 18 Database (C++/Rust vs JVM/Go) và 24 thuật ngữ kiểu giáo viên." />
+  <meta name="twitter:image" content="https://tuquet.com/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"DB Engine Lab","headline":"DB Engine Lab — Bản đồ tương tác 7 tab giải phẫu mọi loại Database · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab giải thích cơ chế Cache, Pages trên Disk, Read SIMD, Write/Compaction, Cost 5 trục, 18 Database (C++/Rust vs JVM/Go) và 24 thuật ngữ kiểu giáo viên.","url":"https://tuquet.com/posts/ban-do-giai-phau-database-engine/lab.html","inLanguage":"vi","datePublished":"2026-12-24","dateModified":"2026-12-24","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-database-engine"}}</script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --content: #f4f4f5;
+      --border: #e4e4e7;
+      --fg: #18181b;
+      --muted: #71717a;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+      --accent: #f4f4f5;
+      --success: #047857;
+      --warning: #9a5b00;
+      --error: #b91c1c;
+      --chart-1: #0f766e;
+      --chart-2: #c2410c;
+      --chart-3: #6d28d9;
+      --chart-4: #1d4ed8;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --card: #111113;
+      --content: #18181b;
+      --border: #27272a;
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --primary: #fafafa;
+      --primary-fg: #09090b;
+      --accent: #27272a;
+      --success: #4ade80;
+      --warning: #eab308;
+      --error: #f87171;
+      --chart-1: #4db6ac;
+      --chart-2: #d98a52;
+      --chart-3: #9b87d4;
+      --chart-4: #6897d4;
+      --shadow: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre, .mono {
+      font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+    code {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 12px;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+    @media (min-width: 640px) { .container { padding: 28px 24px 48px; } }
+
+    .header {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .header-left { max-width: 720px; }
+    .eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 26px; } }
+    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+    h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    h3 { margin: 0; font-size: 14px; font-weight: 650; }
+    p { margin: 0; }
+
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .legend-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .theme-btn {
+      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    /* Tabs */
+    .tab-nav { overflow-x: auto; padding-bottom: 4px; }
+    .tab-strip { display: inline-flex; gap: 8px; white-space: nowrap; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600;
+    }
+
+    /* Layout helpers */
+    .panel { display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .card-tight { padding: 13px 14px; }
+    .controls {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    @media (min-width: 900px) {
+      .controls-row { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--content); color: var(--fg); font-size: 12px; cursor: pointer; font-weight: 500;
+    }
+    .seg-btn:hover { border-color: var(--primary); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--accent); border-color: var(--primary); font-weight: 700;
+    }
+
+    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) and (max-width: 959px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .svg-wrap { overflow-x: auto; padding-bottom: 4px; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+    .svg-node { cursor: pointer; transition: opacity 150ms ease; }
+    .svg-node:hover rect.node-box { stroke-width: 2.3; }
+    .flow-dash { stroke-dasharray: 6 4; animation: flowMove 1.4s linear infinite; }
+    @keyframes flowMove { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
+
+    .inspector {
+      border: 1px solid var(--border); background: var(--content); border-radius: 8px;
+      padding: 11px 13px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; border: 1px solid var(--border); background: var(--content); color: var(--muted); white-space: nowrap;
+    }
+    .badge-native { color: var(--success); border-color: var(--success); background: transparent; font-weight: 600; }
+    .badge-gc { color: var(--warning); border-color: var(--warning); background: transparent; font-weight: 600; }
+    .badge-hybrid { color: var(--primary); border-color: var(--primary); background: transparent; font-weight: 600; }
+
+    .bar-track {
+      width: 100%; height: 10px; border-radius: 999px; background: var(--content);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 280ms ease; }
+
+    .search-input {
+      width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--content); color: var(--fg); font-size: 13px;
+    }
+    .search-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--content); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+
+    .term-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+    }
+    .term-row { font-size: 12.5px; line-height: 1.5; }
+    .term-row strong { color: var(--fg); }
+    .term-row.analogy {
+      background: var(--content); border-left: 3px solid var(--primary);
+      padding: 7px 10px; border-radius: 0 6px 6px 0;
+    }
+    .term-row.pitfall { color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
+
+    .stack-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .page-row { display: flex; align-items: center; gap: 6px; }
+    .page-cells { display: flex; flex: 1; gap: 4px; height: 32px; }
+    .page-cell {
+      border-radius: 5px; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600; padding: 0 4px; border: 1px solid var(--border);
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .block-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px;
+    }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+  
+    .lab-back {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 10px; font-size: 12.5px; color: var(--muted);
+    }
+    .lab-back a {
+      color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .lab-back a:hover { color: var(--fg); border-bottom-color: var(--border); }
+    .lab-back a.back-primary { color: var(--fg); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <nav class="lab-back" aria-label="Điều hướng bài viết">
+          <a class="back-primary" href="/posts/ban-do-giai-phau-database-engine">← Quay lại bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/posts">Tất cả bài viết</a>
+          <span aria-hidden="true">·</span>
+          <a href="/">tuquet.com</a>
+        </nav>
+        <p class="eyebrow">DB Engine Lab · Bản đồ tương tác 7 tab</p>
+        <h1>Hiểu bản chất mọi loại Database: Cache · Pages · Read · Write · Cost</h1>
+        <p class="subtitle">
+          Từ đĩa cứng → Cache → CPU, ngôn ngữ lập trình quyết định bộ nhớ (C++/Rust vs JVM/Go), và từ điển thuật ngữ giải thích như giáo viên.
+        </p>
+      </div>
+      <div class="header-right">
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-1);"></span>Doris</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-2);"></span>MySQL</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-3);"></span>ES</span>
+        <span class="legend-pill"><span class="dot" style="background:var(--chart-4);"></span>ClickHouse</span>
+        <button id="theme-toggle" class="theme-btn" type="button">Giao diện: Sáng</button>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tab-nav" aria-label="Các chuyên đề">
+      <div class="tab-strip">
+        <button class="tab-btn" data-tab="cache" aria-selected="true">1. Cache → Rẽ nhánh Đọc</button>
+        <button class="tab-btn" data-tab="pages" aria-selected="false">2. Pages trên Disk</button>
+        <button class="tab-btn" data-tab="read" aria-selected="false">3. Read Pipeline</button>
+        <button class="tab-btn" data-tab="write" aria-selected="false">4. Write &amp; Compaction</button>
+        <button class="tab-btn" data-tab="cost" aria-selected="false">5. Cost (5 trục)</button>
+        <button class="tab-btn" data-tab="langs" aria-selected="false">6. Ngôn ngữ &amp; Bản đồ DB</button>
+        <button class="tab-btn" data-tab="glossary" aria-selected="false">7. Thuật ngữ (Giáo viên)</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: CACHE -->
+    <section id="panel-cache" class="panel">
+      <div class="card controls controls-row">
+        <div class="ctrl-group">
+          <span class="ctrl-label">Chọn Database để xem rẽ nhánh từ Cache</span>
+          <div class="btn-row" id="cache-db-btns">
+            <button class="seg-btn" data-db="doris" aria-pressed="true">Apache Doris (Java FE + C++ BE)</button>
+            <button class="seg-btn" data-db="mysql" aria-pressed="false">MySQL InnoDB (C/C++)</button>
+            <button class="seg-btn" data-db="es" aria-pressed="false">Elasticsearch (Java/JVM)</button>
+            <button class="seg-btn" data-db="ch" aria-pressed="false">ClickHouse (C++)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Tình huống Cache</span>
+          <div class="btn-row" id="cache-mode-btns">
+            <button class="seg-btn" data-mode="all" aria-pressed="true">Cả 3 nhánh</button>
+            <button class="seg-btn" data-mode="hot" aria-pressed="false">Cache HIT</button>
+            <button class="seg-btn" data-mode="warm" aria-pressed="false">Index HIT / Data MISS</button>
+            <button class="seg-btn" data-mode="cold" aria-pressed="false">Cold MISS (Disk)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <h2 id="cache-title"></h2>
+          <span id="cache-badge" class="badge mono"></span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="cache-svg" viewBox="0 0 980 420" style="min-width:760px;" role="img" aria-label="Sơ đồ rẽ nhánh đọc từ Cache"></svg>
+        </div>
+        <div id="cache-inspector" class="inspector"></div>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-1);">
+          <div class="flex-between"><h3>Apache Doris</h3><span class="badge mono">Java + C++</span></div>
+          <p class="small muted"><strong>Tách 2 cache ở BE (C++):</strong> Index PageCache &amp; Data PageCache + OS PageCache cho file nén. FE (Java) chỉ giữ metadata nhẹ.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Scan bảng to không đuổi Index nóng.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-2);">
+          <div class="flex-between"><h3>MySQL InnoDB</h3><span class="badge mono">C / C++</span></div>
+          <p class="small muted"><strong>1 Buffer Pool chung:</strong> giữ cả B+Tree Index lẫn Data Page 16KB chưa nén (LRU midpoint).</p>
+          <p class="small fw-600" style="color:var(--warning);">→ Full-scan dễ làm bẩn RAM nóng.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-3);">
+          <div class="flex-between"><h3>Elasticsearch</h3><span class="badge mono">Java (JVM)</span></div>
+          <p class="small muted"><strong>JVM Heap + OS PageCache:</strong> Heap giữ filter/request cache; OS giữ FST, Posting List, <code>Doc Values</code>, <code>_source</code>.</p>
+          <p class="small fw-600" style="color:var(--error);">→ Agg nặng dễ dính JVM GC pause.</p>
+        </article>
+        <article class="card card-tight space-y-2" style="border-top:3px solid var(--chart-4);">
+          <div class="flex-between"><h3>ClickHouse</h3><span class="badge mono">C++</span></div>
+          <p class="small muted"><strong>Mark Cache + OS PageCache:</strong> ưu tiên nhét file <code>.bin</code> nén vào OS RAM thay vì Uncompressed Cache tốn chỗ.</p>
+          <p class="small fw-600" style="color:var(--success);">→ Nhét gấp 5–10× dòng trong cùng 1 GB.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: PAGES -->
+    <section id="panel-pages" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Bố cục vật lý 1.000.000 đơn hàng (80 cột, có cột <code>note</code> rất nặng)</h2>
+          <p class="small muted">Chuyển câu query để xem khối byte nào bắt buộc kéo từ Disk lên RAM (sáng màu) vs bỏ qua (mờ).</p>
+        </div>
+        <div class="btn-row" id="pages-query-btns">
+          <button class="seg-btn" data-pq="olap" aria-pressed="true">SUM(amt) theo status</button>
+          <button class="seg-btn" data-pq="point" aria-pressed="false">Lấy 1 dòng (80 cột)</button>
+          <button class="seg-btn" data-pq="text" aria-pressed="false">Tìm text note='timeout'</button>
+        </div>
+      </div>
+      <div id="pages-grid" class="grid grid-2"></div>
+    </section>
+
+    <!-- TAB 3: READ PIPELINE -->
+    <section id="panel-read" class="panel hidden">
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Phễu cắt dữ liệu: 100.000.000 dòng (40 GB raw) → Dashboard</h2>
+            <p class="small muted">Kéo thanh để xem Apache Doris giảm Disk I/O từng bước trước khi nạp vào CPU SIMD.</p>
+          </div>
+          <label class="small muted" style="display:flex;align-items:center;gap:10px;">
+            <span>Bước</span>
+            <input id="read-step-slider" type="range" min="1" max="5" value="5" style="width:150px;" />
+            <span id="read-step-label" class="mono fw-700" style="color:var(--fg);width:42px;text-align:right;">5 / 5</span>
+          </label>
+        </div>
+        <div id="read-funnel" class="space-y-2"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card space-y-3">
+          <div class="flex-between">
+            <h3>Volcano: <code>next()</code> từng dòng (MySQL)</h3>
+            <span class="badge" style="color:var(--warning);">CPU hay chờ RAM</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 155" style="min-width:360px;" aria-label="Volcano">
+              <rect x="8" y="16" width="120" height="46" rx="8" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.6"/>
+              <text x="68" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">next() #1</text>
+              <text x="68" y="52" text-anchor="middle" font-size="12" fill="var(--muted)">if status == ...</text>
+              <line x1="128" y1="39" x2="160" y2="39" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <polygon points="164,39 156,34 156,44" fill="var(--chart-2)"/>
+              <rect x="166" y="16" width="120" height="46" rx="8" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.6"/>
+              <text x="226" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">next() #2</text>
+              <text x="226" y="52" text-anchor="middle" font-size="12" fill="var(--muted)">virtual call</text>
+              <line x1="286" y1="39" x2="318" y2="39" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <polygon points="322,39 314,34 314,44" fill="var(--chart-2)"/>
+              <rect x="324" y="16" width="128" height="46" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="1.6"/>
+              <text x="388" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">L1/L2 miss</text>
+              <text x="388" y="52" text-anchor="middle" font-size="12" fill="var(--muted)">branch mispredict</text>
+              <rect x="8" y="82" width="444" height="58" rx="8" fill="var(--content)" stroke="var(--border)"/>
+              <text x="20" y="106" font-size="12" font-weight="700" fill="var(--fg)">100 triệu dòng:</text>
+              <text x="20" y="126" font-size="12" fill="var(--muted)">100 triệu lần gọi hàm ảo + nhảy qua lại nhiều địa chỉ RAM.</text>
+            </svg>
+          </div>
+        </article>
+        <article class="card space-y-3">
+          <div class="flex-between">
+            <h3>Vectorized SIMD: lô 4.096 (Doris / ClickHouse)</h3>
+            <span class="badge" style="color:var(--success);">Khít L1/L2 Cache</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 155" style="min-width:360px;" aria-label="Vectorized SIMD">
+              <rect x="8" y="14" width="248" height="24" rx="5" fill="var(--chart-1)" fill-opacity="0.22" stroke="var(--chart-1)" stroke-width="1.6"/>
+              <text x="132" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">amt[0..4095] liền mạch (16 KB)</text>
+              <rect x="8" y="42" width="248" height="24" rx="5" fill="var(--chart-4)" fill-opacity="0.22" stroke="var(--chart-4)" stroke-width="1.6"/>
+              <text x="132" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">sel[0..4095] bit lọc (512 B)</text>
+              <line x1="258" y1="40" x2="290" y2="40" stroke="var(--success)" stroke-width="2" class="flow-dash"/>
+              <polygon points="296,40 288,35 288,45" fill="var(--success)"/>
+              <rect x="300" y="14" width="152" height="52" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
+              <text x="376" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">SIMD AVX2/512</text>
+              <text x="376" y="53" text-anchor="middle" font-size="12" fill="var(--muted)">8–16 phần tử / chu kỳ</text>
+              <rect x="8" y="82" width="444" height="58" rx="8" fill="var(--content)" stroke="var(--border)"/>
+              <text x="20" y="106" font-size="12" font-weight="700" fill="var(--fg)">100 triệu dòng:</text>
+              <text x="20" y="126" font-size="12" fill="var(--muted)">Chỉ ~24.400 lần gọi toán tử (giảm ~4.000×), không copy dòng rác.</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: WRITE -->
+    <section id="panel-write" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Luồng Ghi xuống Disk &amp; Xử lý Update / Compaction</h2>
+          <p class="small muted">So sánh ghi sửa tại chỗ (In-place B+Tree) với ghi nối bất biến (LSM Rowset / Segment).</p>
+        </div>
+        <div class="btn-row" id="write-db-btns">
+          <button class="seg-btn" data-wdb="doris_mow" aria-pressed="true">Doris · Unique MoW</button>
+          <button class="seg-btn" data-wdb="doris_dup" aria-pressed="false">Doris · Duplicate/Agg</button>
+          <button class="seg-btn" data-wdb="mysql" aria-pressed="false">MySQL InnoDB</button>
+          <button class="seg-btn" data-wdb="es" aria-pressed="false">Elasticsearch</button>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="svg-wrap">
+          <svg id="write-svg" viewBox="0 0 980 248" style="min-width:740px;" aria-label="Sơ đồ luồng ghi"></svg>
+        </div>
+        <div id="write-note" class="inspector"></div>
+      </div>
+
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h3>Mô phỏng: Ghi 100.000 dòng vào Apache Doris (Stream Load / INSERT)</h3>
+            <p class="small muted">Mỗi lần commit sinh ra ít nhất 1 Rowset/Version mới trên Tablet.</p>
+          </div>
+          <label class="small muted" style="display:flex;align-items:center;gap:10px;">
+            <span>Batch size</span>
+            <input id="batch-slider" type="range" min="0" max="4" value="1" style="width:150px;" />
+            <span id="batch-val" class="mono fw-700" style="color:var(--fg);width:105px;text-align:right;">10 dòng/lần</span>
+          </label>
+        </div>
+        <div class="grid grid-3">
+          <div style="padding:12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small muted">Số Version / Rowset sinh ra</p>
+            <p id="sim-versions" class="mono fw-700" style="font-size:20px;margin-top:4px;"></p>
+          </div>
+          <div style="padding:12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small muted">Áp lực Compaction nền</p>
+            <p id="sim-compaction" class="fw-700" style="font-size:20px;margin-top:4px;"></p>
+          </div>
+          <div style="padding:12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small muted">Hệ quả vận hành</p>
+            <p id="sim-status" class="small fw-600" style="margin-top:6px;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: COST -->
+    <section id="panel-cost" class="panel hidden">
+      <div class="card controls controls-row">
+        <div>
+          <h2>Chi phí vật lý tương đối (càng thấp càng nhẹ / rẻ)</h2>
+          <p class="small muted">Đánh giá theo cấu trúc dữ liệu (không phải số benchmark cứng cho mọi phần cứng).</p>
+        </div>
+        <div class="btn-row" id="cost-scenario-btns">
+          <button class="seg-btn" data-cs="olap" aria-pressed="true">OLAP + JOIN</button>
+          <button class="seg-btn" data-cs="point" aria-pressed="false">Lấy 1 dòng (80 cột)</button>
+          <button class="seg-btn" data-cs="cdc" aria-pressed="false">CDC Upsert</button>
+          <button class="seg-btn" data-cs="search" aria-pressed="false">Search BM25</button>
+          <button class="seg-btn" data-cs="oltp_w" aria-pressed="false">Ghi lẻ 1 dòng/tx</button>
+        </div>
+      </div>
+      <div id="cost-bars" class="grid grid-3"></div>
+      <div id="cost-takeaway" class="card" style="border-left:4px solid var(--primary);font-size:13.5px;"></div>
+    </section>
+
+    <!-- TAB 6: LANGUAGES & UNIVERSAL DB MAP -->
+    <section id="panel-langs" class="panel hidden">
+      <!-- Memory Runtime Split Visual -->
+      <div class="grid grid-3">
+        <article class="card space-y-2" style="border-top:3px solid var(--success);">
+          <div class="flex-between">
+            <h3>Native (Không có GC)</h3>
+            <span class="badge badge-native mono">C · C++ · Rust</span>
+          </div>
+          <p class="small muted">Tự quản lý bộ nhớ (<code>malloc</code>, <code>jemalloc</code>, arena, Rust borrow checker). Latency P99 rất đều, chạy SIMD tối đa, không bao giờ khựng do thu gom rác.</p>
+          <p class="small"><strong>Điển hình:</strong> MySQL, Postgres, Redis, SQLite, ClickHouse, DuckDB, RocksDB, ScyllaDB, Qdrant, Quickwit.</p>
+        </article>
+        <article class="card space-y-2" style="border-top:3px solid var(--warning);">
+          <div class="flex-between">
+            <h3>Managed GC Runtime</h3>
+            <span class="badge badge-gc mono">Java/Scala · Go</span>
+          </div>
+          <p class="small muted">Phát triển logic phân tán, parser, plugin cực nhanh &amp; an toàn. Nhược điểm: nhét hàng triệu object dữ liệu lên Heap sẽ dính <strong>GC Pause</strong> (đứng hình).</p>
+          <p class="small"><strong>Cách né:</strong> Kafka dùng <code>sendfile</code> + OS PageCache; ES dùng OS PageCache cho index nhưng vẫn đau GC khi <code>GROUP BY</code> nặng.</p>
+        </article>
+        <article class="card space-y-2" style="border-top:3px solid var(--primary);">
+          <div class="flex-between">
+            <h3>Kiến trúc Lai (Tách 2 Plane)</h3>
+            <span class="badge badge-hybrid mono">Java/Go + C++/Rust</span>
+          </div>
+          <p class="small muted">Xu hướng hiện đại nhất: <strong>Control Plane</strong> (SQL, metadata, Raft) viết Java/Go cho lẹ; <strong>Data Plane</strong> (lưu trữ, SIMD, vector) viết C++/Rust cho bay!</p>
+          <p class="small"><strong>Điển hình:</strong> <strong>Apache Doris</strong> (Java FE + C++ BE), <strong>StarRocks</strong>, <strong>TiDB</strong> (Go + Rust/C++), <strong>Milvus</strong> (Go + C++).</p>
+        </article>
+      </div>
+
+      <!-- 5 Question Universal Framework -->
+      <div class="card space-y-3">
+        <h2>Khung 5 câu hỏi để giải phẫu BẤT KỲ Database mới nào trong 5 phút</h2>
+        <div class="grid grid-4" style="grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));">
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--primary);">1. Pages trên Disk?</p>
+            <p class="small muted">Row · Column · Inverted · Vector HNSW · Graph con trỏ?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-2);">2. Cơ chế Write?</p>
+            <p class="small muted">In-place B+Tree + WAL hay Append-only LSM + Compaction?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-1);">3. Cache ở đâu?</p>
+            <p class="small muted">1 Pool chung, tách Index/Data, JVM Heap hay OS PageCache?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--chart-3);">4. Read &amp; CPU?</p>
+            <p class="small muted">Lọc bằng index gì? Volcano 1 dòng hay SIMD batch?</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--content);border:1px solid var(--border);">
+            <p class="small fw-700" style="color:var(--success);">5. Ngôn ngữ &amp; GC?</p>
+            <p class="small muted">Native (C/C++/Rust) hay GC (Java/Go) trên đường dữ liệu?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable 18-DB Catalog -->
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Bảng tra cứu 18 Database: Ngôn ngữ · Engine · Bộ nhớ · Điểm yếu chí mạng</h2>
+            <p class="small muted">Lọc theo nhóm DB hoặc runtime để thấy rõ quy luật đằng sau mọi loại database.</p>
+          </div>
+          <input id="db-search" class="search-input" type="search" placeholder="Tìm tên DB, ngôn ngữ (Rust, Java, C++)..." />
+        </div>
+        <div class="btn-row" id="db-filter-btns">
+          <button class="seg-btn" data-cat="all" aria-pressed="true">Tất cả (18)</button>
+          <button class="seg-btn" data-cat="OLTP" aria-pressed="false">OLTP</button>
+          <button class="seg-btn" data-cat="OLAP" aria-pressed="false">OLAP</button>
+          <button class="seg-btn" data-cat="NoSQL / KV" aria-pressed="false">NoSQL / KV</button>
+          <button class="seg-btn" data-cat="Search / Log" aria-pressed="false">Search / Log</button>
+          <button class="seg-btn" data-cat="NewSQL" aria-pressed="false">NewSQL</button>
+          <button class="seg-btn" data-cat="Vector / Graph" aria-pressed="false">Vector / Graph</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Database</th>
+                <th>Nhóm</th>
+                <th>Ngôn ngữ code</th>
+                <th>Storage / Layout</th>
+                <th>Cache &amp; Memory Model</th>
+                <th>Mạnh nhất</th>
+                <th>Bẫy khi dùng sai</th>
+              </tr>
+            </thead>
+            <tbody id="db-catalog-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: TEACHER GLOSSARY -->
+    <section id="panel-glossary" class="panel hidden">
+      <!-- Visual Memory Hierarchy Ladder -->
+      <div class="card space-y-3">
+        <div>
+          <h2>Bản đồ 6 tầng tốc độ bộ nhớ (hiểu 1 hình này là hiểu JVM Heap vs OS PageCache vs Disk!)</h2>
+          <p class="small muted">Độ trễ tương đối từ CPU xuống lưu trữ — mỗi lần tụt 1 tầng chậm hơn từ vài chục đến 1.000 lần.</p>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 250" style="min-width:740px;" role="img" aria-label="6 tầng bộ nhớ từ CPU xuống Disk">
+            <rect x="14" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.8"/>
+            <rect x="14" y="18" width="144" height="7" rx="3" fill="var(--success)"/>
+            <text x="86" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">TẦNG 1 · CHIP CPU</text>
+            <text x="86" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">L1 / L2 / L3 Cache</text>
+            <text x="86" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~1 – 20 ns</text>
+            <text x="86" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">KB → vài chục MB</text>
+            <text x="86" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Lô 4.096 SIMD</text>
+            <text x="86" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">nằm vừa khít ở đây</text>
+
+            <rect x="176" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.8"/>
+            <rect x="176" y="18" width="144" height="7" rx="3" fill="var(--chart-1)"/>
+            <text x="248" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">TẦNG 2 · RAM (APP)</text>
+            <text x="248" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">C++ Pool / Off-Heap</text>
+            <text x="248" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">Buffer Pool</text>
+            <text x="248" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~80 – 100 ns</text>
+            <text x="248" y="132" text-anchor="middle" font-size="12" fill="var(--muted)">Không dính GC Pause</text>
+            <text x="248" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Doris BE · MySQL</text>
+            <text x="248" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">Redis · ClickHouse</text>
+
+            <rect x="338" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="1.8"/>
+            <rect x="338" y="18" width="144" height="7" rx="3" fill="var(--warning)"/>
+            <text x="410" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">TẦNG 2B · RAM (GC)</text>
+            <text x="410" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">JVM Heap / Go Heap</text>
+            <text x="410" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~100 ns (+GC!)</text>
+            <text x="410" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">ES đặt ≤ 31–32 GB</text>
+            <text x="410" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Tiện dev nhưng có</text>
+            <text x="410" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">rủi ro khựng GC</text>
+
+            <rect x="500" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.8"/>
+            <rect x="500" y="18" width="144" height="7" rx="3" fill="var(--primary)"/>
+            <text x="572" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">TẦNG 3 · RAM (OS)</text>
+            <text x="572" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">OS PageCache</text>
+            <text x="572" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~100 ns – 1 µs</text>
+            <text x="572" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">Linux tự giữ file nén</text>
+            <text x="572" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Kafka · ClickHouse</text>
+            <text x="572" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">ES (mmap) · Postgres</text>
+
+            <rect x="662" y="18" width="144" height="190" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.8"/>
+            <rect x="662" y="18" width="144" height="7" rx="3" fill="var(--chart-2)"/>
+            <text x="734" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">TẦNG 4 · SSD</text>
+            <text x="734" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">NVMe SSD</text>
+            <text x="734" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">~50 – 150 µs</text>
+            <text x="734" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">Chậm ~1.000× RAM</text>
+            <text x="734" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">COLD MISS đọc ở đây</text>
+            <text x="734" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">Cột nén giảm mạnh</text>
+
+            <rect x="824" y="18" width="142" height="190" rx="10" fill="var(--content)" stroke="var(--error)" stroke-width="1.8"/>
+            <rect x="824" y="18" width="142" height="7" rx="3" fill="var(--error)"/>
+            <text x="895" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">TẦNG 5 · COLD</text>
+            <text x="895" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">HDD / Object S3</text>
+            <text x="895" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">5 ms – 150 ms</text>
+            <text x="895" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">Chậm ~100K–1M× RAM</text>
+            <text x="895" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Chỉ hợp lưu lịch sử</text>
+            <text x="895" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">&amp; đọc batch lớn</text>
+
+            <!-- Bottom arrow -->
+            <line x1="30" y1="230" x2="950" y2="230" stroke="var(--muted)" stroke-width="1.6"/>
+            <polygon points="956,230 946,225 946,235" fill="var(--muted)"/>
+            <text x="490" y="246" text-anchor="middle" font-size="12" fill="var(--muted)">Đắt &amp; siêu nhanh (nhỏ) ───────────────────────────────────────────► Rẻ &amp; chậm (khổng lồ)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Search + Category filter -->
+      <div class="card space-y-3">
+        <div class="flex-between">
+          <div>
+            <h2>Từ điển thuật ngữ (Giáo viên giải thích dễ hiểu)</h2>
+            <p class="small muted">Mỗi thẻ gồm: Ẩn dụ đời thường → Bản chất kỹ thuật → Gặp ở DB nào → Lỗi hay gặp / Mẹo nhớ.</p>
+          </div>
+          <input id="gloss-search" class="search-input" type="search" placeholder="Tìm JVM Heap, GC, LSM, SIMD, ZoneMap..." />
+        </div>
+        <div class="btn-row" id="gloss-filter-btns">
+          <button class="seg-btn" data-gcat="all" aria-pressed="true">Tất cả (24)</button>
+          <button class="seg-btn" data-gcat="Bộ nhớ & Runtime" aria-pressed="false">Bộ nhớ &amp; Runtime</button>
+          <button class="seg-btn" data-gcat="Disk & Write" aria-pressed="false">Disk &amp; Write</button>
+          <button class="seg-btn" data-gcat="Index & Lọc" aria-pressed="false">Index &amp; Lọc</button>
+          <button class="seg-btn" data-gcat="CPU & Thực thi" aria-pressed="false">CPU &amp; Thực thi</button>
+          <button class="seg-btn" data-gcat="Phân tán" aria-pressed="false">Phân tán</button>
+        </div>
+      </div>
+
+      <div id="gloss-grid" class="grid grid-2"></div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // THEME (works 100% offline in Chrome/Edge)
+    // =========================================================================
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? 'Giao diện: Tối' : 'Giao diện: Sáng';
+      try { localStorage.setItem('db-lab-theme', t); } catch (_) {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem('db-lab-theme'); } catch (_) { return null; } })();
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+    themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    // =========================================================================
+    // STATE & SVG HELPERS
+    // =========================================================================
+    const state = {
+      tab: 'cache',
+      cacheDb: 'doris',
+      cacheMode: 'all',
+      pagesQuery: 'olap',
+      readStep: 5,
+      writeDb: 'doris_mow',
+      batchIdx: 1,
+      costScenario: 'olap',
+      dbCat: 'all',
+      dbSearch: '',
+      glossCat: 'all',
+      glossSearch: '',
+    };
+
+    const COLORS = {
+      doris: 'var(--chart-1)',
+      mysql: 'var(--chart-2)',
+      es: 'var(--chart-3)',
+      ch: 'var(--chart-4)',
+    };
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+    function addWrappedText(parent, x, y, lines, attrs = {}) {
+      const base = {
+        'font-size': attrs.fontSize || 12,
+        fill: attrs.fill || 'var(--fg)',
+        'text-anchor': attrs.anchor || 'middle',
+        'font-weight': attrs.weight || '400',
+      };
+      const lh = attrs.lineHeight || 16;
+      const startY = y - ((lines.length - 1) * lh) / 2;
+      lines.forEach((line, i) => {
+        const t = el('text', { ...base, x, y: startY + i * lh }, parent);
+        t.textContent = line;
+      });
+    }
+    function addDefs(svg) {
+      const defs = el('defs', {}, svg);
+      [
+        ['arrow-muted', 'var(--muted)'],
+        ['arrow-hit', 'var(--success)'],
+        ['arrow-warm', 'var(--warning)'],
+        ['arrow-cold', 'var(--error)'],
+        ['arrow-primary', 'var(--primary)'],
+      ].forEach(([id, color]) => {
+        const m = el('marker', {
+          id, viewBox: '0 0 10 10', refX: '8.5', refY: '5',
+          markerWidth: '6.5', markerHeight: '6.5', orient: 'auto-start-reverse',
+        }, defs);
+        el('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: color }, m);
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: CACHE -> READ BRANCHING
+    // =========================================================================
+    const CACHE_MODELS = {
+      doris: {
+        title: 'Apache Doris (Java FE + C++ BE): Tách 2 PageCache → Rẽ 3 nhánh sạch',
+        badge: 'Tách Index / Data Cache',
+        nodes: [
+          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'FE · JAVA', color: 'var(--primary)', lines: ['SQL Query', 'FE cắt Tablet'], modes: ['hot','warm','cold'],
+            info: 'FE (Java) giữ metadata nhẹ và tối ưu SQL (CBO). Cắt thẳng Tablet theo Partition & Bucket trước khi gửi BE (C++).' },
+          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'BE · C++ RAM', color: 'var(--chart-1)', lines: ['Index PageCache', '(tách riêng!)'], modes: ['hot','warm','cold'],
+            info: 'Chứa ZoneMap (min/max), Short Key (1.024 dòng), Inverted Index, Bloom Filter, Delete Bitmap. Scan lớn KHÔNG đuổi được index nóng khỏi RAM.' },
+          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'var(--success)', lines: ['Data PageCache HIT', 'Trang đã giải nén sẵn'], modes: ['hot'],
+            info: 'Không Disk I/O, không giải nén lại LZ4/ZSTD. Dictionary int32 lọc thẳng trên RAM (< 1–5 ms).' },
+          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · INDEX HIT', color: 'var(--warning)', lines: ['OS PageCache HIT', 'Lọc trước → Late Mat.'], modes: ['warm'],
+            info: 'Index loại bỏ 90–99% Data Page. Chỉ kéo cột sống sót từ OS PageCache (nén gọn), giải nén rồi đưa vào Data PageCache.' },
+          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · COLD MISS', color: 'var(--error)', lines: ['NVMe / Disk / S3', 'Coalescing pread()'], modes: ['cold'],
+            info: 'Đọc đúng Data Page ~64KB đã qua lọc index (gộp range, prefetch async). Cột không dùng không bao giờ chạm đĩa.' },
+          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'BE · SIMD', color: 'var(--chart-1)', lines: ['Vectorized C++', 'Lô 4.096 dòng', 'Không JVM GC'], modes: ['hot','warm','cold'],
+            info: 'Batch 4.096 phần tử nằm vừa L1/L2 cache CPU. Áp Delete Bitmap (MoW) che dòng đã update, chạy AVX2/512 song song.' },
+          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'var(--success)', lines: ['Kết quả', '(vài KB)'], modes: ['hot','warm','cold'],
+            info: 'Pre-aggregation cục bộ trên mỗi BE trước khi gửi qua mạng về bước gộp cuối.' },
+        ],
+        edges: [
+          { from: 'q', to: 'gate', label: 'Tablet đích', modes: ['hot','warm','cold'], color: 'var(--primary)', marker: 'arrow-primary' },
+          { from: 'gate', to: 'hit', label: 'HIT cả hai', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'gate', to: 'warm', label: 'OS còn nén', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
+          { from: 'gate', to: 'cold', label: 'MISS RAM & OS', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
+          { from: 'hit', to: 'cpu', label: 'Batch trực tiếp', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'warm', to: 'cpu', label: 'Giải nén cột cần', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
+          { from: 'cold', to: 'cpu', label: 'Nạp cache → SIMD', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
+          { from: 'cpu', to: 'out', label: 'Merge', modes: ['hot','warm','cold'], color: 'var(--success)', marker: 'arrow-hit' },
+        ],
+      },
+      mysql: {
+        title: 'MySQL InnoDB (C/C++): 1 Buffer Pool chung → Dễ bị full-scan làm bẩn RAM',
+        badge: 'Buffer Pool 16KB / page',
+        nodes: [
+          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'START', color: 'var(--primary)', lines: ['SQL Query', 'Chọn B+Tree'], modes: ['hot','warm','cold'],
+            info: 'Optimizer chọn Primary Clustered Index, Secondary Index hay Full Table Scan.' },
+          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'C/C++ RAM', color: 'var(--chart-2)', lines: ['InnoDB Buffer Pool', '1 pool CHUNG (16KB)'], modes: ['hot','warm','cold'],
+            info: 'Giữ chung cả B+Tree lẫn Data Page 16KB chưa nén (LRU midpoint). Full scan 20 GB dễ đá bay trang nóng.' },
+          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'var(--success)', lines: ['Buffer Pool HIT', 'Trọn cả 80 cột/dòng'], modes: ['hot'],
+            info: 'Cực nhanh (< 0.5 ms) cho Point Lookup theo PK vì đủ hết cột nằm liền trong 1 trang 16KB.' },
+          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · SEC. IDX', color: 'var(--warning)', lines: ['Bookmark Lookup', 'Nhảy về PK Cluster'], modes: ['warm'],
+            info: 'Secondary Index thiếu cột (không covering) → phải nhảy ngược về Clustered B+Tree lấy đủ dòng (random I/O).' },
+          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · MISS', color: 'var(--error)', lines: ['Disk Read 16KB', 'Kéo cả cột thừa'], modes: ['cold'],
+            info: 'Đọc nguyên page 16KB chứa cả note/json không cần dùng.' },
+          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'VOLCANO', color: 'var(--chart-2)', lines: ['next() 1 dòng', 'Dễ L1/L2 miss', 'Không SIMD'], modes: ['hot','warm','cold'],
+            info: 'Tốt khi trả 1–50 dòng; rất chậm khi cộng dồn 100 triệu dòng.' },
+          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'var(--success)', lines: ['Kết quả', 'Client'], modes: ['hot','warm','cold'],
+            info: 'Trả trực tiếp từ 1 node MySQL / replica.' },
+        ],
+        edges: [
+          { from: 'q', to: 'gate', label: 'Tra B+Tree', modes: ['hot','warm','cold'], color: 'var(--primary)', marker: 'arrow-primary' },
+          { from: 'gate', to: 'hit', label: 'Page ở RAM', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'gate', to: 'warm', label: 'Thiếu cột → tra PK', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
+          { from: 'gate', to: 'cold', label: 'MISS Buffer Pool', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
+          { from: 'hit', to: 'cpu', label: '1 row trọn', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'warm', to: 'cpu', label: 'Random lookup', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
+          { from: 'cold', to: 'cpu', label: 'Nạp 16KB RAM', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
+          { from: 'cpu', to: 'out', label: 'Trả dần', modes: ['hot','warm','cold'], color: 'var(--success)', marker: 'arrow-hit' },
+        ],
+      },
+      es: {
+        title: 'Elasticsearch (Java/JVM + Lucene): JVM Heap → OS PageCache → Rẽ 2 cấu trúc',
+        badge: 'JVM Heap (≤32GB) + OS Cache',
+        nodes: [
+          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'START', color: 'var(--primary)', lines: ['DSL Query', 'Tới các Shard'], modes: ['hot','warm','cold'],
+            info: 'Coordinating node phát tán query tới Primary/Replica Shard khớp index thời gian.' },
+          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'JVM HEAP', color: 'var(--chart-3)', lines: ['Query & Request', 'Cache trên Heap'], modes: ['hot','warm','cold'],
+            info: 'Heap giữ bitset filter & request agg nhỏ. Không đặt Heap quá 32 GB kẻo mất Compressed OOPs, GC pause dài và cướp mất RAM của OS PageCache!' },
+          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'var(--success)', lines: ['Shard/Query Cache', 'Trả bitset / agg'], modes: ['hot'],
+            info: 'Nếu segment chưa refresh và trùng query → trả tức thì từ JVM Heap.' },
+          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · OS CACHE', color: 'var(--warning)', lines: ['FST → Posting List', '→ Doc Values (cột)'], modes: ['warm'],
+            info: 'mmap đọc thẳng từ OS PageCache: tra từ khóa qua Inverted Index → lấy docID → tính agg trên Doc Values (bản cột phụ).' },
+          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · DISK', color: 'var(--error)', lines: ['_source row chunk', 'Giải nén lấy JSON'], modes: ['cold'],
+            info: 'Cần trả JSON gốc thì seek tới chunk nén _source. Fetch 10.000 doc tốn I/O giải nén rất nặng.' },
+          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'JVM EXEC', color: 'var(--chart-3)', lines: ['Lucene Java', 'BM25 / Buckets', 'Canh GC Pause!'], modes: ['hot','warm','cold'],
+            info: 'Đỉnh cao ở search BM25 & analyzer. Yếu hơn C++ khi GROUP BY cardinality cao (dễ OOM/GC pause).' },
+          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'var(--success)', lines: ['Top-K', 'JSON'], modes: ['hot','warm','cold'],
+            info: 'Coordinator merge Top-K từ các shard (phase 2 mới fetch _source).' },
+        ],
+        edges: [
+          { from: 'q', to: 'gate', label: 'Fan-out shard', modes: ['hot','warm','cold'], color: 'var(--primary)', marker: 'arrow-primary' },
+          { from: 'gate', to: 'hit', label: 'HIT bitset/agg', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'gate', to: 'warm', label: 'Đọc OS mmap', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
+          { from: 'gate', to: 'cold', label: 'Fetch _source', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
+          { from: 'hit', to: 'cpu', label: 'Gộp kết quả', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'warm', to: 'cpu', label: 'BM25 + DocVal', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
+          { from: 'cold', to: 'cpu', label: 'Giải nén chunk', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
+          { from: 'cpu', to: 'out', label: 'Top-K', modes: ['hot','warm','cold'], color: 'var(--success)', marker: 'arrow-hit' },
+        ],
+      },
+      ch: {
+        title: 'ClickHouse (C++ MergeTree): Mark Cache → OS PageCache nén cực gắt',
+        badge: 'Mark Cache (8.192 dòng)',
+        nodes: [
+          { id: 'q', x: 16, y: 170, w: 132, h: 72, tag: 'START', color: 'var(--primary)', lines: ['SQL Query', 'Cắt Granule'], modes: ['hot','warm','cold'],
+            info: 'Đọc primary.idx trên RAM để tìm đúng dải granule (mặc định 8.192 dòng/granule).' },
+          { id: 'gate', x: 196, y: 160, w: 158, h: 92, tag: 'C++ RAM', color: 'var(--chart-4)', lines: ['Mark Cache (.mrk)', 'Offset từng cột'], modes: ['hot','warm','cold'],
+            info: 'Lưu byte offset của mỗi granule trong từng file .bin. Uncompressed Cache thường tắt để nhường RAM cho file nén trong OS PageCache.' },
+          { id: 'hit', x: 422, y: 34, w: 222, h: 80, tag: 'NHÁNH 1 · HIT', color: 'var(--success)', lines: ['Uncompressed Cache', '(thường tắt)'], modes: ['hot'],
+            info: 'Bật rộng làm tốn RAM gấp 5–10× so với giữ file nén ở OS PageCache.' },
+          { id: 'warm', x: 422, y: 166, w: 222, h: 84, tag: 'NHÁNH 2 · OS CACHE', color: 'var(--warning)', lines: ['OS PageCache (.bin)', 'File nén → RAM'], modes: ['warm'],
+            info: 'Nhánh phổ biến nhất: CPU C++ giải nén LZ4 cực nhanh, giữ bản nén giúp cache nóng được nhiều ngày dữ liệu.' },
+          { id: 'cold', x: 422, y: 300, w: 222, h: 86, tag: 'NHÁNH 3 · DISK', color: 'var(--error)', lines: ['NVMe / S3', 'Đọc tuần tự .bin'], modes: ['cold'],
+            info: 'Đọc tuần tự range byte lấy từ .mrk; Skip Index (minmax/bloom) bỏ qua granule không khớp.' },
+          { id: 'cpu', x: 706, y: 148, w: 142, h: 116, tag: 'C++ SIMD', color: 'var(--chart-4)', lines: ['Vectorized C++', 'Không JVM GC', 'FINAL nếu update'], modes: ['hot','warm','cold'],
+            info: 'Scan bảng đơn append-only cực nhanh; bảng ReplacingMergeTree cần FINAL/dedup nếu chưa merge xong.' },
+          { id: 'out', x: 882, y: 174, w: 86, h: 64, tag: 'OUT', color: 'var(--success)', lines: ['Kết quả', 'Client'], modes: ['hot','warm','cold'],
+            info: 'Vua của log, metrics, observability append-only.' },
+        ],
+        edges: [
+          { from: 'q', to: 'gate', label: 'Tra primary.idx', modes: ['hot','warm','cold'], color: 'var(--primary)', marker: 'arrow-primary' },
+          { from: 'gate', to: 'hit', label: 'Nếu bật & HIT', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'gate', to: 'warm', label: 'OS giữ .bin nén', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
+          { from: 'gate', to: 'cold', label: 'MISS OS Cache', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
+          { from: 'hit', to: 'cpu', label: 'Không giải nén', modes: ['hot'], color: 'var(--success)', marker: 'arrow-hit' },
+          { from: 'warm', to: 'cpu', label: 'Giải nén LZ4', modes: ['warm'], color: 'var(--warning)', marker: 'arrow-warm' },
+          { from: 'cold', to: 'cpu', label: 'Range tuần tự', modes: ['cold'], color: 'var(--error)', marker: 'arrow-cold' },
+          { from: 'cpu', to: 'out', label: 'Agg', modes: ['hot','warm','cold'], color: 'var(--success)', marker: 'arrow-hit' },
+        ],
+      },
+    };
+
+    function renderCache() {
+      const m = CACHE_MODELS[state.cacheDb];
+      document.getElementById('cache-title').textContent = m.title;
+      document.getElementById('cache-badge').textContent = m.badge;
+      const svg = document.getElementById('cache-svg');
+      svg.innerHTML = '';
+      addDefs(svg);
+      const map = Object.fromEntries(m.nodes.map(n => [n.id, n]));
+      const mode = state.cacheMode;
+
+      [[16,132,'1. QUERY'],[196,158,'2. CACHE GATE'],[422,222,'3. RẼ NHÁNH HIT / MISS'],[706,142,'4. CPU ENGINE'],[882,86,'5. TRẢ VỀ']]
+        .forEach(([x,w,lbl]) => {
+          const t = el('text', { x: x + w/2, y: 18, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': '700', fill: 'var(--muted)' }, svg);
+          t.textContent = lbl;
+        });
+
+      m.edges.forEach(e => {
+        const f = map[e.from], t = map[e.to];
+        const x1 = f.x + f.w, y1 = f.y + f.h/2, x2 = t.x, y2 = t.y + t.h/2;
+        const mx = (x1 + x2) / 2;
+        const active = mode === 'all' || e.modes.includes(mode);
+        el('path', {
+          d: `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`,
+          fill: 'none', stroke: active ? e.color : 'var(--border)',
+          'stroke-width': active ? (mode === 'all' ? 2 : 3) : 1.25,
+          opacity: active ? 1 : 0.28,
+          'marker-end': `url(#${active ? e.marker : 'arrow-muted'})`,
+          class: active && mode !== 'all' ? 'flow-dash' : '',
+        }, svg);
+        const pillW = Math.min(130, Math.max(66, e.label.length * 6.5 + 14));
+        const ly = (y1 + y2) / 2 - 8;
+        el('rect', {
+          x: mx - pillW/2, y: ly - 12, width: pillW, height: 18, rx: 4,
+          fill: 'var(--card)', stroke: active ? 'var(--border)' : 'none',
+          'stroke-width': 0.8, opacity: active ? 0.96 : 0.25,
+        }, svg);
+        const lbl = el('text', {
+          x: mx, y: ly + 1, 'text-anchor': 'middle', 'font-size': 12,
+          fill: active ? 'var(--fg)' : 'var(--muted)', opacity: active ? 1 : 0.35,
+        }, svg);
+        lbl.textContent = e.label;
+      });
+
+      m.nodes.forEach(n => {
+        const active = mode === 'all' || n.modes.includes(mode);
+        const g = el('g', { class: 'svg-node', opacity: active ? 1 : 0.34, tabindex: '0', role: 'button' }, svg);
+        el('rect', {
+          class: 'node-box', x: n.x, y: n.y, width: n.w, height: n.h, rx: 10,
+          fill: 'var(--content)', stroke: active ? n.color : 'var(--border)', 'stroke-width': active ? 1.8 : 1.2,
+        }, g);
+        el('rect', { x: n.x, y: n.y, width: n.w, height: 6, rx: 3, fill: n.color, opacity: active ? 0.9 : 0.3 }, g);
+        const tag = el('text', { x: n.x + 10, y: n.y + 22, 'font-size': 12, 'font-weight': '700', fill: n.color }, g);
+        tag.textContent = n.tag;
+        addWrappedText(g, n.x + n.w/2, n.y + n.h/2 + 10, n.lines, { fontSize: 12, weight: '600', lineHeight: 16 });
+        const show = () => {
+          document.getElementById('cache-inspector').innerHTML =
+            `<strong style="color:${n.color};">${n.lines[0]}:</strong> <span>${n.info}</span>`;
+        };
+        g.addEventListener('click', show);
+        g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); show(); } });
+      });
+
+      const hint = {
+        all: 'Đang hiện cả 3 nhánh: HIT hoàn toàn → Index HIT / OS Cache → Cold MISS. Bấm vào từng ô để xem chi tiết.',
+        hot: 'Nhánh HIT hoàn toàn: không chạm Disk I/O, đi thẳng CPU.',
+        warm: 'Nhánh trung gian: tận dụng OS PageCache hoặc Secondary Index để tránh quét mù toàn đĩa.',
+        cold: 'Nhánh Cold MISS: bắt buộc xuống Disk — byte đọc thừa ở đây quyết định query mất 50 ms hay 20 giây.',
+      }[mode];
+      document.getElementById('cache-inspector').innerHTML = `<strong>Gợi ý:</strong> <span class="muted">${hint}</span>`;
+    }
+
+    // =========================================================================
+    // TAB 2: PAGES
+    // =========================================================================
+    function renderPages() {
+      const q = state.pagesQuery;
+      const dbs = [
+        {
+          name: 'MySQL InnoDB · Page 16KB (Row · C/C++)', accent: COLORS.mysql,
+          v: q === 'olap' ? ['Đọc 100% page để lấy ~4% byte hữu ích.', 'var(--error)']
+           : q === 'point' ? ['THẮNG: 1 cú đọc page lấy trọn cả 80 cột.', 'var(--success)']
+           : ['LIKE "%timeout%" không dùng được B+Tree → full scan.', 'var(--error)'],
+          html: () => {
+            const cols = [['id','10%','id','var(--muted)'],['status','14%','status','var(--chart-1)'],['amt','14%','amt','var(--chart-4)'],['76 cột + note (nặng)','62%','note','var(--chart-2)']];
+            return [1,2,3,4].map(r => {
+              const rowOn = q === 'point' ? r === 2 : true;
+              return `<div class="page-row"><span class="mono small muted" style="width:28px;">R${r}</span><div class="page-cells">` +
+                cols.map(([lbl,w,k,c]) => {
+                  const hit = (q==='olap'&&(k==='status'||k==='amt'))||(q==='point'&&r===2)||(q==='text'&&k==='note');
+                  return `<div class="page-cell" style="width:${w};border-color:${rowOn?c:'var(--border)'};background:${hit?c:'var(--content)'};color:${hit?'var(--primary-fg)':'var(--muted)'};opacity:${rowOn?(hit?1:0.65):0.25};">${lbl}</div>`;
+                }).join('') + `</div></div>`;
+            }).join('') + `<p class="small muted">Cùng nằm trong 1 page 16KB nên disk buộc phải kéo cả vùng mờ lên RAM.</p>`;
+          },
+        },
+        {
+          name: 'Apache Doris · Segment V2 (Columnar · C++ BE)', accent: COLORS.doris,
+          v: q === 'olap' ? ['THẮNG: chỉ đọc 2 cột nén [status] + [amt].', 'var(--success)']
+           : q === 'point' ? ['YẾU: 1 dòng bị xé sang 80 vị trí (cần bật Row Store phụ).', 'var(--warning)']
+           : ['MẠNH: Inverted Index lọc row_id ngay, bỏ qua full note!', 'var(--success)'],
+          html: () => [
+            ['Header/Idx: ZoneMap · ShortKey · Inverted · DelBitmap', true, 'var(--chart-1)', 'Đọc trước'],
+            ['Cột [status] · Page 64KB (Dict Int)', q==='olap'||q==='point', 'var(--chart-1)', q==='olap'?'ĐỌC FULL':q==='point'?'1 seek':'SKIP'],
+            ['Cột [amt] · Page 64KB (LZ4/Bitshuffle)', q==='olap'||q==='point', 'var(--chart-4)', q==='olap'?'ĐỌC FULL':q==='point'?'1 seek':'SKIP'],
+            ['77 cột khác + [note] · Page 64KB', q==='point', 'var(--chart-2)', q==='point'?'77 seeks!':'SKIP 100%'],
+          ].map(([l,on,c,n]) => `<div class="block-item" style="border-color:${on?c:'var(--border)'};background:${on?'var(--content)':'transparent'};opacity:${on?1:0.3};"><span>${l}</span><span class="mono fw-700" style="color:${on?c:'var(--muted)'};white-space:nowrap;">${n}</span></div>`).join('') +
+          `<p class="small muted">Cột tách biệt hoàn toàn — bỏ qua cả vùng file của cột không gọi.</p>`,
+        },
+        {
+          name: 'Elasticsearch · Lucene Segment (Lưu kép · Java)', accent: COLORS.es,
+          v: q === 'olap' ? ['Agg ổn qua Doc Values nhưng lưu kép tốn đĩa & GC.', 'var(--warning)']
+           : q === 'point' ? ['1 dòng OK từ _source; trả 10K dòng chậm do giải nén chunk.', 'var(--warning)']
+           : ['THẮNG: Posting List + BM25 relevance ranking chuẩn nhất.', 'var(--success)'],
+          html: () => [
+            ['FST Term Dict → Posting List (Inverted)', q==='text', 'var(--chart-3)', q==='text'?'LỌC + BM25':'SKIP'],
+            ['Doc Values (bản cột phụ trên OS Cache)', q==='olap', 'var(--chart-4)', q==='olap'?'AGGREGATE':'SKIP'],
+            ['_source (row JSON nén chunk)', q==='point'||q==='text', 'var(--chart-2)', q==='point'?'Giải nén':q==='text'?'Fetch Top-K':'SKIP'],
+          ].map(([l,on,c,n]) => `<div class="block-item" style="border-color:${on?c:'var(--border)'};background:var(--content);opacity:${on?1:0.3};"><span>${l}</span><span class="mono fw-700" style="color:${on?c:'var(--muted)'};white-space:nowrap;">${n}</span></div>`).join('') +
+          `<p class="small muted">Chấp nhận tốn thêm dung lượng đĩa để vừa search text vừa aggregate nhanh.</p>`,
+        },
+        {
+          name: 'ClickHouse · MergeTree Part (Columnar · C++)', accent: COLORS.ch,
+          v: q === 'olap' ? ['CỰC MẠNH: nén sâu nhất, scan tuần tự .bin tốc độ tối đa.', 'var(--success)']
+           : q === 'point' ? ['YẾU: granule 8.192 dòng → đọc tối thiểu 1 granule mỗi cột.', 'var(--warning)']
+           : ['Tốt dần nhờ inverted/ngram, không thay BM25 kiểu ES.', 'var(--warning)'],
+          html: () => [
+            ['primary.idx + .mrk (8.192 dòng/granule)', true, 'var(--chart-4)', 'Trên RAM'],
+            ['status.bin + amt.bin (LZ4/ZSTD)', q==='olap'||q==='point', 'var(--chart-1)', q==='olap'?'TUẦN TỰ':q==='point'?'8.192 rows':'SKIP'],
+            ['note.bin + 77 cột .bin còn lại', q==='point'||q==='text', 'var(--chart-2)', q==='text'?'Quét nặng':q==='point'?'77× granule':'SKIP 100%'],
+          ].map(([l,on,c,n]) => `<div class="block-item" style="border-color:${on?c:'var(--border)'};background:var(--content);opacity:${on?1:0.3};"><span>${l}</span><span class="mono fw-700" style="color:${on?c:'var(--muted)'};white-space:nowrap;">${n}</span></div>`).join('') +
+          `<p class="small muted">Granule to tối ưu nén log/metrics, nặng hơn khi point lookup lẻ.</p>`,
+        },
+      ];
+      document.getElementById('pages-grid').innerHTML = dbs.map(d => `
+        <article class="card space-y-2" style="border-top:3px solid ${d.accent};">
+          <h3>${d.name}</h3>
+          <div class="space-y-2">${d.html()}</div>
+          <p class="small fw-600" style="color:${d.v[1]};padding-top:8px;border-top:1px solid var(--border);">${d.v[0]}</p>
+        </article>`).join('');
+    }
+
+    // =========================================================================
+    // TAB 3: READ FUNNEL
+    // =========================================================================
+    const READ_STEPS = [
+      [1, '1. Partition & Bucket Pruning (FE Java)', '2.000.000 dòng', 100, 'var(--chart-1)', 'Chưa chạm disk: loại thẳng 98% Tablet không khớp ngày/tenant trong WHERE.'],
+      [2, '2. ZoneMap + Short Key + Inverted + Delete Bitmap', '50.000 dòng', 42, 'var(--chart-4)', 'Chạy ngay trên Index PageCache. Bỏ qua nguyên Data Page & che bit dòng đã update (MoW).'],
+      [3, '3. Column Projection + Dictionary Int', '2 / 80 cột (~6 MB)', 18, 'var(--primary)', 'Chỉ đọc cột cần dạng nén LZ4/Dict; lọc trên int32 thay vì so chuỗi.'],
+      [4, '4. Late Materialization + Runtime Filter (JOIN)', '50.000 → ~400 dòng', 8, 'var(--warning)', 'Chỉ lấy cột text/payload nặng cho đúng row_id sống sót sau bước lọc.'],
+      [5, '5. Vectorized SIMD (4.096) + Pre-Agg trên BE (C++)', '12 dòng (~1 KB)', 3, 'var(--success)', 'Mỗi BE tự GROUP BY cục bộ xong mới gửi kết quả thu gọn qua mạng.'],
+    ];
+    function renderRead() {
+      document.getElementById('read-step-label').textContent = `${state.readStep} / 5`;
+      document.getElementById('read-funnel').innerHTML = READ_STEPS.map(([n,title,remain,pct,c,det]) => {
+        const on = n <= state.readStep;
+        return `<div style="padding:11px 13px;border-radius:8px;border:1px solid ${on?c:'var(--border)'};background:var(--content);opacity:${on?1:0.32};">
+          <div class="flex-between small" style="margin-bottom:6px;"><span class="fw-700">${title}</span><span class="mono fw-700" style="color:${c};">${remain}</span></div>
+          <div class="bar-track" style="margin-bottom:6px;"><div class="bar-fill" style="width:${on?pct:0}%;background:${c};"></div></div>
+          <p class="small muted">${det}</p>
+        </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 4: WRITE
+    // =========================================================================
+    const WRITE_MODELS = {
+      doris_mow: {
+        color: COLORS.doris,
+        note: 'Unique Key Merge-on-Write (Doris 2.x/3.x): Lúc ghi chịu thêm bước tra PK để bật bit Delete Bitmap bản ghi cũ → đổi lại lúc ĐỌC cực nhanh, không cần merge/dedup lại!',
+        steps: [['Batch Input','Kafka Routine Load /\nStream Load (HTTP)'],['MemTable (RAM)','Sắp xếp theo PK\n& nén đệm'],['PK Lookup','Bật Delete Bitmap\ndòng cũ bị đè'],['Immutable Rowset','Flush Segment V2\nmới xuống Disk'],['Compaction nền','Gộp file nhỏ → lớn\nDọn bản ghi chết']],
+      },
+      doris_dup: {
+        color: COLORS.doris,
+        note: 'Duplicate Key / Aggregate Key: Ghi nhanh nhất trong Doris (append thẳng, không tra PK). Aggregate Key còn cộng dồn trước SUM/COUNT/HLL ngay trong MemTable & Compaction.',
+        steps: [['Batch Input','Event / Log / Metric\n(10K–100K dòng)'],['MemTable (RAM)','Sort (+ pre-agg nếu\nlà Aggregate Key)'],['Encode + Nén','Dict / RLE / LZ4\nBuild ZoneMap'],['Immutable Rowset','Append Segment V2\n(bất biến)'],['Compaction nền','Gộp file & cộng dồn\nAggregate lại']],
+      },
+      mysql: {
+        color: COLORS.mysql,
+        note: 'MySQL InnoDB (In-place): Mạnh nhất ghi lẻ từng dòng nhờ Redo Log (WAL) ghi tuần tự trước. Buffer Pool gom dirty page đẩy dần xuống B+Tree (không cần Compaction).',
+        steps: [['Client TX','1 dòng / 1 transaction\n(ACID đầy đủ)'],['Redo + Undo Log','WAL tuần tự (fsync)\nChống mất điện'],['Buffer Pool','Sửa page 16KB\ntrên RAM (dirty)'],['Flush nền','Page Cleaner ghi\nrandom I/O xuống Disk'],['B+Tree ổn định','Luôn mới nhất\nKhông Compaction']],
+      },
+      es: {
+        color: COLORS.es,
+        note: 'Elasticsearch (Lucene): Buffer + Translog → sau Refresh (1s) mới tạo Segment tìm được (NRT). UPDATE thực chất là đánh dấu xóa doc cũ + ghi doc mới rồi Merge dọn.',
+        steps: [['Bulk API','Gửi JSON theo lô\n(tránh 1 doc/req)'],['Translog + Buf','Chạy Analyzer\n& ghi WAL tạm'],['Refresh (1s)','Tạo Segment nhỏ\n(mới search được)'],['Flush / fsync','Ghi chắc xuống Disk\nXóa Translog cũ'],['Segment Merge','Gộp Segment & dọn\ndoc đã deleted']],
+      },
+    };
+    function renderWrite() {
+      const m = WRITE_MODELS[state.writeDb];
+      const svg = document.getElementById('write-svg');
+      svg.innerHTML = '';
+      const boxW = 166, boxH = 128, gap = 30, startX = 16, y = 60;
+      m.steps.forEach((st, i) => {
+        const x = startX + i * (boxW + gap), last = i === m.steps.length - 1;
+        const c = last ? 'var(--warning)' : m.color;
+        el('rect', { x, y, width: boxW, height: boxH, rx: 10, fill: 'var(--content)', stroke: c, 'stroke-width': 1.8 }, svg);
+        el('rect', { x, y, width: boxW, height: 6, rx: 3, fill: c }, svg);
+        const sb = el('text', { x: x + 12, y: y + 26, 'font-size': 12, 'font-weight': '700', fill: c }, svg);
+        sb.textContent = `BƯỚC ${i + 1}`;
+        const tt = el('text', { x: x + boxW/2, y: y + 54, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': '700', fill: 'var(--fg)' }, svg);
+        tt.textContent = st[0];
+        addWrappedText(svg, x + boxW/2, y + 90, st[1].split('\n'), { fontSize: 12, fill: 'var(--muted)', lineHeight: 17 });
+        if (!last) {
+          const ax = x + boxW + gap - 2, ay = y + boxH/2;
+          el('line', { x1: x + boxW, y1: ay, x2: ax, y2: ay, stroke: m.color, 'stroke-width': 2.2 }, svg);
+          el('polygon', { points: `${ax+2},${ay} ${ax-7},${ay-5} ${ax-7},${ay+5}`, fill: m.color }, svg);
+        }
+      });
+      document.getElementById('write-note').textContent = m.note;
+    }
+    const BATCH_LEVELS = [
+      ['1 dòng/lần','100.000','Sập ngay','Lỗi "too many versions" — bão file nhỏ & fsync liên tục.','var(--error)'],
+      ['10 dòng/lần','10.000','Quá tải nặng','Compaction không kịp gộp → query chậm rồi chặn ghi.','var(--error)'],
+      ['500 dòng/lần','200','Hơi căng','Chạy được tải thấp nhưng nén & I/O chưa tối ưu.','var(--warning)'],
+      ['10.000 dòng/lần','10','Ổn định','Điểm ngọt tốt cho micro-batch Stream Load / Kafka.','var(--success)'],
+      ['50.000 dòng/lần','2','Rất nhẹ','Tối ưu nén RLE/Dict/LZ4, cực ít overhead metadata.','var(--success)'],
+    ];
+    function renderBatch() {
+      const [lbl,ver,comp,st,c] = BATCH_LEVELS[state.batchIdx];
+      document.getElementById('batch-val').textContent = lbl;
+      const sv = document.getElementById('sim-versions'); sv.textContent = ver; sv.style.color = c;
+      const sc = document.getElementById('sim-compaction'); sc.textContent = comp; sc.style.color = c;
+      document.getElementById('sim-status').textContent = st;
+    }
+
+    // =========================================================================
+    // TAB 5: COST
+    // =========================================================================
+    const COST_DATA = {
+      olap: {
+        t: 'OLAP + JOIN + GROUP BY: Doris & ClickHouse rẻ hơn MySQL/ES cả chục lần về I/O, RAM, CPU nhờ cột nén + SIMD C++. Doris nhỉnh hơn ClickHouse khi nhiều JOIN phân tán.',
+        m: [['Disk I/O (byte đọc)',{doris:18,ch:15,es:48,mysql:95}],['RAM / Cache Pressure',{doris:25,ch:20,es:85,mysql:88}],['CPU (cache miss / GC)',{doris:18,ch:14,es:72,mysql:90}],['JOIN Cost phân tán',{doris:22,ch:55,es:92,mysql:78}],['Storage Footprint',{doris:20,ch:14,es:82,mysql:60}]],
+      },
+      point: {
+        t: 'Lấy 1 dòng đủ 80 cột theo PK: MySQL InnoDB thắng tuyệt đối (1 page 16KB = 1 I/O). Columnar thuần đọc rải rác 80 cột — Doris cần bật thêm Row Store nếu muốn point query.',
+        m: [['Disk I/O (số cú seek)',{mysql:12,es:36,doris:74,ch:82}],['RAM / Cache Pressure',{mysql:16,es:42,doris:55,ch:60}],['CPU ghép dòng',{mysql:10,es:38,doris:62,ch:68}],['Latency P99',{mysql:10,es:34,doris:65,ch:78}],['Storage Footprint',{ch:16,doris:22,mysql:60,es:82}]],
+      },
+      cdc: {
+        t: 'CDC Update/Delete liên tục: MySQL vốn sinh ra để sửa tại chỗ. Ở tầng OLAP, Doris Unique Key (MoW Delete Bitmap) rẻ hơn hẳn lúc đọc/dedup so với append-only.',
+        m: [['Write Amp (update)',{mysql:22,ch:45,doris:42,es:68}],['Read Dedup Cost',{mysql:15,doris:18,es:25,ch:72}],['Compaction / Merge',{mysql:12,doris:46,ch:52,es:70}],['RAM / Cache Pressure',{mysql:30,doris:36,ch:30,es:78}],['Storage Footprint',{ch:22,doris:28,mysql:58,es:85}]],
+      },
+      search: {
+        t: 'Full-text Search cần analyzer, đồng nghĩa & BM25 ranking: Elasticsearch vẫn đúng nhất. Doris có Inverted Index hỗ trợ lọc log/text trong OLAP, không thay search engine chuyên sâu.',
+        m: [['Disk I/O (lọc keyword)',{es:15,doris:28,ch:50,mysql:95}],['Relevance / BM25',{es:12,doris:75,ch:88,mysql:95}],['RAM / Cache Pressure',{doris:30,ch:28,es:70,mysql:92}],['CPU (regex/scan)',{es:18,doris:32,ch:54,mysql:94}],['Storage Footprint',{ch:24,doris:32,mysql:62,es:86}]],
+      },
+      oltp_w: {
+        t: 'Ghi lẻ 1 dòng/tx + transaction ACID: CHỈ có MySQL/Postgres là đúng. Bắn 1 dòng/lần thẳng vào Doris/ClickHouse/ES đều sinh bão file nhỏ — bắt buộc gom batch qua Kafka!',
+        m: [['Metadata / File Overhead',{mysql:12,es:80,doris:92,ch:95}],['fsync / WAL Cost',{mysql:20,es:62,doris:85,ch:90}],['Compaction / Merge',{mysql:10,es:82,doris:94,ch:96}],['ACID Transaction Cost',{mysql:15,doris:85,ch:95,es:95}],['Rủi ro lỗi vận hành',{mysql:12,es:65,doris:90,ch:92}]],
+      },
+    };
+    const DBL = [['doris','Doris',COLORS.doris],['mysql','MySQL',COLORS.mysql],['es','ES',COLORS.es],['ch','ClickHouse',COLORS.ch]];
+    function renderCost() {
+      const d = COST_DATA[state.costScenario];
+      document.getElementById('cost-bars').innerHTML = d.m.map(([name, vals]) => `
+        <article class="card space-y-2">
+          <h3>${name}</h3>
+          ${DBL.map(([k,lbl,c]) => {
+            const v = vals[k], tag = v<=25?'Rất thấp':v<=50?'Trung bình':v<=75?'Cao':'Rất cao';
+            return `<div class="small"><div class="flex-between"><span class="fw-600">${lbl}</span><span class="mono muted">${tag}</span></div>
+              <div class="bar-track" style="margin-top:4px;"><div class="bar-fill" style="width:${v}%;background:${c};"></div></div></div>`;
+          }).join('')}
+        </article>`).join('');
+      document.getElementById('cost-takeaway').innerHTML = `<strong>Chốt thực tế:</strong> ${d.t}`;
+    }
+
+    // =========================================================================
+    // TAB 6: 18-DATABASE CATALOG & LANGUAGES
+    // =========================================================================
+    const DB_CATALOG = [
+      { name:'MySQL (InnoDB)', cat:'OLTP', lang:'C / C++', rt:'native', store:'Row 16KB · B+Tree', mem:'1 Buffer Pool chung + Redo WAL', best:'Giao dịch ACID, point lookup PK', trap:'GROUP BY trăm triệu dòng → treo I/O' },
+      { name:'PostgreSQL', cat:'OLTP', lang:'C', rt:'native', store:'Row 8KB · B+Tree + MVCC', mem:'Shared Buffers + OS PageCache', best:'SQL phức tạp, JSONB, PostGIS', trap:'Bloat/VACUUM khi update quá nóng' },
+      { name:'SQLite', cat:'OLTP', lang:'C', rt:'native', store:'Row · B-Tree single file + WAL', mem:'In-process page cache + OS', best:'App local, edge, CLI, embedded', trap:'Ghi đồng thời đa tiến trình cao' },
+      { name:'Apache Doris', cat:'OLAP', lang:'Java (FE) + C++ (BE)', rt:'hybrid', store:'Columnar Segment V2 · LSM', mem:'Tách Index/Data PageCache (C++)', best:'Real-time OLAP + JOIN + CDC MoW', trap:'Ghi lẻ 1 dòng/lần → too many versions' },
+      { name:'StarRocks', cat:'OLAP', lang:'Java (FE) + C++ (BE)', rt:'hybrid', store:'Columnar Segment · LSM (fork Doris)', mem:'Tách cache C++ + vectorized SIMD', best:'Sub-second BI + JOIN rất mạnh', trap:'Không thay OLTP / ghi lẻ từng dòng' },
+      { name:'ClickHouse', cat:'OLAP', lang:'C++', rt:'native', store:'Columnar MergeTree (.bin/.mrk)', mem:'Mark Cache + OS PageCache nén', best:'Log/metrics append-only siêu nhanh', trap:'JOIN lớn & upsert theo PK nặng hơn' },
+      { name:'DuckDB', cat:'OLAP', lang:'C++', rt:'native', store:'Columnar vectorized (in-process)', mem:'Buffer manager nội bộ + spill disk', best:'Phân tích Parquet/CSV ngay máy local', trap:'Không sinh ra làm server đa người ghi' },
+      { name:'Redis', cat:'NoSQL / KV', lang:'C', rt:'native', store:'In-memory dict/list/zset + RDB/AOF', mem:'RAM thuần (jemalloc), single-thread', best:'Cache, rate-limit, lock, counter <1ms', trap:'Command O(N) như KEYS * làm đứng luồng' },
+      { name:'RocksDB', cat:'NoSQL / KV', lang:'C++', rt:'native', store:'Embedded LSM-Tree (SSTable)', mem:'Block Cache + MemTable + Bloom', best:'Lõi storage nhúng (TiKV, Flink, Kafka)', trap:'Write/compaction amp nếu chỉnh sai' },
+      { name:'MongoDB', cat:'NoSQL / KV', lang:'C++ (WiredTiger: C)', rt:'native', store:'Document BSON · B-Tree/LSM', mem:'WiredTiger Cache + OS PageCache', best:'Schema linh hoạt, đọc trọn document', trap:'Join $lookup lớn & thiếu index RAM' },
+      { name:'Apache Cassandra', cat:'NoSQL / KV', lang:'Java (JVM)', rt:'gc', store:'LSM SSTable (wide-column)', mem:'Memtable + Key Cache + JVM Heap', best:'Ghi phân tán cực lớn, multi-DC', trap:'Query thiếu Partition Key + GC Pause' },
+      { name:'ScyllaDB', cat:'NoSQL / KV', lang:'C++ (Seastar)', rt:'native', store:'LSM SSTable (tương thích Cassandra)', mem:'Shard-per-core RAM (không JVM GC)', best:'P99 thấp ổn định ở hàng triệu OPS', trap:'Vẫn không hợp JOIN/scan không PK' },
+      { name:'Elasticsearch', cat:'Search / Log', lang:'Java (JVM · Lucene)', rt:'gc', store:'Inverted Index + DocVal + _source', mem:'JVM Heap (≤32GB) + OS mmap', best:'Full-text search, BM25, analyzer', trap:'Heap >32GB / agg cardinality cao → GC' },
+      { name:'Quickwit / Tantivy', cat:'Search / Log', lang:'Rust', rt:'native', store:'Inverted Index trên S3/Object', mem:'Native Rust, zero JVM GC', best:'Log search chi phí rẻ trên S3', trap:'Không tối ưu update/delete liên tục' },
+      { name:'Apache Kafka', cat:'Search / Log', lang:'Java / Scala (JVM)', rt:'gc', store:'Append-only commit log segment', mem:'Né Heap! OS PageCache + sendfile()', best:'Event bus / đệm batch hàng triệu msg/s', trap:'Không phải DB để WHERE/JOIN ad-hoc' },
+      { name:'TiDB', cat:'NewSQL', lang:'Go (SQL) + Rust/C++ (TiKV)', rt:'hybrid', store:'TiKV Raft + RocksDB LSM', mem:'Go SQL stateless + C++ block cache', best:'MySQL phân tán scale ngang + HTAP', trap:'Latency giao dịch cao hơn 1 node MySQL' },
+      { name:'CockroachDB', cat:'NewSQL', lang:'Go (Pebble: Go)', rt:'gc', store:'Raft + Pebble LSM (Postgres wire)', mem:'Go + cache ngoài/Pebble block cache', best:'Multi-region SQL mạnh consistency', trap:'GC Go & độ trễ RTT liên vùng' },
+      { name:'Qdrant / Milvus / Neo4j', cat:'Vector / Graph', lang:'Qdrant: Rust · Milvus: Go+C++ · Neo4j: Java', rt:'hybrid', store:'HNSW/IVF (Vector) · Graph pointers', mem:'RAM nóng cho graph/vector index', best:'RAG semantic search / quan hệ sâu', trap:'Không thay thế SQL aggregate/OLTP' },
+    ];
+    function renderDbCatalog() {
+      const kw = state.dbSearch.trim().toLowerCase();
+      const rows = DB_CATALOG.filter(d => (state.dbCat === 'all' || d.cat === state.dbCat) &&
+        (!kw || `${d.name} ${d.lang} ${d.store} ${d.best} ${d.cat}`.toLowerCase().includes(kw)));
+      document.getElementById('db-catalog-body').innerHTML = rows.map(d => {
+        const cls = d.rt === 'native' ? 'badge-native' : d.rt === 'gc' ? 'badge-gc' : 'badge-hybrid';
+        return `<tr>
+          <td class="fw-700">${d.name}</td>
+          <td><span class="badge">${d.cat}</span></td>
+          <td><span class="badge ${cls} mono">${d.lang}</span></td>
+          <td>${d.store}</td>
+          <td>${d.mem}</td>
+          <td>${d.best}</td>
+          <td class="muted">${d.trap}</td>
+        </tr>`;
+      }).join('') || `<tr><td colspan="7" class="muted" style="text-align:center;padding:20px;">Không tìm thấy DB khớp bộ lọc.</td></tr>`;
+    }
+
+    // =========================================================================
+    // TAB 7: TEACHER GLOSSARY (24 CORE TERMS)
+    // =========================================================================
+    const GLOSSARY = [
+      { term:'JVM Heap', cat:'Bộ nhớ & Runtime',
+        analogy:'Cái bàn làm việc thuê cô lao công tự dọn: bạn không phải tự vứt rác, nhưng thỉnh thoảng cô bắt cả văn phòng đứng im để quét.',
+        tech:'Vùng RAM máy ảo Java (-Xmx) cấp để chứa object của chương trình viết bằng Java/Scala/Kotlin.',
+        where:'Elasticsearch, Cassandra, Neo4j, Kafka (metadata), Apache Doris FE (chỉ giữ metadata nhẹ).',
+        pitfall:'Đặt Heap ES quá ~32 GB làm mất Compressed OOPs, GC dừng lâu và cướp RAM của OS PageCache!' },
+      { term:'GC Pause (Stop-The-World)', cat:'Bộ nhớ & Runtime',
+        analogy:'Đang nấu ăn cao điểm thì quản lý hô "Đứng im hết để quét vỏ rau!" — khách không hiểu sao món bỗng chậm 3 giây.',
+        tech:'Khoảnh khắc Garbage Collector (Java/Go) tạm dừng các luồng thực thi để dọn các vùng nhớ chết.',
+        where:'Elasticsearch khi GROUP BY cardinality cao, Cassandra khi compaction nặng.',
+        pitfall:'Lý do chính khiến ClickHouse, Doris BE, ScyllaDB, DuckDB, Qdrant chọn C/C++/Rust.' },
+      { term:'Off-Heap Memory', cat:'Bộ nhớ & Runtime',
+        analogy:'Kho riêng ngoài cửa văn phòng Java — cô lao công JVM không vào quét nên không gây khựng, nhưng quên dọn là tràn kho.',
+        tech:'RAM cấp trực tiếp từ OS (ByteBuffer.allocateDirect / native C++) nằm ngoài vùng quản lý của GC.',
+        where:'Cassandra, Apache Flink, Netty, Spark.',
+        pitfall:'Lỗi hay gặp: nhìn JVM Heap còn trống nhưng container vẫn bị OS OOM-Kill.' },
+      { term:'OS PageCache', cat:'Bộ nhớ & Runtime',
+        analogy:'Kệ sách ngay cạnh bàn do nhân Linux tự động giữ giùm những quyển vừa lấy từ kho (Disk).',
+        tech:'RAM trống được Linux tận dụng để cache block file đọc/ghi từ đĩa. Dữ liệu nén giữ trong đây tiết kiệm RAM 5–10×.',
+        where:'ClickHouse (.bin), Elasticsearch (mmap), Kafka (log segment), Postgres, Doris.',
+        pitfall:'Nhớ chừa ít nhất 50% RAM cho OS PageCache khi chạy Elasticsearch hoặc ClickHouse.' },
+      { term:'Buffer Pool vs Tách PageCache', cat:'Bộ nhớ & Runtime',
+        analogy:'Tủ sách DB tự quản: MySQL dùng 1 tủ chung (dễ đầy vì sách dày ít đọc); Doris BE xây 2 tủ riêng (tủ mục lục / tủ nội dung).',
+        tech:'Bộ đệm RAM nội bộ của DB dùng thuật toán LRU riêng. Tách Index/Data Cache chống hiện tượng cache pollution.',
+        where:'MySQL InnoDB (1 Buffer Pool 16KB), Apache Doris BE (Index PageCache + Data PageCache).',
+        pitfall:'Trên MySQL, 1 câu SELECT * quét full bảng 20 GB có thể đá bay trang nóng khỏi RAM.' },
+      { term:'mmap & Zero-Copy (sendfile)', cat:'Bộ nhớ & Runtime',
+        analogy:'Đẩy sách thẳng từ cửa kho ra xe giao hàng thay vì photo sang 2 cái bàn trung gian.',
+        tech:'mmap ánh xạ file thẳng vào bộ nhớ ảo; sendfile() chuyển byte từ OS PageCache ra card mạng không copy qua RAM app/JVM.',
+        where:'Elasticsearch/Lucene (mmap), Apache Kafka (sendfile — lý do Java vẫn chạy bay!).',
+        pitfall:'Đừng nhầm Kafka nhanh là vì nó dùng Heap lớn — ngược lại, nó né Heap tối đa.' },
+      { term:'Manual Memory (C/C++/Rust)', cat:'Bộ nhớ & Runtime',
+        analogy:'Tự dọn bàn ngay khi xong việc — tốn công ý thức hơn một chút nhưng không bao giờ bị ai bắt đứng im.',
+        tech:'Bộ nhớ cấp/giải phóng xác định qua malloc/jemalloc/arena (C/C++) hoặc compile-time ownership (Rust).',
+        where:'Doris BE, ClickHouse, DuckDB, MySQL, Postgres, Redis, ScyllaDB, Qdrant.',
+        pitfall:'Rust giữ tốc độ không GC của C++ nhưng loại bỏ phần lớn lỗi memory leak/segfault.' },
+      { term:'Page / Block (16KB vs 64KB)', cat:'Disk & Write',
+        analogy:'Xấp giấy nhỏ nhất thủ thư cho mượn — dù cần 1 dòng vẫn phải bưng nguyên xấp.',
+        tech:'InnoDB: 16KB chứa đủ cột của nhiều dòng. Doris Segment V2: ~64KB nhưng chỉ chứa 1 cột duy nhất đã nén.',
+        where:'Mọi DB dùng đĩa (MySQL 16KB, Postgres 8KB, Doris ~64KB).',
+        pitfall:'Đọc 1 dòng đủ 80 cột → Row page thắng; cộng 1 cột trên 10 triệu dòng → Column page thắng.' },
+      { term:'B+Tree', cat:'Disk & Write',
+        analogy:'Mục lục sách nhiều tầng cân bằng — lật đúng 3–4 bước là chạm đúng trang số id = 123456.',
+        tech:'Cấu trúc cây sửa tại chỗ (in-place); node lá nối liên tiếp hỗ trợ range scan.',
+        where:'MySQL InnoDB, PostgreSQL, SQLite.',
+        pitfall:'Tệ khi quét aggregate nhiều triệu dòng hoặc random write vượt quá RAM.' },
+      { term:'LSM-Tree', cat:'Disk & Write',
+        analogy:'Viết nhanh vào giấy nháp (MemTable), đầy thì đóng thành sổ mỏng mới không sửa nữa (Segment/SSTable), nền gộp thành sổ dày (Compaction).',
+        tech:'Log-Structured Merge-Tree: biến random write thành sequential write tốc độ cực cao.',
+        where:'Apache Doris (Rowset), ClickHouse (Part), RocksDB, Cassandra, ScyllaDB, TiKV.',
+        pitfall:'Ghi lẻ 1 dòng/lần → tạo bão sổ mỏng → lỗi "too many versions"!' },
+      { term:'WAL / Redo Log', cat:'Disk & Write',
+        analogy:'Ghi nhanh 1 dòng vào sổ nhật ký trước khi đi sắp xếp lại cả tủ hồ sơ; mất điện thì mở nhật ký làm lại.',
+        tech:'Write-Ahead Log: đảm bảo tính bền vững (Durability) bằng cách ghi tuần tự trước khi sửa dữ liệu chính.',
+        where:'MySQL Redo Log, Postgres WAL, Elasticsearch Translog, RocksDB WAL.',
+        pitfall:'Tắt fsync nhanh hơn nhưng chấp nhận nguy cơ mất dữ liệu mới nhất khi sập nguồn.' },
+      { term:'Delete Bitmap (MoW)', cat:'Disk & Write',
+        analogy:'Gạch dấu X ngay lên tờ hóa đơn cũ lúc nhập hóa đơn mới, thay vì giữ cả hai rồi lúc đọc mới ngồi so.',
+        tech:'Merge-on-Write trong Doris Unique Key: 1 bit đánh dấu dòng cũ đã bị ghi đè/xóa → lúc đọc bỏ qua thẳng.',
+        where:'Apache Doris 2.x/3.x (Unique Key MoW), StarRocks Primary Key.',
+        pitfall:'Ghi chậm hơn Duplicate Key một chút (phải tra PK) nhưng đọc CDC nhanh hơn rất nhiều.' },
+      { term:'Compaction / Segment Merge', cat:'Disk & Write',
+        analogy:'Nhân viên cuối ngày gộp 50 tờ hóa đơn mỏng thành 1 quyển gọn gàng và vứt bỏ các dòng đã bị gạch X.',
+        tech:'Tiến trình nền gộp file LSM nhỏ thành lớn, giải phóng dung lượng dòng xóa và cải thiện tốc độ đọc.',
+        where:'Doris, ClickHouse, RocksDB, Cassandra, Elasticsearch (Segment Merge).',
+        pitfall:'Nếu tốc độ ghi nhỏ vượt quá tốc độ Compaction, cụm sẽ chậm dần rồi nghẽn I/O.' },
+      { term:'Encoding (Dict / RLE / Bitshuffle)', cat:'Disk & Write',
+        analogy:'Thay vì chép chữ "HOAN_THANH" 1 triệu lần, bạn ghi "số 1 lặp 1 triệu lần" — từ 10 MB còn vài byte!',
+        tech:'Nén đặc thù cho cột: Dictionary (chuỗi lặp → int), Run-Length Encoding (giá trị liền kề), Bitshuffle + LZ4/ZSTD.',
+        where:'Apache Doris, ClickHouse, DuckDB, Apache Parquet.',
+        pitfall:'Dictionary không hiệu quả với cột UUID/chuỗi ngẫu nhiên cardinality quá cao.' },
+      { term:'ZoneMap (Min / Max)', cat:'Index & Lọc',
+        analogy:'Ngoài bìa thùng hồ sơ ghi "Số 100 đến 200". Cần số 500 thì lướt qua luôn khỏi mở nắp.',
+        tech:'Metadata min/max/has_null lưu kèm mỗi Data Page / Segment / Granule.',
+        where:'Apache Doris, ClickHouse (minmax), Parquet, ORC, DuckDB.',
+        pitfall:'Dữ liệu được sort theo cột nào thì ZoneMap lọc cột đó càng thần thánh.' },
+      { term:'Short Key Sparse Index', cat:'Index & Lọc',
+        analogy:'Thay vì lập mục lục cho từng quyển sách, cứ mỗi 1.024 quyển bạn mới ghi tên quyển đầu kệ.',
+        tech:'Index thưa cực nhỏ (nằm gọn trong RAM): Doris 1.024 dòng/block (36 byte); ClickHouse 8.192 dòng/granule.',
+        where:'Apache Doris, ClickHouse.',
+        pitfall:'Cột đặt ĐẦU tiên trong Sort/Primary Key quyết định 80% sức mạnh cắt dữ liệu.' },
+      { term:'Bloom Filter', cat:'Index & Lọc',
+        analogy:'Ông bảo vệ nhớ mang máng: nói "KHÔNG CÓ" là chắc chắn 100%; nói "có thể có" mới mở cửa kiểm kỹ.',
+        tech:'Mảng bit xác suất siêu nhẹ (có thể dương tính giả, KHÔNG BAO GIỜ âm tính giả).',
+        where:'Doris, ClickHouse, RocksDB, Cassandra, HBase.',
+        pitfall:'Cực hợp WHERE user_id = ? / IN (...); vô dụng với LIKE "%abc%" hoặc range.' },
+      { term:'Inverted Index (FST → Posting List)', cat:'Index & Lọc',
+        analogy:'Mục lục cuối sách giáo khoa: tra từ "timeout" thấy ngay nằm ở trang [5, 19, 142].',
+        tech:'Ánh xạ từ khóa (Term) → danh sách ID tài liệu (Posting List) để lọc text nhanh không quét full.',
+        where:'Elasticsearch/Lucene (kèm BM25), Apache Doris 2.x+ (nằm thẳng trong Segment V2).',
+        pitfall:'Build Inverted Index cho mọi cột không cần thiết sẽ làm chậm ghi & tốn đĩa.' },
+      { term:'Doc Values', cat:'Index & Lọc',
+        analogy:'Trong thư viện Elasticsearch, ngoài tủ chứa JSON gốc còn xếp thêm 1 bảng điểm riêng theo từng cột để tính SUM/GROUP BY.',
+        tech:'Bản lưu trữ columnar phụ của Lucene nằm trên OS PageCache để sort/aggregate không cần giải nén _source.',
+        where:'Elasticsearch / OpenSearch / Solr.',
+        pitfall:'Nguyên nhân khiến ES tốn dung lượng đĩa gấp 2–4× so với dữ liệu gốc.' },
+      { term:'Cardinality', cat:'Index & Lọc',
+        analogy:'Số lượng giá trị KHÁC NHAU trong 1 cột. Giới tính = 2 (thấp); mã đơn hàng / trace_id = chục triệu (rất cao).',
+        tech:'Đo độ đa dạng phần tử. Quy định chi phí hash table GROUP BY và hiệu quả nén Dictionary.',
+        where:'Mọi DB — đặc biệt nhạy cảm trên Elasticsearch, Prometheus/metrics và OLAP.',
+        pitfall:'Label/tag cardinality bùng nổ là thủ phạm số 1 gây OOM trên ES & monitoring.' },
+      { term:'Volcano vs Vectorized + SIMD', cat:'CPU & Thực thi',
+        analogy:'Nhặt từng viên gạch 1 rồi hỏi if (Volcano) vs Xếp 4.096 viên thẳng hàng rồi dùng cần cẩu bốc 16 viên/nhịp (SIMD).',
+        tech:'Vectorized chạy tight-loop trên batch mảng cột liên tiếp vừa L1/L2 CPU cache, dùng lệnh AVX2/AVX-512.',
+        where:'Volcano: MySQL; Vectorized SIMD: Apache Doris, ClickHouse, DuckDB.',
+        pitfall:'Giảm tới ~4.000× overhead gọi hàm ảo trên mỗi lô quét hàng trăm triệu dòng.' },
+      { term:'Late Materialization', cat:'CPU & Thực thi',
+        analogy:'Chấm điểm xong trên bảng điểm mỏng, tìm ra 5 người đậu rồi mới đi mở 5 bộ hồ sơ dày lấy ảnh & địa chỉ.',
+        tech:'Trì hoãn đọc các cột đầu ra không nằm trong WHERE cho tới khi tập row_id đã bị lọc nhỏ lại.',
+        where:'Apache Doris, ClickHouse, DuckDB, Parquet reader hiện đại.',
+        pitfall:'Lợi ích khổng lồ khi bảng chứa cột payload/JSON/mô tả dài.' },
+      { term:'Control Plane vs Data Plane', cat:'Phân tán',
+        analogy:'Ban điều hành (lên kế hoạch, giữ sổ cái) tách riêng khỏi xưởng sản xuất nặng (cắt, ép, bốc xếp).',
+        tech:'Tách node nhận SQL/metadata/Raft (FE — Java/Go) khỏi node lưu trữ & chạy SIMD (BE/TiKV — C++/Rust).',
+        where:'Apache Doris (Java FE + C++ BE), StarRocks, TiDB (Go + Rust/C++), Milvus (Go + C++).',
+        pitfall:'FE chỉ nên giữ metadata; đừng bắt FE trả hàng triệu dòng result thô kẻo nghẽn JVM!' },
+      { term:'RUM Conjecture (Write/Read/Space Amp)', cat:'Phân tán',
+        analogy:'Định luật tam giác: không bao giờ tối ưu đồng thời cả 3 — Rẻ RAM/Đĩa, Đọc siêu nhanh, và Ghi siêu nhanh.',
+        tech:'Mọi DB đều chấp nhận đánh đổi Read Amplification (đọc dư), Write Amplification (ghi lặp), hoặc Space Amplification (lưu kép).',
+        where:'Mọi database trên đời (B+Tree, LSM, Inverted, Vector).',
+        pitfall:'Câu trả lời chuẩn Senior: chọn DB theo đánh đổi hợp workload nhất, không chạy theo hype.' },
+    ];
+    function renderGlossary() {
+      const kw = state.glossSearch.trim().toLowerCase();
+      const items = GLOSSARY.filter(g => (state.glossCat === 'all' || g.cat === state.glossCat) &&
+        (!kw || `${g.term} ${g.cat} ${g.analogy} ${g.tech} ${g.where} ${g.pitfall}`.toLowerCase().includes(kw)));
+      document.getElementById('gloss-grid').innerHTML = items.map(g => `
+        <article class="term-card">
+          <div class="flex-between">
+            <h3 style="font-size:15px;">${g.term}</h3>
+            <span class="badge">${g.cat}</span>
+          </div>
+          <p class="term-row analogy"><strong>Hiểu nôm na:</strong> ${g.analogy}</p>
+          <p class="term-row"><strong>Bản chất:</strong> ${g.tech}</p>
+          <p class="term-row"><strong>Gặp ở đâu:</strong> ${g.where}</p>
+          <p class="term-row pitfall"><strong>Mẹo / Lỗi hay gặp:</strong> ${g.pitfall}</p>
+        </article>`).join('') || `<div class="card muted">Không có thuật ngữ khớp từ khóa.</div>`;
+    }
+
+    // =========================================================================
+    // WIRING
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        ['cache','pages','read','write','cost','langs','glossary'].forEach(id => {
+          document.getElementById(`panel-${id}`).classList.toggle('hidden', id !== state.tab);
+        });
+      });
+    });
+
+    function bindSeg(id, key, fn) {
+      const box = document.getElementById(id);
+      box.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          fn(btn.dataset[key]);
+        });
+      });
+    }
+    bindSeg('cache-db-btns', 'db', v => { state.cacheDb = v; renderCache(); });
+    bindSeg('cache-mode-btns', 'mode', v => { state.cacheMode = v; renderCache(); });
+    bindSeg('pages-query-btns', 'pq', v => { state.pagesQuery = v; renderPages(); });
+    bindSeg('write-db-btns', 'wdb', v => { state.writeDb = v; renderWrite(); });
+    bindSeg('cost-scenario-btns', 'cs', v => { state.costScenario = v; renderCost(); });
+    bindSeg('db-filter-btns', 'cat', v => { state.dbCat = v; renderDbCatalog(); });
+    bindSeg('gloss-filter-btns', 'gcat', v => { state.glossCat = v; renderGlossary(); });
+
+    document.getElementById('read-step-slider').addEventListener('input', e => { state.readStep = Number(e.target.value); renderRead(); });
+    document.getElementById('batch-slider').addEventListener('input', e => { state.batchIdx = Number(e.target.value); renderBatch(); });
+    document.getElementById('db-search').addEventListener('input', e => { state.dbSearch = e.target.value; renderDbCatalog(); });
+    document.getElementById('gloss-search').addEventListener('input', e => { state.glossSearch = e.target.value; renderGlossary(); });
+
+    // INIT
+    renderCache(); renderPages(); renderRead(); renderWrite(); renderBatch(); renderCost(); renderDbCatalog(); renderGlossary();
+  </script>
+</body>
+</html>
