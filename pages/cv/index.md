@@ -66,7 +66,7 @@ class: 'cv-page'
 - **Role:** Technical Leader, 6-member team (FE/BE/QA/BA, ~70% hands-on, Hybrid Remote and Onsite)
 - **Key Impact:**
   - Led fleet DTC & FOTA delivery across **nearly 30 countries**, adapting to market-specific environments and rules.
-  - Proactively proposed **Apache Doris (DorisDB)** before release to offload heavy **DTC × VIN × model × platform** joins from the main DB; built **Kafka consumer → batch** ingestion cutting grouped DTC queries from **~30s to ~150ms** (~20M records/day).
+  - Adopted **Apache Doris (DorisDB)** before release to offload heavy **DTC × VIN × model × platform** joins from the main DB; built **Kafka consumer → batch** ingestion cutting grouped DTC queries from **~30s to ~150ms** (~20M records/day).
   - Designed a **unified API contract** for dynamic dashboard widgets (`timeRange`, dynamic filters, distinct `VIN`/`DTC`/`location`), lightweight **choropleth world map** (GeoJSON/TopoJSON via Mapshaper), **TanStack Query** background cache, and **virtual scroll** at **60fps**.
   - Built **FOTA campaign** scheduling (filtering `platform`/`model` to VIN lists) with real-time rollout status via **Redis Pub/Sub → SSE**.
   - Delivered async DTC exports (worker zip → **S3 presigned URL** with configurable TTL → **notification**) and migrated the Twin frontend from **JS to TypeScript (SOLID)**.
@@ -190,7 +190,7 @@ class: 'cv-page'
 - **Vai trò:** Technical Leader, đội ngũ 6 người (FE/BE/QA/BA, ~70% trực tiếp code, Hybrid Remote & Onsite)
 - **Đóng góp chính:**
   - Dẫn dắt phân hệ DTC & FOTA tại **gần 30 quốc gia**, đảm bảo ổn định theo môi trường và quy định từng thị trường.
-  - Chủ động đề xuất **Apache Doris (DorisDB)** trước khi release để tách tải **DTC × VIN × model × platform** khỏi DB nghiệp vụ; dựng luồng **Kafka consumer → batch** giảm truy vấn nhóm DTC từ **~30s xuống ~150ms** (~20M bản ghi/ngày).
+  - Chuyển sang **Apache Doris (DorisDB)** trước khi release để tách tải **DTC × VIN × model × platform** khỏi DB nghiệp vụ; dựng luồng **Kafka consumer → batch** giảm truy vấn nhóm DTC từ **~30s xuống ~150ms** (~20M bản ghi/ngày).
   - Thiết kế **1 API contract thống nhất** cho toàn bộ widget dynamic (`timeRange`, bộ lọc, distinct `VIN`/`DTC`/`location`), bản đồ **choropleth thế giới** nhẹ (GeoJSON/TopoJSON qua Mapshaper), **TanStack Query** cache nền và **virtual scroll** giữ **60fps**.
   - Xây dựng **FOTA Campaign** (lọc `platform`/`model` ra danh sách VIN để đặt lịch update) với tiến trình cập nhật trực tiếp qua **Redis Pub/Sub → SSE**.
   - Làm luồng xuất file DTC bất đồng bộ (worker zip → **S3 presigned URL** mở config TTL → **notification**) và chuyển toàn bộ frontend Twin từ **JS sang TypeScript (SOLID)**.
