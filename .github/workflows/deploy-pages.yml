@@ -56,6 +56,9 @@ jobs:
       - name: Generate CV PDFs (EN & VI)
         run: pnpm exec tsx scripts/generate-cv-pdfs.ts
 
+      - name: Generate Post OG Thumbnails
+        run: node scripts/generate-og-image.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

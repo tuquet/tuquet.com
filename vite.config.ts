@@ -183,7 +183,12 @@ export default defineConfig({
       },
       frontmatterPreprocess(frontmatter, options, id, defaults) {
         if (!frontmatter.image) {
-          frontmatter.image = 'https://avatars.githubusercontent.com/u/20990824?v=4'
+          const norm = id.replace(/\\/g, '/')
+          const postMatch = norm.match(/\/pages\/posts\/([^/]+)\.md$/)
+          if (postMatch && postMatch[1] !== 'index')
+            frontmatter.image = `https://tuquet.com/posts/${postMatch[1]}/og.png`
+          else
+            frontmatter.image = 'https://tuquet.com/og.png'
         }
         const head = defaults(frontmatter, options)
         return { head, frontmatter }
@@ -289,7 +294,7 @@ export default defineConfig({
       const pageDescription = fm?.description || defaultDesc
       const canonicalUrl = `https://tuquet.com${isRoot ? '/' : route}`
       const ogType = isPost ? 'article' : 'website'
-      const ogImage = fm?.image || 'https://tuquet.com/og.png'
+      const ogImage = fm?.image || (isPost ? `https://tuquet.com${route.replace(/\/$/, '')}/og.png` : 'https://tuquet.com/og.png')
 
       // Replace or insert <title>
       if (/<title>[\s\S]*?<\/title>/i.test(html)) {
