@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG &amp; MCP · Nguyen Dinh Tu</title>
-  <meta name="description" content="Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode &amp; KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI." />
+  <meta name="description" content="Model thông minh đến mấy vẫn hỏng nếu harness rối. Cách nhìn thẳng vào Context Window, KV Cache, RAG và vòng lặp tool để dựng AI agent chạy ổn định." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/lab.html" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -12,14 +12,14 @@
   <meta property="og:site_name" content="tuquet.com" />
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:title" content="AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG &amp; MCP · Nguyen Dinh Tu" />
-  <meta property="og:description" content="Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode &amp; KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI." />
+  <meta property="og:description" content="Model thông minh đến mấy vẫn hỏng nếu harness rối. Cách nhìn thẳng vào Context Window, KV Cache, RAG và vòng lặp tool để dựng AI agent chạy ổn định." />
   <meta property="og:url" content="https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/lab.html" />
-  <meta property="og:image" content="https://tuquet.com/og.png" />
+  <meta property="og:image" content="https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG &amp; MCP · Nguyen Dinh Tu" />
-  <meta name="twitter:description" content="Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode &amp; KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI." />
-  <meta name="twitter:image" content="https://tuquet.com/og.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"AI Harness Lab","headline":"AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG & MCP · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab về rẽ nhánh Agent/RAG/MCP, ngân sách Context Window 200K, mô phỏng Prefill vs Decode & KV Cache, 7 guardrails, 18 công cụ và 24 thuật ngữ AI.","url":"https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/lab.html","inLanguage":"vi","datePublished":"2026-12-20","dateModified":"2026-12-20","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness"}}</script>
+  <meta name="twitter:description" content="Model thông minh đến mấy vẫn hỏng nếu harness rối. Cách nhìn thẳng vào Context Window, KV Cache, RAG và vòng lặp tool để dựng AI agent chạy ổn định." />
+  <meta name="twitter:image" content="https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"AI Harness Lab","headline":"AI Harness Lab — Bản đồ tương tác Context, KV Cache, RAG & MCP · Nguyen Dinh Tu","description":"Model thông minh đến mấy vẫn hỏng nếu harness rối. Cách nhìn thẳng vào Context Window, KV Cache, RAG và vòng lặp tool để dựng AI agent chạy ổn định.","url":"https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/lab.html","inLanguage":"vi","datePublished":"2026-12-20","dateModified":"2026-12-20","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness"}}</script>
   <link rel="stylesheet" href="../lab.css" />
 </head>
 <body>

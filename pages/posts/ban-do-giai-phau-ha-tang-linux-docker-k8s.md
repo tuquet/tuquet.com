@@ -5,8 +5,8 @@ lang: vi
 duration: 6min
 type: blog
 art: plum
-image: https://tuquet.com/og.png
-description: "Khung 6 câu hỏi giải phẫu hạ tầng từ VPS đến Kubernetes và Cloudflare Workers: OverlayFS, cgroups v2, OOMKilled 137, K8s Control Loop và bản đồ tương tác 7 tab."
+image: https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/og.png
+description: "Đừng học thuộc YAML Kubernetes khi chưa hiểu Docker cô lập tiến trình và kernel giết pod thế nào. Một khung 6 câu hỏi từ con VPS nhỏ đến cụm đa node."
 ---
 
 > [!TIP]

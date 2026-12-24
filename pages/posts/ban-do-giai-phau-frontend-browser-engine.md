@@ -5,8 +5,8 @@ lang: vi
 duration: 6min
 type: blog
 art: plum
-image: https://tuquet.com/og.png
-description: "Khung 6 câu hỏi giải phẫu mọi ứng dụng Frontend: React Fiber vs Vue Proxy vs Signals, ngân sách 16.6ms (60fps), Event Loop, CSR/SSR/SSG/RSC và bản đồ tương tác 7 tab."
+image: https://tuquet.com/posts/ban-do-giai-phau-frontend-browser-engine/og.png
+description: "Vì sao có web mượt 60fps, có web cuộn là giật? Gỡ rối từ cây DOM, 16.6ms mỗi khung hình, Event Loop đến lúc nào nên chọn CSR, SSR hay SSG."
 ---
 
 > [!TIP]

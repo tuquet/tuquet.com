@@ -5,8 +5,8 @@ lang: vi
 duration: 6min
 type: blog
 art: plum
-image: https://tuquet.com/og.png
-description: "Khung 6 câu hỏi giải phẫu mọi hệ thống AI Agent / LLM: Context Window 200K, Prefill vs Decode & KV Cache, Hybrid RAG vs Fine-tune, MCP, Sandbox và bản đồ tương tác 7 tab."
+image: https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness/og.png
+description: "Model thông minh đến mấy vẫn hỏng nếu harness rối. Cách nhìn thẳng vào Context Window, KV Cache, RAG và vòng lặp tool để dựng AI agent chạy ổn định."
 ---
 
 > [!TIP]

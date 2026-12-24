@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups &amp; Kubernetes · Nguyen Dinh Tu</title>
-  <meta name="description" content="Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 &amp; CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ." />
+  <meta name="description" content="Đừng học thuộc YAML Kubernetes khi chưa hiểu Docker cô lập tiến trình và kernel giết pod thế nào. Một khung 6 câu hỏi từ con VPS nhỏ đến cụm đa node." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/lab.html" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -12,14 +12,14 @@
   <meta property="og:site_name" content="tuquet.com" />
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:title" content="Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups &amp; Kubernetes · Nguyen Dinh Tu" />
-  <meta property="og:description" content="Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 &amp; CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ." />
+  <meta property="og:description" content="Đừng học thuộc YAML Kubernetes khi chưa hiểu Docker cô lập tiến trình và kernel giết pod thế nào. Một khung 6 câu hỏi từ con VPS nhỏ đến cụm đa node." />
   <meta property="og:url" content="https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/lab.html" />
-  <meta property="og:image" content="https://tuquet.com/og.png" />
+  <meta property="og:image" content="https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups &amp; Kubernetes · Nguyen Dinh Tu" />
-  <meta name="twitter:description" content="Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 &amp; CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ." />
-  <meta name="twitter:image" content="https://tuquet.com/og.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Infra Lab","headline":"Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups & Kubernetes · Nguyen Dinh Tu","description":"Bản đồ tương tác 7 tab về đường đi packet, Docker OverlayFS multi-stage, mô phỏng cgroups v2 OOMKilled 137 & CFS throttling, K8s Control Loop, 18 công cụ và 24 thuật ngữ.","url":"https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/lab.html","inLanguage":"vi","datePublished":"2026-12-21","dateModified":"2026-12-21","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s"}}</script>
+  <meta name="twitter:description" content="Đừng học thuộc YAML Kubernetes khi chưa hiểu Docker cô lập tiến trình và kernel giết pod thế nào. Một khung 6 câu hỏi từ con VPS nhỏ đến cụm đa node." />
+  <meta name="twitter:image" content="https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Infra Lab","headline":"Infra Lab — Bản đồ tương tác Linux, Docker OverlayFS, cgroups & Kubernetes · Nguyen Dinh Tu","description":"Đừng học thuộc YAML Kubernetes khi chưa hiểu Docker cô lập tiến trình và kernel giết pod thế nào. Một khung 6 câu hỏi từ con VPS nhỏ đến cụm đa node.","url":"https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s/lab.html","inLanguage":"vi","datePublished":"2026-12-21","dateModified":"2026-12-21","isAccessibleForFree":true,"learningResourceType":"Interactive diagram","author":{"@type":"Person","name":"Nguyen Dinh Tu","url":"https://tuquet.com/"},"isPartOf":{"@type":"TechArticle","url":"https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s"}}</script>
   <link rel="stylesheet" href="../lab.css" />
 </head>
 <body>

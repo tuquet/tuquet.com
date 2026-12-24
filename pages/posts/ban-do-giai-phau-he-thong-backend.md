@@ -5,8 +5,8 @@ lang: vi
 duration: 6min
 type: blog
 art: plum
-image: https://tuquet.com/og.png
-description: "Khung 6 câu hỏi giải phẫu mọi hệ thống Backend từ 100 đến 100.000 RPS: so sánh Java, Node.js, Go, Rust, mô hình epoll/Goroutine, Kafka vs RabbitMQ và bản đồ tương tác 7 tab."
+image: https://tuquet.com/posts/ban-do-giai-phau-he-thong-backend/og.png
+description: "Phần lớn API chậm không phải do ngôn ngữ lập trình, mà do vòng lặp query, kết nối DB và cách ôm tải. Bản đồ gọn giúp đọc vị mọi hệ thống Backend."
 ---
 
 > [!TIP]

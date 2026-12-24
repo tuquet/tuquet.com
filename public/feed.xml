@@ -10,7 +10,7 @@
       <link>https://tuquet.com/posts/ban-do-giai-phau-database-engine</link>
       <guid>https://tuquet.com/posts/ban-do-giai-phau-database-engine</guid>
       <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
-      <description>Khung 5 câu hỏi vật lý để giải phẫu bất kỳ Database nào (MySQL, Postgres, Doris, ClickHouse, Elasticsearch, Redis, Kafka), so sánh C++/Rust vs JVM/Go và bản đồ tương tác 7 tab.</description>
+      <description>Hơn 400 loại database trên đời nhưng đều xoay quanh đúng 5 câu hỏi: xếp byte trên đĩa, ghi, cache, đọc và đánh đổi. Nắm gốc là hiểu bất kỳ DB mới nào.</description>
     </item>
     <item>
       <title>Ra mắt Store — Operon: Một góc nhỏ tiếp lửa cho phần mềm miễn phí</title>
@@ -24,14 +24,14 @@
       <link>https://tuquet.com/posts/ban-do-giai-phau-he-thong-backend</link>
       <guid>https://tuquet.com/posts/ban-do-giai-phau-he-thong-backend</guid>
       <pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate>
-      <description>Khung 6 câu hỏi giải phẫu mọi hệ thống Backend từ 100 đến 100.000 RPS: so sánh Java, Node.js, Go, Rust, mô hình epoll/Goroutine, Kafka vs RabbitMQ và bản đồ tương tác 7 tab.</description>
+      <description>Phần lớn API chậm không phải do ngôn ngữ lập trình, mà do vòng lặp query, kết nối DB và cách ôm tải. Bản đồ gọn giúp đọc vị mọi hệ thống Backend.</description>
     </item>
     <item>
       <title>Lộ trình &amp; Bản đồ giải phẫu Frontend &amp; Browser Engine: Render, Event Loop, SSR và 60fps</title>
       <link>https://tuquet.com/posts/ban-do-giai-phau-frontend-browser-engine</link>
       <guid>https://tuquet.com/posts/ban-do-giai-phau-frontend-browser-engine</guid>
       <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
-      <description>Khung 6 câu hỏi giải phẫu mọi ứng dụng Frontend: React Fiber vs Vue Proxy vs Signals, ngân sách 16.6ms (60fps), Event Loop, CSR/SSR/SSG/RSC và bản đồ tương tác 7 tab.</description>
+      <description>Vì sao có web mượt 60fps, có web cuộn là giật? Gỡ rối từ cây DOM, 16.6ms mỗi khung hình, Event Loop đến lúc nào nên chọn CSR, SSR hay SSG.</description>
     </item>
     <item>
       <title>Ra mắt Quiz — Operon: Làm một góc học tập miễn phí giữa thời đại AI</title>
@@ -45,14 +45,14 @@
       <link>https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s</link>
       <guid>https://tuquet.com/posts/ban-do-giai-phau-ha-tang-linux-docker-k8s</guid>
       <pubDate>Mon, 21 Dec 2026 06:00:00 GMT</pubDate>
-      <description>Khung 6 câu hỏi giải phẫu hạ tầng từ VPS đến Kubernetes và Cloudflare Workers: OverlayFS, cgroups v2, OOMKilled 137, K8s Control Loop và bản đồ tương tác 7 tab.</description>
+      <description>Đừng học thuộc YAML Kubernetes khi chưa hiểu Docker cô lập tiến trình và kernel giết pod thế nào. Một khung 6 câu hỏi từ con VPS nhỏ đến cụm đa node.</description>
     </item>
     <item>
       <title>Lộ trình &amp; Bản đồ giải phẫu AI Agent &amp; LLM Harness: Context, KV Cache, RAG và Guardrails</title>
       <link>https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness</link>
       <guid>https://tuquet.com/posts/ban-do-giai-phau-ai-agent-harness</guid>
       <pubDate>Sun, 20 Dec 2026 08:00:00 GMT</pubDate>
-      <description>Khung 6 câu hỏi giải phẫu mọi hệ thống AI Agent / LLM: Context Window 200K, Prefill vs Decode &amp; KV Cache, Hybrid RAG vs Fine-tune, MCP, Sandbox và bản đồ tương tác 7 tab.</description>
+      <description>Model thông minh đến mấy vẫn hỏng nếu harness rối. Cách nhìn thẳng vào Context Window, KV Cache, RAG và vòng lặp tool để dựng AI agent chạy ổn định.</description>
     </item>
     <item>
       <title>Giữ cho AI Coding Agent luôn trung thực: Spec DAG, cổng kiểm tra Glossary và MCP qua một gateway duy nhất</title>

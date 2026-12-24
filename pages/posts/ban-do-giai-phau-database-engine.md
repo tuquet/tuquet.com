@@ -5,8 +5,8 @@ lang: vi
 duration: 6min
 type: blog
 art: plum
-image: https://tuquet.com/og.png
-description: "Khung 5 câu hỏi vật lý để giải phẫu bất kỳ Database nào (MySQL, Postgres, Doris, ClickHouse, Elasticsearch, Redis, Kafka), so sánh C++/Rust vs JVM/Go và bản đồ tương tác 7 tab."
+image: https://tuquet.com/posts/ban-do-giai-phau-database-engine/og.png
+description: "Hơn 400 loại database trên đời nhưng đều xoay quanh đúng 5 câu hỏi: xếp byte trên đĩa, ghi, cache, đọc và đánh đổi. Nắm gốc là hiểu bất kỳ DB mới nào."
 ---
 
 > [!TIP]
