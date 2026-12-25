@@ -37,10 +37,6 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
 }
 
 async function getReadyRegistration(): Promise<ServiceWorkerRegistration> {
-  const existing = await navigator.serviceWorker.getRegistration('/sw.js')
-    || await navigator.serviceWorker.getRegistration('/')
-  if (existing)
-    return existing
   await navigator.serviceWorker.register('/sw.js', { scope: '/' })
   return navigator.serviceWorker.ready
 }
@@ -63,7 +59,8 @@ async function syncState() {
     return
   }
   try {
-    const reg = await navigator.serviceWorker.getRegistration('/')
+    const reg = await navigator.serviceWorker.getRegistration('/sw.js')
+      || await navigator.serviceWorker.getRegistration('/')
     const sub = await reg?.pushManager.getSubscription()
     state.value = sub ? 'subscribed' : 'default'
   }
@@ -92,7 +89,8 @@ async function toggleSubscription() {
       }
       state.value = 'default'
     }
-    catch {
+    catch (err) {
+      console.error('[web-push] unsubscribe failed', err)
       state.value = 'subscribed'
       errorText.value = siteLang.value === 'vi' ? 'Chưa tắt được, thử lại.' : 'Could not disable, retry.'
     }
@@ -130,12 +128,16 @@ async function toggleSubscription() {
         lang: 'all',
       }),
     })
-    if (!res.ok)
-      throw new Error(`HTTP ${res.status}`)
+    if (!res.ok) {
+      const data = await res.json().catch(() => null) as { error?: string } | null
+      const serverError = typeof data?.error === 'string' ? data.error : ''
+      throw new Error(serverError ? `HTTP ${res.status}: ${serverError}` : `HTTP ${res.status}`)
+    }
 
     state.value = 'subscribed'
   }
-  catch {
+  catch (err) {
+    console.error('[web-push] subscribe failed', err)
     state.value = 'default'
     errorText.value = siteLang.value === 'vi' ? 'Không bật được thông báo, thử lại sau.' : 'Could not enable notifications.'
   }

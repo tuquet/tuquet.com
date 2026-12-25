@@ -7,25 +7,43 @@ const MAX_TITLE_LEN = 300
 const ALLOWED_LANGS = new Set(['vi', 'en', 'all'])
 const ALLOWED_ORIGINS = new Set(['https://tuquet.com', 'http://localhost:3333', 'http://127.0.0.1:3333'])
 
-function isAllowedPushEndpoint(raw: string): boolean {
+const ALLOWED_PUSH_HOSTS = new Set([
+  'android.googleapis.com',
+  'fcm.googleapis.com',
+  'jmt17.google.com',
+  'updates.push.services.mozilla.com',
+  'updates-autopush.stage.mozaws.net',
+  'updates-autopush.dev.mozaws.net',
+  'web.push.apple.com',
+])
+const ALLOWED_PUSH_SUFFIXES = ['.push.apple.com', '.notify.windows.com']
+
+function parseEndpoint(raw: string): URL | null {
   if (!raw || raw.length > MAX_ENDPOINT_LEN)
-    return false
-  let parsed: URL
+    return null
   try {
-    parsed = new URL(raw)
+    return new URL(raw)
   }
   catch {
-    return false
+    return null
   }
-  if (parsed.protocol !== 'https:')
+}
+
+function endpointHost(raw: string): string {
+  return parseEndpoint(raw)?.hostname.toLowerCase() || '(invalid)'
+}
+
+function isAllowedPushEndpoint(raw: string): boolean {
+  const parsed = parseEndpoint(raw)
+  if (!parsed || parsed.protocol !== 'https:')
+    return false
+  if (parsed.port && parsed.port !== '443')
+    return false
+  if (parsed.username || parsed.password)
     return false
   const host = parsed.hostname.toLowerCase()
-  return host === 'fcm.googleapis.com'
-    || host === 'updates.push.services.mozilla.com'
-    || host === 'updates-autopush.stage.mozaws.net'
-    || host.endsWith('.push.apple.com')
-    || host === 'web.push.apple.com'
-    || host.endsWith('.notify.windows.com')
+  return ALLOWED_PUSH_HOSTS.has(host)
+    || ALLOWED_PUSH_SUFFIXES.some(suffix => host.endsWith(suffix))
 }
 
 function corsHeaders(request: Request): Headers {
@@ -102,8 +120,10 @@ export default {
 
       if (path === '/subscribe' && request.method === 'POST') {
         const body = await readBoundedJson(request)
-        if (!body)
+        if (!body) {
+          console.warn(JSON.stringify({ event: 'web_push_subscribe_rejected', reason: 'invalid_json' }))
           return json(request, { error: 'Invalid JSON payload' }, 400)
+        }
 
         const endpoint = typeof body.endpoint === 'string' ? body.endpoint.trim() : ''
         const keys = body.keys && typeof body.keys === 'object' ? (body.keys as Record<string, unknown>) : null
@@ -112,10 +132,14 @@ export default {
         const rawLang = typeof body.lang === 'string' ? body.lang.trim().toLowerCase() : 'all'
         const lang = ALLOWED_LANGS.has(rawLang) ? rawLang : 'all'
 
-        if (!isAllowedPushEndpoint(endpoint))
+        if (!isAllowedPushEndpoint(endpoint)) {
+          console.warn(JSON.stringify({ event: 'web_push_subscribe_rejected', reason: 'unsupported_endpoint', host: endpointHost(endpoint) }))
           return json(request, { error: 'Unsupported or invalid push endpoint' }, 400)
-        if (!p256dh || p256dh.length > MAX_KEY_LEN || !auth || auth.length > MAX_KEY_LEN)
+        }
+        if (!p256dh || p256dh.length > MAX_KEY_LEN || !auth || auth.length > MAX_KEY_LEN) {
+          console.warn(JSON.stringify({ event: 'web_push_subscribe_rejected', reason: 'invalid_keys', host: endpointHost(endpoint) }))
           return json(request, { error: 'Invalid subscription keys' }, 400)
+        }
 
         await env.DB.prepare(
           `INSERT INTO push_subscriptions (endpoint, p256dh, auth, lang, updated_at)
