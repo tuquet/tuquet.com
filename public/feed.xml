@@ -6,6 +6,13 @@
     <description>Nguyen Dinh Tu's Blog &amp; Engineering Portfolio</description>
     <language>en</language>
     <item>
+      <title>Tổng hợp Kiến thức Backend, Database và Frontend</title>
+      <link>https://tuquet.com/posts/tong-hop-kien-thuc-backend-database-frontend</link>
+      <guid>https://tuquet.com/posts/tong-hop-kien-thuc-backend-database-frontend</guid>
+      <pubDate>Fri, 25 Dec 2026 04:38:00 GMT</pubDate>
+      <description>Sổ tay tra cứu nhanh về giao thức, pipeline thực tế (K8s, Outbox, Camera RTSP, IoT MQTT, Crawler Solr), Storage Engine, xử lý sự cố PostgreSQL, tư duy Backend/Frontend và debug Microservices bằng OpenTelemetry.</description>
+    </item>
+    <item>
       <title>Mười năm làm đủ thứ, nhưng khựng ba giây khi bị hỏi: giỏi nhất cái gì?</title>
       <link>https://tuquet.com/posts/muoi-nam-lam-nghe-khong-chuyen-sau-mot-ngach</link>
       <guid>https://tuquet.com/posts/muoi-nam-lam-nghe-khong-chuyen-sau-mot-ngach</guid>
