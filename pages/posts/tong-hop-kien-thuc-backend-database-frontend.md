@@ -373,6 +373,21 @@ Các câu hỏi phỏng vấn hay thảo luận kiến trúc về Frontend đề
 
 `Chốt luồng UI & 4 trạng thái` → `Chọn chỗ đặt State (URL / Local / Server)` → `Tối ưu tải & render (Bundle / Lazy / Virtualize)` → `Chống lỗi (Debounce / Cancel / Error Boundary)`.
 
+### 6.3. So sánh nhanh React và Vue 3 (Composition API)
+
+| Mục đích | React | Vue 3 (Composition API) | Ghi chú |
+| :--- | :--- | :--- | :--- |
+| **State cục bộ** | `useState` | `ref` / `reactive` | Đều lưu trong RAM, đổi giá trị sẽ cập nhật UI |
+| **Cache giá trị tính toán** | `useMemo` | `computed` | `computed` tự bắt dependency, không cần truyền mảng deps |
+| **Cache tham chiếu hàm** | `useCallback` | Không cần | `<script setup>` chỉ chạy 1 lần nên hàm không bị tạo lại mỗi lần update |
+| **Chặn render lại component** | `React.memo` | Mặc định / `v-memo` | Vue tự bỏ qua update nhờ reactivity; `v-memo` dùng khi cần tối ưu tay |
+| **Theo dõi & side effect** | `useEffect` | `watch` / `watchEffect` | `watch` chỉ định nguồn cụ thể; `watchEffect` tự theo dõi biến dùng bên trong |
+| **Truy cập DOM / biến không render** | `useRef` | `useTemplateRef` / biến `let` thường | Biến thường trong `<script setup>` sống xuyên suốt mà không kích hoạt render |
+| **Chia sẻ state theo cây component** | `useContext` | `provide` / `inject` | Dùng để tránh truyền props qua quá nhiều tầng |
+| **Global store** | Zustand / Redux | Pinia | Đều là stateful trong RAM, muốn giữ sau F5 phải dùng persist |
+
+Khác biệt lớn nhất là cơ chế hoạt động: **React** chạy lại toàn bộ hàm component mỗi khi state đổi nên phải tự tay cache bằng `useMemo`, `useCallback`, `React.memo`; còn **Vue** dùng Proxy để theo dõi chính xác biến nào đang gắn với phần DOM nào nên phần lớn việc tránh vẽ lại thừa đã được làm tự động.
+
 ---
 
 ## 7. Debug và theo dõi hệ thống Microservices
