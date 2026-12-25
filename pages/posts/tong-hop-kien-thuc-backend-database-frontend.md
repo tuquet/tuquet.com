@@ -3,7 +3,7 @@ title: "Tổng hợp Kiến thức Backend, Database và Frontend"
 date: 2026-12-25T04:38:00Z
 lang: vi
 duration: 12min
-type: note
+type: blog
 art: plum
 description: "Sổ tay tra cứu nhanh về giao thức, pipeline thực tế (K8s, Outbox, Camera RTSP, IoT MQTT, Crawler Solr), Storage Engine, xử lý sự cố PostgreSQL, tư duy Backend/Frontend và debug Microservices bằng OpenTelemetry."
 ---
