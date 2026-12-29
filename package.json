@@ -33,6 +33,7 @@
     "@unhead/vue": "catalog:frontend",
     "@unocss/reset": "catalog:frontend",
     "@vueuse/core": "catalog:frontend",
+    "@xyflow/vue": "catalog:",
     "chroma-js": "^3.2.0",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",

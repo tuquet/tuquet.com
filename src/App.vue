@@ -72,6 +72,8 @@ const router = useRouter()
 const route = useRoute()
 
 onKeyStroke('Escape', (e) => {
+  if (e.defaultPrevented || document.querySelector('[data-slot="dialog-content"], [role="dialog"]'))
+    return
   if (imageModel.value) {
     imageModel.value = undefined
     e.preventDefault()

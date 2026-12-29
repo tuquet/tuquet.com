@@ -401,6 +401,13 @@ export default defineConfig({
         html = html.replace('</head>', `${articleTags}${jsonLdScripts}</head>`)
       }
 
+      if (route === '/preview' || route.startsWith('/preview/')) {
+        if (/<meta\s+name=["']robots["'][\s\S]*?\/?>/i.test(html))
+          html = html.replace(/<meta\s+name=["']robots["'][\s\S]*?\/?>/i, '<meta name="robots" content="noindex, nofollow">')
+        else
+          html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow"></head>')
+      }
+
       return html
     },
   },
