@@ -62,7 +62,7 @@ const latencyRows = [
         <FlaskConical class="size-4 text-foreground shrink-0" />
         <Badge variant="secondary" class="font-mono">UNPUBLISHED PREVIEW · noindex</Badge>
         <span class="text-muted-foreground">
-          Thử nghiệm <code class="font-mono">@xyflow/vue</code> + <code class="font-mono">reka-ui Dialog</code> (click node hoặc nút <strong>Phóng to</strong>)
+          Thử nghiệm <code class="font-mono">@xyflow/vue</code> + <code class="font-mono">Right Sheet</code> (click node, kéo thả block, hoặc bấm <strong>Phóng to</strong>)
         </span>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -163,11 +163,11 @@ const latencyRows = [
       </TabsList>
 
       <TabsContent value="system">
-        <FlowDiagram :spec="systemDiagramSpec" height-class="h-[460px]" />
+        <FlowDiagram :spec="systemDiagramSpec" height-class="h-[540px]" :allow-export-layout="true" />
       </TabsContent>
 
       <TabsContent value="graph">
-        <FlowDiagram :spec="supportGraphSpec" height-class="h-[440px]" />
+        <FlowDiagram :spec="supportGraphSpec" height-class="h-[500px]" :allow-export-layout="true" />
       </TabsContent>
 
       <TabsContent value="risks" class="space-y-4">

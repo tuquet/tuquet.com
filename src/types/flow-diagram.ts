@@ -1,5 +1,54 @@
 export type FlowTone = 'primary' | 'secondary' | 'info' | 'warning' | 'danger' | 'success'
 
+export type FlowIconKey
+  = | 'chat'
+    | 'gateway'
+    | 'search'
+    | 'graph'
+    | 'shield'
+    | 'llm'
+    | 'db'
+    | 'queue'
+    | 'sync'
+    | 'cron'
+    | 'gate'
+    | 'ops'
+    | 'user'
+    | 'order'
+    | 'item'
+    | 'sku'
+    | 'issue'
+    | 'supplier'
+    | 'batch'
+    | 'symptom'
+    | 'policy'
+    | 'case'
+    | 'block'
+
+export type FlowHandleId
+  = | 't'
+    | 't-left'
+    | 't-right'
+    | 'r'
+    | 'r-top'
+    | 'r-bottom'
+    | 'b'
+    | 'b-left'
+    | 'b-right'
+    | 'l'
+    | 'l-top'
+    | 'l-bottom'
+    | 't-src'
+    | 'b-tgt'
+    | 'r-tgt'
+    | 'r-top-tgt'
+    | 'r-bottom-tgt'
+    | 'l-src'
+    | 't-left-tgt'
+    | 't-right-tgt'
+    | 'b-left-src'
+    | 'b-right-src'
+
 export interface FlowGroup {
   id: string
   label: string
@@ -15,6 +64,10 @@ export interface FlowNodeItem {
   label: string
   subtitle?: string
   badge?: string
+  meta?: string
+  icon?: FlowIconKey
+  locked?: boolean
+  tags?: string[]
   group?: string
   x: number
   y: number
@@ -42,9 +95,12 @@ export interface FlowEdgeItem {
   label?: string
   dashed?: boolean
   animated?: boolean
+  pulse?: boolean
+  laneY?: number
+  tags?: string[]
   tone?: 'default' | 'primary' | 'warning' | 'danger'
-  sourceHandle?: 't' | 'r' | 'b' | 'l' | 't-src' | 'l-src'
-  targetHandle?: 't' | 'r' | 'b' | 'l' | 'b-tgt' | 'r-tgt'
+  sourceHandle?: FlowHandleId
+  targetHandle?: FlowHandleId
 }
 
 export interface FlowStep {
@@ -60,6 +116,16 @@ export interface FlowStep {
   latencyNote?: string
 }
 
+export interface FlowLens {
+  id: string
+  label: string
+}
+
+export interface FlowLegendItem {
+  label: string
+  style: 'solid' | 'dashed-warning' | 'dashed-danger' | 'pulse'
+}
+
 export interface FlowDiagramSpec {
   id: string
   title: string
@@ -68,5 +134,7 @@ export interface FlowDiagramSpec {
   nodes: FlowNodeItem[]
   edges: FlowEdgeItem[]
   steps?: FlowStep[]
+  lenses?: FlowLens[]
+  legend?: FlowLegendItem[]
   initialStepIndex?: number
 }
