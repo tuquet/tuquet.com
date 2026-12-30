@@ -20,16 +20,7 @@ Khi số lượng xe điện thông minh kết nối tăng từ vài nghìn lên
 
 Khi xe chạy qua hầm hoặc vùng mất sóng di động, thiết bị trên xe sẽ tạm lưu các khung dữ liệu telemetry vào bộ nhớ cục bộ. Ngay khoảnh khắc bắt lại được sóng 4G/5G, toàn bộ dữ liệu tồn đọng sẽ ào ạt đổ về cụm server trong tích tắc:
 
-```
-[100,000+ Smart EVs] ──(MQTT / WSS)──> [Ingestion Gateway Cluster]
-                                                │
-                                                ▼ (Burst Buffer)
-                                         [Apache Kafka Topic]
-                                                │
-                          ┌─────────────────────┴─────────────────────┐
-                          ▼                                           ▼
-            [Real-Time Anomaly Streamer]                [Time-Series Hot Storage]
-```
+<PostDiagram id="ev-100k-ingestion" compact height-class="h-[280px]" />
 
 Nếu tầng tiếp nhận cố ghi đồng bộ thẳng vào cơ sở dữ liệu quan hệ, hệ thống gần như chắc chắn sẽ quá tải ngay vì cạn connection pool và nghẽn I/O ghi đĩa.
 

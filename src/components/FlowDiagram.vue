@@ -26,9 +26,11 @@ const props = withDefaults(defineProps<{
   spec: FlowDiagramSpec
   heightClass?: string
   allowExportLayout?: boolean
+  compact?: boolean
 }>(), {
   heightClass: 'h-[450px]',
   allowExportLayout: false,
+  compact: false,
 })
 
 // Lazy-load @xyflow/vue strictly on client inside onMounted (SSR/SSG rule in AGENTS.md)
@@ -287,22 +289,28 @@ onMounted(async () => {
 <template>
   <div class="not-prose rounded-xl border bg-card text-card-foreground shadow-sm overflow-hidden">
     <!-- Header Bar -->
-    <div class="flex flex-wrap items-start justify-between gap-3 px-4 py-3 border-b">
+    <div
+      class="flex flex-wrap items-start justify-between gap-3 border-b"
+      :class="compact ? 'px-3.5 py-2' : 'px-4 py-3'"
+    >
       <div class="min-w-0 space-y-0.5">
         <div class="flex flex-wrap items-center gap-2">
-          <h3 class="text-sm sm:text-base font-semibold tracking-tight text-foreground">
+          <h3
+            class="font-semibold tracking-tight text-foreground m-0"
+            :class="compact ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'"
+          >
             {{ spec.title }}
           </h3>
           <Badge v-if="isLayoutDirty" variant="secondary" class="font-mono text-[10px]">
             Đã chỉnh vị trí
           </Badge>
         </div>
-        <p v-if="spec.subtitle" class="text-xs text-muted-foreground leading-relaxed">
+        <p v-if="spec.subtitle && !compact" class="text-xs text-muted-foreground leading-relaxed m-0">
           {{ spec.subtitle }}
         </p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <Badge variant="outline" class="hidden sm:inline-flex font-normal text-muted-foreground">
+        <Badge v-if="!compact" variant="outline" class="hidden sm:inline-flex font-normal text-muted-foreground">
           Click node mở Sheet · Kéo block để xếp
         </Badge>
         <Button variant="outline" size="xs" class="cursor-pointer" @click="openFullscreen">

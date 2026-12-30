@@ -366,19 +366,3 @@ h6:focus .header-anchor {
   margin: -1px -3px;
   border-radius: 4px;
 }
-
-/* Mermaid Diagrams */
-.mermaid-wrapper {
-  margin: 1.5em 0;
-  display: flex;
-  justify-content: center;
-  overflow-x: auto;
-  border-radius: 0.5rem;
-}
-
-.mermaid-wrapper svg {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-}

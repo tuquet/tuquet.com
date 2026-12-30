@@ -36,18 +36,7 @@ Với nhịp cập nhật chậm (chỉ 1–2 lần/giây), cách này cực k�
 
 Để giữ được nhịp hiển thị ổn định ở 60 FPS, tụi mình sắp xếp lại luồng dữ liệu phía trình duyệt thành bốn lớp tách biệt:
 
-```
-[WebSocket Stream]
-        │
-        ▼ (Binary Protobuf Packets)
-[Dedicated Web Worker] ──> (Decoding, Deduplication & Interpolation)
-        │
-        ▼ (60Hz requestAnimationFrame Batches)
-[Zustand Transient State Store]
-        │
-        ├──> [Offscreen Canvas / WebGL Map Layer] (Vehicle markers & trail paths)
-        └──> [Direct DOM Node Ref Updates] (Live km/h & SoC% without React renders)
-```
+<PostDiagram id="ev-60fps-pipeline" compact height-class="h-[280px]" />
 
 ### Bước 1: Đẩy giải mã và tính toán sang Web Worker
 

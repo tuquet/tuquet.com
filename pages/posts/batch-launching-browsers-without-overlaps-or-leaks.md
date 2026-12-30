@@ -25,20 +25,7 @@ Chính những cú vấp rất thật đó đã định hình toàn bộ hợp �
 
 Vì vậy, tụi mình đặt một cửa kiểm soát rõ ràng ngay trước mỗi lần khởi chạy (`SPEC-0303 BR-2`, `SPEC-0304 BR-5`):
 
-```mermaid
-flowchart TD
-    Req["Launch Request (Single or Batch)"] --> Lock{"Per-Profile Lock Active?"}
-    Lock -- "Yes" --> Reuse["Return Running wsUrl (Idempotent)"]
-    Lock -- "No" --> Driver{"Driver Installed?"}
-    Driver -- "No" --> Download["Single-Flight Download Lock + Progress"]
-    Download -- "Fail/Cancel" --> Clean["Delete Partial Archive, Keep Cookies"]
-    Download -- "Ready" --> Cap
-    Driver -- "Yes" --> Cap{"Under CPU/RAM & Stagger Caps?"}
-    Cap -- "Exceeded" --> Reject["Abort (429 Too Many Requests)"]
-    Cap -- "OK" --> Proxy{"Proxy Policy Check"}
-    Proxy -- "Fail-Closed Invalid" --> Abort["Abort (409 Conflict)"]
-    Proxy -- "Valid" --> Spawn["Spawn Forwarder + Tile in Grid"]
-```
+<PostDiagram id="operon-batch-launch" compact height-class="h-[560px]" />
 
 - **Khóa chống bấm đúp (`SPEC-0304 BR-5`):** Lỡ bấm nút **Launch** hai lần liền thì hệ thống khóa theo ID profile và trả lại đúng địa chỉ WebSocket (`wsUrl`) đang chạy, tuyệt đối không mở thêm trình duyệt thứ hai dùng chung `user-data-dir`.
 - **Độ trễ lệch nhịp & đo sức máy thật (`SPEC-0303 BR-2`):** Các lượt mở được xếp hàng với khoảng nghỉ cấu hình sẵn, giới hạn số luồng renderer an toàn theo số nhân CPU của máy, và kiểm tra lượng RAM trống trước khi cho chạy. Nếu chạm ngưỡng an toàn, gateway trả về `429 Too Many Requests` thay vì để hệ điều hành treo cứng.

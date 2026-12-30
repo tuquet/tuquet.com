@@ -34,35 +34,7 @@ Một trình duyệt antidetect tử tế không đổi dấu vân tay ngẫu nh
 * Với cùng một mã seed (`--fingerprint=<seed>`), trình duyệt luôn tạo ra cùng một bộ đặc trưng phần cứng nhất quán (Canvas, WebGL, AudioContext, RAM, số nhân CPU) xuyên suốt mọi lần mở.
 * Đổi sang mã seed khác, trình duyệt lập tức trở thành một thiết bị hoàn toàn khác nhưng vẫn hợp lý từ trong ra ngoài.
 
-```mermaid
-flowchart TD
-    subgraph Engine["Chromium C++ Core Engine"]
-        PRNG["Deterministic PRNG Seed\n(--fingerprint=133742)"]
-        Blink["Blink / V8 Native Hook"]
-        PRNG --> Blink
-    end
-
-    subgraph Hardware["Simulated Hardware Signatures (Native C++)"]
-        Canvas["Canvas Hash (Micro Noise Injection)"]
-        WebGL["WebGL Realistic GPU Simulation"]
-        Audio["AudioContext Frequency Jitter"]
-        Memory["Device Memory (8 / 16 / 32 GB)"]
-        CPU["Hardware Concurrency (Cores)"]
-        Blink --> Canvas
-        Blink --> WebGL
-        Blink --> Audio
-        Blink --> Memory
-        Blink --> CPU
-    end
-
-    subgraph Verification["Independent Verification Suites"]
-        Sanny["bot.sannysoft.com\n(WebDriver = False)"]
-        Creep["CreepJS\n(Lies = 0)"]
-        Iphey["iphey.com\n(Trustworthy = Pass)"]
-    end
-
-    Hardware --> Verification
-```
+<PostDiagram id="operon-chromium-fingerprint" compact height-class="h-[460px]" />
 
 ### Ba trụ cột cô lập định danh
 * **Cô lập profile:** Mỗi không gian làm việc dùng một thư mục dữ liệu riêng (`--user-data-dir`) để tách sạch cookie, cache, IndexedDB và LocalStorage.

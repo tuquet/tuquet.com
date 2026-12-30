@@ -30,24 +30,7 @@ Một hệ thống bán vé giải trí chịu tải cao phải giải quyết �
 
 Luồng giao dịch từ đầu đến cuối khi lưu lượng tăng đột biến:
 
-```
-[Mobile App / Partner WebView]
-              │
-              ▼
-     [Virtual Waiting Room]  (Buffers traffic when requests exceed safety limits)
-              │
-              ▼ (Issues validated queue token)
-     [API Gateway & Rate Limiter]
-              │
-              ▼ (Atomic verification & 10-minute lease)
-     [Redis Cluster + Lua Script] ──(TTL Expired / Cancelled)──> [Auto Inventory Return]
-              │
-              ▼ (Reservation held successfully)
-      [Payment Gateway]
-              │
-              ▼ (Webhook: Payment Verified)
-      [PostgreSQL Primary DB] ──> [Generate Offline HMAC-SHA256 Signed QR Pass]
-```
+<PostDiagram id="flash-sale-ticketing" compact height-class="h-[320px]" />
 
 ---
 

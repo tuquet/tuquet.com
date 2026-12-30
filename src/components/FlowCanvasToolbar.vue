@@ -43,9 +43,11 @@ function handleCopyLayout() {
   }, 1400)
 }
 
+const FIT_PADDING = { top: '28px', right: '32px', bottom: '68px', left: '32px' }
+
 function runFit(duration = 220) {
   requestAnimationFrame(() => {
-    fitView({ padding: 0.22, duration })
+    fitView({ padding: FIT_PADDING, duration })
   })
 }
 
@@ -70,7 +72,9 @@ watch(() => props.focusTrigger, async () => {
 
 onMounted(async () => {
   await nextTick()
+  // Double settle pass covers async chunk mount and CSS slide-enter transitions.
   setTimeout(() => runFit(0), 60)
+  setTimeout(() => runFit(0), 360)
 })
 </script>
 

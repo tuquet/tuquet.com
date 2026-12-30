@@ -134,11 +134,14 @@ function collectPages(): { pages: PageInfo[]; posts: PageInfo[] } {
     for (const entry of entries) {
       if (!entry.isDirectory()) continue;
       const labPath = path.join(publicPostsDir, entry.name, 'lab.html');
-      if (!fs.existsSync(labPath)) continue;
+      const vueLabPath = path.join(PAGES_DIR, 'labs', `${entry.name}.vue`);
+      if (!fs.existsSync(labPath) && !fs.existsSync(vueLabPath)) continue;
       const parentPost = postBySlug.get(entry.name);
       pages.push({
-        loc: `${BASE_URL}/posts/${entry.name}/lab.html`,
-        lastmod: parentPost?.lastmod || formatDate(fs.statSync(labPath).mtime),
+        loc: fs.existsSync(vueLabPath)
+          ? `${BASE_URL}/labs/${entry.name}`
+          : `${BASE_URL}/posts/${entry.name}/lab.html`,
+        lastmod: parentPost?.lastmod || formatDate(fs.statSync(fs.existsSync(vueLabPath) ? vueLabPath : labPath).mtime),
         changefreq: 'monthly',
         priority: '0.7',
       });

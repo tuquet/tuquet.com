@@ -11,7 +11,7 @@ description: "Phần lớn API chậm không phải do ngôn ngữ lập trình,
 
 > [!TIP]
 > **Bản đồ tương tác 7 tab (Request rẽ nhánh, ngân sách độ trễ 7 tầng, mô phỏng C10K, Kafka vs RabbitMQ, 18 mảnh ghép & 24 thuật ngữ):**
-> <a href="/posts/ban-do-giai-phau-he-thong-backend/lab.html" target="_blank" rel="noopener">Mở Backend Lab toàn màn hình →</a>
+> <a href="/labs/ban-do-giai-phau-he-thong-backend">Mở Backend Lab tương tác (Vue Flow) →</a>
 
 Mục tiêu: **Không chạy theo từng framework mới** (Spring, NestJS, Gin, FastAPI, Axum…). Hiểu đúng **6 câu hỏi vật lý của Backend** là bạn đọc vị được mọi hệ thống từ 100 RPS đến 100.000 RPS.
 

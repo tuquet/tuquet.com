@@ -37,26 +37,7 @@ Không mở port trên firewall thì làm sao người dùng bên ngoài vào xe
 
 Câu trả lời nằm ở **kiến trúc đường hầm đi ra ngoài (Zero-Trust outbound tunnel)**, tiêu biểu và dễ dùng nhất là **Cloudflare Tunnel**:
 
-```text
-[ Internet Clients / Web Scanners ]
-               │
-               ▼
-┌────────────────────────────────────────────────────────┐
-│  FRONT-LINE SHIELD (Cloudflare Anycast Edge)           │
-│  • Exposes ports 80/443 globally on your behalf        │
-│  • Absorbs multi-Gbps DDoS attacks automatically       │
-│  • Inspects traffic via WAF, blocking SQLi and XSS     │
-│  • Enforces Email/OTP auth (Cloudflare Zero Trust)     │
-└───────────────────────┬────────────────────────────────┘
-                        │ (Encrypted Bidirectional Tunnel)
-                        ▼
-┌────────────────────────────────────────────────────────┐
-│  INTERNAL SERVER (Home Lab / Dedicated VPS)            │
-│  • ZERO OPEN INBOUND PORTS (100% Closed Perimeter)     │
-│  • Maintains outbound connection to Cloudflare edge    │
-│  • Serves internal traffic safely on localhost:3000    │
-└────────────────────────────────────────────────────────┘
-```
+<PostDiagram id="zero-trust-tunnel" compact height-class="h-[280px]" />
 
 ### Vì sao cách này bền hơn nhiều?
 
@@ -94,11 +75,7 @@ Nhưng làm sao tạo tài khoản Cloudflare riêng cho từng khách mà khôn
 
 Cách mình thấy nhẹ nhàng nhất là dùng **Cloudflare Email Routing (Catch-all)** ngay trên tên miền của team bạn:
 
-```text
-               ┌──> bakery@agency.com   ──┐
-Agency Domain  ├──> decor@agency.com    ──┼──> [ Catch-all Rule ] ──> master-inbox@gmail.com
-agency.com     └──> clinic@agency.com   ──┘
-```
+<PostDiagram id="email-catch-all" compact height-class="h-[280px]" />
 
 ### Thiết lập gọn trong 3 phút:
 

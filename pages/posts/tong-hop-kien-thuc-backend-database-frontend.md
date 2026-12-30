@@ -34,96 +34,25 @@ description: "Sổ tay tra cứu nhanh về giao thức, pipeline thực tế (K
 
 ### 2.1. Web API trên K8s với Primary và Read Replica
 
-```mermaid
-flowchart LR
-    U["Người dùng"] -->|HTTPS| CF["Cloudflare"]
-    CF -->|HTTPS| LB["Cloud LB"]
-    LB --> ING["Ingress / Gateway"]
-    ING --> SVC["K8s Service"]
-
-    subgraph K8S["Kubernetes Cluster"]
-        direction LR
-        SVC --> P1["Backend Pod 1"]
-        SVC --> P2["Backend Pod 2"]
-        SVC --> P3["Backend Pod 3"]
-    end
-
-    P1 & P2 & P3 -->|"WRITE_URL"| DBM["DB Primary"]
-    P1 & P2 & P3 -->|"READ_URL"| DBR["DB Read Replica"]
-    DBM -.->|"WAL / Binlog"| DBR
-```
+<PostDiagram id="fk-k8s-request" compact height-class="h-[340px]" />
 
 ### 2.2. DB Replication và Transactional Outbox
 
-```mermaid
-flowchart LR
-    subgraph REP["Tầng DB: Replication"]
-        direction LR
-        P["DB Primary"] -->|"WAL / Binlog (tự động)"| R["DB Replica"]
-    end
-
-    subgraph OB["Tầng App: Transactional Outbox"]
-        direction LR
-        APP["Backend"] -->|"1 Transaction: ghi Order + bảng outbox"| DB["DB Service A"]
-        DB -->|"Worker / CDC (Debezium)"| K["Kafka / RabbitMQ"]
-        K --> S2["Service B (Gửi mail / Trừ kho)"]
-    end
-```
+<PostDiagram id="fk-replication-outbox" compact height-class="h-[320px]" />
 
 ### 2.3. Pipeline Camera RTSP, AI và Kafka
 
-```mermaid
-flowchart LR
-    CAM["Camera (RTSP)"] --> ING["FFmpeg / MediaMTX"]
-    ING -->|"Nhánh 1: Cắt segment .mp4"| S3["MinIO (Lưu video gốc)"]
-    ING -->|"Nhánh 2: Tách frame (1-5 FPS)"| AI["AI Worker (GPU)"]
-    AI -->|"Bóc JSON kết quả"| K["Kafka (event: ai.detection)"]
-    K --> DB["PostgreSQL / Alert Service"]
-```
+<PostDiagram id="fk-camera-ai" compact height-class="h-[280px]" />
 
 ### 2.4. Pipeline Ô tô IoT qua MQTT và Kafka
 
-```mermaid
-flowchart LR
-    CAR["Ô tô (ECU / TCU - 4G/5G)"] -->|"MQTT + mTLS"| IOT["IoT Broker (EMQX / AWS IoT Core)"]
-    IOT -->|"Rule / Bridge"| K["Kafka (topic: vehicle.dtc)"]
-
-    K -->|"Consumer 1"| DB["PostgreSQL (Trạng thái hiện tại của xe)"]
-    K -->|"Consumer 2"| TS["TimescaleDB / ClickHouse (Lịch sử & Thống kê lỗi)"]
-    K -->|"Consumer 3"| ALT["Alert Service (Lỗi nặng -> Push App / Xưởng dịch vụ)"]
-    K -->|"Consumer 4"| S3["MinIO / S3 (Lưu log thô dài hạn)"]
-```
+<PostDiagram id="fk-ev-dtc" compact height-class="h-[360px]" />
 
 ### 2.5. Pipeline Crawler đa nền tảng và Apache Solr
 
 Kiến trúc cho hệ thống **crawler số lượng lớn đa nền tảng (Web + Mobile App)** đẩy dữ liệu về **Apache Solr** để tìm kiếm nhanh:
 
-```mermaid
-flowchart TD
-    SCH["Scheduler (Cron / Seed URLs)"] -->|"Đẩy job"| Q["Message Queue (Kafka / RabbitMQ)"]
-
-    subgraph WORKERS["Tầng Crawler (Scale riêng từng loại)"]
-        direction LR
-        Q -->|"web_jobs"| WC["Web Crawler (Scrapy / Playwright + Proxy)"]
-        Q -->|"mobile_jobs"| MC["Phone Crawler (Device Farm / Emulator + Appium)"]
-    end
-
-    WC & MC -->|"Lưu HTML / JSON / Ảnh gốc"| S3["MinIO / S3 (Raw Storage)"]
-    WC & MC -->|"Đẩy dữ liệu thô"| RAW["Kafka (topic: crawl.raw)"]
-
-    subgraph ETL["Tầng Làm sạch & Chuẩn hóa"]
-        direction LR
-        RAW --> PAR["Parser / Cleaner Worker"]
-        PAR <-->|"Check trùng URL / nội dung"| RD["Redis (Dedup / Hash)"]
-        PAR -->|"JSON chuẩn"| CLEAN["Kafka (topic: crawl.clean)"]
-    end
-
-    CLEAN -->|"Batch Indexer (Bulk API)"| SOLR["Apache SolrCloud (Full-text Search)"]
-    CLEAN -->|"Metadata / Lịch sử"| DB["PostgreSQL (Source of Truth)"]
-
-    USER["Người dùng / App"] --> API["Search API"]
-    API --> SOLR
-```
+<PostDiagram id="fk-crawler-solr" compact height-class="h-[490px]" />
 
 **4 điểm mấu chốt để chạy ổn định ở quy mô lớn:**
 
@@ -140,20 +69,7 @@ flowchart TD
 
 Sơ đồ hoạt động của một **mini Key-Value DB** (dựa trên kiến trúc **Bitcask** — đơn giản, ghi cực nhanh và đọc chỉ tốn 1 lần tra đĩa):
 
-```mermaid
-flowchart LR
-    subgraph W["Luồng GHI: SET key = value"]
-        direction LR
-        WC["App gọi SET"] -->|"1. Ghi nối tiếp (append)"| LOG1["data.log (Ổ cứng)"]
-        LOG1 -->|"2. Cập nhật vị trí byte"| IDX1["HashMap (RAM: key -> offset)"]
-    end
-
-    subgraph R["Luồng ĐỌC: GET key"]
-        direction LR
-        RC["App gọi GET"] -->|"1. Tra offset"| IDX2["HashMap (RAM)"]
-        IDX2 -->|"2. Nhảy thẳng tới byte đó"| LOG2["data.log (Ổ cứng)"]
-    end
-```
+<PostDiagram id="fk-bitcask-log" compact height-class="h-[320px]" />
 
 1. **Ghi (`SET "user:1" = "Tu"`):**
    * Không tìm hay ghi đè chỗ cũ trên ổ cứng. DB chỉ **nối thêm 1 dòng** vào cuối file `data.log` (ví dụ tại byte số `1024`).
@@ -270,52 +186,19 @@ Khi nhận cảnh báo "DB chậm/treo":
 
 #### 4.6.1. Deadlock (Khóa chéo nhau)
 
-```mermaid
-flowchart LR
-    A["Tx A"] -->|"1. Khóa dòng 1"| R1["Dòng 1"]
-    B["Tx B"] -->|"1. Khóa dòng 2"| R2["Dòng 2"]
-    A -.->|"2. Chờ dòng 2"| R2
-    B -.->|"2. Chờ dòng 1"| R1
-    R2 -->|"DB phát hiện ~1s"| KILL["Kill 1 trong 2 Tx"]
-```
+<PostDiagram id="fk-deadlock" compact height-class="h-[280px]" />
 
 #### 4.6.2. Process treo (`idle in transaction` / Lock Wait)
 
-```mermaid
-flowchart TD
-    A["Tx A (Mở Tx, gọi API ngoài / quên COMMIT)"] -->|"Giữ Lock bảng/dòng"| LOCK["Lock đang bị giữ"]
-    B["Tx B"] -.->|"Xếp hàng chờ"| LOCK
-    C["Tx C"] -.->|"Xếp hàng chờ"| LOCK
-    D["Tx D"] -.->|"Xếp hàng chờ"| LOCK
-    LOCK --> FIX["Trace: pg_blocking_pids -> Cancel / Terminate PID A"]
-```
+<PostDiagram id="fk-lock-wait" compact height-class="h-[300px]" />
 
 #### 4.6.3. Slow Query (Thiếu Index → Quét toàn bộ bảng)
 
-```mermaid
-flowchart LR
-    Q["App gọi SELECT WHERE phone=..."] --> CHK{"Có Index?"}
-    CHK -->|"Không"| SEQ["Seq Scan (Đọc 10 triệu dòng -> CPU/IO 100%)"]
-    CHK -->|"Có"| IDX["Index Scan (Nhảy thẳng đúng dòng -> vài ms)"]
-    SEQ --> FIX["Trace: pg_stat_statements + EXPLAIN ANALYZE"]
-```
+<PostDiagram id="fk-seq-vs-index" compact height-class="h-[280px]" />
 
 #### 4.6.4. Hết Connection và đầy Disk (WAL bị kẹt)
 
-```mermaid
-flowchart TD
-    subgraph CONN["Hết Connection"]
-        direction LR
-        K8S["K8s autoscale 50 Pods"] -->|"Mỗi Pod 20 conn"| DB1["DB max_conn=500 -> Lỗi too many clients"]
-        DB1 --> PGB["Giải pháp: Đặt PgBouncer ở giữa"]
-    end
-
-    subgraph DISK["Đầy Disk do WAL"]
-        direction LR
-        REP["Replica bị tắt/lỗi"] -->|"Slot giữ WAL cũ"| WAL["Ổ cứng Primary đầy 100% -> Sập DB"]
-        WAL --> LIM["Giải pháp: max_slot_wal_keep_size + Alert"]
-    end
-```
+<PostDiagram id="fk-conn-wal" compact height-class="h-[320px]" />
 
 ---
 
@@ -400,17 +283,7 @@ Debug Microservices khó nhất là một request chạy qua nhiều service kh�
 
 Khi có lỗi, chỉ cần gõ đúng mã đó vào một màn hình tìm kiếm chung là thấy trọn hành trình request: đi qua service nào, dừng ở đâu, tốn bao nhiêu mili-giây.
 
-```mermaid
-flowchart TD
-    U["Người dùng báo lỗi (kèm mã abc-123)"] --> GW["API Gateway (tạo trace_id: abc-123)"]
-    GW -->|"HTTP header: traceparent"| O["Order Service (ghi log kèm abc-123)"]
-    O -->|"HTTP header: traceparent"| I["Inventory Service (ghi log kèm abc-123)"]
-    O -->|"Kafka header: abc-123"| P["Payment Service (ghi log kèm abc-123)"]
-
-    O & I & P -.-> COL["Thu gom log/trace (Fluent Bit / OpenTelemetry)"]
-    COL --> UI["1 màn hình tra cứu (Grafana Loki / OpenSearch / Jaeger)"]
-    UI --> FIX["Tìm abc-123 -> thấy ngay service lỗi và thời gian chạy"]
-```
+<PostDiagram id="fk-tracing" compact height-class="h-[320px]" />
 
 ### 7.2. Bốn thói quen giúp tìm lỗi nhanh
 

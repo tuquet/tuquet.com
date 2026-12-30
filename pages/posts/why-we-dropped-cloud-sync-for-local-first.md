@@ -67,16 +67,7 @@ Thông tin tài khoản và proxy đều tuân thủ quy tắc mã hóa cục b�
 
 Tụi mình tách bạch quyền sở hữu tiến trình theo `Invariant P1`, `P2` và `P3`:
 
-```mermaid
-flowchart LR
-    CLI["CLI (opn)"] -->|"HTTP + Bearer Token"| Guard["Loopback Auth Guard (127.0.0.1:8765)"]
-    Console["Desktop / Web Console"] -->|"HTTP + Bearer Token"| Guard
-    MCP["MCP Server (opn mcp)"] -->|"HTTP + Bearer Token"| Guard
-    Guard --> Gateway["Single Local Gateway"]
-    Gateway --> SQLite["SQLite (~/.operon/data)"]
-    Gateway --> Secrets["AES-256-GCM Secrets"]
-    Gateway --> Chromium["Isolated Chromium Sessions"]
-```
+<PostDiagram id="operon-local-gateway" compact height-class="h-[360px]" />
 
 - **Trọng tài một gateway (`P1`):** Trước khi mở gateway mới, CLI và UI đều gọi `GET /api/v1/health`. Nếu đã có tiến trình đang trả lời thì bám vào dùng chung, không mở thêm bản thứ hai.
 - **Vòng đời độc lập (`P2`):** Tải lại hoặc đóng cửa sổ Desktop chỉ dọn trạng thái phía giao diện, tuyệt đối không làm tắt các phiên trình duyệt đang chạy.

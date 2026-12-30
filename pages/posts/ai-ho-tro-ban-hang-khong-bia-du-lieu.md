@@ -49,7 +49,7 @@ Bài viết này trình bày một kiến trúc trung lập về công cụ đ�
 
 Bấm vào từng khối để mở bảng chi tiết bên phải (**Right Sheet**), dùng bộ lọc theo luồng (Realtime / Ghi nền / Fallback / Chỉ R1–R6), hoặc kéo thả/phóng to để soi từng đường nối.
 
-<SupportFlowDiagram kind="system" height-class="h-[540px]" />
+<PostDiagram id="support-system" height-class="h-[540px]" />
 
 Vai trò ngắn gọn của 6 chốt chặn trên sơ đồ:
 
@@ -66,7 +66,7 @@ Vai trò ngắn gọn của 6 chốt chặn trên sơ đồ:
 
 Sơ đồ dưới đây minh họa cách một câu hỏi chứa 2 triệu chứng được ánh xạ vào đúng dòng sản phẩm (`:OrderItem`), đúng lô hàng (`:Batch`), lọc bỏ tiền lệ ngoại lệ (`EXCEPTION`) và giữ kín cảnh báo nhà cung cấp cho Merchant.
 
-<SupportFlowDiagram kind="graph" height-class="h-[500px]" />
+<PostDiagram id="support-graph" height-class="h-[500px]" />
 
 Hai nguyên tắc mô hình hóa đáng giữ dù bạn chọn bất kỳ công nghệ đồ thị nào:
 

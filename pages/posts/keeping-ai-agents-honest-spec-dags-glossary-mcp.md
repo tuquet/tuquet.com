@@ -26,16 +26,7 @@ Khi nhiều bản spec cùng mô tả chồng chéo lên một vòng đời (ch�
 
 Tụi mình sắp xếp lại toàn bộ tài liệu sản phẩm của Operon (`120f8b7e`) thành một đồ thị phụ thuộc một chiều (DAG), đi từ **Nền móng (`01-`)** tới **Vận hành & Triển khai (`05-`)**:
 
-```mermaid
-flowchart LR
-    S100["SPEC-0100 Conventions"] --> S102["SPEC-0102 Local Storage"]
-    S102 --> S201["SPEC-0201 Local Auth"]
-    S102 --> S203["SPEC-0203 Host Shell Kernel"]
-    S203 --> S301["SPEC-0301 Browsers & Profiles"]
-    S301 --> S303["SPEC-0303 Settings & Grid"]
-    S301 --> S304["SPEC-0304 Launch Recovery"]
-    S301 --> S402["SPEC-0402 MCP Server"]
-```
+<PostDiagram id="operon-spec-dag" compact height-class="h-[380px]" />
 
 Mỗi bản spec đều giữ một quy ước rất gọn (`docs/specs/README.md`):
 

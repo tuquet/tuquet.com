@@ -1,15 +1,5 @@
-<script lang='ts'>
-let mermaidPromise: Promise<any> | null = null
-
-function loadMermaid() {
-  if (!mermaidPromise)
-    mermaidPromise = import('mermaid').then(m => m.default || m)
-  return mermaidPromise
-}
-</script>
-
 <script setup lang='ts'>
-import { formatDate, isDark, siteLang } from '~/logics'
+import { formatDate, siteLang } from '~/logics'
 
 const { frontmatter } = defineProps({
   frontmatter: {
@@ -25,97 +15,6 @@ const content = ref<HTMLDivElement>()
 const base = 'https://tuquet.com'
 const facebookUrl = 'https://fb.com/quet.jr'
 const tweetUrl = computed(() => `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Reading @quetjr's ${base}${route.path}\n\nI think...`)}`)
-
-let isRenderingMermaid = false
-let needsMermaidRerender = false
-
-async function renderMermaid() {
-  if (typeof window === 'undefined' || !content.value)
-    return
-
-  const targets = content.value.querySelectorAll('code.language-mermaid, div.mermaid-wrapper')
-  if (!targets.length)
-    return
-
-  if (isRenderingMermaid) {
-    needsMermaidRerender = true
-    return
-  }
-
-  isRenderingMermaid = true
-  try {
-    const mermaid = await loadMermaid()
-
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: isDark.value ? 'dark' : 'default',
-      securityLevel: 'loose',
-      fontFamily: 'inherit',
-    })
-
-    let count = 0
-    for (const el of Array.from(targets)) {
-      let rawCode = ''
-      let container: HTMLElement
-
-      if (el.tagName.toLowerCase() === 'code') {
-        rawCode = el.textContent || ''
-        const pre = el.closest('pre') || el
-        container = document.createElement('div')
-        container.className = 'mermaid-wrapper'
-        container.dataset.mermaidCode = rawCode
-        try {
-          const id = `mermaid-${Date.now()}-${count++}`
-          const { svg, bindFunctions } = await mermaid.render(id, rawCode)
-          container.innerHTML = svg
-          pre.parentNode?.replaceChild(container, pre)
-          bindFunctions?.(container)
-        }
-        catch (renderErr) {
-          console.warn('Mermaid render error:', renderErr)
-        }
-      }
-      else {
-        container = el as HTMLElement
-        rawCode = container.dataset.mermaidCode || ''
-        if (!rawCode.trim())
-          continue
-        try {
-          const id = `mermaid-${Date.now()}-${count++}`
-          const { svg, bindFunctions } = await mermaid.render(id, rawCode)
-          container.innerHTML = svg
-          bindFunctions?.(container)
-        }
-        catch (renderErr) {
-          console.warn('Mermaid re-render error:', renderErr)
-        }
-      }
-    }
-  }
-  catch (err) {
-    console.error('Failed to initialize or render Mermaid diagrams:', err)
-  }
-  finally {
-    isRenderingMermaid = false
-    if (needsMermaidRerender) {
-      needsMermaidRerender = false
-      void renderMermaid()
-    }
-  }
-}
-
-watch(isDark, async () => {
-  await nextTick()
-  renderMermaid()
-})
-
-watch(
-  () => route.path,
-  async () => {
-    await nextTick()
-    renderMermaid()
-  },
-)
 
 onMounted(() => {
   const navigate = () => {
@@ -173,10 +72,6 @@ onMounted(() => {
     if (!navigate())
       setTimeout(navigate, 1000)
   }, 1)
-
-  nextTick(() => {
-    renderMermaid()
-  })
 })
 
 const returnTarget = computed(() => {

@@ -278,6 +278,9 @@ export default defineConfig({
         return null
       }
 
+      if (route.startsWith('/labs/'))
+        return html
+
       const fm = getFrontmatterForRoute(route)
       const isRoot = route === '/' || route === ''
       const isPost = route.startsWith('/posts/') && route !== '/posts'

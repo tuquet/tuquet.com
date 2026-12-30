@@ -58,7 +58,16 @@ const edgeTypes = { labeledStep: markRaw(FlowStepEdge) }
 const hoveredNodeId = ref<string | null>(null)
 const draggingNodeId = ref<string | null>(null)
 const activeHoverZoneId = ref<string | null>(null)
+const localFitTrigger = ref(0)
+let didInitFit = false
 let suppressClickUntil = 0
+
+function onNodesInitialized() {
+  if (!didInitFit) {
+    didInitFit = true
+    localFitTrigger.value += 1
+  }
+}
 
 const nodeLookup = computed(() => new Map(props.spec.nodes.map(n => [n.id, n])))
 const movedSet = computed(() => new Set(props.movedNodeIds))
@@ -327,8 +336,9 @@ function onCardLeave(id: string) {
       :min-zoom="0.16"
       :max-zoom="2.2"
       :fit-view="true"
-      :fit-view-options="{ padding: 0.22 }"
+      :fit-view-options="{ padding: { top: '28px', right: '32px', bottom: '68px', left: '32px' } }"
       class="w-full h-full relative z-1"
+      @nodes-initialized="onNodesInitialized"
       @node-click="onNodeClick"
       @node-drag-start="onNodeDragStart"
       @node-drag="onNodeDrag"
@@ -344,7 +354,7 @@ function onCardLeave(id: string) {
       />
 
       <FlowCanvasToolbar
-        :fit-trigger="fitTrigger"
+        :fit-trigger="fitTrigger + localFitTrigger"
         :focus-node-id="focusNodeId"
         :focus-trigger="focusTrigger"
         :draggable="draggable"
